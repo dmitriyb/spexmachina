@@ -230,19 +230,27 @@ const (
 	unitDeclarationsVersion = 3
 )
 
-// SupportedSpecVersion is the spec format version this binary supports,
-// declared by project.json's spec_version field ([Project.SpecVersion]). An
-// absent spec_version means version 1. Spec format version 1 carries one
-// deliberate break: the requirement type's title field is renamed to name.
-// Unlike profile_version, there is no range to consult — this binary speaks
-// exactly one spec format version.
-const SupportedSpecVersion = 1
+// The spec format versions this binary supports, declared by project.json's
+// spec_version field ([Project.SpecVersion]); an absent spec_version means
+// version 1. Spec format version 1 carries one deliberate break: the
+// requirement type's title field is renamed to name. Version 2 admits units
+// files. The range is checked, not merely carried: a project.json declaring
+// a version outside MinSpecVersion to MaxSpecVersion fails before any other
+// check with one message naming the file, its version and the range, and a
+// spec holding any units file while declaring less than UnitsFileSpecVersion
+// is refused with one message naming project.json. MaxSpecVersion is also
+// the current version a migration stamps.
+const (
+	MinSpecVersion       = 1
+	MaxSpecVersion       = 2
+	UnitsFileSpecVersion = 2
+)
 
 // JournalLineVersion is the journal-line format version a writer stamps
 // into the optional per-line "v" field; an absent v means version 1. The
-// journal is append-only and permanent, so — unlike SupportedSpecVersion —
-// this is a floor rather than an exact match: readers accept every version
-// from JournalLineVersion forward, forever.
+// journal is append-only and permanent, so — unlike the spec_version range —
+// there is no upper bound: readers accept every version from 1 forward,
+// forever.
 const JournalLineVersion = 1
 
 // envelopeFieldNames are the fixed envelope property names no declared

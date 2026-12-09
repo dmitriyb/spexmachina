@@ -1,8 +1,8 @@
 // Package schema defines JSON Schema documents and Go types for Spex Machina
 // spec files (project.json and module.json).
 //
-// [ProjectSchema] and [ModuleSchema] compose the effective project and
-// module schemas from the resolved profile on every call, rather than
+// [ProjectSchema], [ModuleSchema] and [UnitsSchema] compose the effective project,
+// module and units-file schemas from the resolved profile on every call, rather than
 // loading two fixed documents; [JournalLineSchema] hands back the embedded
 // journal-line schema unparsed. The Go types mirror the schema structure
 // for unmarshaling.
@@ -59,6 +59,16 @@ func projectSchemaBytes() ([]byte, error) {
 // [ModuleSchema] to avoid recomposing what it is itself building.
 func moduleSchemaBytes() ([]byte, error) {
 	return schemaFS.ReadFile("module.schema.json")
+}
+
+// UnitsSchema returns the effective JSON Schema for a units file (the
+// claims.json beside a module.json or project.json), composed from the
+// built-in default profile's unit declarations the same way [ProjectSchema]
+// and [ModuleSchema] compose theirs. Like them it takes no arguments and
+// consults no file; a project's own profile reaches the units schema
+// through [ComposeUnitsSchema] on the resolved profile.
+func UnitsSchema() ([]byte, error) {
+	return ComposeUnitsSchema(DefaultProfile())
 }
 
 // JournalLineSchema returns the raw JSON Schema bytes for one line of the
