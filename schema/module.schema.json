@@ -125,6 +125,11 @@
             "pattern": "^[a-f0-9]{12}$"
           },
           "uniqueItems": true
+        },
+        "retired": {
+          "type": "array",
+          "description": "Forms prose may no longer use for this component.",
+          "items": { "type": "string", "minLength": 1 }
         }
       }
     },
@@ -230,6 +235,11 @@
         "group": {
           "type": "string",
           "description": "Freeform grouping label for renderers (e.g. \"cli\", \"http\"). Spex never branches on it."
+        },
+        "retired": {
+          "type": "array",
+          "description": "Forms prose may no longer use for this api.",
+          "items": { "type": "string", "minLength": 1 }
         }
       }
     }

@@ -1222,3 +1222,84 @@ func TestFR2_S27_UndeclaredFieldStillRejected(t *testing.T) {
 		t.Fatal("expected validation error: serves is not a declared field on this profile")
 	}
 }
+
+// TestFR2_S27_UndeclaredArrayRejected covers S27's last input: an array no
+// profile declares is rejected at the root by the frame's
+// additionalProperties:false.
+func TestFR2_S27_UndeclaredArrayRejected(t *testing.T) {
+	data, err := ComposeModuleSchema(endpointType(), nil)
+	if err != nil {
+		t.Fatalf("ComposeModuleSchema: %v", err)
+	}
+	sch := compileSchemaFromBytes(t, data)
+
+	if err := validateModule(t, sch, `{"name": "m", "endpoints": [{"id": "000000000001", "name": "GET /things", "content": "endpoint_things.md"}]}`); err != nil {
+		t.Fatalf("declared endpoints array should pass: %v", err)
+	}
+	err = validateModule(t, sch, `{"name": "m", "endpoints": [{"id": "000000000001", "name": "GET /things", "content": "endpoint_things.md"}], "widgets": []}`)
+	if err == nil {
+		t.Fatal("expected validation error: widgets is declared by no profile type")
+	}
+}
+
+// TestFR2_S28_RetiredListOnComponentAndApi covers S28's module.json half: a
+// retired list — the list-of-text field kind — is accepted on a component
+// and an api, rejected on a data_flow by the entry-level
+// additionalProperties:false, and held to a list of non-empty strings.
+func TestFR2_S28_RetiredListOnComponentAndApi(t *testing.T) {
+	sch := compileModuleSchema(t)
+
+	tests := []struct {
+		name    string
+		doc     string
+		wantErr bool
+	}{
+		{"component retired list", `{"name": "m", "components": [{"id": "aabbccddeeff", "name": "C", "content": "arch_c.md", "retired": ["old c", "older c"]}]}`, false},
+		{"api retired list", `{"name": "m", "apis": [{"id": "aabbccddeeff", "name": "spex x", "retired": ["spex y"]}]}`, false},
+		{"component empty retired list", `{"name": "m", "components": [{"id": "aabbccddeeff", "name": "C", "content": "arch_c.md", "retired": []}]}`, false},
+		{"data_flow retired rejected", `{"name": "m", "data_flows": [{"id": "aabbccddeeff", "name": "F", "content": "flow_f.md", "retired": ["old f"]}]}`, true},
+		{"test_section retired rejected", `{"name": "m", "test_sections": [{"id": "aabbccddeeff", "name": "T", "content": "test_t.md", "retired": ["old t"]}]}`, true},
+		{"requirement retired rejected", `{"name": "m", "requirements": [{"id": "aabbccddeeff", "name": "R", "type": "functional", "preq_id": "112233445566", "retired": ["old r"]}]}`, true},
+		{"retired as string", `{"name": "m", "components": [{"id": "aabbccddeeff", "name": "C", "content": "arch_c.md", "retired": "old c"}]}`, true},
+		{"retired with empty entry", `{"name": "m", "components": [{"id": "aabbccddeeff", "name": "C", "content": "arch_c.md", "retired": [""]}]}`, true},
+		{"retired with non-string entry", `{"name": "m", "apis": [{"id": "aabbccddeeff", "name": "spex x", "retired": [1]}]}`, true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			err := validateModule(t, sch, tt.doc)
+			if tt.wantErr && err == nil {
+				t.Fatal("expected validation error, got nil")
+			}
+			if !tt.wantErr && err != nil {
+				t.Fatalf("unexpected validation error: %v", err)
+			}
+		})
+	}
+}
+
+// TestFR2_ComposeTextListField covers the list-of-text field kind on a
+// profile-declared type: an array of non-empty strings, where a required
+// one must be present.
+func TestFR2_ComposeTextListField(t *testing.T) {
+	data, err := ComposeModuleSchema(endpointType(Field{Name: "aliases", Kind: FieldKindTextList, Required: true}), nil)
+	if err != nil {
+		t.Fatalf("ComposeModuleSchema: %v", err)
+	}
+	sch := compileSchemaFromBytes(t, data)
+	entry := func(extra string) string {
+		return `{"name": "m", "endpoints": [{"id": "aabbccddeeff", "name": "E", "content": "e.md"` + extra + `}]}`
+	}
+
+	if err := validateModule(t, sch, entry(`, "aliases": ["a", "b"]`)); err != nil {
+		t.Fatalf("list of strings should pass: %v", err)
+	}
+	if err := validateModule(t, sch, entry(``)); err == nil {
+		t.Fatal("expected validation error: required aliases absent")
+	}
+	if err := validateModule(t, sch, entry(`, "aliases": ["a", ""]`)); err == nil {
+		t.Fatal("expected validation error: empty string in list")
+	}
+	if err := validateModule(t, sch, entry(`, "aliases": "a"`)); err == nil {
+		t.Fatal("expected validation error: scalar where a list is declared")
+	}
+}

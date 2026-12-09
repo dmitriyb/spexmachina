@@ -35,6 +35,9 @@ const (
 	FieldKindText      FieldKind = "text"
 	FieldKindInteger   FieldKind = "integer"
 	FieldKindReference FieldKind = "reference"
+	// FieldKindTextList is the list-of-text kind: an array of non-empty
+	// strings, the shape of a declared field such as retired.
+	FieldKindTextList FieldKind = "text_list"
 )
 
 // Field declares one field a profile-declared node type carries beyond its
@@ -135,6 +138,11 @@ func DefaultModuleNodeTypes() []ModuleNodeType {
 					Cardinality: "many",
 					Description: "Identity hashes of other components this one depends on (uses edge).",
 				},
+				{
+					Name:        "retired",
+					Kind:        FieldKindTextList,
+					Description: "Forms prose may no longer use for this component.",
+				},
 			},
 		},
 		{
@@ -181,6 +189,11 @@ func DefaultModuleNodeTypes() []ModuleNodeType {
 					Name:        "group",
 					Kind:        FieldKindText,
 					Description: "Freeform grouping label for renderers (e.g. \"cli\", \"http\"). Spex never branches on it.",
+				},
+				{
+					Name:        "retired",
+					Kind:        FieldKindTextList,
+					Description: "Forms prose may no longer use for this api.",
 				},
 			},
 		},
@@ -435,6 +448,11 @@ func composeFieldSchema(f Field) map[string]any {
 				"items":       map[string]any{"type": "string", "pattern": identityHashPattern},
 				"uniqueItems": true,
 			}
+		}
+	case FieldKindTextList:
+		prop = map[string]any{
+			"type":  "array",
+			"items": map[string]any{"type": "string", "minLength": 1},
 		}
 	default: // FieldKindText
 		prop = map[string]any{"type": "string"}
