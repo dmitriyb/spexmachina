@@ -50,6 +50,9 @@ func runValidateE(cmd *cobra.Command, args []string) error {
 	errs = append(errs, reqCovErrs...)
 	notes = append(notes, reqCovNotes...)
 	errs = append(errs, validator.CheckCoupledSections(specDir)...)
+	// TODO(bead:spexmachina-ooeu.23): run the eleventh check, `format`, here after
+	// coupled_section once FormatChecker (spexmachina-ooeu.19) exists: append its
+	// entries to errs and its similarity notes to notes.
 
 	isTTY := term.IsTerminal(int(os.Stdout.Fd()))
 	report, err := validator.Report(errs, notes, os.Stdout, isTTY)
