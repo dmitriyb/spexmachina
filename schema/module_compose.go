@@ -66,6 +66,7 @@ type Field struct {
 	Targets     []string  `json:"targets,omitempty"`     // reference field: permitted target node type names
 	Cardinality string    `json:"cardinality,omitempty"` // reference field: "one" or "many" (default "many")
 	Cyclic      bool      `json:"cyclic,omitempty"`      // reference field: true exempts this edge from the DAG cycle check
+	AnyType     bool      `json:"any_type,omitempty"`    // reference field (profile format 3): targets every declared type at both scopes plus the project and module identities; excludes Targets
 	Description string    `json:"description,omitempty"` // composed property's "description", when non-empty
 }
 
