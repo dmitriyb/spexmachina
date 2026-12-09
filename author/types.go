@@ -22,6 +22,19 @@ const (
 // everything the caller does not name — array, id, content path — from
 // the resolved profile and the identity contract; this struct never
 // carries any of them (spec/author/arch_node_editor.md, "Adding a node").
+//
+// A unit (`--type claim`) is the one declared type whose name the caller
+// does not choose: Name stays empty, Module stays empty (placement
+// follows the owner, not a plural key), and kind, owner, text and the
+// kind's extra fields (lang, label, retired, value, slot) travel in
+// Fields keyed by declared field name like any other node's values —
+// no unit-specific shape exists on the wire. NodeEditor draws the unit's
+// token and derives the id from it (spec/author/flow_authoring.md, "Into
+// a worker"; spec/author/arch_node_editor.md, "Adding and removing a
+// unit").
+//
+// TODO(bead:spexmachina-ooeu.28): NodeEditor — accept an empty Name for
+// a unit, draw its token, write the units file and the owner's leaf item.
 type NodeAddInput struct {
 	TypeName string
 	Name     string
