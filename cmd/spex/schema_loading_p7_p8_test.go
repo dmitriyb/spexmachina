@@ -540,10 +540,10 @@ func TestFR3_V1_CommandLevelSpecFormatRange(t *testing.T) {
 		t.Run(name+" units file under version 1", func(t *testing.T) {
 			out, err := run(t, 1, true, args...)
 			if err == nil {
-				if out != "" {
-					t.Errorf("want no stdout, got: %s", out)
-				}
 				t.Fatal("want a refusal for a units file under spec_version 1, got success")
+			}
+			if out != "" {
+				t.Errorf("want no stdout, got: %s", out)
 			}
 			for _, s := range []string{"project.json", "version 2", "claims.json"} {
 				if !strings.Contains(err.Error(), s) {
