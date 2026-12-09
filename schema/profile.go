@@ -54,6 +54,26 @@ type NodeType struct {
 	Comment             string   `json:"comment,omitempty"`
 	ContentPrefix       *string  `json:"content_prefix,omitempty"`
 	LeafSections        []string `json:"leaf_sections"`
+	// Ordered, StepSections and Slots are profile format version 3's
+	// per-type unit declarations. Ordered marks a content-bearing type whose
+	// leaf is the order of the units it owns and lists; StepSections names,
+	// on an ordered type, the leaf sections (a subset of LeafSections) that
+	// hold steps; Slots names, on a type without a content leaf, the named
+	// sections its owned units fill.
+	Ordered      bool     `json:"ordered,omitempty"`
+	StepSections []string `json:"step_sections,omitempty"`
+	Slots        []string `json:"slots,omitempty"`
+}
+
+// UnitsFile is profile format version 3's units file declaration: the node
+// type that is the unit type together with the file — beside module.json
+// and project.json — its nodes live in. The two are declared together so a
+// consumer learns which declared type is the unit type from this
+// declaration and never from a name it holds; the composition of
+// project.json and module.json skips the type it names.
+type UnitsFile struct {
+	Type string `json:"type"`
+	File string `json:"file"`
 }
 
 // Edge is a derived view of one legal edge kind: the reference-field name,
@@ -135,8 +155,52 @@ type Profile struct {
 	ImpactLevels   map[string]string           `json:"impact_levels"`
 	Absorbable     map[string]AbsorbDirections `json:"absorbable"`
 
+	// UnitsFile and SimilarityThreshold are profile format version 3's two
+	// project-wide unit declarations. UnitsFile is nil when none is declared
+	// (a version 3 document may omit it: the project then declares no
+	// units); SimilarityThreshold is the word-set Jaccard value, in 0 to 1,
+	// at or above which the format check lists a unit pair — resolution
+	// always supplies it, so a resolved profile's is never nil.
+	UnitsFile           *UnitsFile `json:"units_file,omitempty"`
+	SimilarityThreshold *float64   `json:"similarity_threshold,omitempty"`
+
 	Edges        []Edge              `json:"-"`
 	HashedFields map[string][]string `json:"-"`
+}
+
+// UnitTypeName returns the name of the declared unit type, read from the
+// units file declaration, or "" when the profile declares no units file.
+func (p *Profile) UnitTypeName() string {
+	if p.UnitsFile == nil {
+		return ""
+	}
+	return p.UnitsFile.Type
+}
+
+// UnitsFileName returns the file name a units file carries beside
+// module.json and project.json, or "" when the profile declares none.
+func (p *Profile) UnitsFileName() string {
+	if p.UnitsFile == nil {
+		return ""
+	}
+	return p.UnitsFile.File
+}
+
+// IsUnitType reports whether typeName is the unit type the units file
+// declaration names.
+func (p *Profile) IsUnitType(typeName string) bool {
+	return p.UnitsFile != nil && p.UnitsFile.Type == typeName
+}
+
+// Similarity returns the similarity threshold: the word-set Jaccard value at
+// or above which the format check's report lists a unit pair. A resolved
+// profile always carries one; the zero value stands in only for a Profile
+// built by hand rather than resolved.
+func (p *Profile) Similarity() float64 {
+	if p.SimilarityThreshold == nil {
+		return 0
+	}
+	return *p.SimilarityThreshold
 }
 
 //go:embed defaultProfile.json
@@ -146,14 +210,24 @@ var defaultProfileFS embed.FS
 // format this contract ships; an absent profile_version means version 1.
 // Version 2 adds the per-content-bearing-type ContentPrefix and
 // LeafSections declarations; a version 1 document carrying either is
-// malformed, the fix being to stamp profile_version 2. A document declaring
+// malformed, the fix being to stamp profile_version 2. Version 3 adds the
+// unit declarations — the any-type reference, the list-of-text field kind,
+// ordered, step_sections, slots, the units file declaration and the
+// similarity threshold; an earlier document carrying any is malformed, the
+// fix being to stamp profile_version 3, and an earlier document omitting
+// them resolves with the default profile's declarations filled in. A
+// document declaring
 // a version outside this range — or a pre-versioning document in the
 // retired edges/hashed_fields format, which carries no profile_version at
 // all and fails ordinary validation as malformed — is rejected before any
 // other check runs.
 const (
 	minProfileVersion = 1
-	maxProfileVersion = 2
+	maxProfileVersion = 3
+
+	// unitDeclarationsVersion is the profile format version that introduced
+	// the unit declarations.
+	unitDeclarationsVersion = 3
 )
 
 // SupportedSpecVersion is the spec format version this binary supports,
@@ -280,28 +354,131 @@ func decodeProfile(data []byte) (*Profile, error) {
 // failed Validate — so every consumer that reads these views can assume
 // they reflect a valid profile.
 func (p *Profile) finalize() {
-	if p.fillContentConventions() {
+	p.fillContentConventions()
+	if p.version() < unitDeclarationsVersion {
+		p.fillUnitDeclarations()
 		p.stampResolvedVersion()
 	}
+	p.fillSimilarityThreshold()
 	p.Edges = deriveEdges(p.NodeTypes)
 	p.HashedFields = deriveHashedFields(p.NodeTypes)
 }
 
+// fillSimilarityThreshold supplies the default profile's similarity
+// threshold to a document that declares none — a version 1 or 2 document, or
+// a version 3 one omitting the key — so defaultProfile.json stays the single
+// place the value is recorded and a resolved profile's threshold is never nil.
+func (p *Profile) fillSimilarityThreshold() {
+	if p.SimilarityThreshold != nil {
+		return
+	}
+	if def := decodedDefaultProfile(); def.SimilarityThreshold != nil {
+		threshold := *def.SimilarityThreshold
+		p.SimilarityThreshold = &threshold
+	}
+}
+
+// version returns the document's effective profile format version: absent
+// means version 1.
+func (p *Profile) version() int {
+	if p.ProfileVersion == nil {
+		return 1
+	}
+	return *p.ProfileVersion
+}
+
 // stampResolvedVersion sets the resolved profile's ProfileVersion to the
-// version 2 format. Called only when fillContentConventions actually filled
-// in a content_prefix or leaf_sections the source document left nil: at that
-// point the resolved document carries version 2's fields regardless of what
-// the source declared, so leaving ProfileVersion at version 1 (or absent)
-// would hand back a document Validate itself rejects the next time it is
-// resolved (content_prefix/leaf_sections require profile_version 2).
-// Stamping version 2 exactly when that happened is what makes "the printed
-// document round-trips through this resolution unchanged"
-// (arch_profile_loader.md, "Observability") hold for a version 1 input too,
-// while a document with nothing to fill in — no built-in content-bearing
-// types recognized — stays at whatever version it declared.
+// current format. Called for a document older than version 3, whose
+// resolution fills in the version 3 unit declarations (and, for a version
+// 1 document, the version 2 conventions): the resolved document carries
+// fields Validate would reject under the older stamp, so leaving
+// ProfileVersion at the source's value would hand back a document that
+// fails the next time it is resolved. Stamping the current version is what
+// makes "the printed document round-trips through this resolution
+// unchanged" (arch_profile_loader.md, "Observability") hold for an older
+// input too.
 func (p *Profile) stampResolvedVersion() {
 	version := maxProfileVersion
 	p.ProfileVersion = &version
+}
+
+// fillUnitDeclarations fills in, for a document older than version 3, the
+// declarations version 3 added, from the built-in default profile: the unit
+// type at each scope the default declares it (when the document declares no
+// type of that name), the ordered mark, step sections and slots on a type
+// recognized by (scope, name), the list-of-text fields the default's types
+// carry, the units file declaration (only when the unit type was added) and
+// the unit type's impact level and absorbable directions. The similarity
+// threshold is filled by finalize for every version. A document that already
+// declares a value is never overridden; a step section is filled only when
+// the type's own leaf carries its heading — a document that declares its
+// own leaf_sections without the default's step headings keeps them as
+// declared, so no step section is invented for it.
+func (p *Profile) fillUnitDeclarations() {
+	def := decodedDefaultProfile()
+
+	unitType := ""
+	if def.UnitsFile != nil {
+		unitType = def.UnitsFile.Type
+	}
+	docDeclares := map[string]bool{}
+	for _, t := range p.NodeTypes {
+		docDeclares[t.Name] = true
+	}
+
+	unitTypeAdded := false
+	for _, d := range def.NodeTypes {
+		i := slices.IndexFunc(p.NodeTypes, func(t NodeType) bool { return t.Scope == d.Scope && t.Name == d.Name })
+		if i < 0 {
+			if d.Name == unitType && !docDeclares[d.Name] {
+				p.NodeTypes = append(p.NodeTypes, d)
+				unitTypeAdded = true
+			}
+			continue
+		}
+		t := &p.NodeTypes[i]
+		if d.Ordered && t.RequiresContent {
+			t.Ordered = true
+			if t.StepSections == nil && d.StepSections != nil && containsAll(t.LeafSections, d.StepSections) {
+				t.StepSections = slices.Clone(d.StepSections)
+			}
+		}
+		if t.Slots == nil && !t.RequiresContent {
+			t.Slots = slices.Clone(d.Slots)
+		}
+		for _, f := range d.Fields {
+			if f.Kind != FieldKindTextList {
+				continue
+			}
+			if !slices.ContainsFunc(t.Fields, func(have Field) bool { return have.Name == f.Name }) {
+				t.Fields = append(t.Fields, f)
+			}
+		}
+	}
+
+	if unitTypeAdded {
+		// The units file names the type resolution just added. A document
+		// that declares its own type under the default's unit name keeps it
+		// as an ordinary array and gets no units file: the composition skips
+		// the type a units file names, which would strip that array from the
+		// composed schemas and fail the project's existing module.json.
+		if p.UnitsFile == nil {
+			file := *def.UnitsFile
+			p.UnitsFile = &file
+		}
+		if level, ok := def.ImpactLevels[unitType]; ok {
+			if p.ImpactLevels == nil {
+				p.ImpactLevels = map[string]string{}
+			}
+			p.ImpactLevels[unitType] = level
+		}
+		if dirs, ok := def.Absorbable[unitType]; ok {
+			if p.Absorbable == nil {
+				p.Absorbable = map[string]AbsorbDirections{}
+			}
+			p.Absorbable[unitType] = dirs
+		}
+	}
 }
 
 // fillContentConventions fills a content-bearing type's nil ContentPrefix
@@ -314,10 +491,8 @@ func (p *Profile) stampResolvedVersion() {
 // wholly custom content-bearing type declaring neither key) is left as the
 // document declared it: ContentPrefix stays nil, LeafSections stays nil —
 // "empty when the type declares none" is a legal explicit value, not a
-// defect. Reports whether it filled anything in, which is what tells
-// finalize whether the resolved document needs stamping to version 2.
-func (p *Profile) fillContentConventions() bool {
-	filled := false
+// defect.
+func (p *Profile) fillContentConventions() {
 	conventions := defaultContentConventions()
 	for i, t := range p.NodeTypes {
 		if !t.RequiresContent {
@@ -329,14 +504,27 @@ func (p *Profile) fillContentConventions() bool {
 		}
 		if t.ContentPrefix == nil && def.ContentPrefix != nil {
 			p.NodeTypes[i].ContentPrefix = def.ContentPrefix
-			filled = true
 		}
 		if t.LeafSections == nil {
 			p.NodeTypes[i].LeafSections = def.LeafSections
-			filled = filled || def.LeafSections != nil
 		}
 	}
-	return filled
+}
+
+// decodedDefaultProfile decodes the embedded defaultProfile.json without
+// Validate or finalize, a fresh copy on every call. The fill-in lookups read
+// it from inside finalize (including DefaultProfile's own), so it must never
+// itself resolve a profile.
+func decodedDefaultProfile() *Profile {
+	data, err := defaultProfileFS.ReadFile("defaultProfile.json")
+	if err != nil {
+		panic(fmt.Sprintf("schema: read embedded defaultProfile.json: %v", err))
+	}
+	p, err := decodeProfile(data)
+	if err != nil {
+		panic(fmt.Sprintf("schema: decode embedded defaultProfile.json: %v", err))
+	}
+	return p
 }
 
 // defaultContentConventions returns the embedded default profile's own
@@ -346,14 +534,7 @@ func (p *Profile) fillContentConventions() bool {
 // it from inside finalize (including DefaultProfile's own) without
 // recursing back into DefaultProfile.
 func defaultContentConventions() map[string]NodeType {
-	data, err := defaultProfileFS.ReadFile("defaultProfile.json")
-	if err != nil {
-		panic(fmt.Sprintf("schema: read embedded defaultProfile.json: %v", err))
-	}
-	p, err := decodeProfile(data)
-	if err != nil {
-		panic(fmt.Sprintf("schema: decode embedded defaultProfile.json: %v", err))
-	}
+	p := decodedDefaultProfile()
 	out := make(map[string]NodeType, len(p.NodeTypes))
 	for _, t := range p.NodeTypes {
 		if t.RequiresContent {
@@ -393,7 +574,11 @@ func deriveEdges(nodeTypes []NodeType) []Edge {
 				e.From = append(e.From, t.Name)
 			}
 			e.CyclicFrom[t.Name] = f.Cyclic
-			for _, target := range f.Targets {
+			targets := f.Targets
+			if f.AnyType {
+				targets = anyTypeTargets(nodeTypes)
+			}
+			for _, target := range targets {
 				if !slices.Contains(e.To, target) {
 					e.To = append(e.To, target)
 				}
@@ -477,6 +662,14 @@ func (p *Profile) findField(typeName, scope, fieldName string) (Field, bool) {
 // is collected and returned together via errors.Join, so a malformed
 // profile is reported in one pass rather than one field at a time across
 // repeated runs.
+//
+// Version 3 adds, beyond the above: ordered or slots declared on a type that
+// carries no content leaf (ordered) or does carry one (slots), step_sections
+// on a type not marked ordered or naming a heading absent from its own
+// leaf_sections, a similarity threshold outside 0 to 1, a units file naming
+// an undeclared type or a non-bare file, any_type on a non-reference field
+// or beside targets, and any version 3 key (the text_list kind included)
+// under an earlier profile_version, the fix being to stamp version 3.
 func (p *Profile) Validate() error {
 	if p.ProfileVersion != nil && (*p.ProfileVersion < minProfileVersion || *p.ProfileVersion > maxProfileVersion) {
 		return fmt.Errorf("profile_version: %d: unsupported (supported: %d-%d)", *p.ProfileVersion, minProfileVersion, maxProfileVersion)
@@ -523,6 +716,56 @@ func (p *Profile) Validate() error {
 		}
 	}
 
+	versionFix := func(key string) string {
+		return fmt.Sprintf("%s: requires profile_version %d (declared under profile_version %d); the fix is to stamp profile_version %d", key, unitDeclarationsVersion, effectiveVersion, unitDeclarationsVersion)
+	}
+	for i, t := range p.NodeTypes {
+		path := fmt.Sprintf("node_types[%d]", i)
+		if t.Ordered {
+			check(effectiveVersion >= unitDeclarationsVersion, path, versionFix("ordered"))
+			check(t.RequiresContent, path, fmt.Sprintf("ordered: declared on node type %q, which carries no content leaf", t.Name))
+		}
+		if t.StepSections != nil {
+			check(effectiveVersion >= unitDeclarationsVersion, path, versionFix("step_sections"))
+			check(t.Ordered, path, fmt.Sprintf("step_sections: declared on node type %q, which is not marked ordered", t.Name))
+			leaf := t.LeafSections
+			if leaf == nil {
+				if def, ok := defaultContentConventions()[t.Scope+":"+t.Name]; ok {
+					leaf = def.LeafSections
+				}
+			}
+			seen := map[string]bool{}
+			for _, step := range t.StepSections {
+				check(slices.Contains(leaf, step), path, fmt.Sprintf("step_sections: heading %q is absent from the type's own leaf_sections", step))
+				check(!seen[step], path, fmt.Sprintf("step_sections: heading %q listed twice", step))
+				seen[step] = true
+			}
+		}
+		if t.Slots != nil {
+			check(effectiveVersion >= unitDeclarationsVersion, path, versionFix("slots"))
+			check(!t.RequiresContent, path, fmt.Sprintf("slots: declared on node type %q, which carries a content leaf", t.Name))
+			seen := map[string]bool{}
+			for _, slot := range t.Slots {
+				check(slot != "", path, "slots: slot name must not be empty")
+				check(!seen[slot], path, fmt.Sprintf("slots: slot %q listed twice", slot))
+				seen[slot] = true
+			}
+		}
+	}
+	if p.UnitsFile != nil {
+		check(effectiveVersion >= unitDeclarationsVersion, "units_file", versionFix("units_file"))
+		check(declared[p.UnitsFile.Type], "units_file", fmt.Sprintf("type: undeclared node type %q", p.UnitsFile.Type))
+		check(p.UnitsFile.File != "", "units_file", "file: required")
+		// Not among the malformed conditions arch_profile_loader.md enumerates:
+		// kept as a guard so the units file always sits beside module.json, and
+		// carried in drifts/drift-spexmachina-ooeu.7.json for the spec to adopt.
+		check(p.UnitsFile.File == filepath.Base(p.UnitsFile.File) && p.UnitsFile.File != "." && p.UnitsFile.File != "..", "units_file", fmt.Sprintf("file: %q must be a bare file name", p.UnitsFile.File))
+	}
+	if p.SimilarityThreshold != nil {
+		check(effectiveVersion >= unitDeclarationsVersion, "similarity_threshold", versionFix("similarity_threshold"))
+		check(*p.SimilarityThreshold >= 0 && *p.SimilarityThreshold <= 1, "similarity_threshold", fmt.Sprintf("%v: must be between 0 and 1", *p.SimilarityThreshold))
+	}
+
 	for i, t := range p.NodeTypes {
 		typePath := fmt.Sprintf("node_types[%d]", i)
 		seenFields := map[string]bool{}
@@ -551,8 +794,16 @@ func (p *Profile) Validate() error {
 				errs = append(errs, fmt.Errorf("%s: field %q: minimum/maximum are only valid on an integer field", path, f.Name))
 			}
 
+			if f.Kind == FieldKindTextList {
+				check(effectiveVersion >= unitDeclarationsVersion, path, fmt.Sprintf("field %q: %s", f.Name, versionFix("kind text_list")))
+			}
+			if f.AnyType {
+				check(effectiveVersion >= unitDeclarationsVersion, path, fmt.Sprintf("field %q: %s", f.Name, versionFix("any_type")))
+				check(f.Kind == FieldKindReference, path, fmt.Sprintf("field %q: any_type is only valid on a reference field", f.Name))
+				check(len(f.Targets) == 0, path, fmt.Sprintf("field %q: any_type excludes targets", f.Name))
+			}
 			if f.Kind == FieldKindReference {
-				check(len(f.Targets) > 0, path, fmt.Sprintf("field %q: targets: at least one node type required", f.Name))
+				check(f.AnyType || len(f.Targets) > 0, path, fmt.Sprintf("field %q: targets: at least one node type required", f.Name))
 				for _, target := range f.Targets {
 					check(declared[target], path, fmt.Sprintf("field %q: targets: undeclared node type %q", f.Name, target))
 				}
@@ -595,11 +846,13 @@ func (p *Profile) Validate() error {
 }
 
 // ProjectNodeTypes returns the profile's project-scoped node types,
-// converted to the ProjectNodeType shape ComposeProjectSchema consumes.
+// converted to the ProjectNodeType shape ComposeProjectSchema consumes. The
+// type the units file declaration names is skipped: units live in their own
+// file, never as an array of project.json.
 func (p *Profile) ProjectNodeTypes() []ProjectNodeType {
 	var out []ProjectNodeType
 	for _, t := range p.NodeTypes {
-		if t.Scope != "project" {
+		if t.Scope != "project" || p.IsUnitType(t.Name) {
 			continue
 		}
 		out = append(out, ProjectNodeType{
@@ -614,11 +867,13 @@ func (p *Profile) ProjectNodeTypes() []ProjectNodeType {
 }
 
 // ModuleNodeTypes returns the profile's module-scoped node types, converted
-// to the ModuleNodeType shape ComposeModuleSchema consumes.
+// to the ModuleNodeType shape ComposeModuleSchema consumes. The type the
+// units file declaration names is skipped: units live in their own file,
+// never as an array of module.json.
 func (p *Profile) ModuleNodeTypes() []ModuleNodeType {
 	var out []ModuleNodeType
 	for _, t := range p.NodeTypes {
-		if t.Scope != "module" {
+		if t.Scope != "module" || p.IsUnitType(t.Name) {
 			continue
 		}
 		out = append(out, ModuleNodeType{
@@ -630,4 +885,33 @@ func (p *Profile) ModuleNodeTypes() []ModuleNodeType {
 		})
 	}
 	return out
+}
+
+// anyTypeTargets returns what an any-type reference field may point at: every
+// declared node type at either scope, in declaration order, together with
+// the project and module identities, which are not declarable types but are
+// legal targets of exactly this kind of reference.
+func anyTypeTargets(nodeTypes []NodeType) []string {
+	var out []string
+	for _, t := range nodeTypes {
+		if !slices.Contains(out, t.Name) {
+			out = append(out, t.Name)
+		}
+	}
+	for _, identity := range []string{"project", "module"} {
+		if !slices.Contains(out, identity) {
+			out = append(out, identity)
+		}
+	}
+	return out
+}
+
+// containsAll reports whether every element of want is in have.
+func containsAll(have, want []string) bool {
+	for _, w := range want {
+		if !slices.Contains(have, w) {
+			return false
+		}
+	}
+	return true
 }

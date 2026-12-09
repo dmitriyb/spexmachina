@@ -79,7 +79,7 @@ func TestShowProfile_PrettyIndentsWhenTrue(t *testing.T) {
 
 func TestShowProfile_MalformedProfile_PropagatesSchemaError(t *testing.T) {
 	specDir := t.TempDir()
-	if err := os.WriteFile(filepath.Join(specDir, "profile.json"), []byte(`{"profile_version": 3}`), 0644); err != nil {
+	if err := os.WriteFile(filepath.Join(specDir, "profile.json"), []byte(`{"profile_version": 4}`), 0644); err != nil {
 		t.Fatalf("write profile.json: %v", err)
 	}
 
@@ -96,7 +96,7 @@ func TestShowProfile_MalformedProfile_PropagatesSchemaError(t *testing.T) {
 	}
 	// ShowProfile does not re-implement the version check; it surfaces
 	// schema.ResolveProfile's own error unchanged.
-	if !strings.Contains(err.Error(), "unsupported (supported: 1-2)") {
+	if !strings.Contains(err.Error(), "unsupported (supported: 1-3)") {
 		t.Fatalf("want schema's own out-of-range message, got: %v", err)
 	}
 }

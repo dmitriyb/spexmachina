@@ -904,14 +904,14 @@ func TestFR9_P1_AbsentProfileResolvesToDefault(t *testing.T) {
 		for _, f := range nt.Fields {
 			if f.Kind == FieldKindReference {
 				fields[f.Name] = f
-				if f.Cyclic {
-					t.Fatalf("field %q on %q should not carry the cyclic exemption under the default profile", f.Name, nt.Name)
+				if f.Cyclic && !f.AnyType {
+					t.Fatalf("field %q on %q should not carry the cyclic exemption under the default profile (only the any-type owner does)", f.Name, nt.Name)
 				}
 			}
 		}
 		referenceFieldsByType[nt.Scope+":"+nt.Name] = fields
 	}
-	wantNames := []string{"requirement", "component", "data_flow", "test_section", "api"}
+	wantNames := []string{"requirement", "component", "data_flow", "test_section", "api", "claim"}
 	if len(names) != len(wantNames) {
 		t.Fatalf("node type names = %v, want exactly %v", names, wantNames)
 	}
@@ -936,6 +936,8 @@ func TestFR9_P1_AbsentProfileResolvesToDefault(t *testing.T) {
 		"module:data_flow":    {"uses"},
 		"module:test_section": {"describes"},
 		"module:api":          {"provided_by"},
+		"project:claim":       {"owner"},
+		"module:claim":        {"owner"},
 	}
 	for typeKey, fieldNames := range wantReferenceFields {
 		got := referenceFieldsByType[typeKey]
@@ -949,19 +951,19 @@ func TestFR9_P1_AbsentProfileResolvesToDefault(t *testing.T) {
 		}
 	}
 
-	if len(p.Edges) != 7 {
-		t.Fatalf("derived edges = %d, want 7", len(p.Edges))
+	if len(p.Edges) != 8 {
+		t.Fatalf("derived edges = %d, want 8", len(p.Edges))
 	}
 	wantEdgeKinds := map[string]bool{
 		"preq_id": true, "implements": true, "uses": true, "provided_by": true,
-		"describes": true, "depends_on": true, "requires_module": true,
+		"describes": true, "depends_on": true, "requires_module": true, "owner": true,
 	}
 	for _, e := range p.Edges {
 		if !wantEdgeKinds[e.Kind] {
 			t.Fatalf("unexpected derived edge kind %q", e.Kind)
 		}
 		for _, from := range e.From {
-			if e.CyclicForType(from) {
+			if e.CyclicForType(from) && e.Kind != "owner" {
 				t.Fatalf("derived edge %q from %q should not carry the cyclic exemption under the default profile", e.Kind, from)
 			}
 		}
@@ -982,6 +984,7 @@ func TestFR9_P1_AbsentProfileResolvesToDefault(t *testing.T) {
 		"api":          "contract",
 		"component":    "arch_impl",
 		"requirement":  "structural",
+		"claim":        "structural",
 	}
 	if !reflect.DeepEqual(p.ImpactLevels, wantImpact) {
 		t.Fatalf("impact levels = %v, want %v", p.ImpactLevels, wantImpact)
@@ -991,6 +994,8 @@ func TestFR9_P1_AbsentProfileResolvesToDefault(t *testing.T) {
 		"project:requirement": {"depends_on", "description", "id", "name", "priority", "type"},
 		"module:requirement":  {"depends_on", "description", "id", "name", "preq_id", "type"},
 		"module:api":          {"description", "group", "id", "name", "provided_by", "retired"}, // retired: list-of-text field added to api by the ModuleSchema contract; hashed by default
+		"project:claim":       {"description", "id", "kind", "label", "lang", "name", "owner", "retired", "slot", "text", "value"},
+		"module:claim":        {"description", "id", "kind", "label", "lang", "name", "owner", "retired", "slot", "text", "value"},
 	}
 	if !reflect.DeepEqual(p.HashedFields, wantHashedFields) {
 		t.Fatalf("hashed field allowlists = %v, want %v", p.HashedFields, wantHashedFields)
@@ -1007,6 +1012,7 @@ func TestFR9_P1_AbsentProfileResolvesToDefault(t *testing.T) {
 		"component":    {Added: true, Removed: true},
 		"data_flow":    {Added: true, Removed: true},
 		"test_section": {Added: true, Removed: true},
+		"claim":        {Added: true, Removed: true},
 	}
 	if !reflect.DeepEqual(p.Absorbable, wantAbsorbable) {
 		t.Fatalf("absorbable directions = %v, want %v", p.Absorbable, wantAbsorbable)
@@ -1613,13 +1619,16 @@ func TestFR9_P8_ProfileVersionOutOfRangeFailsEarly(t *testing.T) {
 		if err != nil {
 			t.Fatalf("expected an absent profile_version to resolve as version 1, got: %v", err)
 		}
-		if p.ProfileVersion != nil && *p.ProfileVersion != 1 {
-			t.Fatalf("resolved ProfileVersion = %d, want nil (absent) or 1", *p.ProfileVersion)
+		// A version 1 document resolves to the current format: the version 2
+		// and 3 declarations are filled in, so the resolved document is
+		// stamped with the version that carries them.
+		if p.ProfileVersion == nil || *p.ProfileVersion != maxProfileVersion {
+			t.Fatalf("resolved ProfileVersion = %v, want %d (the resolved document carries the filled-in version 3 declarations)", p.ProfileVersion, maxProfileVersion)
 		}
 	})
 
 	// An explicit "profile_version": 0 is not the same as an absent field:
-	// zero is outside the supported range 1-2 and must be rejected the
+	// zero is outside the supported range 1-3 and must be rejected the
 	// same way 99 is, naming the declared version and the range — a *int
 	// (rather than int with the zero value doubling as "absent") is what
 	// lets Validate tell the two cases apart.
@@ -1665,8 +1674,8 @@ func TestFR9_P9_EmbeddedDefaultProfileIsOrdinaryDocument(t *testing.T) {
 	}
 	embedded.finalize()
 
-	if embedded.ProfileVersion == nil || *embedded.ProfileVersion != 2 {
-		t.Fatalf("embedded defaultProfile.json should declare profile_version 2, got %v", embedded.ProfileVersion)
+	if embedded.ProfileVersion == nil || *embedded.ProfileVersion != 3 {
+		t.Fatalf("embedded defaultProfile.json should declare profile_version 3, got %v", embedded.ProfileVersion)
 	}
 
 	dir := t.TempDir()
@@ -1845,8 +1854,8 @@ func TestFR9_P7_ContentPrefixLeafSectionsConventions(t *testing.T) {
 		if dataFlow.ContentPrefix == nil || *dataFlow.ContentPrefix != "flow_" {
 			t.Fatalf("data_flow content_prefix = %v, want \"flow_\"", dataFlow.ContentPrefix)
 		}
-		if !slices.Equal(dataFlow.LeafSections, []string{"Data Shapes"}) {
-			t.Fatalf("data_flow leaf_sections = %v, want [Data Shapes]", dataFlow.LeafSections)
+		if !slices.Equal(dataFlow.LeafSections, []string{"Data Shapes", "Steps"}) {
+			t.Fatalf("data_flow leaf_sections = %v, want [Data Shapes Steps]", dataFlow.LeafSections)
 		}
 
 		testSection := nodeType(t, p, "module", "test_section")
@@ -1896,6 +1905,7 @@ func TestFR9_P7_ContentPrefixLeafSectionsConventions(t *testing.T) {
 	t.Run("version 1 document gets the default conventions filled in", func(t *testing.T) {
 		profile := DefaultProfile()
 		profile.ProfileVersion = nil
+		stripVersion3Declarations(profile)
 		for i := range profile.NodeTypes {
 			profile.NodeTypes[i].ContentPrefix = nil
 			profile.NodeTypes[i].LeafSections = nil

@@ -95,6 +95,7 @@ func TestFR9_P7_CommandLevelConventions(t *testing.T) {
 		specDir := setupTestSpec(t)
 		profile := schema.DefaultProfile()
 		profile.ProfileVersion = nil
+		stripVersion3(profile)
 		for i := range profile.NodeTypes {
 			profile.NodeTypes[i].ContentPrefix = nil
 			profile.NodeTypes[i].LeafSections = nil
@@ -197,7 +198,7 @@ func assertBuiltinConventions(t *testing.T, doc map[string]any) {
 		sections []string
 	}{
 		"component":    {"arch_", []string{"Responsibilities", "Interface"}},
-		"data_flow":    {"flow_", []string{"Data Shapes"}},
+		"data_flow":    {"flow_", []string{"Data Shapes", "Steps"}},
 		"test_section": {"test_", []string{"Setup", "Scenarios", "Edge Cases"}},
 	}
 	for name, w := range want {
@@ -216,9 +217,9 @@ func assertBuiltinConventions(t *testing.T, doc map[string]any) {
 // every one of `spex validate`, `spex diff`, `spex profile show` and `spex
 // node add` the same way — exit 1, one message, no other output.
 func TestFR9_P8_CommandLevelUniformFailure(t *testing.T) {
-	t.Run("profile_version 3 is out of the supported range", func(t *testing.T) {
-		specDir, profilePath := setupP8Fixture(t, `{"profile_version": 3, "node_types": []}`)
-		assertEveryCommandFailsUniformly(t, specDir, profilePath, "3", "1-2")
+	t.Run("profile_version 4 is out of the supported range", func(t *testing.T) {
+		specDir, profilePath := setupP8Fixture(t, `{"profile_version": 4, "node_types": []}`)
+		assertEveryCommandFailsUniformly(t, specDir, profilePath, "4", "1-3")
 	})
 
 	t.Run("leaf_sections on a content-less built-in type, plus an undeclared top-level key", func(t *testing.T) {
@@ -285,6 +286,207 @@ func assertEveryCommandFailsUniformly(t *testing.T, specDir, profilePath string,
 			for _, want := range append([]string{profilePath}, wantSubstrs...) {
 				if !strings.Contains(msg, want) {
 					t.Errorf("%s: error %q does not name %q", c.name, msg, want)
+				}
+			}
+		})
+	}
+}
+
+// stripVersion3 removes from p every declaration profile format version 3
+// added — the unit type, ordered, step_sections, slots, the list-of-text
+// fields, the units file and the similarity threshold — leaving the
+// document an earlier-format author would have written.
+func stripVersion3(p *schema.Profile) {
+	var kept []schema.NodeType
+	for _, nt := range p.NodeTypes {
+		if nt.Name == "claim" {
+			continue
+		}
+		nt.Ordered, nt.StepSections, nt.Slots = false, nil, nil
+		var fields []schema.Field
+		for _, f := range nt.Fields {
+			if f.Kind == schema.FieldKindTextList || f.AnyType {
+				continue
+			}
+			fields = append(fields, f)
+		}
+		nt.Fields = fields
+		kept = append(kept, nt)
+	}
+	p.NodeTypes = kept
+	p.UnitsFile = nil
+	p.SimilarityThreshold = nil
+	delete(p.ImpactLevels, "claim")
+	delete(p.Absorbable, "claim")
+}
+
+// withProfile marshals the default profile after edit has run over it.
+func withProfile(t *testing.T, edit func(p *schema.Profile)) string {
+	t.Helper()
+	p := schema.DefaultProfile()
+	edit(p)
+	data, err := json.Marshal(p)
+	if err != nil {
+		t.Fatalf("marshal profile: %v", err)
+	}
+	return string(data)
+}
+
+// versionTwo stamps p as a profile_version 2 document and strips what
+// version 3 added.
+func versionTwo(p *schema.Profile) {
+	stripVersion3(p)
+	two := 2
+	p.ProfileVersion = &two
+}
+
+// TestFR9_P9_CommandLevelUnitDeclarations covers test_schema_loading.md's
+// P9 at the command level: with no profile.json, and with the default
+// written at profile_version 2, `spex profile show` prints the version 3
+// declarations filled in by resolution — the same document both times; a
+// version 3 document's own declarations are printed exactly as declared.
+func TestFR9_P9_CommandLevelUnitDeclarations(t *testing.T) {
+	show := func(t *testing.T, profileDoc string) (map[string]any, string) {
+		t.Helper()
+		specDir := setupTestSpec(t)
+		if profileDoc != "" {
+			writeTestFile(t, specDir, "profile.json", profileDoc)
+		}
+		if _, err := runSchemaLoadingSpex(t, "validate", "--spec-dir", specDir); err != nil {
+			t.Fatalf("validate: want exit 0, got: %v", err)
+		}
+		out, err := runSchemaLoadingSpex(t, "profile", "show", "--spec-dir", specDir)
+		if err != nil {
+			t.Fatalf("profile show: %v", err)
+		}
+		return decodeJSONDoc(t, "profile show output", out), out
+	}
+
+	none, noneText := show(t, "")
+	two, _ := show(t, withProfile(t, versionTwo))
+	if !reflect.DeepEqual(none, two) {
+		t.Fatalf("the default written at version 2 does not print as the default\nnone: %v\ntwo:  %v", none, two)
+	}
+	if !strings.Contains(noneText, `"units_file":{"type":"claim","file":"claims.json"}`) {
+		t.Errorf("profile show does not print the units file declaration claims.json: %s", noneText)
+	}
+	if none["similarity_threshold"] != 0.8 {
+		t.Errorf("similarity_threshold = %v, want the default 0.8", none["similarity_threshold"])
+	}
+	for _, scope := range []string{"project", "module"} {
+		found := false
+		for _, nt := range none["node_types"].([]any) {
+			m := nt.(map[string]any)
+			if m["name"] == "claim" && m["scope"] == scope {
+				found = true
+			}
+		}
+		if !found {
+			t.Errorf("profile show does not print the claim type at %s scope", scope)
+		}
+	}
+	assertStringSliceField(t, findNodeType(t, none, "test_section"), "step_sections", []string{"Scenarios", "Edge Cases"})
+	assertStringSliceField(t, findNodeType(t, none, "api"), "slots", []string{"usage", "options", "output", "exit_codes"})
+	if findNodeType(t, none, "component")["ordered"] != true {
+		t.Error("component is not printed ordered")
+	}
+
+	declared, _ := show(t, withProfile(t, func(p *schema.Profile) {
+		for i := range p.NodeTypes {
+			nt := &p.NodeTypes[i]
+			nt.Ordered, nt.StepSections, nt.Slots = false, nil, nil
+			switch nt.Name {
+			case "component":
+				nt.Ordered = true
+			case "data_flow":
+				nt.Ordered, nt.StepSections = true, []string{"Steps"}
+			case "api":
+				nt.Slots = []string{"usage", "output"}
+			}
+		}
+		threshold := 0.6
+		p.SimilarityThreshold = &threshold
+		p.UnitsFile = &schema.UnitsFile{Type: "claim", File: "units.json"}
+	}))
+	if declared["similarity_threshold"] != 0.6 {
+		t.Errorf("similarity_threshold = %v, want the declared 0.6", declared["similarity_threshold"])
+	}
+	if f := declared["units_file"].(map[string]any)["file"]; f != "units.json" {
+		t.Errorf("units file = %v, want units.json", f)
+	}
+	assertStringSliceField(t, findNodeType(t, declared, "api"), "slots", []string{"usage", "output"})
+	if findNodeType(t, declared, "test_section")["ordered"] == true {
+		t.Error("test_section is ordered, but the version 3 document did not declare it")
+	}
+	if findNodeType(t, declared, "test_section")["step_sections"] != nil {
+		t.Error("test_section carries step_sections the version 3 document did not declare")
+	}
+}
+
+// TestFR9_P10_CommandLevelMisplacedUnitDeclarations covers P10: a version 3
+// key in an earlier version, or a misplaced unit declaration, makes both
+// `spex validate` and `spex profile show` exit 1 with one message naming
+// the profile file and the defective declaration.
+func TestFR9_P10_CommandLevelMisplacedUnitDeclarations(t *testing.T) {
+	tests := []struct {
+		name string
+		edit func(p *schema.Profile)
+		want []string
+	}{
+		{"ordered at version 2", func(p *schema.Profile) {
+			versionTwo(p)
+			for i := range p.NodeTypes {
+				if p.NodeTypes[i].Name == "component" {
+					p.NodeTypes[i].Ordered = true
+				}
+			}
+		}, []string{"ordered", "profile_version 3"}},
+		{"ordered on api at version 3", func(p *schema.Profile) {
+			for i := range p.NodeTypes {
+				if p.NodeTypes[i].Name == "api" {
+					p.NodeTypes[i].Ordered = true
+				}
+			}
+		}, []string{"ordered", `"api"`}},
+		{"step section absent from leaf_sections", func(p *schema.Profile) {
+			for i := range p.NodeTypes {
+				if p.NodeTypes[i].Name == "data_flow" {
+					p.NodeTypes[i].StepSections = []string{"Elsewhere"}
+				}
+			}
+		}, []string{"step_sections", "Elsewhere"}},
+		{"slots on component", func(p *schema.Profile) {
+			for i := range p.NodeTypes {
+				if p.NodeTypes[i].Name == "component" {
+					p.NodeTypes[i].Slots = []string{"usage"}
+				}
+			}
+		}, []string{"slots", `"component"`}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			specDir := setupTestSpec(t)
+			writeTestFile(t, specDir, "profile.json", withProfile(t, tt.edit))
+			profilePath := filepath.Join(specDir, "profile.json")
+			for _, args := range [][]string{
+				{"validate", "--spec-dir", specDir},
+				{"profile", "show", "--spec-dir", specDir},
+			} {
+				out, err := runSchemaLoadingSpex(t, args...)
+				if err == nil {
+					t.Fatalf("%s: want exit 1, got output: %s", args[0], out)
+				}
+				if out != "" {
+					t.Errorf("%s: want no stdout, got: %s", args[0], out)
+				}
+				msg := err.Error()
+				if strings.Contains(msg, "\n") {
+					t.Errorf("%s: want one message, got: %q", args[0], msg)
+				}
+				for _, w := range append([]string{profilePath}, tt.want...) {
+					if !strings.Contains(msg, w) {
+						t.Errorf("%s: error %q does not name %q", args[0], msg, w)
+					}
 				}
 			}
 		})

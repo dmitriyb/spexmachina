@@ -1,5 +1,5 @@
 {
-  "profile_version": 2,
+  "profile_version": 3,
   "node_types": [
     {
       "name": "requirement",
@@ -32,6 +32,7 @@
       "scope": "module",
       "requires_content": true,
       "name_declarable": true,
+      "ordered": true,
       "content_prefix": "arch_",
       "leaf_sections": ["Responsibilities", "Interface"],
       "fields": [
@@ -45,8 +46,10 @@
       "plural_key": "data_flows",
       "scope": "module",
       "requires_content": true,
+      "ordered": true,
+      "step_sections": ["Steps"],
       "content_prefix": "flow_",
-      "leaf_sections": ["Data Shapes"],
+      "leaf_sections": ["Data Shapes", "Steps"],
       "fields": [
         {"name": "uses", "kind": "reference", "targets": ["component"], "cardinality": "many", "description": "Component identity hashes involved in this data flow (uses edge)."}
       ]
@@ -56,6 +59,8 @@
       "plural_key": "test_sections",
       "scope": "module",
       "requires_content": true,
+      "ordered": true,
+      "step_sections": ["Scenarios", "Edge Cases"],
       "content_prefix": "test_",
       "leaf_sections": ["Setup", "Scenarios", "Edge Cases"],
       "fields": [
@@ -67,11 +72,44 @@
       "plural_key": "apis",
       "scope": "module",
       "name_declarable": true,
+      "slots": ["usage", "options", "output", "exit_codes"],
       "comment": "An external surface entry point. No content file — an api hashes from these fields alone. Identity is <module>/api/<name>, computed by schema.IdentityHash.",
       "fields": [
         {"name": "provided_by", "kind": "reference", "targets": ["component"], "cardinality": "many", "description": "Identity hashes of components in this module that provide this entry point (module-local)."},
         {"name": "group", "kind": "text", "description": "Freeform grouping label for renderers (e.g. \"cli\", \"http\"). Spex never branches on it."},
         {"name": "retired", "kind": "text_list", "description": "Forms prose may no longer use for this api."}
+      ]
+    },
+    {
+      "name": "claim",
+      "plural_key": "claims",
+      "scope": "project",
+      "comment": "A unit of the spec — a statement, rationale, data block, term or exit code — with exactly one owner. Lives in the units file, never as an array of the project or module document. Its name is a random 12-hex token drawn once at creation, never derived from its text.",
+      "fields": [
+        {"name": "owner", "kind": "reference", "any_type": true, "required": true, "cardinality": "one", "cyclic": true, "description": "Identity hash of the one node that owns this unit: a node of any declared type, a module, or the project."},
+        {"name": "kind", "kind": "text", "enum": ["statement", "rationale", "data", "term", "exit_code"], "description": "What the unit is; statement when absent."},
+        {"name": "text", "kind": "text", "required": true, "description": "The unit's text; a term's definition; a data unit's verbatim block."},
+        {"name": "lang", "kind": "text", "description": "A data unit's language."},
+        {"name": "label", "kind": "text", "description": "A term's or exit code's label: the name as prose writes it."},
+        {"name": "retired", "kind": "text_list", "description": "A term's retired forms: the forms prose may not use."},
+        {"name": "value", "kind": "integer", "description": "An exit code's integer value."},
+        {"name": "slot", "kind": "text", "description": "The declared slot of the owning api the unit fills."}
+      ]
+    },
+    {
+      "name": "claim",
+      "plural_key": "claims",
+      "scope": "module",
+      "comment": "A unit of the spec — a statement, rationale, data block, term or exit code — with exactly one owner. Lives in the units file, never as an array of the project or module document. Its name is a random 12-hex token drawn once at creation, never derived from its text.",
+      "fields": [
+        {"name": "owner", "kind": "reference", "any_type": true, "required": true, "cardinality": "one", "cyclic": true, "description": "Identity hash of the one node that owns this unit: a node of any declared type, a module, or the project."},
+        {"name": "kind", "kind": "text", "enum": ["statement", "rationale", "data", "term", "exit_code"], "description": "What the unit is; statement when absent."},
+        {"name": "text", "kind": "text", "required": true, "description": "The unit's text; a term's definition; a data unit's verbatim block."},
+        {"name": "lang", "kind": "text", "description": "A data unit's language."},
+        {"name": "label", "kind": "text", "description": "A term's or exit code's label: the name as prose writes it."},
+        {"name": "retired", "kind": "text_list", "description": "A term's retired forms: the forms prose may not use."},
+        {"name": "value", "kind": "integer", "description": "An exit code's integer value."},
+        {"name": "slot", "kind": "text", "description": "The declared slot of the owning api the unit fills."}
       ]
     }
   ],
@@ -81,18 +119,22 @@
     {"covered_type": "component", "edge": "describes", "covering_type": "test_section"}
   ],
   "plan_relevant": ["data_flow", "component", "test_section"],
+  "units_file": {"type": "claim", "file": "claims.json"},
+  "similarity_threshold": 0.8,
   "impact_levels": {
     "test_section": "impl_only",
     "data_flow": "contract",
     "api": "contract",
     "component": "arch_impl",
-    "requirement": "structural"
+    "requirement": "structural",
+    "claim": "structural"
   },
   "absorbable": {
     "requirement": {"added": true, "removed": true},
     "api": {"added": true, "removed": true},
     "component": {"added": true, "removed": true},
     "data_flow": {"added": true, "removed": true},
-    "test_section": {"added": true, "removed": true}
+    "test_section": {"added": true, "removed": true},
+    "claim": {"added": true, "removed": true}
   }
 }
