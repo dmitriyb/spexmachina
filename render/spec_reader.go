@@ -21,23 +21,63 @@ import (
 // way as ModuleGraph.Content — a project-scoped type can be content-bearing
 // too (ComposeProjectSchema gives one a required content path when
 // RequiresContent is set), and this is the one place the pipeline reads it.
+//
+// Units holds every unit of the project's units file, in file order, each
+// attached to its owner via Unit.Owner; UnitsByID is the one by-id index the
+// graph carries, because a leaf item names a unit by its id alone. There is
+// no by-id index over the declarations — a renderer resolving an edge target
+// scans the declarations it already holds. Nothing is read from disk after
+// the graph is built, so a renderer inlines only what the reader put here.
+//
+// TODO(bead:spexmachina-ooeu.10): SpecReader — read the project's units file
+// (its name comes from the resolved profile) and fill Units and UnitsByID; a
+// units file that will not parse fails the whole read, naming the file.
+// Until then both stay empty and every format renders as it did before
+// units existed.
 type SpecGraph struct {
 	Project      schema.Project
 	Modules      []ModuleGraph
 	Profile      *schema.Profile
 	ProjectNodes []Node
 	Content      map[string]string // relative path → markdown content, project-scoped nodes
+	Units        []Unit            // project units, in units-file order
+	UnitsByID    map[string]*Unit  // every unit of the graph, project and module, by id
 }
 
 // ModuleGraph holds a parsed module and its content leaves. Spec is the
 // fixed envelope for the built-in five node types; Nodes carries the same
 // module's entries read generically off the resolved profile's declared
-// arrays — see SpecGraph.
+// arrays — see SpecGraph. Units are the module's own units-file entries, in
+// file order, each owned by a declaration of this module or by the module
+// itself; SpecGraph.UnitsByID indexes them alongside the project's.
 type ModuleGraph struct {
 	Module  schema.Module
 	Spec    schema.ModuleSpec
 	Content map[string]string // relative path → markdown content
 	Nodes   []Node
+	Units   []Unit
+}
+
+// Unit is one entry of a units file, as flow_render_pipeline.md "Data
+// Shapes" names it: its kind, its text and its kind's fields, attached to
+// its owner and indexed by id. Fields is the entry's full raw decoded JSON
+// object, so a kind's own fields (a term's label, a data unit's lang, ...)
+// reach a renderer without a Go field per kind — the same non-lossy
+// envelope Node.Fields gives a declaration. A unit is a node of type
+// "claim" in the JSON graph with one edge to its owner; it reaches no DOT
+// output, and markdown shows its text, never its id.
+//
+// TODO(bead:spexmachina-ooeu.11): JSONRenderer — emit each unit as a "claim"
+// node carrying its kind, text and fields, with one edge to its owner.
+// TODO(bead:spexmachina-ooeu.14): MarkdownRenderer — render unit text in
+// place: ordered leaves' unit items, api slots, module-level units.
+type Unit struct {
+	ID     string
+	Kind   string
+	Text   string
+	Owner  string // identity hash of the single declaration the unit belongs to
+	Module string // owning module's name; "" for a project unit
+	Fields map[string]any
 }
 
 // ReadSpec reads and parses the spec directory into a SpecGraph.
