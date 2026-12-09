@@ -1,0 +1,14 @@
+{
+  "bead": "spexmachina-ooeu.4",
+  "node": "f72baab0289d",
+  "files": [
+    "spec/author/flow_authoring.md",
+    "spec/author/arch_node_editor.md",
+    "spec/author/test_node_editing.md"
+  ],
+  "claim": "flow_authoring.md, Data Shapes, \"Into a worker\": a node add carries 'a type name, a node name, a module name where the type is module-scoped, and field values keyed by declared field name' — no other input.",
+  "authoritative_source": "arch_node_editor.md, \"Adding and removing a unit\": for an ordered owner the unit's leaf item is 'appended at the end of the leaf, or inserted directly after an item the caller names'; test_node_editing.md N22's second run names 'the first new unit's item as the one to insert after'; requirement fe62312f507b: 'appends a [[<id>]] item to the owner's leaf or inserts it after a given item'. The after-item is not a declared claim field, so it cannot travel in 'field values keyed by declared field name'.",
+  "evidence": "The flow's 'Into a worker' shape for a node add has no slot for the item a unit is inserted after, yet the arch leaf and N22 require the caller to name one. The worker input (author.NodeAddInput: TypeName, Name, Module, Fields) therefore cannot carry it, and the flow does not decide where it travels (a dedicated input field, a reserved Fields key, or something else). The implementer did not settle that shape; NodeAddInput is left without the slot and the TODO(bead:spexmachina-ooeu.28) on NodeEditor does not mention it. The flow also does not say that a unit's empty node name is the input form of 'draw the token'.",
+  "blocking": false,
+  "proposed_fix": "Extend the flow's 'Into a worker' shape to list the optional insert-after item for a unit add (and state that a unit's node name is empty), then add the matching slot to NodeAddInput in the same change that decides its form."
+}
