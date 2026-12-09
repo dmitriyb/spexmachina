@@ -3,6 +3,7 @@ package schema
 import (
 	"bytes"
 	"encoding/json"
+	"sort"
 	"strings"
 	"sync"
 	"testing"
@@ -585,6 +586,98 @@ func TestFR1_S28_SpecVersionAcceptedInProject(t *testing.T) {
 			t.Fatal("expected validation error for spec_version as string, got nil")
 		}
 	})
+}
+
+// TestFR1_S28_SpecVersion2AcceptedAndNamedForUnits pins the units-era half
+// of the project document: spec_version 2 — the version that admits units
+// files — is an ordinary integer here (the range is the binary's check, not
+// the schema's), and the shipped declaration says what version 2 is for.
+func TestFR1_S28_SpecVersion2AcceptedAndNamedForUnits(t *testing.T) {
+	sch := compileProjectSchema(t)
+
+	err := validateProject(t, sch, `{
+		"name": "p",
+		"modules": [{"id": "000000000001", "name": "m", "path": "m/"}],
+		"spec_version": 2
+	}`)
+	if err != nil {
+		t.Fatalf("spec_version 2 should be accepted: %v", err)
+	}
+
+	data, err := ProjectSchema()
+	if err != nil {
+		t.Fatalf("ProjectSchema(): %v", err)
+	}
+	var raw map[string]any
+	if err := json.Unmarshal(data, &raw); err != nil {
+		t.Fatalf("unmarshal: %v", err)
+	}
+	prop := raw["properties"].(map[string]any)["spec_version"].(map[string]any)
+	desc, _ := prop["description"].(string)
+	for _, want := range []string{"units", "2"} {
+		if !strings.Contains(desc, want) {
+			t.Errorf("spec_version description %q should mention %q", desc, want)
+		}
+	}
+}
+
+// TestFR1_S28_UnitsAddNothingToProjectDocument pins "Units add no array and
+// no field to this document": the project's units live in claims.json beside
+// project.json, so project.json itself still rejects a units array, a claims
+// array, or a unit-shaped field smuggled into an existing entry — the
+// frame's additionalProperties:false at the root and at the entry level —
+// and the shipped $defs holds exactly the four golden definitions.
+func TestFR1_S28_UnitsAddNothingToProjectDocument(t *testing.T) {
+	sch := compileProjectSchema(t)
+
+	tests := []struct {
+		name string
+		doc  string
+	}{
+		{
+			"units array at the root",
+			`{"name": "p", "modules": [{"id": "000000000001", "name": "m", "path": "m/"}], "units": []}`,
+		},
+		{
+			"claims array at the root",
+			`{"name": "p", "modules": [{"id": "000000000001", "name": "m", "path": "m/"}], "claims": []}`,
+		},
+		{
+			"owner on a requirement",
+			`{"name": "p", "modules": [{"id": "000000000001", "name": "m", "path": "m/"}],
+			  "requirements": [{"id": "000000000002", "type": "functional", "name": "r", "owner": "000000000001"}]}`,
+		},
+		{
+			"retired on a module declaration",
+			`{"name": "p", "modules": [{"id": "000000000001", "name": "m", "path": "m/", "retired": ["x"]}]}`,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if err := validateProject(t, sch, tt.doc); err == nil {
+				t.Fatalf("expected validation error for %s, got nil", tt.name)
+			}
+		})
+	}
+
+	data, err := ProjectSchema()
+	if err != nil {
+		t.Fatalf("ProjectSchema(): %v", err)
+	}
+	var raw map[string]any
+	if err := json.Unmarshal(data, &raw); err != nil {
+		t.Fatalf("unmarshal: %v", err)
+	}
+	defs := raw["$defs"].(map[string]any)
+	var got []string
+	for k := range defs {
+		got = append(got, k)
+	}
+	sort.Strings(got)
+	want := []string{"identityHash", "module", "requirement", "section"}
+	if strings.Join(got, ",") != strings.Join(want, ",") {
+		t.Fatalf("$defs = %v, want exactly %v", got, want)
+	}
 }
 
 func TestFR1_E1_EmptyOptionalArraysValidProject(t *testing.T) {

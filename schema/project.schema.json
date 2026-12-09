@@ -38,7 +38,7 @@
     },
     "spec_version": {
       "type": "integer",
-      "description": "The spec format version this project speaks. Optional; absent means version 1. Lives in project.json only — module files carry no version field."
+      "description": "The spec format version this project speaks. Optional; absent means version 1. Version 2 admits units files: a spec holding any claims.json must declare 2 here; the supported range is the binary's check, not this schema's. Lives in project.json only — module files carry no version field."
     }
   },
   "$defs": {
