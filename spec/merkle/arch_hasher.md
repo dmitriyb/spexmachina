@@ -12,11 +12,12 @@ requirement is what fixes the composition below, not a convenience.
 - Compute SHA-256 hash of a file's contents (leaf hash)
 - Compute SHA-256 hash of a byte string handed over directly (leaf hash for a node that has no content file)
 - Compute SHA-256 hash of a sorted list of child hashes (interior hash)
+- Compute SHA-256 hash of a leaf's own bytes together with the hashes of the units it carries (composed leaf hash)
 - Return hashes as hex-encoded strings
 
 ## Interface
 
-Three operations, none of which knows anything about the spec graph.
+Four operations, none of which knows anything about the spec graph.
 
 **Leaf hash from a file** — given a path, the SHA-256 digest of that file's
 bytes, rendered as 64 lowercase hex characters. The file is read as bytes: no
@@ -42,6 +43,30 @@ The inputs are the children's hex hash strings, not their keys and not their
 file bytes, and they are joined with nothing between them. The sort is what
 makes the result independent of discovery order: the same children handed over
 in any order produce the same interior hash.
+
+**Composed leaf hash** — given a leaf's own bytes and the leaf hashes of the
+units it carries, one digest over both. This is the algorithm
+[[6c556c0db942|Compute leaf hashes]] names for units, so it is stated here as
+one:
+
+```
+composed_leaf_hash(own_bytes, unit_hashes):
+    units = sort_ascending(distinct(unit_hashes))
+    return sha256_hex(own_bytes + join(units, ""))
+```
+
+The caller decides what `own_bytes` and `unit_hashes` are, and the requirement
+fixes it: for an ordered owner's content leaf, the file's bytes and the hashes
+of the units the leaf lists; for a requirement or an api, its serialised fields
+and the hashes of the units it owns; for a module, the bytes of its `module.json`
+and the hashes of the units the module owns, which is its meta leaf. A unit is itself a leaf hashed from bytes
+in hand — its serialised fields — before anything that carries it, so its hash
+is ready when the carrier's is taken. Composition is depth one: a carried
+unit's hash is its own, never folded with the units its text links. The unit
+hashes are sorted and deduplicated because the order and any repetition are
+already in the leaf's bytes; folding them in a second time would add nothing.
+With no units carried, the composed hash is the plain leaf hash of the same
+bytes, so a spec holding no units file hashes exactly as before.
 
 ## Design Rationale
 

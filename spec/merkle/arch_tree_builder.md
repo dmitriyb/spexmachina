@@ -7,6 +7,7 @@ Builds the merkle tree from the parsed spec graph. [[3ada6b800cc5|Each node's ke
 - Parse the spec graph from project.json and module.json files
 - Create leaf nodes keyed by identity hash for each content file
 - Create leaf nodes keyed by identity hash for each requirement (module-level and project-level)
+- Create leaf nodes keyed by identity hash for each unit in a module's or the project's units file, before the leaves that carry them
 - Create interior nodes keyed by the module's identity hash
 - Compute hashes bottom-up
 
@@ -20,16 +21,17 @@ Every entry in the tree is one of the following, and its key, level and hash sou
 |---|---|---|---|
 | `project` | root | — | the sorted hashes of its children |
 | `meta/project` | leaf | `meta` | the bytes of `project.json` |
-| identity hash of a project requirement | leaf | `requirement` | that requirement's JSON fields |
+| identity hash of a project requirement | leaf | `requirement` | that requirement's JSON fields, with the hashes of the units it owns |
 | identity hash of a module | interior | — | the sorted hashes of that module's children |
-| `meta/<module identity hash>` | leaf | `meta` | the bytes of that module's `module.json` |
-| identity hash of a module requirement | leaf | `requirement` | that requirement's JSON fields |
-| identity hash of an api | leaf | `api` | that api's JSON fields |
-| identity hash of a component, data_flow or test_section | leaf | that node's type | the bytes of the file its `content` field names |
+| `meta/<module identity hash>` | leaf | `meta` | the bytes of that module's `module.json`, with the hashes of the units the module owns |
+| identity hash of a module requirement | leaf | `requirement` | that requirement's JSON fields, with the hashes of the units it owns |
+| identity hash of an api | leaf | `api` | that api's JSON fields, with the hashes of the units it owns |
+| identity hash of a component, data_flow or test_section | leaf | that node's type | the bytes of the file its `content` field names, with the hashes of the units that file lists |
+| identity hash of a unit | leaf | `claim` | that unit's JSON fields from its units file |
 
-A module's children are its own envelope leaf plus the requirement, api, component, data_flow and test_section entries that `module.json` declares — with the one exception described under "Empty content is not a node" below. The root's children are the project envelope leaf, the project requirement leaves, and one interior node per module. The root and the module interiors carry no node type at all; every leaf carries one.
+A module's children are its own envelope leaf plus the requirement, api, component, data_flow and test_section entries that `module.json` declares — with the one exception described under "Empty content is not a node" below — and the units of its `claims.json`. The root's children are the project envelope leaf, the project requirement leaves, the units of the project's `claims.json`, and one interior node per module. A project requirement carries the hashes of the project units it owns exactly as a module requirement does; `meta/project` stays the bytes of `project.json` alone, inert as before. The root and the module interiors carry no node type at all; every leaf carries one.
 
-Which leaves exist is the resolved profile's declaration: TreeBuilder creates one leaf per node of each declared type — a profile-declared content-bearing type's nodes hash from their content files, a declared non-content type's from a serialization derived from its field declarations — while the tree shape itself (project root, module interiors, identity-hash keys, the synthetic meta leaves) is fixed and not declarable. Under the default profile the declared types are exactly the five in the table above, so no existing tree changes shape and no existing hash moves.
+Which leaves exist is the resolved profile's declaration: TreeBuilder creates one leaf per node of each declared type — a profile-declared content-bearing type's nodes hash from their content files, a declared non-content type's from a serialization derived from its field declarations — while the tree shape itself (project root, module interiors, identity-hash keys, the synthetic meta leaves) is fixed and not declarable. Under the default profile the declared types are the five above and, from profile format version 3, the unit type; a unit leaf exists only where a units file declares one, so a spec holding no units file builds the same tree with the same hashes as before.
 
 The only synthetic keys are for the JSON envelope leaves that have no `id` field of their own:
 
@@ -52,13 +54,13 @@ Because the owning module is carried as an identity hash rather than an integer,
 
 ## Algorithm
 
-1. Read `project.json`. Hash it as the `meta/project` leaf. For each project-level requirement, create a leaf keyed by its identity hash (`id` field) with a deterministic JSON hash of its fields.
-2. For each module entry, read its `module.json`. Hash it as the `meta/<module-identity-hash>` leaf.
-3. For each module requirement, create a leaf keyed by its identity hash with a deterministic JSON hash of its fields.
-4. For each api, create a leaf keyed by its identity hash with a deterministic JSON hash of its fields. An api has no content file — see "API Leaf Hashing" below.
-5. For each component, data_flow, and test_section, hash the referenced content file and key the leaf by the node's identity hash. A node whose `content` field is empty is skipped — see "Empty content is not a node" below.
+1. Read `project.json`, and the project's `claims.json` when present; create one leaf per project unit, keyed by its identity hash, from a deterministic JSON hash of its fields. Hash `project.json` as the `meta/project` leaf. For each project-level requirement, create a leaf keyed by its identity hash (`id` field) with a deterministic JSON hash of its fields, composed with the hashes of the units it owns.
+2. For each module entry, read its `module.json` and, when present, its `claims.json`; create one leaf per module unit as in step 1. Hash `module.json`, composed with the hashes of the units whose `owner` is the module, as the `meta/<module-identity-hash>` leaf.
+3. For each module requirement, create a leaf keyed by its identity hash with a deterministic JSON hash of its fields, composed with the hashes of the units it owns.
+4. For each api, create a leaf keyed by its identity hash with a deterministic JSON hash of its fields, composed with the hashes of the units it owns. An api has no content file — see "API Leaf Hashing" below.
+5. For each component, data_flow, and test_section, hash the referenced content file, composed with the hashes of the units its leaf lists — its own and those it references from elsewhere, read off its unit items, the list lines holding only a link to a unit — and key the leaf by the node's identity hash. A node whose `content` field is empty is skipped — see "Empty content is not a node" below.
 6. Compute the module interior hash from its sorted child hashes.
-7. Compute the project root hash from sorted module hashes plus the `meta/project` leaf and the project requirement leaves.
+7. Compute the project root hash from sorted module hashes plus the `meta/project` leaf, the project requirement leaves and the project's unit leaves.
 
 [[97cc591528f9|Steps 6 and 7 compose an interior hash out of nothing but the hashes of the children beneath it]], which is why the walk finishes bottom-up: a module's hash is not knowable until every leaf under it has one.
 
@@ -78,7 +80,7 @@ absence is also stable across runs, no diff ever reports it as missing. The
 failure mode is a spec node that exists to a reader and does not exist to the
 tool.
 
-This is why `content` is **required** with `minLength: 1` on all four node types
+This is why `content` is **required** with `minLength: 1` on all three content-bearing node types
 in `module.schema.json`. The constraint is what makes the skip unreachable: a
 schema-valid `module.json` cannot contain an entry the tree builder would drop.
 The branch remains in TreeBuilder as a defensive guard against a malformed file
@@ -115,6 +117,12 @@ This ensures that any change to a requirement's text, type, dependencies, or `pr
 APIs take the same path. An api has no content file, so its JSON fields are its content: under the default profile's declarations the serialized fields are `description`, `group`, `id`, `name` and `provided_by`, sorted by key with zero-value fields excluded.
 
 The consequence is that the diff sees exactly what the identity carries. Changing an api's `provided_by` set, its description or its group modifies the leaf; renaming the surface changes `name`, which changes the identity hash, which is a removal plus an addition rather than a modification. A change *behind* the name — a new flag, a dropped argument, a reshaped response — moves nothing here, because none of it is part of the declared surface string.
+
+## Unit Leaf Keying
+
+[[3ada6b800cc5|Units are leaves keyed like every other node]]: by the identity hash in their `id` field, under their module's interior node or, for a project unit, under the root. Each step above creates the unit leaves of the files it reads before any leaf that carries them, because a carrier's hash is [[325f48728e04|Hasher]]'s composition over its own bytes and the hashes of its units: units first, then requirements, apis and content leaves, then the meta leaf, then the interiors. An owner carries the units whose `owner` names it; an ordered leaf carries the units its unit items name, its own or referenced — never a unit linked inside a sentence. Composition stops at depth one, so a unit's own links never pull further units into a carrier's hash.
+
+The meta leaf deliberately does not hash the units file whole. Doing so would move `meta/<module>` on every unit edit and trigger the meta sweep of [[6f8284df92a2|change completeness]] against every component of the module; composing in only the units the module itself owns keeps a unit edit's reach to the unit, the leaves listing it, and its requirement, api or module owner.
 
 ## Call sites
 

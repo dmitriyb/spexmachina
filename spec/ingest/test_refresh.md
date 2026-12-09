@@ -165,10 +165,10 @@ normal pipeline first)
 **Rationale**: this is the exact state the guard's re-key exists for. The guard used to ask
 "does a snapshot file exist?" as a proxy for "has a cycle ever completed?" — a proxy that
 `spex init` writing a snapshot at birth makes permanently true. It now keys on the fact it
-always wanted: the journal being empty. The stakes are modest and disclosed as such — refresh
-only absorbs added `requirement` and `api` leaves, so a real new project's added components
-would refuse the run at the structural gate regardless; the re-key turns that late refusal
-listing every added entry back into one early, clear refusal naming the real problem.
+always wanted: the journal being empty. Without the guard, refresh — which absorbs every declared type in
+both directions — would baseline a real new project's added components and erase from `spex diff`
+the tasks they owe; the re-key turns that silent absorption into one early, clear refusal naming
+the real problem.
 
 ### Refresh with non-empty changeset or non-empty receipts
 

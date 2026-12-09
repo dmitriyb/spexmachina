@@ -8,8 +8,8 @@ Given a node's id and a new name, the renamer:
 
 1. derives the new id from the node's scope, type and the new name — what `spex hash-id` would print;
 2. rewrites the node's entry in place: the new name, the new id, and for a content-bearing type the new conventional content path;
-3. rewrites every reference field entry that names the old id, in every `project.json` and `module.json` in the tree — `implements`, `uses`, `describes`, `provided_by`, `preq_id`, `depends_on`, `requires_module`, and any reference field a profile declares;
-4. repoints every typed link naming the old id, in every content leaf, at the new id, leaving the display text alone — display text is prose, and the renamer does not judge whether it still fits;
+3. rewrites every reference field entry that names the old id, in every `project.json`, `module.json` and units file in the tree — `implements`, `uses`, `describes`, `provided_by`, `preq_id`, `depends_on`, `requires_module`, a unit's `owner`, and any reference field a profile declares;
+4. repoints every typed link naming the old id, in every content leaf and in every unit's text, at the new id, leaving the display text alone — display text is prose, and the renamer does not judge whether it still fits;
 5. moves the content file to the new path, contents unchanged;
 6. prints the retired name, as data in the write report, so the vocabulary sweep receives it.
 
@@ -21,4 +21,4 @@ A rename reaches `spex diff` exactly as the identity contract says it should: on
 
 ## What it refuses
 
-A new name equal to the old is a no-op that says so. A new name that collides with an existing node of the same type and scope is refused with the existing node's id as the fix. A new name the tokenizer would not reproduce is refused with the form it would reproduce — the same declarability rule the validator applies, because a name the removal sweep could never rebuild is a rename nobody could later verify. A module id is refused too: a module's name is its path and its `module.json` name at once, and renaming one is a `project.json` edit plus a directory move made by hand, which the fix names.
+A new name equal to the old is a no-op that says so. A new name that collides with an existing node of the same type and scope is refused with the existing node's id as the fix. A new name the tokenizer would not reproduce is refused with the form it would reproduce — the same declarability rule the validator applies, because a name the removal sweep could never rebuild is a rename nobody could later verify. A unit is refused outright: its name is a drawn token, never authored, so there is no name to change — a unit's text is edited in place with `spex node set` and keeps its id, which is why [[dfd7be4b1dd0|the rename contract]] excludes it. A module id is refused too: a module's name is its path and its `module.json` name at once, and renaming one is a `project.json` edit plus a directory move made by hand, which the fix names.

@@ -116,7 +116,7 @@ The per-type, per-direction table is read from the resolved profile's absorbable
 
 | Node type | `added` | `removed` |
 |-----------|---------|-----------|
-| `requirement`, `api`, `component`, `data_flow`, `test_section` (the default profile's declaration) | absorbed | absorbed |
+| `requirement`, `api`, `component`, `data_flow`, `test_section`, `claim` (the default profile's declaration) | absorbed | absorbed |
 | `meta`, `module` (the frame's fixed rule) | refused | refused |
 
 The set is written out explicitly — in the profile, as declarations the handler reads — rather than derived by negating plan's task-producing types.
@@ -124,12 +124,11 @@ That negation would also admit `meta` — the `project.json` / `module.json` env
 refresh runs neither `spex validate` nor the completeness checker: baselining a meta addition or
 removal would hide a whole module appearing or vanishing from every downstream tool.
 
-`component` is removal-only, and the asymmetry is the point. A removed component's task already
-exists, and absorbing the node's disappearance is safe only because the unclosed-pairing gate above
-still demands the pipeline have closed it first. An *added* component is a task that was never created;
-baselining it into the snapshot would remove it from `spex diff` permanently, which is precisely
-the task lifecycle refresh must not bypass. `component` is on the list at all only because
-retiring a spec component whose code is gone is a structural removal with no task work left to do.
+Every declared type is absorbable in both directions, `component` included: refresh is the
+authoring loop's deliberate override, taken with a stated reason, and an added component it absorbs
+is one the operator has judged owes no task. That judgement is the operator's, stated with the
+refresh reason, exactly as the check for live tracker work behind a removal is — refresh holds no
+pairing gate and no direction rule of its own that could make it for them.
 
 The diff comes from the merkle module's existing diff path, which RefreshHandler does not
 reimplement: every entry already arrives carrying the node type of the leaf that moved, so the
@@ -156,13 +155,12 @@ Once wired, the handler runs in one order:
 1. Rebuild the merkle tree for the spec directory as it stands now.
 2. Diff that tree against the pre-refresh snapshot.
 3. Refuse on any added or removed entry the absorbable set does not cover.
-4. Refuse on any removed node whose journal pairing the pipeline never closed.
-5. Construct one change event per absorbed entry, plus the refresh receipt naming them.
-6. Encode every constructed line through [[6ce1df0a456b|JournalEncoder]], whose schema gate
+4. Construct one change event per absorbed entry, plus the refresh receipt naming them.
+5. Encode every constructed line through [[6ce1df0a456b|JournalEncoder]], whose schema gate
    refuses the run on an invalid line before anything is written — the refresh append inherits
    invariant 5's guarantee from the same component normal mode uses.
-7. Commit the journal and the snapshot together, atomically.
-8. Write the summary to stdout.
+6. Commit the journal and the snapshot together, atomically.
+7. Write the summary to stdout.
 
 ## Relationship to existing components
 

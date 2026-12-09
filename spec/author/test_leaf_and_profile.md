@@ -36,13 +36,13 @@ The fixture of the node editing tests — `tmp/spec/` with module `alpha`, compo
 
 **Given** `tmp/spec/` with no `spec/profile.json`.
 **When** `spex profile show` is run.
-**Then** exit 0 and stdout is one JSON document equal, as a JSON value, to the built-in default profile, with `profile_version` 2, `content_prefix` and `leaf_sections` present on every content-bearing type. Writing that document to `tmp/spec/profile.json` and running `spex profile show` again prints an equal document; `spex validate` over the fixture with that file in place is green.
+**Then** exit 0 and stdout is one JSON document equal, as a JSON value, to the built-in default profile, with `profile_version` 3, `content_prefix` and `leaf_sections` present on every content-bearing type, the `claim` type declared, `ordered` on component, data flow and test section, and the api type's `slots`. Writing that document to `tmp/spec/profile.json` and running `spex profile show` again prints an equal document; `spex validate` over the fixture with that file in place is green.
 
-### L6: A version 1 profile still resolves, a version 3 one is refused
+### L6: A version 1 profile still resolves, a version 4 one is refused
 
-**Given** `tmp/spec/` with a `spec/profile.json` at `profile_version` 1 declaring the default types without `content_prefix` or `leaf_sections`, and a copy declaring `profile_version` 3.
+**Given** `tmp/spec/` with a `spec/profile.json` at `profile_version` 1 declaring the default types without `content_prefix` or `leaf_sections`, and a copy declaring `profile_version` 4.
 **When** `spex profile show` is run over each.
-**Then** the first exits 0 and prints a document in which every content-bearing type carries the default conventions — `arch_`, `flow_`, `test_` and the default headings — filled in; the second exits non-zero with the one message naming the file, version 3 and the supported range 1 to 2, and `spex validate` over the same fixture fails with the same message.
+**Then** the first exits 0 and prints a document in which every content-bearing type carries the default conventions — `arch_`, `flow_`, `test_` and the default headings — filled in; the second exits non-zero with the one message naming the file, version 4 and the supported range 1 to 3, and `spex validate` over the same fixture fails with the same message.
 
 ## Edge cases
 
@@ -57,3 +57,10 @@ The fixture of the node editing tests — `tmp/spec/` with module `alpha`, compo
 **Given** `tmp/spec/`.
 **When** `spex node add` is run with type `data_flow`, module `alpha`, name `Demo flow`, and then `spex leaf scaffold` with the new node's id.
 **Then** `flow_demo_flow.md` exists after the add with the `data_flow` headings the profile declares, and the scaffold run reports the skeleton already present and changes nothing.
+
+### L9: In a module with a units file, an ordered leaf is scaffolded bare, and data flows get the version 3 headings
+
+**Given** `tmp/spec/` at `spec_version` 2 with an `alpha/claims.json` holding one statement owned by Comp1, `arch_comp1.md` and `test_t1.md` rewritten as ordered leaves — Comp1's listing its statement — and `arch_comp2.md` deleted.
+**When** `spex leaf scaffold` is run with Comp2's id, then `spex node add` with type `data_flow`, module `alpha`, name `Unit flow`, then `spex validate`.
+**Then** `arch_comp2.md` holds `# Comp2` and the component headings and no placeholder line; `flow_unit_flow.md` holds `## Data Shapes` and `## Steps` and nothing under them; `spex validate` reports no `format` entry for either leaf. Run over `tmp/spec/` intact, which has no units file, the same scaffold of Comp2 writes the placeholder line L1 asserts.
+

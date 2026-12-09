@@ -6,9 +6,9 @@ CLI entry point for [[528f91e5fb7d|`spex validate`]]. Orchestrates the checks th
 
 - Take the spec directory from the root command's persistent `--spec-dir` flag (short `-s`, default `spec/`) and resolve it to an absolute path
 - Hand that path to each check and nothing else; every check loads `project.json` and the `module.json` files it needs for itself
-- Run ten checks in a fixed order, appending each one's entries to a single list
-- Run all ten whatever the earlier ones found — no check short-circuits the sequence, so one run produces the full report rather than one failure at a time
-- Aggregate the entries — and the disclosure notes a check emits alongside them; today `requirement_coverage` is the only source — through [[0f98ca780873|ErrorReporter]], which sorts entries by path and writes the report to stdout
+- Run eleven checks in a fixed order, appending each one's entries to a single list
+- Run all eleven whatever the earlier ones found — no check short-circuits the sequence, so one run produces the full report rather than one failure at a time
+- Aggregate the entries — and the disclosure notes a check emits alongside them; `requirement_coverage` and `format`, whose near-duplicate report travels as notes, are the sources — through [[0f98ca780873|ErrorReporter]], which sorts entries by path and writes the report to stdout
 - Read the exit status off the report ErrorReporter returns rather than re-inspecting the list: 0 if valid, 1 otherwise. Notes play no part in that status — a run whose only finding is a disclosure exits 0. That pairing of a machine-readable report with a branchable status is what [[608f8ca2e1b0|structured error output]] asks for
 
 ## Check Order
@@ -25,6 +25,7 @@ The order is fixed in the command and is the same on every run:
 8. `test_coverage` — [[ed7a40b68995|TestCoverageChecker]], every component is described by a `test_section`
 9. `requirement_coverage` — [[c7d0282b0e05|RequirementCoverageChecker]], every requirement is derived and implemented
 10. `coupled_section` — [[e36112523589|CoupledSectionChecker]], the `sections` array and each coupled module's section schema
+11. `format` — [[6391fca96e9c|FormatChecker]], format v1 conformance of every module carrying a units file and of the project's units; a spec with no units file gets no entry from it, so appending it changes nothing for an unmigrated spec
 
 ## Interface
 

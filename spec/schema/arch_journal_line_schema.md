@@ -40,7 +40,8 @@ Defines the JSON Schema for one journal line, covering:
   means version 1, so no existing line changes meaning; a writer stamps the current version, 1;
   and the schema pins no upper bound, because the journal is append-only and permanent, so
   readers accept every version from 1 forward, forever. The journal-line version moves on its own
-  clock: the profile format's move to version 2 stamps no different `v` and changes no line.
+  clock: the profile format's moves to versions 2 and 3 and the spec format's move to version 2
+  stamp no different `v` and change no line.
 
 ## Design Notes
 
@@ -58,12 +59,14 @@ identity hashes were introduced, and the journal keeps the single-format propert
 
 The schema fixes the field's shape; the resolved profile fixes its membership. What a change event
 may describe is a node type the profile declares: the task-owning kinds — the plan-relevant list,
-`data_flow`, `component` and `test_section` under the default — and `requirement` and `api`; under
+`data_flow`, `component` and `test_section` under the default — and `requirement`, `api` and, from
+profile format version 3, `claim`, the unit type; under
 the default profile every one of them is also refresh-absorbable in both directions. A proposal is never a change event's subject; it
 appears as the slug on the `registered` event that opens its lifecycle. A `meta` leaf is never a
 declared type, so no change event carries it. Task receipts pair with events of task-owning kinds
-and, for epics, with the registered event; requirement and api events exist so refresh absorption
-is on the record, never to mint tasks. A kind of spec content that exists only as part of a
+and, for epics, with the registered event; requirement, api and claim events exist so refresh
+absorption is on the record, never to mint tasks — a unit's added or removed event is absorbable,
+and a unit's edit reaches a task only through the plan-relevant leaves it moves. A kind of spec content that exists only as part of a
 component's contract is not a declared type and has no event, because it never owns a task of its
 own — it reaches the tracker inside the task of the component it belongs to.
 

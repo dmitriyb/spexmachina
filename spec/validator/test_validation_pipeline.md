@@ -81,9 +81,9 @@ Output goes to stdout as JSON. Exit code is the primary assertion target for CLI
 
 #### V9: Checkers run in defined order
 
-**Given** a spec with errors in every checker.
+**Given** a spec with errors in every checker, one of its modules carrying a units file with a unit whose owner does not exist so that `format` has something to refuse.
 **When** `spex validate --spec-dir tmp/spec/` is executed.
-**Then** every checker has contributed to the output. The command runs them in the fixed order `flow_validation_pipeline.md` numbers — schema, content, link, id, id_derivation, dag, name_consistency, test_coverage, requirement_coverage, coupled_section — and the aggregated report is then sorted by path, so entries from different checkers interleave by location. Where one path collects several, assert the set and not the sequence: a `module.json` that will not parse reports once per checker, all ten at that one path, carrying the ten `check` values listed above. Do not assert the order of those ten — the sort compares `path` alone, and tied entries come back in whatever order it produced.
+**Then** every checker has contributed to the output. The command runs them in the fixed order `flow_validation_pipeline.md` numbers — schema, content, link, id, id_derivation, dag, name_consistency, test_coverage, requirement_coverage, coupled_section, format — and the aggregated report is then sorted by path, so entries from different checkers interleave by location. Where one path collects several, assert the set and not the sequence: a `module.json` that will not parse, in a module carrying no units file, reports once per checker but `format`, all ten at that one path, carrying the first ten `check` values listed above. Do not assert the order of those ten — the sort compares `path` alone, and tied entries come back in whatever order it produced.
 
 #### V10: Default spec directory
 
@@ -107,7 +107,7 @@ Output goes to stdout as JSON. Exit code is the primary assertion target for CLI
 
 **Given** the spex-machina repo's own `spec/` directory.
 **When** `spex validate --spec-dir spec/` is executed from the repo root.
-**Then** exit code is 0. This validates requirement 8 (self-validate): the tool can validate its own spec.
+**Then** exit code is 0. This validates requirement 8 (self-validate): the tool can validate its own spec. While the spec carries no units file, the `format` check binds nothing and the report is the one the ten earlier checks produce.
 
 #### V14: Piped output is compact JSON
 
@@ -137,6 +137,11 @@ Output goes to stdout as JSON. Exit code is the primary assertion target for CLI
 **Given** an otherwise valid spec whose module `alpha` declares one requirement that no component's `implements` names.
 **When** `spex validate --spec-dir tmp/spec/` is executed.
 **Then** exit code is 1. Stdout JSON has `valid: false` and one error with `check: "requirement_coverage"` naming the requirement's id and name and stating that no component implements it. Adding `implements: [<that id>]` to one of alpha's components flips the same run to exit 0 with no `requirement_coverage` error.
+
+#### V19: A migrated module is held by the format check, and its near-duplicate report moves no exit code
+**Given** an otherwise valid spec at `spec_version` 2 whose module `alpha` carries a conforming units file — Comp1's leaf listing each unit Comp1 owns once under its declared headings — and two of whose statements share all but one word, with the profile's similarity threshold below their Jaccard.
+**When** `spex validate --spec-dir tmp/spec/` is executed, then again after Comp1's leaf drops one of its unit items.
+**Then** the first run exits 0 with `valid: true`, no entry, and a `notes` array naming the near-duplicate pair and `alpha`'s pair count. The second exits 1 with one error, `check: "format"`, located at `alpha/arch_comp1.md`, whose message opens with `order`, names the unlisted unit and states the fix; the same notes appear beside it.
 
 ---
 

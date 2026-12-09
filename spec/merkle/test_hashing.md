@@ -72,6 +72,21 @@ tmpdir/
 
 **Rationale**: Hash participation is the field declaration's own flag, not a compiled-in exclusion, so a declared type gets the same still-leaf guarantee `derivation` gets today.
 
+### S13: Units are leaves, and a carrier's hash composes the units it carries
+
+**Given** the fixture extended at `spec_version` 2 with `alpha/claims.json` holding three units — one owned by an `alpha` requirement, one owned by Comp1 and listed in `arch_comp1.md` as a unit item, one owned by the `alpha` module — where the Comp1-owned unit's text links the requirement-owned one
+**When** `BuildTree` is called, and called again after each of three edits made one at a time: the Comp1-owned unit's text, the requirement-owned unit's text, the module-owned unit's text
+**Then** the first build holds one `claim` leaf per unit under `alpha`, keyed by its identity hash; the requirement's leaf hash is the composed hash of its serialised fields and its unit's hash, Comp1's the composed hash of its file bytes and the hashes of the units its leaf lists, and `meta/<alpha>` the composed hash of `module.json`'s bytes and the module-owned unit's hash
+**And** editing the Comp1-owned unit moves that unit's leaf and Comp1's, and no other leaf; editing the requirement-owned unit moves that unit and the requirement, and not Comp1, although the Comp1-owned unit links it — composition is depth one; editing the module-owned unit moves that unit and `meta/<alpha>`; `beta`'s module hash is unchanged in every case
+
+**Rationale**: The reach a unit edit is allowed: the unit, the leaves listing it, and a requirement, api or module owner — nothing else, which is what keeps change completeness unchanged above it.
+
+### S14: A spec without units files hashes exactly as before
+
+**Given** the original fixture, with no units file, built under the default profile at profile format version 3
+**When** `BuildTree` is called
+**Then** every leaf hash and the root equal those of the same fixture built by the binary before units existed — a carrier with no units composes to the plain hash of its own bytes, and no `claim` leaf exists without a units file
+
 ## Edge Cases
 
 No module-level scenarios remain in this section; the case-level checks that were here live in Go `_test.go` files beside the component.

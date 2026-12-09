@@ -153,6 +153,24 @@ No `spex` process is spawned. Each scenario assembles the command tree itself, h
 - No node carries a `content` or a `description` key
 - The output is strictly smaller than the same spec rendered with `--format json` alone, and none of the inlined content-leaf text appears in it
 
+### S12: A migrated module renders as text, equal to its golden file
+
+**Given** the baseline fixtures the format conformance tests commit — lifecycle and adapters written as owned, ordered units, at `spec_version` 2 — each with a golden markdown file beside it.
+**When** `spex render --spec-dir <fixture> --format markdown` is executed over each.
+**Then** exit code 0 and stdout equals the golden file byte for byte. No link syntax survives in the output: every leaf item is replaced by its unit's text in leaf order, every step appears as authored, every link inside a sentence reads as a term's or exit code's label or a node's name, every requirement is followed by the statements and rationale it owns, every api's units appear under its slots, and a rationale's trailing list renders as a nested list of the listed units' text.
+
+### S13: An unmigrated spec renders exactly as before
+
+**Given** the multi-module fixture of this section, which carries no units file.
+**When** `spex render --spec-dir <dir> --format markdown` is executed.
+**Then** stdout is byte-identical to what the binary that predates units writes for the same fixture.
+
+### S14: Units reach the JSON graph and not DOT
+
+**Given** the baseline fixtures of S12.
+**When** `spex render --format json`, `spex render --format json --slim` and `spex render --format dot` are executed over each.
+**Then** each exits 0; the JSON graph carries every unit as a node of type `claim` with its kind and text and one edge to its owner, the slim table carries every unit's id, type, name and module, and the DOT output carries no unit and no edge to one.
+
 ## Edge Cases
 
 ### E1: Invalid format flag

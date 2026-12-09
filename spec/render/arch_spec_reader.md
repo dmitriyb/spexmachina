@@ -7,6 +7,7 @@ Reads and parses the spec directory into an in-memory graph structure.
 - Read `project.json` and every `module.json` it declares
 - Parse each file into the typed spec nodes the renderers read — the arrays walked are the ones the resolved profile declares, so a profile-declared type's nodes are read on the same terms as the built-in types', and under the default profile the walked set is exactly today's arrays
 - Read all referenced markdown content files
+- Read the project's and each module's units file when present, so every unit reaches the graph beside the node that owns it
 - Build an in-memory graph with nodes, edges, and inline content
 
 ## Interface
@@ -39,7 +40,11 @@ The markdown omission is worth naming plainly rather than leaving to be discover
 
 [[8d441659a190|Composable output]] is what makes handing an api on a contract rather than a courtesy. A renderer that walks only the content read from disk drops the module's entire external surface silently, which is the failure this section exists to prevent — the reader cannot signal the omission, because there is no missing file to report.
 
-The same requirement bounds what this reader may open: authored spec only — `project.json`, each `module.json`, and the content leaves they declare. SpecReader never reads the snapshot or the task journal, which is what keeps the render surface runnable in a directory `spex init` has never touched: every failure it can produce is a read or parse failure of an authored file, surfacing as the command's documented input-error exit, never as a project-state error.
+The same requirement bounds what this reader may open: authored spec only — `project.json`, each `module.json`, the units files beside them, and the content leaves they declare. SpecReader never reads the snapshot or the task journal, which is what keeps the render surface runnable in a directory `spex init` has never touched: every failure it can produce is a read or parse failure of an authored file, surfacing as the command's documented input-error exit, never as a project-state error.
+
+## Units
+
+A units file is authored spec like the documents beside it, so the reader opens it on the same terms: the project's `claims.json` beside `project.json`, and each module's beside its `module.json`, the file name read from the resolved profile. Each unit reaches the graph with its kind, its text and its kind's fields, indexed by id and attached to its owner, so a renderer asks "the units this requirement owns" or "the unit this leaf item names" of the graph and never opens a file. A content leaf of an ordered owner is still read as bytes and handed on whole; turning its unit items into unit text is the markdown renderer's work, not the reader's. A spec with no units file reads exactly as before, and a units file that will not parse fails the whole read, naming the file, like any other authored file.
 
 ## Sections Support
 

@@ -15,6 +15,7 @@ digraph validation_pipeline {
     "ed7a40b68995"          [label="TestCoverageChecker\ned7a40b6"];
     "c7d0282b0e05"          [label="RequirementCoverageChecker\nc7d0282b"];
     "e36112523589"          [label="CoupledSectionChecker\ne3611252"];
+    "6391fca96e9c"          [label="FormatChecker\n6391fca9"];
     "0f98ca780873"          [label="ErrorReporter\n0f98ca78"];
     "JSON report on stdout" [style=dashed];
 
@@ -28,6 +29,7 @@ digraph validation_pipeline {
     "spec directory" -> "ed7a40b68995"        [label="8. test_coverage"];
     "spec directory" -> "c7d0282b0e05"        [label="9. requirement_coverage"];
     "spec directory" -> "e36112523589"        [label="10. coupled_section"];
+    "spec directory" -> "6391fca96e9c"        [label="11. format"];
 
     "651d5315eebf"        -> "0f98ca780873";
     "5dcca0dab9bd"        -> "0f98ca780873";
@@ -39,13 +41,14 @@ digraph validation_pipeline {
     "ed7a40b68995"        -> "0f98ca780873";
     "c7d0282b0e05"        -> "0f98ca780873";
     "e36112523589"        -> "0f98ca780873";
+    "6391fca96e9c"        -> "0f98ca780873";
 
     "0f98ca780873" -> "JSON report on stdout" [label="sorted by path"];
 }
 ```
 
-The edge labels number the ten checks in the order the command runs them, and the label on
-each is the value that check writes into an entry's `check` field. The nine solid nodes are
+The edge labels number the eleven checks in the order the command runs them, and the label on
+each is the value that check writes into an entry's `check` field. The ten solid nodes are
 the components this flow is made of; dashed are the directory the run is pointed at, the
 document it produces, and the two checks — `link` and `id_derivation` — that run in the same
 sequence but that this module declares no component for.
@@ -64,22 +67,24 @@ and [[c7d0282b0e05|RequirementCoverageChecker]] reports a project requirement no
 from and a module requirement nothing implements — except a project requirement declaring
 `derivation: pending`, whose underived state it emits as a disclosure note in the error's
 place. [[e36112523589|CoupledSectionChecker]] validates the `sections` envelope and hands a
-coupled section's freeform content to the coupled module's own section schema. Last,
-[[0f98ca780873|ErrorReporter]] checks nothing at all: it takes the accumulated entries and the
+coupled section's freeform content to the coupled module's own section schema.
+[[6391fca96e9c|FormatChecker]] reads only the modules that carry a units file, and the
+project's units, and holds them to format v1; over a spec with no units file it adds
+nothing. Last, [[0f98ca780873|ErrorReporter]] checks nothing at all: it takes the accumulated entries and the
 accumulated notes, sorts the entries by path, and writes the single JSON document that reaches
 stdout.
 
 ## Execution Order
 
-Ten checks run in sequence, not in parallel, in exactly the order the diagram's edge labels number. That order governs when a check runs, not where its entries land in the report. ErrorReporter sorts the aggregated entries by path and by nothing else, which scatters one check's entries among another's, and leaves entries that share a path tied under that comparison — the sort makes no promise about tied entries. So a spec whose `render/module.json` will not parse yields ten entries, every one of them located at `render/module.json`. Read the `check` field to tell them apart, not the position.
+Eleven checks run in sequence, not in parallel, in exactly the order the diagram's edge labels number. That order governs when a check runs, not where its entries land in the report. ErrorReporter sorts the aggregated entries by path and by nothing else, which scatters one check's entries among another's, and leaves entries that share a path tied under that comparison — the sort makes no promise about tied entries. So a spec whose `render/module.json` will not parse yields ten entries, every one of them located at `render/module.json` — `format` adds none, `render` carrying no units file. Read the `check` field to tell them apart, not the position.
 
-Schema validation leads because the structural checks are meaningless on unparseable JSON. But no check short-circuits the sequence — all ten run even when earlier ones report errors, so a single run produces the full report rather than one failure at a time. A check that cannot load the spec returns that load failure under its own name rather than staying silent, so a malformed file surfaces from the check that met it.
+Schema validation leads because the structural checks are meaningless on unparseable JSON. But no check short-circuits the sequence — all eleven run even when earlier ones report errors, so a single run produces the full report rather than one failure at a time. A check that cannot load the spec returns that load failure under its own name rather than staying silent, so a malformed file surfaces from the check that met it.
 
 ## Error Accumulation
 
 Each check appends its entries to one shared list. No check short-circuits on entries from previous checks. The final report contains all violations found across all checks.
 
-Disclosure notes travel beside that list, never in it: `requirement_coverage` is today the only check that emits any, and its notes are accumulated separately and handed to ErrorReporter with the entries. A note is not a validation entry — it carries no severity, is counted by nothing, and moves no exit code.
+Disclosure notes travel beside that list, never in it: `requirement_coverage` and `format` are the checks that emit any — `format`'s are its near-duplicate report, one note per unit pair at or above the profile's similarity threshold and one carrying each bound module's pair count — and their notes are accumulated separately and handed to ErrorReporter with the entries. A note is not a validation entry — it carries no severity, is counted by nothing, and moves no exit code.
 
 ## Data Shapes
 
@@ -96,7 +101,7 @@ Disclosure notes travel beside that list, never in it: `requirement_coverage` is
 - A validation entry has exactly five fields, and no others:
   - check: string — which check produced the entry. One of `schema`,
     `content`, `link`, `id`, `id_derivation`, `dag`, `name_consistency`,
-    `test_coverage`, `requirement_coverage`, `coupled_section`
+    `test_coverage`, `requirement_coverage`, `coupled_section`, `format`
   - severity: string — always `error`. No check can construct any other
     value, so severity never discriminates between entries
   - path: string — location in the spec: a file path (`alpha/module.json`),

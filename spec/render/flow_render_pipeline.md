@@ -13,7 +13,7 @@ digraph render_pipeline {
   "172d16ca0eac" [label="JSONRenderer"];
   "stdout" [style=dashed];
 
-  "spec_directory" -> "7d1150c19724" [label="project.json + module.json + content leaves"];
+  "spec_directory" -> "7d1150c19724" [label="project.json + module.json + units files + content leaves"];
   "7d1150c19724" -> "b4b4eba6b551" [label="--format markdown"];
   "7d1150c19724" -> "45331bdc0bd0" [label="--format dot"];
   "7d1150c19724" -> "172d16ca0eac" [label="--format json"];
@@ -60,10 +60,13 @@ What crosses this boundary is one value, built once and read by exactly one rend
   content file it named
 - content keyed by the relative path the declaring node wrote in its `content` field — the same
   string, not a resolved or absolute one
+- every unit from the units files, with its kind, text and kind fields, attached to its owner and
+  indexed by id
 
 Every node carries its 12-char hex identity hash in its `id` field, and edges are kept as identity-hash
-references. There is no by-id index over the graph: a renderer that needs an edge's target scans the
-declarations it already holds. Nothing is read from disk after this point, so a renderer can inline
+references. There is no by-id index over the declarations: a renderer that needs an edge's target scans the
+declarations it already holds. Units are the one exception, indexed by id, because a leaf item names
+a unit by its id alone. Nothing is read from disk after this point, so a renderer can inline
 only what the reader put here — a node type the reader drops is invisible to all three formats at once.
 
 ### Renderers → stdout (format envelope)

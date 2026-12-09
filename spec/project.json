@@ -5,174 +5,174 @@
   "requirements": [
     {
       "id": "d5a8407d38e1",
-      "type": "functional",
       "name": "Validate spec structure",
-      "description": "Given a spec directory, confirm it is a valid DAG with no cycles and no broken references, that every declared content path resolves, and that coverage holds in both directions \u2014 every component described by a test_section, every requirement derived and implemented. Structured error output.",
+      "description": "Given a spec directory, confirm it is a valid DAG with no cycles and no broken references, that every declared content path resolves, and that coverage holds in both directions — every component described by a test_section, every requirement derived and implemented. Structured error output.",
+      "type": "functional",
       "priority": 1
     },
     {
       "id": "e291989b1599",
-      "type": "functional",
       "name": "Compute merkle tree",
       "description": "Hash every node, store snapshots, diff against previous snapshots, classify change impact paths.",
+      "type": "functional",
+      "priority": 1,
       "depends_on": [
         "d5a8407d38e1"
-      ],
-      "priority": 1
+      ]
     },
     {
       "id": "9120788210c9",
-      "type": "functional",
       "name": "Map spec nodes to tasks",
-      "description": "Each plan-relevant spec node maps to a tracker task with spec_id, dependencies, and full metadata (requirements, component, module, spec_hash, proposal). Plan-relevant is a closed set of node types \u2014 component, data_flow and test_section, plus one epic per proposal \u2014 and a journal pairing points at a node in that set, never at prose that elaborates one.",
+      "description": "Each plan-relevant spec node maps to a tracker task with spec_id, dependencies, and full metadata (requirements, component, module, spec_hash, proposal). Plan-relevant is a closed set of node types — component, data_flow and test_section, plus one epic per proposal — and a journal pairing points at a node in that set, never at prose that elaborates one.",
+      "type": "functional",
       "priority": 1
     },
     {
       "id": "0a0f49f9be9b",
-      "type": "functional",
       "name": "Compute impact",
       "description": "Given changed spec nodes, find all affected tasks and classify actions (create/close/retarget) from the journal pairings and a bounded task-state artifact listing only in-flight tasks — a task absent from it has no live work.",
+      "type": "functional",
+      "priority": 1,
       "depends_on": [
         "e291989b1599",
         "9120788210c9"
-      ],
-      "priority": 1
+      ]
     },
     {
       "id": "81f8102ae1b5",
-      "type": "functional",
       "name": "Apply changes",
       "description": "Turn a merkle diff into applied tracker state through plan, an external adapter, and ingest. Plan composes a tool-agnostic changeset — create, close and retarget operations plus the absorbed entries of marked cosmetic modifications — carrying deterministic node-kind assignment, parent hierarchy under the proposal epic, priority propagation, and a per-op idempotency label keyed to the journal event the op's receipt will reference; no lineage dependency joins one generation of a task to the next, because the journal is the lineage. An adapter outside the binary executes the ops against a tracker and writes receipts. Ingest appends the run's change events and task receipts to the task journal from the changeset and receipts, then saves the snapshot when the run is complete. spex itself never invokes a tracker CLI.",
+      "type": "functional",
+      "priority": 1,
       "depends_on": [
         "0a0f49f9be9b"
-      ],
-      "priority": 1
+      ]
     },
     {
       "id": "b42bc8a9b82a",
-      "type": "functional",
       "name": "Manage proposals",
       "description": "Register proposals, validate structure, link to spec changes and task actions, show history.",
+      "type": "functional",
       "priority": 1
     },
     {
       "id": "6b00623735ac",
-      "type": "functional",
       "name": "Render spec",
       "description": "Generate markdown, DOT, or JSON from spec structure.",
+      "type": "functional",
+      "priority": 1,
       "depends_on": [
         "d5a8407d38e1"
-      ],
-      "priority": 1
+      ]
     },
     {
       "id": "54de5bdaa9a5",
-      "type": "non_functional",
       "name": "Self-hosting",
       "description": "Spex Machina's own spec is managed by Spex Machina (after bootstrap).",
+      "type": "non_functional",
       "priority": 2
     },
     {
       "id": "6faeb216618a",
-      "type": "non_functional",
       "name": "Deterministic",
       "description": "Given the same spec state and snapshot, always produce the same diff, impact, and actions. No LLM calls.",
+      "type": "non_functional",
       "priority": 2
     },
     {
       "id": "91f6f338de19",
-      "type": "non_functional",
       "name": "Composable",
       "description": "Every subcommand reads stdin or files, writes stdout or files, and exits with a small set of documented codes: 0 is success, and every non-zero code is documented by the surface that owns it — input error, contract refusal, diff errors present, not a spex project. A caller branches on the code, never by grepping a message. Pipeable.",
+      "type": "non_functional",
       "priority": 2
     },
     {
       "id": "afc25fb6c8e8",
-      "type": "non_functional",
       "name": "Fast",
       "description": "Validating a spec with 100 modules and 1000 nodes should take less than 1 second.",
+      "type": "non_functional",
       "priority": 2
     },
     {
       "id": "8efae3d1ad18",
-      "type": "non_functional",
       "name": "Git-native",
       "description": "Snapshots are files committed to git. Proposals are files committed to git. No external state.",
+      "type": "non_functional",
       "priority": 2
     },
     {
       "id": "92dfddf840b0",
-      "type": "functional",
       "name": "Spec test strategy",
       "description": "Spec format supports test_sections at module level and test_plan at project level, enabling traceability from components to verification scenarios.",
+      "type": "functional",
       "priority": 1
     },
     {
       "id": "c87aa373c2ed",
-      "type": "functional",
       "name": "CLI infrastructure",
       "description": "Declarative subcommand registration via cobra, auto-generated help for every subcommand, version info via ldflags, shell completions, and consistent error handling.",
+      "type": "functional",
       "priority": 1
     },
     {
       "id": "a65bbd37c7ec",
-      "type": "functional",
       "name": "Coupled sections",
       "description": "Project.json supports a sections array with typed entries. Sections with type 'coupled' require a corresponding module and a section.schema.json in the module's spec directory. Spex validates the envelope generically and delegates content validation to the module's schema.",
+      "type": "functional",
       "priority": 1
     },
     {
       "id": "13c15bc3c865",
-      "type": "functional",
       "name": "Data flow contract layer",
       "description": "Data flows are cross-component contracts that describe the shapes moving between components in a module's uses graph. When a data flow's content (its Data Shapes section) changes, spex creates a dedicated task parented under the proposal epic, and participating component tasks (via the flow's uses array) gain depends edges on it. The data_flow task is implemented first: shared types and interfaces are updated across all participants, the codebase compiles, and tests or logic that need per-component follow-up are marked with deferred-work markers naming the specific component task that will resolve them. Each participating component task then updates only the files it owns and removes the deferred markers pointing to itself. This prevents cross-task cascading edits that otherwise produce unowned TODO markers across the codebase.",
+      "type": "functional",
+      "priority": 1,
       "depends_on": [
         "9120788210c9",
         "e291989b1599",
         "0a0f49f9be9b"
-      ],
-      "priority": 1
+      ]
     },
     {
       "id": "58ea35f52b86",
-      "type": "non_functional",
       "name": "No runtime subprocesses",
-      "description": "The spex spec pipeline invokes no external subprocesses: all interaction with external tools (task trackers, git) happens via input/output data artifacts. User-owned adapter scripts \u2014 outside the spex binary \u2014 bridge artifacts to the tracker in both directions: they derive the task-state artifact from it and apply the changeset to it. Callers supply state (git HEAD, the task-state artifact) as file or stdin inputs. The sole sanctioned exception, outside every pipeline path, is spex upgrade driving the embedded installer synchronously.",
+      "description": "The spex spec pipeline invokes no external subprocesses: all interaction with external tools (task trackers, git) happens via input/output data artifacts. User-owned adapter scripts — outside the spex binary — bridge artifacts to the tracker in both directions: they derive the task-state artifact from it and apply the changeset to it. Callers supply state (git HEAD, the task-state artifact) as file or stdin inputs. The sole sanctioned exception, outside every pipeline path, is spex upgrade driving the embedded installer synchronously.",
+      "type": "non_functional",
       "priority": 2
     },
     {
       "id": "96c6c15ecc3e",
-      "type": "non_functional",
       "name": "Declared stack",
-      "description": "The implementation stack is a declared contract, not a convention. The language is Go, at or above the version the `go` directive in go.mod declares; go.mod carries no `toolchain` directive, so that directive is a minimum floor and not a pin. The standard library is the default for every capability: a third-party module is admissible only where the standard library offers no viable equivalent, and each admitted module is named in this requirement together with the capability it supplies. Permitted today \u2014 github.com/spf13/cobra for subcommand registration, flag parsing, help and shell completions; github.com/santhosh-tekuri/jsonschema/v6 for JSON Schema validation of project.json, module.json and the task journal's lines; golang.org/x/term for terminal detection when a command chooses human-readable over machine-readable output. The direct requires of go.mod are to be exactly that set, and admitting, dropping or repurposing a dependency is a spec change made here first. Nothing automated enforces any of this: the check is a person reading go.mod's direct requires against the list above, and a `go get` that adds a direct require without amending this requirement is precisely the drift the requirement exists to make visible.",
+      "description": "The implementation stack is a declared contract, not a convention. The language is Go, at or above the version the `go` directive in go.mod declares; go.mod carries no `toolchain` directive, so that directive is a minimum floor and not a pin. The standard library is the default for every capability: a third-party module is admissible only where the standard library offers no viable equivalent, and each admitted module is named in this requirement together with the capability it supplies. Permitted today — github.com/spf13/cobra for subcommand registration, flag parsing, help and shell completions; github.com/santhosh-tekuri/jsonschema/v6 for JSON Schema validation of project.json, module.json and the task journal's lines; golang.org/x/term for terminal detection when a command chooses human-readable over machine-readable output. The direct requires of go.mod are to be exactly that set, and admitting, dropping or repurposing a dependency is a spec change made here first. Nothing automated enforces any of this: the check is a person reading go.mod's direct requires against the list above, and a `go get` that adds a direct require without amending this requirement is precisely the drift the requirement exists to make visible.",
+      "type": "non_functional",
       "priority": 2
     },
     {
       "id": "de4dd3cbb4dd",
-      "type": "functional",
       "name": "Delivery pipeline",
       "description": "spex has an automated, reproducible release pipeline that turns a version tag into signed, checksummed, provenance-attested, cross-architecture binaries, with the GoReleaser configuration and the workflow files as the source of truth for how a release is built.",
+      "type": "functional",
       "priority": 1
     },
     {
       "id": "5b50178bf72e",
-      "type": "functional",
       "name": "Installable and self-updating",
       "description": "Pre-built signed binaries for linux and macOS (amd64, arm64), installable via a verified install script and go install, and updatable in place with spex upgrade.",
+      "type": "functional",
       "priority": 1
     },
     {
       "id": "2574f0fdcef2",
-      "type": "functional",
       "name": "Project initialization and health",
       "description": "A spex project has a declared state directory holding what the tool writes, created by an explicit init command — never implicitly, and never as a side effect of a read command. Absence of that state is an error rather than a fallback, distinguishing a project that was never initialised from one that is broken. The project's condition is diagnosable without repair: a doctor command reports what is present, missing or unreadable and names the command that would fix each finding, but never mints or moves a baseline.",
+      "type": "functional",
       "priority": 1
     },
     {
       "id": "e41a250c1b7a",
-      "type": "functional",
       "name": "Author spec structure",
       "description": "The structural half of writing a spec — declaring a node under the array its type owns, deriving its id, wiring a reference field, scaffolding a content leaf, renaming a node with every reference and link rewritten, migrating a document from an earlier format version — is performed by spex commands rather than by hand. Every command is a pure function of the resolved profile and names no node type, key, field or file prefix of its own; a refusal is the validator's own predicate applied before the file is touched, and every refusal names its fix; the leaves a change obliges are printed when the change is made. The commands write only under spec/, need no initialised project, and never make hand editing illegal: spex validate remains the trust boundary over whatever door a change came through.",
+      "type": "functional",
       "priority": 1
     }
   ],
@@ -181,7 +181,7 @@
       "id": "f03774b40bd5",
       "name": "schema",
       "path": "schema",
-      "description": "JSON Schema definitions for project.json, module.json and the task journal, plus the identity-hash function module-scoped node ids are derived from. The foundation that defines what a valid spec looks like."
+      "description": "The declared formats of a spec: the profile that declares the node taxonomy, the JSON Schemas composed from it for project.json, module.json and the claims.json units file, the committed schema of the task journal, and the identity-hash function node ids are derived from."
     },
     {
       "id": "9ddd3d22e686",
@@ -206,7 +206,7 @@
       "id": "67c525e9288d",
       "name": "plan",
       "path": "plan",
-      "description": "Decides the next task-action changeset deterministically, in one pass from the merkle diff: reads the task-state artifact, matches changed nodes against the task journal, classifies actions (create, close, retarget), and composes changeset.json v4 \u2014 an ordered, tool-agnostic operation list with forward-reference encoding \u2014 that an external adapter consumes. Pure function over the diff, the caller-supplied task-state artifact, the task journal, the spec directory, an optional absorb list, and a caller-supplied git HEAD SHA.",
+      "description": "Decides the next task-action changeset deterministically, in one pass from the merkle diff: reads the task-state artifact, matches changed nodes against the task journal, classifies actions (create, close, retarget), and composes changeset.json v4 — an ordered, tool-agnostic operation list with forward-reference encoding — that an external adapter consumes. Pure function over the diff, the caller-supplied task-state artifact, the task journal, the spec directory, an optional absorb list, and a caller-supplied git HEAD SHA.",
       "requires_module": [
         "f03774b40bd5",
         "085966b6bfa1",
@@ -266,7 +266,8 @@
       "description": "Spec-to-task correlation layer. Owns access to the task journal that links spec node identity hashes to task ids. Provides journal folds, context resolution, and the CLI query interface.",
       "requires_module": [
         "f03774b40bd5",
-        "085966b6bfa1"
+        "085966b6bfa1",
+        "8f2beb43e606"
       ]
     },
     {
