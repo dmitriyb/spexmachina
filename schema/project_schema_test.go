@@ -588,11 +588,11 @@ func TestFR1_S28_SpecVersionAcceptedInProject(t *testing.T) {
 	})
 }
 
-// TestFR1_S28_SpecVersion2AcceptedAndNamedForUnits pins the units-era half
-// of the project document: spec_version 2 — the version that admits units
+// TestFR1_SpecVersion2AcceptedAndNamedForUnits pins the arch_project_schema.md
+// spec_version statement: spec_version 2 — the version that admits units
 // files — is an ordinary integer here (the range is the binary's check, not
 // the schema's), and the shipped declaration says what version 2 is for.
-func TestFR1_S28_SpecVersion2AcceptedAndNamedForUnits(t *testing.T) {
+func TestFR1_SpecVersion2AcceptedAndNamedForUnits(t *testing.T) {
 	sch := compileProjectSchema(t)
 
 	err := validateProject(t, sch, `{
@@ -621,13 +621,14 @@ func TestFR1_S28_SpecVersion2AcceptedAndNamedForUnits(t *testing.T) {
 	}
 }
 
-// TestFR1_S28_UnitsAddNothingToProjectDocument pins "Units add no array and
+// TestFR1_UnitsAddNothingToProjectDocument pins the arch_project_schema.md
+// "Project Units" and "Golden Record" statements — "Units add no array and
 // no field to this document": the project's units live in claims.json beside
 // project.json, so project.json itself still rejects a units array, a claims
 // array, or a unit-shaped field smuggled into an existing entry — the
 // frame's additionalProperties:false at the root and at the entry level —
 // and the shipped $defs holds exactly the four golden definitions.
-func TestFR1_S28_UnitsAddNothingToProjectDocument(t *testing.T) {
+func TestFR1_UnitsAddNothingToProjectDocument(t *testing.T) {
 	sch := compileProjectSchema(t)
 
 	tests := []struct {
