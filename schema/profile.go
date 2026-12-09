@@ -228,11 +228,6 @@ const (
 	// unitDeclarationsVersion is the profile format version that introduced
 	// the unit declarations.
 	unitDeclarationsVersion = 3
-
-	// defaultSimilarityThreshold backs a resolved profile whose document
-	// declares no similarity_threshold and whose version-3 declarations the
-	// default profile does not supply (a version 3 document omitting it).
-	defaultSimilarityThreshold = 0.8
 )
 
 // SupportedSpecVersion is the spec format version this binary supports,
@@ -364,12 +359,23 @@ func (p *Profile) finalize() {
 		p.fillUnitDeclarations()
 		p.stampResolvedVersion()
 	}
-	if p.SimilarityThreshold == nil {
-		threshold := defaultSimilarityThreshold
-		p.SimilarityThreshold = &threshold
-	}
+	p.fillSimilarityThreshold()
 	p.Edges = deriveEdges(p.NodeTypes)
 	p.HashedFields = deriveHashedFields(p.NodeTypes)
+}
+
+// fillSimilarityThreshold supplies the default profile's similarity
+// threshold to a document that declares none — a version 1 or 2 document, or
+// a version 3 one omitting the key — so defaultProfile.json stays the single
+// place the value is recorded and a resolved profile's threshold is never nil.
+func (p *Profile) fillSimilarityThreshold() {
+	if p.SimilarityThreshold != nil {
+		return
+	}
+	if def := decodedDefaultProfile(); def.SimilarityThreshold != nil {
+		threshold := *def.SimilarityThreshold
+		p.SimilarityThreshold = &threshold
+	}
 }
 
 // version returns the document's effective profile format version: absent
@@ -401,8 +407,9 @@ func (p *Profile) stampResolvedVersion() {
 // type at each scope the default declares it (when the document declares no
 // type of that name), the ordered mark, step sections and slots on a type
 // recognized by (scope, name), the list-of-text fields the default's types
-// carry, the units file declaration, the similarity threshold, and the unit
-// type's impact level and absorbable directions. A document that already
+// carry, the units file declaration (only when the unit type was added) and
+// the unit type's impact level and absorbable directions. The similarity
+// threshold is filled by finalize for every version. A document that already
 // declares a value is never overridden; a step section is filled only when
 // the type's own leaf carries its heading — a document that declares its
 // own leaf_sections without the default's step headings keeps them as
@@ -449,15 +456,16 @@ func (p *Profile) fillUnitDeclarations() {
 		}
 	}
 
-	if p.UnitsFile == nil && def.UnitsFile != nil {
-		file := *def.UnitsFile
-		p.UnitsFile = &file
-	}
-	if p.SimilarityThreshold == nil && def.SimilarityThreshold != nil {
-		threshold := *def.SimilarityThreshold
-		p.SimilarityThreshold = &threshold
-	}
 	if unitTypeAdded {
+		// The units file names the type resolution just added. A document
+		// that declares its own type under the default's unit name keeps it
+		// as an ordinary array and gets no units file: the composition skips
+		// the type a units file names, which would strip that array from the
+		// composed schemas and fail the project's existing module.json.
+		if p.UnitsFile == nil {
+			file := *def.UnitsFile
+			p.UnitsFile = &file
+		}
 		if level, ok := def.ImpactLevels[unitType]; ok {
 			if p.ImpactLevels == nil {
 				p.ImpactLevels = map[string]string{}
@@ -748,6 +756,9 @@ func (p *Profile) Validate() error {
 		check(effectiveVersion >= unitDeclarationsVersion, "units_file", versionFix("units_file"))
 		check(declared[p.UnitsFile.Type], "units_file", fmt.Sprintf("type: undeclared node type %q", p.UnitsFile.Type))
 		check(p.UnitsFile.File != "", "units_file", "file: required")
+		// Not among the malformed conditions arch_profile_loader.md enumerates:
+		// kept as a guard so the units file always sits beside module.json, and
+		// carried in drifts/drift-spexmachina-ooeu.7.json for the spec to adopt.
 		check(p.UnitsFile.File == filepath.Base(p.UnitsFile.File) && p.UnitsFile.File != "." && p.UnitsFile.File != "..", "units_file", fmt.Sprintf("file: %q must be a bare file name", p.UnitsFile.File))
 	}
 	if p.SimilarityThreshold != nil {

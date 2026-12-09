@@ -256,8 +256,8 @@ func TestFR9_P9_Version3OmittingUnitDeclarations(t *testing.T) {
 	if got.UnitsFile != nil || got.UnitTypeName() != "" || got.UnitsFileName() != "" || got.IsUnitType("claim") {
 		t.Errorf("units file = %+v, want none", got.UnitsFile)
 	}
-	if got.Similarity() != 0.8 {
-		t.Errorf("similarity = %v, want the default 0.8", got.Similarity())
+	if got.Similarity() != DefaultProfile().Similarity() {
+		t.Errorf("similarity = %v, want the default profile's %v", got.Similarity(), DefaultProfile().Similarity())
 	}
 	// With no units file the claim type composes like any declared type.
 	if !slices.ContainsFunc(got.ModuleNodeTypes(), func(n ModuleNodeType) bool { return n.Name == "claim" }) {
@@ -509,5 +509,55 @@ func TestFR9_AnyTypeReferenceExpandsInTheEdgeView(t *testing.T) {
 	}
 	if !owner.CyclicForType("claim") {
 		t.Error("owner on claim should be exempt from the cycle check")
+	}
+}
+
+// TestFR9_P9_CustomUnitNamedTypeGetsNoUnitsFile: a version 2 document that
+// declares its own type under the default's unit name keeps it as an ordinary
+// declared type. Resolution adds no second unit type and fills in no units
+// file — the composition skips the type a units file names, which would
+// otherwise strip the project's own array from the composed schemas and fail
+// its existing module.json on upgrade.
+func TestFR9_P9_CustomUnitNamedTypeGetsNoUnitsFile(t *testing.T) {
+	doc := defaultProfileCopy(t)
+	stripVersion3Declarations(doc)
+	doc.NodeTypes = append(doc.NodeTypes, NodeType{
+		Name:      "claim",
+		PluralKey: "claims",
+		Scope:     "module",
+		Fields: []Field{
+			{Name: "statement", Kind: FieldKindText, Required: true},
+		},
+	})
+	two := 2
+	doc.ProfileVersion = &two
+
+	got, _, err := resolveDoc(t, doc)
+	if err != nil {
+		t.Fatalf("resolve version 2 document with its own claim type: %v", err)
+	}
+	if got.UnitsFile != nil || got.UnitTypeName() != "" || got.IsUnitType("claim") {
+		t.Errorf("units file = %+v, want none for a document declaring its own claim type", got.UnitsFile)
+	}
+	var claims []NodeType
+	for _, nt := range got.NodeTypes {
+		if nt.Name == "claim" {
+			claims = append(claims, nt)
+		}
+	}
+	if len(claims) != 1 || claims[0].Scope != "module" || !slices.ContainsFunc(claims[0].Fields, func(f Field) bool { return f.Name == "statement" }) {
+		t.Errorf("claim types = %+v, want exactly the document's own module-scoped one", claims)
+	}
+	if _, ok := got.ImpactLevels["claim"]; ok {
+		t.Errorf("impact level for the document's own claim type was filled in: %v", got.ImpactLevels)
+	}
+	if _, ok := got.Absorbable["claim"]; ok {
+		t.Errorf("absorbable directions for the document's own claim type were filled in: %v", got.Absorbable)
+	}
+	if !slices.ContainsFunc(got.ModuleNodeTypes(), func(n ModuleNodeType) bool { return n.Name == "claim" }) {
+		t.Error("the document's own claim type must compose into module.json")
+	}
+	if got.Similarity() != DefaultProfile().Similarity() {
+		t.Errorf("similarity = %v, want the default's %v", got.Similarity(), DefaultProfile().Similarity())
 	}
 }
