@@ -538,7 +538,7 @@ func (p *Profile) Validate() error {
 			seenFields[f.Name] = true
 
 			switch f.Kind {
-			case FieldKindText, FieldKindInteger, FieldKindReference:
+			case FieldKindText, FieldKindInteger, FieldKindReference, FieldKindTextList:
 			default:
 				errs = append(errs, fmt.Errorf("%s: field %q: unknown kind %q", path, f.Name, f.Kind))
 				continue

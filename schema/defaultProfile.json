@@ -36,7 +36,8 @@
       "leaf_sections": ["Responsibilities", "Interface"],
       "fields": [
         {"name": "implements", "kind": "reference", "targets": ["requirement"], "cardinality": "many", "description": "Requirement identity hashes this component implements (implements edge)."},
-        {"name": "uses", "kind": "reference", "targets": ["component"], "cardinality": "many", "description": "Identity hashes of other components this one depends on (uses edge)."}
+        {"name": "uses", "kind": "reference", "targets": ["component"], "cardinality": "many", "description": "Identity hashes of other components this one depends on (uses edge)."},
+        {"name": "retired", "kind": "text_list", "description": "Forms prose may no longer use for this component."}
       ]
     },
     {
@@ -69,7 +70,8 @@
       "comment": "An external surface entry point. No content file — an api hashes from these fields alone. Identity is <module>/api/<name>, computed by schema.IdentityHash.",
       "fields": [
         {"name": "provided_by", "kind": "reference", "targets": ["component"], "cardinality": "many", "description": "Identity hashes of components in this module that provide this entry point (module-local)."},
-        {"name": "group", "kind": "text", "description": "Freeform grouping label for renderers (e.g. \"cli\", \"http\"). Spex never branches on it."}
+        {"name": "group", "kind": "text", "description": "Freeform grouping label for renderers (e.g. \"cli\", \"http\"). Spex never branches on it."},
+        {"name": "retired", "kind": "text_list", "description": "Forms prose may no longer use for this api."}
       ]
     }
   ],

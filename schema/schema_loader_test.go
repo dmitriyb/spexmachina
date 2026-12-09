@@ -990,7 +990,7 @@ func TestFR9_P1_AbsentProfileResolvesToDefault(t *testing.T) {
 	wantHashedFields := map[string][]string{
 		"project:requirement": {"depends_on", "description", "id", "name", "priority", "type"},
 		"module:requirement":  {"depends_on", "description", "id", "name", "preq_id", "type"},
-		"module:api":          {"description", "group", "id", "name", "provided_by"},
+		"module:api":          {"description", "group", "id", "name", "provided_by", "retired"}, // retired: list-of-text field added to api by the ModuleSchema contract; hashed by default
 	}
 	if !reflect.DeepEqual(p.HashedFields, wantHashedFields) {
 		t.Fatalf("hashed field allowlists = %v, want %v", p.HashedFields, wantHashedFields)
