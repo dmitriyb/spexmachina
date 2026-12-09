@@ -16,14 +16,31 @@ import (
 // content files, interior nodes correspond to modules or the project root.
 // Nodes are keyed by identity hash — the same 12-character hex string stored
 // in the JSON `id` field. Synthetic keys use "meta/" prefix for envelope leaves.
+//
+// The shape is the Hasher → TreeBuilder → SnapshotStore contract of
+// spec/merkle/flow_hash_computation.md: a change to any field is a change to
+// all three components. Children of an interior node are sorted by Key
+// ascending (part of the hash contract). A unit is a leaf keyed by its
+// identity hash, under its module's interior node or, for a project unit,
+// under the root.
+//
+// TODO(bead:spexmachina-ooeu.9): Hasher — the composed leaf hash (a leaf's own
+// bytes plus the hashes of the units it carries) that unit-carrying leaves need.
+// TODO(bead:spexmachina-ooeu.16): TreeBuilder — read the units files, emit the
+// "claim" unit leaves, and hash their carriers with the composed leaf hash.
 type Node struct {
-	Key      string  `json:"key"`
-	Hash     string  `json:"hash"`
-	Type     string  `json:"type"`                // "leaf", "module", "project"
-	NodeType string  `json:"node_type,omitempty"`  // "component", "data_flow", "test_section", "api", "meta", "requirement", "module"
-	Module   string  `json:"module,omitempty"`     // identity hash of parent module ("" for project-level nodes)
-	Children []*Node `json:"children,omitempty"`
-	moduleName string // unexported; module name for ModuleNames extraction
+	Key  string `json:"key"`
+	Hash string `json:"hash"`
+	Type string `json:"type"` // "leaf", "module", "project"
+	// NodeType is a type name the resolved profile declares, or "meta" for
+	// envelope leaves; empty on the root and on module interior nodes. The
+	// vocabulary is open per profile — the default profile declares
+	// "component", "requirement", "data_flow", "test_section", "api" and
+	// "claim" — and a name loaded from a snapshot is carried as written.
+	NodeType   string  `json:"node_type,omitempty"`
+	Module     string  `json:"module,omitempty"` // identity hash of parent module ("" for project-level nodes)
+	Children   []*Node `json:"children,omitempty"`
+	moduleName string  // unexported; module name for ModuleNames extraction
 }
 
 // ModuleNames extracts a map of module identity hash → module name from the tree.
