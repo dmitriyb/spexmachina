@@ -90,6 +90,7 @@ whichever command needs a tree rather than under a separate `hash` command.
 The spec directory must be valid (pass `spex validate`). Tree building reads:
 - `spec/project.json`
 - `spec/<module>/module.json` for each module
+- the units file beside `project.json` and beside each `module.json`, when present
 - All content files referenced by `content` fields
 
 ## Output
@@ -118,7 +119,7 @@ here is a contract change: all three components must be updated in lockstep.
   - node_type: string — a type name the resolved profile declares, or `meta` for
     envelope leaves; absent on the root and on module interior nodes. The
     vocabulary is open per profile: the default profile declares exactly
-    `component` | `requirement` | `data_flow` | `test_section` | `api`, and a
+    `component` | `requirement` | `data_flow` | `test_section` | `api` | `claim`, and a
     profile-declared type stamps its declared name here, keyed and hashed like
     any built-in type. Node types load out of the snapshot file verbatim, so on
     the load side a stored name is carried as written, whatever profile wrote it
@@ -130,7 +131,11 @@ here is a contract change: all three components must be updated in lockstep.
 ### Tree root
 
 The root Node has key `project`, type `project`, and children = [project
-envelope leaf, project requirement leaves, each module's subtree]. The root
+envelope leaf, project requirement leaves, project unit leaves, each module's
+subtree]. A unit is a leaf hashed from its serialised fields; an ordered
+owner's content leaf hashes its bytes with the hashes of the units it lists,
+and a requirement, an api or a module meta leaf hashes its own bytes with the
+hashes of the units it owns. The root
 hash is the SHA-256 of the sorted concatenation of children hashes.
 
 ### SnapshotStore.Load absence contract

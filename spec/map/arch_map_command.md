@@ -81,7 +81,18 @@ $ spex map context a1b2c3d4e5f6
 ```
 
 All from one key, all deterministic, nothing read from a cache; existing keys keep their meaning,
-so the output is a superset of the pre-bracket shape. Exit code 0 on success, 1 if the
+so the output is a superset of the pre-bracket shape.
+
+`spex map context <key> --render` prints instead [[2ffaf8067f95|one markdown bundle]] for the
+same live node: its leaf with every listed unit's text in place, its requirements with their
+units, the units it references from other modules. A removed node has no leaf to render, so `--render`
+with a removed node's key is refused on stderr, naming the id, with exit 1 — the code an unknown
+key gets. A live requirement or api renders as the whole-spec markdown shows it — a requirement
+with its statements and rationale, an api by slot; a unit's key is refused, the message naming the
+unit's owner as the key to pass. It is a flag of the same surface, not a new
+api: the key, the resolution and the exit codes are the ones above, and without the flag the
+output is byte-for-byte what it was. The bundle is what a task runner hands an agent as
+`CONTEXT.md`, written outside this repository from this command's stdout. Exit code 0 on success, 1 if the
 key is unknown to both spec and journal or a module.json is unreadable.
 
 ## Interface
@@ -152,6 +163,7 @@ themselves.
 ### JSON-only output
 
 On a successful `get`, `list` or `context`, structured JSON for machine consumption is the whole of
-stdout. Errors and diagnostics go to stderr as plain text, so a skill can parse stdout whole — no
+stdout — with one exception, `context --render`, whose stdout is the markdown bundle and nothing
+else, because its consumer is an agent reading prose, not a parser. Errors and diagnostics go to stderr as plain text, so a skill can parse stdout whole — no
 filtering, no line-sniffing — and still see what went wrong when it went wrong. Human-readable
 formatting is left to `jq` or similar tools.

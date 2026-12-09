@@ -4,7 +4,7 @@ Integration and acceptance tests for the `DiffCommand` (id `c8b958ec310d`).
 Validates the CLI entry point `spex diff`, which wires together the internal
 components (Hasher, TreeBuilder, SnapshotStore, DiffEngine, ImpactClassifier,
 CompletenessChecker) and produces the user-facing diff and classification
-output.
+output, including how far a unit's edit reaches through the leaves that carry it.
 
 This test_section covers the single CLI surface the merkle module exposes.
 There is no `spex hash` command — building and persisting the tree happens
@@ -159,7 +159,7 @@ merkle module's CLI surface. Proves that diff-then-ingest-then-diff converges
 steady-state share the same component composition. There is no separate
 "hash" step; ingest is the only path that writes the snapshot.
 
-### S8: The removed-name sweep iterates the profile's name-declarable types
+### S11: The removed-name sweep iterates the profile's name-declarable types
 
 **Given** the fixture directory with a snapshot, edited so that one component is
 removed from `alpha/module.json` while another leaf's prose still names it — and,
@@ -175,6 +175,20 @@ above holds
 **Rationale**: A flagged type's removals must be as sweepable as the built-in
 types' — the name tokenization rule is a fixed point precisely so that the sweep
 works for every type the profile can mark.
+
+### S9: A unit's text edit reaches exactly its carriers in the diff
+
+**Given** the fixture directory at `spec_version` 2 with `alpha/claims.json` holding a statement owned by an `alpha` requirement that Comp1 implements and a statement owned by Comp1 and listed in `arch_comp1.md`, initialised with a snapshot taken after both existed
+**When** the Comp1-owned statement's text is edited and `runDiff(tmpdir, "--json")` is called
+**Then** the changes are exactly two modified leaves — the unit and Comp1 — the errors array is empty and the exit code is 0: a component-owned unit changes that component's leaf and obliges no other
+
+### S10: Editing a requirement's unit obliges the requirement's implementers
+
+**Given** the S9 fixture and snapshot
+**When** the requirement-owned statement's text is edited with `arch_comp1.md` left unchanged, and `runDiff(tmpdir, "--json")` is called; then `arch_comp1.md` is given a real edit and the diff is run again
+**Then** the first run reports the unit and the requirement modified and exits 2 with one `incomplete_change` error naming the requirement and Comp1 — through the hash composition, a unit edit is a change of the requirement that owns it, and the completeness rule applies to it unchanged; the second run reports Comp1 modified as well, with an empty errors array, and exits 0
+
+**Rationale**: [[6f8284df92a2|Change completeness]] gains no unit-aware rule; these two scenarios prove the rule it already has reaches units through the leaf hashes alone.
 
 ## Edge Cases
 

@@ -108,7 +108,7 @@ Assert exit code is 1 and stderr contains `--module is required for type "compon
 
 Run `spex hash-id --type bogus --name Foo`.
 
-Assert exit code is 1 and stderr lists valid types. The valid list is the node types the resolved profile declares plus the fixed `module` type, not a fixed switch: under the default profile it is today's list (requirement, component, data_flow, test_section, api, module), and the assertion compares stderr against the resolved profile's declaration plus `module` rather than a literal.
+Assert exit code is 1 and stderr lists valid types. The valid list is the node types the resolved profile declares plus the fixed `module` type, not a fixed switch: under the default profile it is today's list (requirement, component, data_flow, test_section, api, claim, module), and the assertion compares stderr against the resolved profile's declaration plus `module` rather than a literal.
 
 ### E4b: Profile-declared type accepted
 

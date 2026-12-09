@@ -38,6 +38,7 @@ Classification reads the node metadata the DiffEngine attached to each change �
 3. If it is `component` → `arch_impl`
 4. If it is `meta` (module.json or project.json) → `structural`
 5. If it is `requirement` → `structural`
+6. If it is `claim` → `structural`
 
 A `node_type` the resolved profile does not declare (and that is not `meta`) gets no level at all and is reported as `unknown` —
 on the change's own line in both output formats, and in the JSON summary's per-impact counts.
@@ -60,7 +61,7 @@ during snapshot persistence (`spex ingest`'s SnapshotSaver only rebuilds
 the tree, not the classification).
 
 Classification is strictly per change. Each change gets its level from its own
-node type and from nothing else, and the profile's assignments — the five rules
+node type and from nothing else, and the profile's assignments — the six rules
 above, under the default profile — are the whole of the mapping: a module whose changes land on several levels is given no combined
 level here, no change is widened to a second node, and a structural change in
 one module is not propagated here to the modules that depend on it. Any

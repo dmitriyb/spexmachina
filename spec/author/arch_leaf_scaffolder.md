@@ -12,6 +12,8 @@ For a node whose type is content-bearing, at the node's declared `content` path:
 
 The headings come from the profile, never from the scaffolder: it names no section and no type. A project whose profile declares `endpoint` with sections `Contract` and `Errors` gets those two, and `spex profile show` is where an agent reads them before writing.
 
+For a type the profile marks `ordered`, in a module that carries a units file, the skeleton is the declared headings and nothing under them: the format check binds that module, an ordered leaf there holds only unit items, steps and subheadings, and a placeholder line would be an `order` finding the moment it was written. In a module without a units file the skeleton is the one described above, placeholders included, whatever the type's `ordered` mark — the mark constrains a leaf only where the format check reads it. Only the scaffolder reads `leaf_sections`, so a change to a type's declared headings — the default profile's data flow moving to `Data Shapes` and `Steps` at profile format version 3 — reaches newly scaffolded leaves and leaves every existing leaf valid.
+
 ## Refusals and idempotence
 
 A leaf that exists and is non-empty is never overwritten: the refusal names the file and says to empty or move it, because prose is the one thing in the tree the tool must not destroy. A leaf that is absent or zero bytes long is written. A leaf holding exactly the skeleton the scaffolder would write is reported as already scaffolded and left byte-identical — the second run of an idempotent command changes nothing and says so.

@@ -47,7 +47,7 @@ The parity oracle shared by the refusal scenarios: the same change applied by ha
 
 **Given** the fixture.
 **When** `spex node add` is run with type `impl_section`, module `alpha` and name `Anything`.
-**Then** non-zero exit, no file changed, and the error's `fix` lists the types the default profile declares — `requirement`, `component`, `data_flow`, `test_section`, `api` — and `module`. The message names the type as undeclared, never a fixed list compiled into the command: the same run over a fixture carrying a `spec/profile.json` that declares `impl_section` succeeds.
+**Then** non-zero exit, no file changed, and the error's `fix` lists the types the default profile declares — `requirement`, `component`, `data_flow`, `test_section`, `api`, `claim` — and `module`. The message names the type as undeclared, never a fixed list compiled into the command: the same run over a fixture carrying a `spec/profile.json` that declares `impl_section` succeeds.
 
 ### N5: A name the tokenizer would not reproduce is refused with the declarable form
 
@@ -108,6 +108,30 @@ The parity oracle shared by the refusal scenarios: the same change applied by ha
 **Given** the fixture, where P2 declares `derivation: pending` and `spex validate` printed the `pending_derivation` note for it until a prior `spex node add` declared a module requirement R2 in `alpha` with `preq_id` P2 and a prior `spex edge add` made Comp2 implement R2 — after which the note is already gone, since it is printed for an underived pending requirement only; a snapshot taken after those two commands.
 **When** `spex node set` is run with P2's id and `--unset derivation`.
 **Then** exit 0. P2's entry in `project.json` no longer carries `derivation` and every other field of it is unchanged; `obligations` is empty, because the default profile declares `derivation` unhashed and no requirement leaf moved. `spex validate` is green with no note. `spex diff --json` against the snapshot reports exactly one change, the `meta/project` envelope leaf, and `errors: []` — the byte change to `project.json` is recorded, and nothing behind it moved. A second `--unset derivation` on P2 exits 0, prints that the field is absent, and leaves the tree byte-identical.
+
+### N22: Adding a unit writes it to the owner's units file and exactly one leaf line
+
+**Given** the fixture at `spec_version` 2 with an `alpha/claims.json` holding one statement owned by Comp1, `arch_comp1.md` and `arch_comp2.md` and `test_t1.md` rewritten as ordered leaves — Comp1's listing its statement — and a snapshot of it.
+**When** `spex node add --type claim` is run with owner Comp1, kind `statement` and a text; then again with owner Comp1 and the first new unit's item named as the one to insert after.
+**Then** each run exits 0 and appends one unit to `alpha/claims.json`, whose `name` is 12 lowercase hex characters and whose `id` equals what `spex hash-id --type claim --module alpha --name <that token>` prints; `arch_comp1.md` gains exactly one unit item, a list line holding only a link to the new unit, per run — the first at the end of the leaf, the second directly after the first — and no other line of any file changes. `spex validate` is green, and `spex diff --json` reports the two units added and Comp1's leaf modified, with an empty errors array.
+
+### N23: A linked unit is not removed, and no unit is renamed
+
+**Given** the N22 tree after both runs, with T1's leaf listing the first new unit as a reference.
+**When** `spex node remove` is run with the first new unit's id; then `spex node rename` with the same id and any name; then `spex node set` with the same id and a new `text`.
+**Then** the removal is refused with the tree untouched, naming `test_t1.md` and the line that lists the unit, the fix being to remove that item first; the rename is refused with the tree untouched, the fix saying a unit's name is a drawn token and its text is edited with `spex node set`; the set exits 0, rewrites only the unit's `text`, and keeps its id. Once T1's item is removed, the removal exits 0 and deletes the unit's entry and its line in `arch_comp1.md`, and nothing else.
+
+### N24: A unit's owner is not an edge, a first unit needs a migrated module, and an owner of units is not removed
+
+**Given** the N22 tree after both runs, and a copy of the original fixture at `spec_version` 2 with no units file.
+**When** `spex edge add` is run with the first new unit's id, field `owner` and Comp2's id; then, over the copy, `spex node add --type claim` with owner Comp1; then, over the N22 tree, `spex node remove` with Comp1's id; then `spex node rename` with Comp1's id and the new name `Core`.
+**Then** the edge add is refused with the tree untouched, the fix naming adding a unit under Comp2 and removing this one; the unit add over the copy is refused with the tree untouched and no units file created, the fix naming the module's migration first; the removal is refused, listing each unit Comp1 owns by `alpha/claims.json` beside the inbound references; the rename exits 0, and every unit that named Comp1 as `owner` names the new id, with `spex validate` green.
+
+### N25: A module's description is set in both places at once, and nothing else on a module is
+
+**Given** the fixture, whose `alpha` module carries one description in `project.json` and a different one in `alpha/module.json`, and a snapshot of it.
+**When** `spex node set` is run with `alpha`'s module id and a new `description`; then with the same id and `--field path=beta`; then with the same id and `--unset description`.
+**Then** the first exits 0 and both `project.json`'s `alpha` entry and `alpha/module.json` carry the new description, byte-identical, with no other field of either file changed; its report lists the meta obligations `spex diff --json` then reports. The second and third are refused with the tree untouched, the fix naming the hand edit.
 
 ## Edge cases
 

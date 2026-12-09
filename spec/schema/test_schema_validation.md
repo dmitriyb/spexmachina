@@ -55,3 +55,9 @@ No module-level scenarios remain in this section; the case-level checks that wer
 
 **Verifies:** The frame-plus-vocabulary split — the profile supplies array properties and each declared type's fields, the frame supplies everything else; declaring a type is the only way to open an array, and declaring a field is the only way to open a property on a declared type. The built-in types compose through this same path from the default profile's field declarations, holding exactly as they did before the composition — the golden comparison itself is by JSON value, never by bytes.
 
+
+### S28: A units file is held by its composed schema
+
+**Given** a fixture spec at `spec_version` 2, valid, whose module `m` carries a `claims.json` beside its `module.json` with one unit of each kind — a statement owned by a component, a rationale owned by a module requirement, a `data` unit with `lang`, a `term` with `label` and `retired`, and an api-owned statement with `slot` `usage` — and a project `claims.json` holding one `exit_code` unit with `label` and `value`, owned by the project identity.
+**When** `spex validate` is run over it, then over three copies, each breaking one unit's shape: the rationale with `kind` `remark`; the term with `retired` given as a string instead of a list; the exit code with `value` given as a string.
+**Then** the first run exits 0. Each broken copy fails schema conformance, the error naming the units file, the unit's index under `units` and the field — `kind`, `retired`, `value` — and the same copy with the field restored validates. A `data` unit without `lang` passes the schema, which declares fields without pairing them to kinds; it is the format check's `fields` rule that refuses it. A `retired` list on a component in `module.json` is accepted, and on a data flow is rejected by the entry-level `additionalProperties: false`.

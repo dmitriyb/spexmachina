@@ -77,10 +77,28 @@ These scenarios cover profile resolution and the composition acceptance criterio
 
 ### P8: A profile outside the supported range, or carrying an unknown key, fails every command the same way
 
-**Given** two fixture specs, each otherwise valid: one whose `spec/profile.json` declares `profile_version` 3; one at version 2 carrying a `leaf_sections` on the built-in `api` type, which has no content leaf, and a top-level key the format does not declare.
+**Given** two fixture specs, each otherwise valid: one whose `spec/profile.json` declares `profile_version` 4; one at version 2 carrying a `leaf_sections` on the built-in `api` type, which has no content leaf, and a top-level key the format does not declare.
 **When** `spex validate`, `spex diff`, `spex profile show` and `spex node add` are run over each.
-**Then** over the first, every command exits 1 with one message on stderr naming the file, version 3 and the supported range 1 to 2, and no other output. Over the second, every command exits 1 with one message naming the file and the defective declaration — the key on a type that carries no content leaf, or the undeclared key — and no conformance error follows it: decoding is strict, and a malformed profile fails once, early, from every surface alike.
+**Then** over the first, every command exits 1 with one message on stderr naming the file, version 4 and the supported range 1 to 3, and no other output. Over the second, every command exits 1 with one message naming the file and the defective declaration — the key on a type that carries no content leaf, or the undeclared key — and no conformance error follows it: decoding is strict, and a malformed profile fails once, early, from every surface alike.
 
+
+### P9: A version 3 profile's unit declarations resolve, and earlier versions resolve unchanged
+
+**Given** three fixture specs, each valid and holding no units file: one with no `spec/profile.json`; one whose `spec/profile.json` is the default profile written at `profile_version` 2; one whose `spec/profile.json` is at `profile_version` 3 and declares the default types with `ordered` on `component`, `step_sections` `Steps` on `data_flow`, `slots` `usage` and `output` on `api`, the units file name `units.json` and a similarity threshold of 0.6.
+**When** `spex validate` and then `spex profile show` are run over each.
+**Then** every validate run exits 0. Over the first two, `spex profile show` prints the claim type at both scopes, the `ordered`, `step_sections` and `slots` declarations, `claims.json` and the default threshold — the version 3 declarations filled in by resolution — and over the second it prints the same document as over the first. Over the third it prints the declared file name, the declared threshold and exactly the declared marks.
+
+### P10: A version 3 key in an earlier version, or a misplaced unit declaration, is malformed
+
+**Given** four fixture specs, each otherwise valid: one at `profile_version` 2 whose `component` carries `ordered`; one at version 3 whose `api` carries `ordered`; one at version 3 whose `data_flow` names a step section absent from its `leaf_sections`; one at version 3 whose `component` carries `slots`.
+**When** `spex validate` and `spex profile show` are run over each.
+**Then** each exits 1 with one message on stderr naming `spec/profile.json` and the defective declaration — for the first, the key and the version 3 that introduced it — and no conformance error follows.
+
+### V1: The spec format version range is checked, and a units file requires version 2
+
+**Given** three fixture specs, each otherwise valid: one whose `project.json` declares `spec_version` 3; one declaring `spec_version` 1 with a `claims.json` beside one module's `module.json`; the same spec declaring `spec_version` 2.
+**When** `spex validate` and `spex render --format json` are run over each.
+**Then** over the first, both exit 1 with one message on stderr naming `project.json`, version 3 and the supported range 1 to 2, and no other output; over the second, both refuse with one message naming `project.json` and the version 2 a units file requires, before any conformance check; over the third, `spex validate` exits 0.
 
 ## JournalLineSchema Scenarios
 

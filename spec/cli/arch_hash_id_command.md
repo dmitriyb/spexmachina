@@ -15,7 +15,7 @@ Prints a single 12-character lowercase hex string to stdout and exits 0. Nothing
 | Flag | Required | Description |
 |---|---|---|
 | `--module` | for module-scoped nodes | Module name (e.g., `plan`). Omit for project-level nodes. |
-| `--type` | yes | A node type the resolved profile declares, plus the fixed `module` type. Under the default profile: `requirement`, `component`, `data_flow`, `test_section`, `api`, `module` |
+| `--type` | yes | A node type the resolved profile declares, plus the fixed `module` type. Under the default profile: `requirement`, `component`, `data_flow`, `test_section`, `api`, `claim`, `module` |
 | `--name` | yes | Node name (the human-readable identifier — one field for every type since the requirement's title-to-name rename) |
 
 ## Identity String Construction
@@ -30,6 +30,8 @@ The command maps `--type` onto the identity string the schema defines for that n
 | `data_flow` | yes | `<module>/data_flow/<name>` |
 | `test_section` | yes | `<module>/test_section/<name>` |
 | `api` | yes | `<module>/api/<name>` |
+| `claim` + `--module` | yes | `<module>/claim/<name>` |
+| `claim` (no `--module`) | no | `project/claim/<name>` |
 | `module` | no | `module/<name>` |
 
 For `--type api` the `--name` is the exact external surface string a caller types — `spex map get`, not `spex map get <key>` and not a Go signature. An api's id cannot be authored any other way: the validator recomputes `IdentityHash(<module>, "api", <name>)` for every declared api and rejects a mismatch, so hand-writing the hex is a guaranteed error rather than a shortcut.

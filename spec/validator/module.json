@@ -4,110 +4,117 @@
   "requirements": [
     {
       "id": "8599f07272ad",
-      "preq_id": "d5a8407d38e1",
-      "type": "functional",
       "name": "JSON schema conformance",
-      "description": "Validate project.json and module.json against their JSON Schemas. Report all violations, not just the first. The schemas validated against are the documents composed from the resolved profile, so schema_path values on validation entries point into a generated document and the profile is part of what a reader needs to interpret them; a malformed profile is a distinct early failure reported before any conformance check runs."
+      "description": "Validate project.json and module.json against their JSON Schemas. Report all violations, not just the first. The schemas validated against are the documents composed from the resolved profile, so schema_path values on validation entries point into a generated document and the profile is part of what a reader needs to interpret them; a malformed profile is a distinct early failure reported before any conformance check runs.",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
     },
     {
       "id": "5a1ce39e1c9d",
-      "preq_id": "d5a8407d38e1",
-      "type": "functional",
       "name": "Content path resolution",
-      "description": "All content paths in module.json resolve to existing markdown files relative to the module directory. Which node types carry a content file is the resolved profile's declaration, so resolution walks the declared content-bearing types rather than a fixed set; the default profile declares today's three."
+      "description": "All content paths in module.json resolve to existing markdown files relative to the module directory. Which node types carry a content file is the resolved profile's declaration, so resolution walks the declared content-bearing types rather than a fixed set; the default profile declares today's three.",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
     },
     {
       "id": "d0451520f7be",
-      "preq_id": "d5a8407d38e1",
-      "type": "functional",
       "name": "DAG acyclicity",
-      "description": "Module dependencies (requires_module), requirement dependencies (depends_on), and component dependencies (uses) form directed acyclic graphs. Acyclicity is enforced over every reference-kind field the resolved profile declares that is not marked cyclic — the taxonomy's optional cyclic: true flag exempts a descriptive edge from the cycle check, and an omitted flag means checked — plus the frame's one fixed edge, requires_module, which is not the profile's to declare and is always cycle-checked, never exemptable. The default profile marks none of its six declared reference kinds cyclic.",
+      "description": "Module dependencies (requires_module), requirement dependencies (depends_on), and component dependencies (uses) form directed acyclic graphs. Acyclicity is enforced over every reference-kind field the resolved profile declares that is not marked cyclic — the taxonomy's optional cyclic: true flag exempts a descriptive edge from the cycle check, and an omitted flag means checked — plus the frame's one fixed edge, requires_module, which is not the profile's to declare and is always cycle-checked, never exemptable. The default profile marks none of its six graph reference kinds cyclic. Profile format version 3 adds a seventh, owner, which the default profile declares cyclic: true and so excludes from the cycle check: its source is always a unit and no unit is the target of any reference, so no loop can close through it.",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1",
       "depends_on": [
         "8599f07272ad"
       ]
     },
     {
       "id": "707094f8868b",
-      "preq_id": "d5a8407d38e1",
-      "type": "functional",
       "name": "ID uniqueness",
-      "description": "Every identity hash ID is unique within the array that contains it, in project.json and in each module.json — the apis array included. Uniqueness is checked by string comparison against a per-array set. Exactly one uniqueness rule is not per-array: an api name is the external surface string callers type, so two modules declaring the same name describe the same surface twice, and api names are therefore unique across every module.json in the project. A declared api or component name must also be recoverable — tokenizing it the way the removal-time corpus scan tokenizes prose must reproduce it exactly, in at most six words — because a name that is not its own tokenization is one no corpus phrase can ever match. Collisions across distinct logical nodes should be impossible in practice given the 48-bit hash space, but the validator still enforces it explicitly to catch hand-edited or hand-merged files."
+      "description": "Every identity hash ID is unique within the array that contains it, in project.json and in each module.json — the apis array included. Uniqueness is checked by string comparison against a per-array set. Exactly one uniqueness rule is not per-array: an api name is the external surface string callers type, so two modules declaring the same name describe the same surface twice, and api names are therefore unique across every module.json in the project. A declared api or component name must also be recoverable — tokenizing it the way the removal-time corpus scan tokenizes prose must reproduce it exactly, in at most six words — because a name that is not its own tokenization is one no corpus phrase can ever match. Collisions across distinct logical nodes should be impossible in practice given the 48-bit hash space, but the validator still enforces it explicitly to catch hand-edited or hand-merged files.",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
     },
     {
       "id": "4b399b1c568f",
-      "preq_id": "d5a8407d38e1",
-      "type": "functional",
       "name": "Cross-reference integrity",
-      "description": "All cross-reference identity hashes point to existing nodes: implements → requirements, uses → components, describes → components, provided_by → components, depends_on → requirements, requires_module → modules, preq_id → project requirements. Every module requirement must have a preq_id that references a valid project requirement identity hash. All checks use string set membership against per-array identity-hash sets — there is no integer parsing or path decomposition. The edge list above is the default profile's declaration plus the frame's one fixed edge: which reference fields a type may carry, and what node types each may point at, are the resolved profile's reference-kind field declarations, integrity is checked over that declared set, and requires_module — frame, not vocabulary — is checked beside them.",
+      "description": "All cross-reference identity hashes point to existing nodes: implements → requirements, uses → components, describes → components, provided_by → components, depends_on → requirements, requires_module → modules, preq_id → project requirements. Every module requirement must have a preq_id that references a valid project requirement identity hash. All checks use string set membership against per-array identity-hash sets — there is no integer parsing or path decomposition. The edge list above is the default profile's declaration plus the frame's one fixed edge: which reference fields a type may carry, and what node types each may point at, are the resolved profile's reference-kind field declarations, integrity is checked over that declared set, and requires_module — frame, not vocabulary — is checked beside them. A unit's owner may target a node of any declared type at either scope, the module's own identity, or the project identity, and a module's links and leaf items may name the project's units from any module. A typed link is accepted without display text, as [[<id>]]; a label stays allowed until the migration's last module.",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1",
       "depends_on": [
         "707094f8868b"
       ]
     },
     {
       "id": "608f8ca2e1b0",
-      "preq_id": "d5a8407d38e1",
-      "type": "functional",
       "name": "Structured error output",
-      "description": "Exit 0 if valid. Exit 1 with structured JSON errors listing every violation found. The report may additionally carry a notes array of disclosures, mirroring the channel spex diff publishes; notes never affect validity, the counts, or the exit code, and the array is omitted when empty so a clean run emits the same document it always has."
+      "description": "Exit 0 if valid. Exit 1 with structured JSON errors listing every violation found. The report may additionally carry a notes array of disclosures, mirroring the channel spex diff publishes; notes never affect validity, the counts, or the exit code, and the array is omitted when empty so a clean run emits the same document it always has.",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
     },
     {
       "id": "b42c5cdf874b",
-      "preq_id": "afc25fb6c8e8",
-      "type": "non_functional",
       "name": "Fast validation",
-      "description": "Validating a spec with 100 modules and 1000 nodes completes in under 1 second."
+      "description": "Validating a spec with 100 modules and 1000 nodes completes in under 1 second.",
+      "type": "non_functional",
+      "preq_id": "afc25fb6c8e8"
     },
     {
       "id": "b95862937dd0",
-      "preq_id": "54de5bdaa9a5",
-      "type": "non_functional",
       "name": "Self-validate",
-      "description": "The validator can validate spex-machina's own spec directory, ensuring the tool's spec remains consistent as it evolves."
+      "description": "The validator can validate spex-machina's own spec directory, ensuring the tool's spec remains consistent as it evolves.",
+      "type": "non_functional",
+      "preq_id": "54de5bdaa9a5"
     },
     {
       "id": "7f53c3f63360",
-      "preq_id": "d5a8407d38e1",
-      "type": "functional",
       "name": "Module name consistency",
-      "description": "Module names in project.json must match the corresponding module.json name field exactly. Lowercase convention enforced. A mismatch is reported with both spellings, and carries the correction to make only when case is all that differs."
+      "description": "Module names in project.json must match the corresponding module.json name field exactly. Lowercase convention enforced. A mismatch is reported with both spellings, and carries the correction to make only when case is all that differs.",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
     },
     {
       "id": "530dc49d7135",
-      "preq_id": "d5a8407d38e1",
-      "type": "functional",
       "name": "Test content path resolution",
       "description": "All test content paths (test_*.md) declared in module.json test_sections resolve to existing markdown files relative to the module directory. The project file declares no test nodes of its own, so every test path is reached through some module.",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1",
       "depends_on": [
         "8599f07272ad"
       ]
     },
     {
       "id": "a88e6fb4463d",
-      "preq_id": "92dfddf840b0",
-      "type": "functional",
       "name": "Test coverage checking",
-      "description": "Every component must be described by at least one test_section. Report uncovered components as validation errors. The link is a declared coverage chain read from the resolved profile — covered type, edge kind, covering type — with the declared type names interpolated into the same error shape; the default profile declares the component-describes-test_section link this rule has always enforced."
+      "description": "Every component must be described by at least one test_section. Report uncovered components as validation errors. The link is a declared coverage chain read from the resolved profile — covered type, edge kind, covering type — with the declared type names interpolated into the same error shape; the default profile declares the component-describes-test_section link this rule has always enforced.",
+      "type": "functional",
+      "preq_id": "92dfddf840b0"
     },
     {
       "id": "9445f0fe054d",
-      "preq_id": "d5a8407d38e1",
-      "type": "functional",
       "name": "Validate priority on project requirements",
-      "description": "Every project requirement must have a priority field (integer 0-4). Report missing or out-of-range priority values as validation errors."
+      "description": "Every project requirement must have a priority field (integer 0-4). Report missing or out-of-range priority values as validation errors.",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
     },
     {
       "id": "168ae8fde8e2",
-      "preq_id": "d5a8407d38e1",
-      "type": "functional",
       "name": "Requirement coverage validation",
-      "description": "Every project requirement must be derived into at least one module requirement (preq_id edge). Every module requirement must be implemented by at least one component (implements edge). Report uncovered requirements as validation errors. The two links are declared coverage chains read from the resolved profile — each the triple of covered type, edge kind, covering type — with the declared type names interpolated into the same error shapes; the default profile declares exactly these two. One declared exemption: a project requirement carrying derivation 'pending' is skipped by the first link and reported as a disclosure note naming its identity hash and quoted name, never as an error. The module-requirement-to-component link admits no such state."
+      "description": "Every project requirement must be derived into at least one module requirement (preq_id edge). Every module requirement must be implemented by at least one component (implements edge). Report uncovered requirements as validation errors. The two links are declared coverage chains read from the resolved profile — each the triple of covered type, edge kind, covering type — with the declared type names interpolated into the same error shapes; the default profile declares exactly these two. One declared exemption: a project requirement carrying derivation 'pending' is skipped by the first link and reported as a disclosure note naming its identity hash and quoted name, never as an error. The module-requirement-to-component link admits no such state.",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
     },
     {
       "id": "d99ef6b9b776",
-      "preq_id": "a65bbd37c7ec",
-      "type": "functional",
       "name": "Validate sections and coupled modules",
-      "description": "Validate the sections array: unique IDs, unique names, required envelope fields (id, name, type). For type 'coupled', enforce that a module with matching name exists and that spec/<module-path>/section.schema.json exists. Load the section schema and validate the section's freeform content against it."
+      "description": "Validate the sections array: unique IDs, unique names, required envelope fields (id, name, type). For type 'coupled', enforce that a module with matching name exists and that spec/<module-path>/section.schema.json exists. Load the section schema and validate the section's freeform content against it.",
+      "type": "functional",
+      "preq_id": "a65bbd37c7ec"
+    },
+    {
+      "id": "46a3e6b9087d",
+      "name": "Format v1 conformance",
+      "description": "spex validate runs a format check, appended to the fixed order after coupled_section and reported in the existing error shape, over every module that has a units file and over the project's units; a module without a units file is not read by it, so an unmigrated spec validates unchanged. Each refusal names the node, the offending text and its exact fix. Text and link rules: dangling, a link or leaf item whose target is no node; label, a label on a link to a term or exit code that is not exactly its label; retired, a declared retired form in prose outside a link or a code span, case aside, unless written exactly as a name; path, a path outside a code span; unlinked, the name of a component, api, term or exit code, or any CamelCase word, in a unit's text outside a link; collision, a declared name or label equal, case and a leading article aside, to another node's retired form; exitvalue, two exit codes with the same value; duplicate, an id declared twice anywhere in the spec. Unit, leaf and reach rules: owner, a unit with no owner or one that does not exist; order, a unit of an ordered owner that its leaf lists zero or two times, a leaf line that is neither a unit, a step nor a subheading, or a level-two heading outside the type's leaf_sections or out of their order; inline, a statement, rationale or data unit linked inside a sentence of a unit, a step, a subheading or a description, where only named nodes may be linked; step-ref, a step with no link or a step outside its type's step_sections; fields, a unit missing a field its kind requires — lang on data, label on term, label and value on exit_code — carrying a field of another kind, owned by an api without slot or with a slot the api type does not declare, or an exit_code not owned by the project, the units file's schema declaring the fields and this rule deciding which kind requires which; data-dup, two data units of one module with the same text; reach, a link or leaf item to a unit of a module the linking module does not require, the project's units being in reach everywhere. Beside the refusals, whether or not any was raised, a report that refuses nothing lists, as disclosure notes, per bound module, the unit pairs whose word-set Jaccard reaches the profile's similarity threshold, with their count: a proxy for stated once, which is decided outside spex.",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
     }
   ],
   "components": [
@@ -182,7 +189,8 @@
         "88dd4060cb44",
         "ed7a40b68995",
         "c7d0282b0e05",
-        "e36112523589"
+        "e36112523589",
+        "6391fca96e9c"
       ]
     },
     {
@@ -223,13 +231,22 @@
       "uses": [
         "651d5315eebf"
       ]
+    },
+    {
+      "id": "6391fca96e9c",
+      "name": "FormatChecker",
+      "description": "Applies the format v1 rules to every module that has a units file and to the project's units, and computes the similarity report.",
+      "content": "arch_format_checker.md",
+      "implements": [
+        "46a3e6b9087d"
+      ]
     }
   ],
   "data_flows": [
     {
       "id": "832e170fa3c0",
       "name": "Validation pipeline",
-      "description": "Spec directory flows through ten checks in a fixed order: schema, content, link, id, id_derivation, dag, name_consistency, test_coverage, requirement_coverage, coupled_section. No check short-circuits on entries from an earlier one. ErrorReporter aggregates every entry into a single structured report, sorted by path.",
+      "description": "Spec directory flows through eleven checks in a fixed order: schema, content, link, id, id_derivation, dag, name_consistency, test_coverage, requirement_coverage, coupled_section, format. No check short-circuits on entries from an earlier one. ErrorReporter aggregates every entry into a single structured report, sorted by path.",
       "content": "flow_validation_pipeline.md",
       "uses": [
         "651d5315eebf",
@@ -240,7 +257,8 @@
         "88dd4060cb44",
         "ed7a40b68995",
         "c7d0282b0e05",
-        "e36112523589"
+        "e36112523589",
+        "6391fca96e9c"
       ]
     }
   ],
@@ -274,6 +292,15 @@
         "00beeeda5ddd",
         "e36112523589",
         "c7d0282b0e05"
+      ]
+    },
+    {
+      "id": "04bb3f3f91b2",
+      "name": "Format conformance tests",
+      "description": "Acceptance scenarios for the format check: each rule accepting a conforming fixture and refusing a broken variant with its fix, and an unmigrated spec validating unchanged.",
+      "content": "test_format_conformance.md",
+      "describes": [
+        "6391fca96e9c"
       ]
     }
   ],

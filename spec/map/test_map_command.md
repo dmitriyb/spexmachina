@@ -52,6 +52,24 @@
 
 - **Expected**: JSON output with the node's name, node_type, module, the proposal that removed it, and the bracket off its removed event — eid, event, before_head, after_head — the material an agent needs to run `git diff` for the change and `git show` for the final leaf. Exit code 0.
 
+### spex map context --render — one rendered bundle, equal to its golden file
+
+**Given** the baseline fixtures the format conformance tests commit — lifecycle and adapters written as owned, ordered units — initialised with a journal, and for each baseline module one component with a golden markdown bundle beside it.
+**When** `spex map context <identity hash of that component> --render` is run, and then the same command without `--render`.
+**Then** the first exits 0 and stdout equals the golden bundle byte for byte: the component's leaf with every listed unit's text in place, the requirements it implements each followed by the units it owns, and the units its leaf references from other modules, with no link syntax left in it. The second prints the JSON blob byte-identical to what it printed before units existed — the same paths and bracket.
+
+### spex map context --render — removed node
+
+**Given** Setup's fixture spec and populated journal.
+**When** `spex map context <identity hash of the removed node> --render` is run, and then `spex map context <a key known to neither spec nor journal> --render`.
+**Then** both exit 1 with nothing on stdout; the first's stderr names the removed node's id and says it has no leaf to render, and the same key without `--render` still prints its biography and bracket with exit 0.
+
+### spex map context --render — a requirement renders what it owns, a unit is refused
+
+**Given** the baseline fixtures of the rendered-bundle scenario above.
+**When** `spex map context <identity hash of a requirement owning a statement and a rationale> --render` is run, then the same with the identity hash of one of that requirement's units.
+**Then** the first exits 0 and prints the requirement's line followed by the statement's and the rationale's text, with no link syntax; the second exits 1 with nothing on stdout and stderr naming the requirement as the key to pass.
+
 ### Output format consistency
 
 **Given** Setup's fixture spec and populated journal, and `spex map get <hash>` piped through `jq .`.

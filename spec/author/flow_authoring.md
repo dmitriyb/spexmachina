@@ -55,11 +55,11 @@ digraph authoring_flow {
 
 **4. Wire edges.** `implements`, `uses`, `describes`, `provided_by`, `preq_id`, `depends_on`, `requires_module`: one `spex edge add` each through [[e26d5ac76610|EdgeEditor]], which checks the target exists, the profile permits the field and target type, and every cycle-checked field stays acyclic.
 
-**5. Scaffold leaves.** Every content-bearing node added in step 3 already has its skeleton from [[b1a81efbd240|LeafScaffolder]]; a node whose leaf was deleted, or an adopter's node that never had one, gets it from `spex leaf scaffold`. The skeleton carries the profile's headings and one placeholder link per owed edge.
+**5. Scaffold leaves.** Every content-bearing node added in step 3 already has its skeleton from [[b1a81efbd240|LeafScaffolder]]; a node whose leaf was deleted, or an adopter's node that never had one, gets it from `spex leaf scaffold`. The skeleton carries the profile's headings and one placeholder link per owed edge — or, for an ordered type in a module that carries a units file, the headings alone.
 
 **Every write, steps 0 and 3 to 5.** The worker applies the change to an in-memory copy and hands the before-and-after pair to [[b9e7b96f6aa7|ObligationReporter]]. The reporter either refuses — the validator's entries, each with a `fix`, on stdout, nothing on disk — or accepts and returns the leaves the change now obliges, after which the worker writes its after-state to disk. AuthorCommands prints the report; the agent reads the fix or the obligations and issues the next command.
 
-**6. Write prose.** The agent writes into the scaffolded leaves — the one thing in the tree it writes directly — replacing each placeholder link with the sentence that discusses its target and filling the declared sections.
+**6. Write prose.** The agent writes into the scaffolded leaves — the one thing in the tree it writes directly — replacing each placeholder link with the sentence that discusses its target and filling the declared sections. In a module that carries a units file it adds each statement as a unit with `spex node add --type claim`, which writes the leaf item, and writes by hand only steps and subheadings.
 
 **7–8. Validate and loop.** `spex validate` over the tree. Its errors are the same predicate the reporter applied at each write, so what it can still find is what the prose step introduced or what an obligation left open; each finding becomes the next command, until the report is green and `spex diff` reports `errors: []`.
 

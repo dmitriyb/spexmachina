@@ -4,71 +4,71 @@
   "requirements": [
     {
       "id": "6c556c0db942",
-      "preq_id": "e291989b1599",
-      "type": "functional",
       "name": "Compute leaf hashes",
-      "description": "Hash each markdown content file and each JSON file in the spec. Leaf nodes in the merkle tree."
+      "description": "Hash each markdown content file and each JSON file in the spec. Leaf nodes in the merkle tree. Every unit is a leaf, hashed before the nodes that use it. An ordered owner's content leaf hashes its bytes together with the leaf hashes of the units it lists, depth one: a listed unit's own links are not followed. A requirement, an api and a module hash their fields together with the units they own — a module through its meta leaf. An edit of a unit's text therefore moves the unit, every leaf listing it, and its owner when that owner is a requirement, an api or a module — nothing else.",
+      "type": "functional",
+      "preq_id": "e291989b1599"
     },
     {
       "id": "97cc591528f9",
-      "preq_id": "e291989b1599",
-      "type": "functional",
       "name": "Compute interior hashes",
       "description": "Interior node hashes are computed from the sorted concatenation of their children's hashes. Tree mirrors spec hierarchy: project → module → leaves, with no grouping level between a module and the leaves it declares.",
+      "type": "functional",
+      "preq_id": "e291989b1599",
       "depends_on": [
         "6c556c0db942"
       ]
     },
     {
       "id": "e99a846810df",
-      "preq_id": "e291989b1599",
-      "type": "functional",
       "name": "Store snapshots",
       "description": "Write the complete hash tree to the project's snapshot file, committed to git, at the location the lifecycle resolver answers. Loading an absent snapshot is an error, never an implicit empty baseline: the canonical empty tree is no longer Load's forgiving default — it is produced in exactly one place, as the seed value spex init writes — so absence at read time means uninitialised or broken, not 'nothing has changed yet'.",
+      "type": "functional",
+      "preq_id": "e291989b1599",
       "depends_on": [
         "97cc591528f9"
       ]
     },
     {
       "id": "f223179a540a",
-      "preq_id": "e291989b1599",
-      "type": "functional",
       "name": "Diff against snapshot",
       "description": "Compare current hash tree against a stored snapshot. Report changed leaves and changed paths (interior nodes whose hash changed).",
+      "type": "functional",
+      "preq_id": "e291989b1599",
       "depends_on": [
         "e99a846810df"
       ]
     },
     {
       "id": "425146f32e96",
-      "preq_id": "e291989b1599",
-      "type": "functional",
       "name": "Classify impact",
       "description": "Classify each change by its impact level: impl_only (only test_section leaves changed), contract (data_flow or api leaves changed — a surface shared beyond one component, either a cross-component shape inside the module or a surface the module declares to its callers), arch_impl (component leaves changed), or structural (module.json or project.json meta leaves changed, or requirement leaves changed). The contract level sits between impl_only and arch_impl: data_flow and api changes are not purely local to a single component, nor do they rewire graph topology like component or meta changes — a data_flow change alters the shapes moving between components and must reach the downstream action classifier so a dedicated data_flow task is created. The four levels are fixed; which declared node type maps to which level is read from the resolved profile, the default profile assigns today's types to today's levels unchanged, and a node type the resolved profile does not declare (and that is not meta) is classified unknown — reported on the change's own line in both output formats and in the JSON summary's per-impact counts.",
+      "type": "functional",
+      "preq_id": "e291989b1599",
       "depends_on": [
         "f223179a540a"
       ]
     },
     {
       "id": "26358c05face",
-      "preq_id": "6faeb216618a",
-      "type": "non_functional",
       "name": "Deterministic hashing",
-      "description": "Same file content always produces the same hash. Hash computation is order-independent for interior nodes (children sorted before hashing)."
+      "description": "Same file content always produces the same hash. Hash computation is order-independent for interior nodes (children sorted before hashing).",
+      "type": "non_functional",
+      "preq_id": "6faeb216618a"
     },
     {
       "id": "3ada6b800cc5",
-      "preq_id": "e291989b1599",
-      "type": "functional",
       "name": "Identity-hash tree keying",
-      "description": "Tree nodes are keyed by the spec node's identity hash (the same 12-character hex string stored in the JSON `id` field). The merkle key for a component, requirement, data_flow, test_section, or api is exactly its identity hash — no nested module/type/id path. The keys for synthetic meta leaves use a fixed prefix plus the parent's identity hash (e.g., `meta/<module-hash>` for module.json, `meta/project` for project.json). This makes merkle keys identical to mapping-store `spec_node_id` values, eliminating the rekeying layer that previously translated between the two formats. Renaming a file or moving a directory with the same identity hash is detected as a modification, not a delete + add. The set of node types keyed into the tree, and each type's hashed serialization — derived from its field declarations, the policy deciding what counts as a semantic change — are read from the resolved profile; the tree shape itself (project root, module interior nodes, identity-hash-keyed leaves, the synthetic meta leaf per module) is fixed and not declarable."
+      "description": "Tree nodes are keyed by the spec node's identity hash (the same 12-character hex string stored in the JSON `id` field). The merkle key for a component, requirement, data_flow, test_section, or api is exactly its identity hash — no nested module/type/id path. The keys for synthetic meta leaves use a fixed prefix plus the parent's identity hash (e.g., `meta/<module-hash>` for module.json, `meta/project` for project.json). This makes merkle keys identical to mapping-store `spec_node_id` values, eliminating the rekeying layer that previously translated between the two formats. Renaming a file or moving a directory with the same identity hash is detected as a modification, not a delete + add. The set of node types keyed into the tree, and each type's hashed serialization — derived from its field declarations, the policy deciding what counts as a semantic change — are read from the resolved profile; the tree shape itself (project root, module interior nodes, identity-hash-keyed leaves, the synthetic meta leaf per module) is fixed and not declarable. Units are leaves keyed the same way: each unit in a module's or the project's units file is a leaf keyed by its identity hash, under its module or the project root, and a leaf that lists units is hashed after them so its hash can include theirs. A module's meta leaf covers the module's fields in module.json together with the units the module itself owns, not the units file whole, so an edit of a unit owned by any other node leaves the meta leaf unmoved.",
+      "type": "functional",
+      "preq_id": "e291989b1599"
     },
     {
       "id": "6f8284df92a2",
-      "preq_id": "e291989b1599",
-      "type": "functional",
       "name": "Change completeness validation",
       "description": "When individual requirement leaf nodes change in the diff (added, modified, or removed), verify that implementing components' content leaves also changed. For modified/added requirements, each implementing component's content leaf must also appear in the diff. For removed requirements, no component may still reference them. For project-level requirement changes, the chain must propagate through module requirements to component leaves. Errors are included alongside changes in the diff JSON output. Which node type triggers the requirement-leaf rules is read from the resolved profile's per-type role flag rather than compiled in — the default profile marks requirement, unchanged; the meta-envelope sweep runs on the fixed meta leaves, a rule of the frame, not a profile assignment.",
+      "type": "functional",
+      "preq_id": "e291989b1599",
       "depends_on": [
         "f223179a540a"
       ]
@@ -123,7 +123,7 @@
     {
       "id": "f1a672216ce9",
       "name": "ImpactClassifier",
-      "description": "Analyzes diff results to classify changes by their impact level. The four levels are fixed; the mapping from declared node type to level is read from the resolved profile handed in as the third input, joined by the fixed meta rule, and the default profile assigns impl_only (test_section), contract (data_flow, api), arch_impl (component) and structural (module.json, project.json, requirement). A node type the profile does not declare is reported as unknown. The contract level is distinct from impl_only because data_flow and api changes describe surfaces shared beyond one component — downstream matchers must not skip them. Uses node metadata (type, module association) instead of parsing path prefixes.",
+      "description": "Analyzes diff results to classify changes by their impact level. The four levels are fixed; the mapping from declared node type to level is read from the resolved profile handed in as the third input, joined by the fixed meta rule, and the default profile assigns impl_only (test_section), contract (data_flow, api), arch_impl (component) and structural (module.json, project.json, requirement, claim). A node type the profile does not declare is reported as unknown. The contract level is distinct from impl_only because data_flow and api changes describe surfaces shared beyond one component — downstream matchers must not skip them. Uses node metadata (type, module association) instead of parsing path prefixes.",
       "content": "arch_impact_classifier.md",
       "implements": [
         "425146f32e96"

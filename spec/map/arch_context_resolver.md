@@ -5,7 +5,8 @@ or review that node, plus the event bracket that locates its latest change in gi
 is what it means to hold [[40a3d3155131|the full spec context of a record]]: for a live node, the
 spec graph answers the files and the [[205e67ca4aad|journal fold]] answers the bracket; for a
 removed node, the journal carries the biography that outlives the node. No mapping record exists
-to be handed in — the key is the whole of the input. No tracker label is consulted or accepted as
+to be handed in — the key is the whole of the input, and the same key yields either the paths or,
+rendered, the text those paths hold. No tracker label is consulted or accepted as
 a key either: identity hashes and task ids resolve entirely through the journal, so resolution
 works unchanged against a tracker that carries no labels at all.
 
@@ -27,7 +28,12 @@ works unchanged against a tracker that carries no labels at all.
   change event preceding the successor's, and no tracker edge is needed to find it
 - For a removed node: return the journal's biography — name, node type, module, removing proposal,
   last task — alongside that bracket
-- Return all of it as one structured result
+- Return all of it as one structured result — JSON by default
+- On request, [[2ffaf8067f95|render the live node's context as text]] instead: one markdown bundle
+  holding the key's own leaf with each listed unit's text in place, the requirements it implements
+  with the units they own, and the units it references from other modules — the same resolution,
+  turned into prose through [[b4b4eba6b551|MarkdownRenderer]], render's renderer, so a task's
+  bundle and the module-wide document can never render one unit two ways
 
 ## Interface
 
@@ -40,6 +46,17 @@ name — a superset of the pre-bracket shape, with every existing key keeping it
 removed-node shape is what keeps a cleanup task born with working context instead of a dead end:
 its journal pairing references the removal event, so the task id resolves to enough context to
 run `git show` on the retired leaf.
+
+The rendered form is a second output of the same resolution, not a second resolution: the files it
+expands are exactly the ones the JSON names, read from the spec, plus the units files of the key's
+module and of every module its leaf reaches into. It is the reason map requires render: the
+markdown is render's to write, and the resolver hands it the subgraph rather than formatting text
+of its own. For a node in a module with no units file, the bundle is the leaf and its requirements
+as they stand, with nothing to expand. A live requirement or api has no leaf either, and its bundle is what it owns — a requirement's
+statements and rationale, an api's units by slot; a unit is refused, the error naming its owner as
+the key to pass. A removed node has no leaf, so the rendered form refuses
+its key, naming the id, exactly as resolution refuses a key known to neither spec nor journal;
+its biography stays the JSON form's to give.
 
 ## Algorithm
 

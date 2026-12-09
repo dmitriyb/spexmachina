@@ -33,6 +33,10 @@ A declared name of any type the resolved profile marks name-declarable — the s
 - `describes` (test_section): test_section → component identity hashes within the same module
 - `provided_by`: api → component identity hashes within the same module
 
+- `owner` (unit): unit → exactly one node — of any declared type in the unit's own module or in the project, the unit's module by its identity hash, or the project by the identity hash of `project/<project name>`
+
+`owner` is the one reference whose targets the profile declares as every type: it resolves against the union of the module's per-array sets plus the module's and the project's own identities. Units themselves are resolvable from any module when they are the project's: a link or leaf item in a module's leaf naming a project unit is a resolved reference, never a dangling one. A typed link is accepted without display text — the bare form resolves exactly as the form carrying a display half does; the label stays allowed until the migration's last module.
+
 `provided_by` is module-local like every other edge in this list. An api belongs to the module owning its entry point, and a component in another module that participates in the surface is reached through the entry point's `uses` edges — never by pointing `provided_by` across a module boundary.
 
 There is no integer parsing, no path decomposition (`module/N/component/M`), and no comparison across types — every check is a single `set[hash]` lookup.
