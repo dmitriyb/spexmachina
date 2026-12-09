@@ -222,27 +222,32 @@ var defaultProfileFS embed.FS
 // all and fails ordinary validation as malformed — is rejected before any
 // other check runs.
 const (
-	minProfileVersion = 1
-	maxProfileVersion = 3
+	// MinProfileVersion and MaxProfileVersion are the supported profile
+	// format version range, inclusive.
+	MinProfileVersion = 1
+	MaxProfileVersion = 3
 
 	// unitDeclarationsVersion is the profile format version that introduced
 	// the unit declarations.
 	unitDeclarationsVersion = 3
 )
 
-// SupportedSpecVersion is the spec format version this binary supports,
-// declared by project.json's spec_version field ([Project.SpecVersion]). An
-// absent spec_version means version 1. Spec format version 1 carries one
-// deliberate break: the requirement type's title field is renamed to name.
-// Unlike profile_version, there is no range to consult — this binary speaks
-// exactly one spec format version.
-const SupportedSpecVersion = 1
+// Supported spec format versions, declared by project.json's spec_version
+// field ([Project.SpecVersion]); an absent spec_version means version 1.
+// Version 1 is the format carrying the requirement type's title-to-name
+// rename; version 2 admits units files. The range is checked, not merely
+// carried: [CheckSpecFormat] refuses a project.json declaring a version
+// outside it. MaxSpecVersion is the current version `spex migrate` stamps.
+const (
+	MinSpecVersion = 1
+	MaxSpecVersion = 2
+)
 
 // JournalLineVersion is the journal-line format version a writer stamps
 // into the optional per-line "v" field; an absent v means version 1. The
-// journal is append-only and permanent, so — unlike SupportedSpecVersion —
-// this is a floor rather than an exact match: readers accept every version
-// from JournalLineVersion forward, forever.
+// journal is append-only and permanent, so — unlike the spec format
+// version — this is a floor rather than a range: readers accept every
+// version from JournalLineVersion forward, forever.
 const JournalLineVersion = 1
 
 // envelopeFieldNames are the fixed envelope property names no declared
@@ -398,7 +403,7 @@ func (p *Profile) version() int {
 // unchanged" (arch_profile_loader.md, "Observability") hold for an older
 // input too.
 func (p *Profile) stampResolvedVersion() {
-	version := maxProfileVersion
+	version := MaxProfileVersion
 	p.ProfileVersion = &version
 }
 
@@ -671,8 +676,8 @@ func (p *Profile) findField(typeName, scope, fieldName string) (Field, bool) {
 // or beside targets, and any version 3 key (the text_list kind included)
 // under an earlier profile_version, the fix being to stamp version 3.
 func (p *Profile) Validate() error {
-	if p.ProfileVersion != nil && (*p.ProfileVersion < minProfileVersion || *p.ProfileVersion > maxProfileVersion) {
-		return fmt.Errorf("profile_version: %d: unsupported (supported: %d-%d)", *p.ProfileVersion, minProfileVersion, maxProfileVersion)
+	if p.ProfileVersion != nil && (*p.ProfileVersion < MinProfileVersion || *p.ProfileVersion > MaxProfileVersion) {
+		return fmt.Errorf("profile_version: %d: unsupported (supported: %d-%d)", *p.ProfileVersion, MinProfileVersion, MaxProfileVersion)
 	}
 
 	var errs []error

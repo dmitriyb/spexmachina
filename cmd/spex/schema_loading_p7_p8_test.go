@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"path/filepath"
 	"reflect"
 	"strings"
@@ -491,4 +492,63 @@ func TestFR9_P10_CommandLevelMisplacedUnitDeclarations(t *testing.T) {
 			}
 		})
 	}
+}
+
+// TestFR3_V1_CommandLevelSpecFormatRange covers test_schema_loading.md's V1
+// at the command level: `spex validate` and `spex render --format json`
+// refuse a spec_version outside 1 to 2 and a units file under version 1
+// with one message naming project.json, and a version 2 spec validates.
+func TestFR3_V1_CommandLevelSpecFormatRange(t *testing.T) {
+	run := func(t *testing.T, specVersion int, withUnits bool, args ...string) error {
+		t.Helper()
+		specDir := setupTestSpec(t)
+		writeTestFile(t, specDir, "project.json", fmt.Sprintf(`{
+			"name": "test-project",
+			"spec_version": %d,
+			"modules": [{"id": "000000000001", "name": "alpha", "path": "alpha"}]
+		}`, specVersion))
+		if withUnits {
+			writeTestFile(t, specDir, "alpha/claims.json", `{"units": []}`)
+		}
+		rootCmd := cli.NewRootCmd()
+		rootCmd.AddCommand(newValidateCmd(), newRenderCmd())
+		rootCmd.SetArgs(append(args, "--spec-dir", specDir))
+		rootCmd.SilenceUsage = true
+		var execErr error
+		captureStdout(t, func() { execErr = rootCmd.Execute() })
+		return execErr
+	}
+	commands := map[string][]string{
+		"validate": {"validate"},
+		"render":   {"render", "--format", "json"},
+	}
+	for name, args := range commands {
+		t.Run(name+" version 3", func(t *testing.T) {
+			err := run(t, 3, false, args...)
+			if err == nil {
+				t.Fatal("want exit 1 for spec_version 3, got success")
+			}
+			for _, s := range []string{"project.json", "3", "1 to 2"} {
+				if !strings.Contains(err.Error(), s) {
+					t.Errorf("error %q does not contain %q", err, s)
+				}
+			}
+		})
+		t.Run(name+" units file under version 1", func(t *testing.T) {
+			err := run(t, 1, true, args...)
+			if err == nil {
+				t.Fatal("want a refusal for a units file under spec_version 1, got success")
+			}
+			for _, s := range []string{"project.json", "version 2", "claims.json"} {
+				if !strings.Contains(err.Error(), s) {
+					t.Errorf("error %q does not contain %q", err, s)
+				}
+			}
+		})
+	}
+	t.Run("validate version 2 with a units file", func(t *testing.T) {
+		if err := run(t, 2, true, "validate"); err != nil {
+			t.Fatalf("validate: want exit 0, got: %v", err)
+		}
+	})
 }

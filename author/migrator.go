@@ -65,7 +65,7 @@ type RemovedEntry struct {
 //     file, array and name, and — when the entry named a content file via
 //     its own `content` field — that file's path is reported as orphaned,
 //     left on disk;
-//   - `spec_version` stamped in project.json at schema.SupportedSpecVersion,
+//   - `spec_version` stamped in project.json at schema.MaxSpecVersion,
 //     when it is not already there.
 //
 // A file is rewritten only when one of the three edits above actually
@@ -275,17 +275,17 @@ func pruneUndeclaredArrays(doc map[string]any, key, scope, dir string, profile *
 }
 
 // stampSpecVersion sets doc's `spec_version` field to
-// schema.SupportedSpecVersion, reporting whether that changed anything — a
+// schema.MaxSpecVersion, reporting whether that changed anything — a
 // document already carrying the current version, whether as an int or as
 // the float64 a generic JSON decode produces, is left alone so a fully
 // current file is never rewritten (arch_migrator.md, "Idempotence").
 func stampSpecVersion(doc map[string]any) bool {
-	current := float64(schema.SupportedSpecVersion)
+	current := float64(schema.MaxSpecVersion)
 	if v, ok := doc["spec_version"]; ok {
 		if f, ok := v.(float64); ok && f == current {
 			return false
 		}
 	}
-	doc["spec_version"] = schema.SupportedSpecVersion
+	doc["spec_version"] = schema.MaxSpecVersion
 	return true
 }
