@@ -1804,11 +1804,11 @@ func TestFR9_P10_PlanRelevantValidatedAsOrderedListOfDeclaredTypes(t *testing.T)
 }
 
 // TestFR3_FormatVersionDeclarations covers arch_schema_loader.md's format
-// version declarations beyond profile_version (pinned separately by
-// TestFR9_P8_ProfileVersionOutOfRangeFailsEarly): SchemaLoader carries the
-// binary's supported spec_version and the journal-line version writers
-// stamp, so a future spec_version check or journal writer has a constant to
-// consume rather than a bare literal 1.
+// version declarations: SchemaLoader carries the binary's supported ranges
+// for the profile format (profile_version 1 to 3) and the spec format
+// (spec_version 1 to 2), and the journal-line version writers stamp (1).
+// Each is a named constant, so the profile loader, CheckSpecFormat and a
+// journal writer consume it rather than a bare literal.
 func TestFR3_FormatVersionDeclarations(t *testing.T) {
 	if MinProfileVersion != 1 || MaxProfileVersion != 3 {
 		t.Fatalf("profile_version range = %d to %d, want 1 to 3", MinProfileVersion, MaxProfileVersion)

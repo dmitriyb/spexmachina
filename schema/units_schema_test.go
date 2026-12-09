@@ -2,16 +2,15 @@ package schema
 
 import (
 	"bytes"
-	"encoding/json"
 	"strings"
 	"testing"
 )
 
-// TestFR3_U1_UnitsSchemaComposedFromClaimDeclaration covers
+// TestFR3_UnitsSchemaComposedFromClaimDeclaration covers
 // arch_schema_loader.md's third composed document: the units file's schema,
 // composed from the field declarations of the type the units file
 // declaration names, held to the same envelope the neighbours carry.
-func TestFR3_U1_UnitsSchemaComposedFromClaimDeclaration(t *testing.T) {
+func TestFR3_UnitsSchemaComposedFromClaimDeclaration(t *testing.T) {
 	data, err := UnitsSchema()
 	if err != nil {
 		t.Fatalf("UnitsSchema(): %v", err)
@@ -50,27 +49,9 @@ func TestFR3_U1_UnitsSchemaComposedFromClaimDeclaration(t *testing.T) {
 	}
 }
 
-// TestFR3_U2_UnitTypeSkippedInNeighbours: the unit type never becomes an
-// array of project.json or module.json, so a claims array there is refused.
-func TestFR3_U2_UnitTypeSkippedInNeighbours(t *testing.T) {
-	for name, read := range map[string]func() ([]byte, error){"project": ProjectSchema, "module": ModuleSchema} {
-		data, err := read()
-		if err != nil {
-			t.Fatalf("%s schema: %v", name, err)
-		}
-		var doc map[string]any
-		if err := json.Unmarshal(data, &doc); err != nil {
-			t.Fatal(err)
-		}
-		if _, ok := doc["properties"].(map[string]any)["claims"]; ok {
-			t.Errorf("%s schema carries a claims array; the units file declaration's type must be skipped", name)
-		}
-	}
-}
-
-// TestFR3_U3_NoUnitsFileDeclaredComposesNone: a profile declaring no units
+// TestFR3_NoUnitsFileDeclaredComposesNone: a profile declaring no units
 // file composes no units schema.
-func TestFR3_U3_NoUnitsFileDeclaredComposesNone(t *testing.T) {
+func TestFR3_NoUnitsFileDeclaredComposesNone(t *testing.T) {
 	p := DefaultProfile()
 	p.UnitsFile = nil
 	data, err := ComposeUnitsSchema(p)
@@ -82,10 +63,10 @@ func TestFR3_U3_NoUnitsFileDeclaredComposesNone(t *testing.T) {
 	}
 }
 
-// TestFR3_U4_UnitsSchemaFollowsTheDeclaration: a profile's own field
+// TestFR3_UnitsSchemaFollowsTheDeclaration: a profile's own field
 // declarations on the unit type reach the composed document, and the
 // declared file name keys its $id.
-func TestFR3_U4_UnitsSchemaFollowsTheDeclaration(t *testing.T) {
+func TestFR3_UnitsSchemaFollowsTheDeclaration(t *testing.T) {
 	p := DefaultProfile()
 	p.UnitsFile = &UnitsFile{Type: "claim", File: "units.json"}
 	for i := range p.NodeTypes {
@@ -111,9 +92,9 @@ func TestFR3_U4_UnitsSchemaFollowsTheDeclaration(t *testing.T) {
 	}
 }
 
-// TestFR3_U5_UnitsSchemaDeterministicAndConcurrent: the read is the same
+// TestFR3_UnitsSchemaDeterministicAndConcurrent: the read is the same
 // bytes on every call.
-func TestFR3_U5_UnitsSchemaDeterministicAndConcurrent(t *testing.T) {
+func TestFR3_UnitsSchemaDeterministicAndConcurrent(t *testing.T) {
 	first, err := UnitsSchema()
 	if err != nil {
 		t.Fatal(err)

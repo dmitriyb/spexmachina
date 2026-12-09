@@ -499,7 +499,7 @@ func TestFR9_P10_CommandLevelMisplacedUnitDeclarations(t *testing.T) {
 // refuse a spec_version outside 1 to 2 and a units file under version 1
 // with one message naming project.json, and a version 2 spec validates.
 func TestFR3_V1_CommandLevelSpecFormatRange(t *testing.T) {
-	run := func(t *testing.T, specVersion int, withUnits bool, args ...string) error {
+	run := func(t *testing.T, specVersion int, withUnits bool, args ...string) (string, error) {
 		t.Helper()
 		specDir := setupTestSpec(t)
 		writeTestFile(t, specDir, "project.json", fmt.Sprintf(`{
@@ -515,8 +515,8 @@ func TestFR3_V1_CommandLevelSpecFormatRange(t *testing.T) {
 		rootCmd.SetArgs(append(args, "--spec-dir", specDir))
 		rootCmd.SilenceUsage = true
 		var execErr error
-		captureStdout(t, func() { execErr = rootCmd.Execute() })
-		return execErr
+		out := captureStdout(t, func() { execErr = rootCmd.Execute() })
+		return out, execErr
 	}
 	commands := map[string][]string{
 		"validate": {"validate"},
@@ -524,9 +524,12 @@ func TestFR3_V1_CommandLevelSpecFormatRange(t *testing.T) {
 	}
 	for name, args := range commands {
 		t.Run(name+" version 3", func(t *testing.T) {
-			err := run(t, 3, false, args...)
+			out, err := run(t, 3, false, args...)
 			if err == nil {
 				t.Fatal("want exit 1 for spec_version 3, got success")
+			}
+			if out != "" {
+				t.Errorf("want no stdout, got: %s", out)
 			}
 			for _, s := range []string{"project.json", "3", "1 to 2"} {
 				if !strings.Contains(err.Error(), s) {
@@ -535,8 +538,11 @@ func TestFR3_V1_CommandLevelSpecFormatRange(t *testing.T) {
 			}
 		})
 		t.Run(name+" units file under version 1", func(t *testing.T) {
-			err := run(t, 1, true, args...)
+			out, err := run(t, 1, true, args...)
 			if err == nil {
+				if out != "" {
+					t.Errorf("want no stdout, got: %s", out)
+				}
 				t.Fatal("want a refusal for a units file under spec_version 1, got success")
 			}
 			for _, s := range []string{"project.json", "version 2", "claims.json"} {
@@ -547,7 +553,7 @@ func TestFR3_V1_CommandLevelSpecFormatRange(t *testing.T) {
 		})
 	}
 	t.Run("validate version 2 with a units file", func(t *testing.T) {
-		if err := run(t, 2, true, "validate"); err != nil {
+		if _, err := run(t, 2, true, "validate"); err != nil {
 			t.Fatalf("validate: want exit 0, got: %v", err)
 		}
 	})

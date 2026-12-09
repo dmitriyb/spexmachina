@@ -1,0 +1,13 @@
+{
+  "bead": "spexmachina-ooeu.8",
+  "node": "ee88263d6555",
+  "files": [
+    "spec/schema/test_schema_loading.md",
+    "spec/schema/arch_schema_loader.md"
+  ],
+  "claim": "test_schema_loading.md, intro: SchemaLoader 'exposes [the schemas] through `ProjectSchema()`, `ModuleSchema()`, `JournalLineSchema()` and `TaskStateSchema()` functions — the two composed reads take no arguments and always compose from the built-in default profile'. arch_schema_loader.md (Interface: 'Five reads, one per schema') lists a fifth read, the units file's schema, and says 'the three composed reads take no arguments and always compose from the built-in default profile'.",
+  "authoritative_source": "arch_schema_loader.md is the contract: five reads, three of them composed (project, module, units file). The module.json description of SchemaLoader and of the claim type likewise say the units file's schema is generated from the profile like the project and module schemas. The implementation ships UnitsSchema() as the third composed zero-argument read.",
+  "evidence": "The test leaf's intro enumerates four reads and calls two of them 'the two composed reads', which contradicts the arch leaf's five reads and three composed ones. The test leaf also lists the go:embed preconditions and the schema documents it exercises without naming the units file's read, so a reader of the test leaf alone would not expect UnitsSchema() to exist.",
+  "blocking": false,
+  "proposed_fix": "In test_schema_loading.md's intro, add `UnitsSchema()` to the list of reads and change 'the two composed reads' to 'the three composed reads' (project, module and the units file), keeping the statement that they take no arguments and compose from the built-in default profile."
+}
