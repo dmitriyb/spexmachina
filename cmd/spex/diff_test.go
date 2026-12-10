@@ -1025,7 +1025,7 @@ func TestFR8_DiffCommand_SweptRemovalPasses(t *testing.T) {
 // The endpoint is live at snapshot time and its name survives in prose
 // elsewhere in the module; the caller then removes it to exercise the same
 // sweep the built-in component/api pair gets, per test_merkle_commands.md's
-// second S8: "the sweep iterates the node types the resolved profile marks
+// S11: "the sweep iterates the node types the resolved profile marks
 // name-declarable ... rather than a fixed pair".
 func setupProfileEndpointRemovalSpec(t *testing.T) (specDir, endpointHash string) {
 	t.Helper()
@@ -1081,11 +1081,11 @@ func setupProfileEndpointRemovalSpec(t *testing.T) (specDir, endpointHash string
 	return dir, endpointHash
 }
 
-// TestFR8_S8_DiffCommand_ProfileDeclaredTypeSwept covers test_merkle_commands.md's
-// second S8: a profile-declared type flagged name-declarable is swept on the
+// TestFR8_S11_DiffCommand_ProfileDeclaredTypeSwept covers test_merkle_commands.md's
+// S11: a profile-declared type flagged name-declarable is swept on the
 // same terms as the built-in component/api pair, because the sweep iterates
 // profile.NodeTypes' NameDeclarable flag rather than a fixed pair.
-func TestFR8_S8_DiffCommand_ProfileDeclaredTypeSwept(t *testing.T) {
+func TestFR8_S11_DiffCommand_ProfileDeclaredTypeSwept(t *testing.T) {
 	specDir, endpointHash := setupProfileEndpointRemovalSpec(t)
 
 	out, _, exitCode := runDiff(t, "--json", "--spec-dir", specDir)
