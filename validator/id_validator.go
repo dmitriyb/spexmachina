@@ -1054,6 +1054,17 @@ func (e rawEntry) strSlice(field string) []string {
 	return s
 }
 
+// refTargets reads field as a reference's target identity hashes: a
+// cardinality-many reference is a JSON array of strings, a cardinality-one
+// reference a single JSON string, read here as a one-element list. Absent or
+// differently-shaped yields nil.
+func (e rawEntry) refTargets(field string) []string {
+	if s := e.str(field); s != "" {
+		return []string{s}
+	}
+	return e.strSlice(field)
+}
+
 // namedEntriesFromRaw converts generically-read entries to namedEntry pairs
 // using each entry's "id" and "name" fields.
 func namedEntriesFromRaw(raw []rawEntry) []namedEntry {

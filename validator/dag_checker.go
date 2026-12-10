@@ -344,7 +344,7 @@ func genericCycleAdjacency(entries []rawEntry, edgeKind string) (map[string][]st
 	for _, e := range entries {
 		id := e.str("id")
 		var targets []string
-		for _, target := range e.strSlice(edgeKind) {
+		for _, target := range e.refTargets(edgeKind) {
 			if ids[target] {
 				targets = append(targets, target)
 			}
