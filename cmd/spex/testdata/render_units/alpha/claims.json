@@ -1,0 +1,9 @@
+{"units": [
+  {"id": "c00000000002", "name": "aaaaaaaaaaa2", "owner": "aabbccddeeff", "text": "The requirement statement."},
+  {"id": "c00000000010", "name": "aaaaaaaaaa10", "owner": "aabbccddeeff", "kind": "rationale", "text": "Because of [[c00000000005]] reasons. — [[c00000000003]], [[c00000000009]]"},
+  {"id": "c00000000003", "name": "aaaaaaaaaaa3", "owner": "ccccccccccc1", "text": "The component statement."},
+  {"id": "c00000000005", "name": "aaaaaaaaaaa5", "owner": "111111111111", "kind": "term", "label": "Widget", "text": "A widget is a thing."},
+  {"id": "c00000000007", "name": "aaaaaaaaaaa7", "owner": "ccccccccccc1", "text": "Exit with [[e00000000001]]."},
+  {"id": "c00000000009", "name": "aaaaaaaaaaa9", "owner": "d00000000001", "text": "Flow statement."},
+  {"id": "c00000000011", "name": "aaaaaaaaaa11", "owner": "a00000000001", "slot": "options", "text": "--fast"}
+]}
