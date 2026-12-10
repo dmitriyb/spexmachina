@@ -57,6 +57,9 @@ func Rename(specDir string, input RenameInput) (*WriteReport, []RefusalEntry, er
 	if loc.isModule {
 		return nil, []RefusalEntry{moduleRenameRefusal(input.ID)}, nil
 	}
+	if loc.isUnit {
+		return nil, []RefusalEntry{unitRenameRefusal(input.ID, loc.ownerFile)}, nil
+	}
 	if input.NewName == loc.name {
 		return &WriteReport{}, nil, nil
 	}
@@ -105,8 +108,29 @@ func Rename(specDir string, input RenameInput) (*WriteReport, []RefusalEntry, er
 
 	contentLeaves := declaredContentLeaves(docs, docKeys, profile)
 
+	unitKeys, unitDocs, err := loadUnitDocs(before, docKeys, profile)
+	if err != nil {
+		return nil, nil, fmt.Errorf("author: rename: %w", err)
+	}
+
 	refFields := referenceFieldNames(profile)
 	after := cloneSpecFS(before)
+
+	for _, key := range unitKeys {
+		doc := unitDocs[key]
+		changed := patchReferenceFields(doc, refFields, input.ID, newID)
+		if repointUnitTexts(doc, input.ID, newID) {
+			changed = true
+		}
+		if !changed {
+			continue
+		}
+		data, err := marshalIndentNoEscape(canonicalizeUnitsDoc(doc, profile))
+		if err != nil {
+			return nil, nil, fmt.Errorf("author: rename: marshal %s: %w", key, err)
+		}
+		after[key] = append(data, '\n')
+	}
 	for _, key := range docKeys {
 		doc := docs[key]
 		changed := patchReferenceFields(doc, refFields, input.ID, newID)
@@ -195,12 +219,115 @@ func moduleRenameRefusal(id string) RefusalEntry {
 	}
 }
 
+// unitRenameRefusal is the refusal NodeRenamer raises itself when input.ID
+// names a unit: arch_node_renamer.md's "What it refuses" — a unit's name is
+// a drawn token, never authored, so there is no name to change; its text is
+// edited in place with spex node set and keeps its id.
+func unitRenameRefusal(id, file string) RefusalEntry {
+	return RefusalEntry{
+		Check:   "rename",
+		Message: fmt.Sprintf("%s is a unit; a unit's name is a drawn token, never authored, so there is no name to change", id),
+		Path:    file + ":/units/" + id,
+		Fix:     "a unit's name is a drawn token and its text is edited in place with spex node set --field text=<text>, which keeps its id; to replace the unit, add one under the owner with spex node add --type claim and remove this one",
+	}
+}
+
+// loadUnitDocs decodes every units file the tree carries — the profile's
+// units file beside project.json and beside each module.json — returning
+// their keys in tree order and the decoded documents. A profile declaring no
+// units file, or a directory without one, contributes nothing.
+func loadUnitDocs(mem validator.MemFS, docKeys []string, profile *schema.Profile) ([]string, map[string]map[string]any, error) {
+	if profile.UnitsFile == nil {
+		return nil, nil, nil
+	}
+	var keys []string
+	docs := make(map[string]map[string]any)
+	for _, dk := range docKeys {
+		key := path.Join(path.Dir(dk), profile.UnitsFileName())
+		if _, ok := mem[key]; !ok {
+			continue
+		}
+		doc, err := decodeDoc(mem, key)
+		if err != nil {
+			return nil, nil, err
+		}
+		keys = append(keys, key)
+		docs[key] = doc
+	}
+	return keys, docs, nil
+}
+
+// repointUnitTexts repoints every typed link naming oldID at newID in every
+// string value of every unit in doc — a unit's text, and any list of text a
+// unit declares — leaving display text alone. Reports whether anything
+// changed.
+func repointUnitTexts(doc map[string]any, oldID, newID string) bool {
+	changed := false
+	var walk func(v any) any
+	walk = func(v any) any {
+		switch x := v.(type) {
+		case string:
+			if out, ok := repointLinks([]byte(x), oldID, newID); ok {
+				changed = true
+				return string(out)
+			}
+		case []any:
+			for i := range x {
+				x[i] = walk(x[i])
+			}
+		case map[string]any:
+			for k := range x {
+				x[k] = walk(x[k])
+			}
+		}
+		return v
+	}
+	arr, _ := doc["units"].([]any)
+	for _, item := range arr {
+		entry, ok := item.(map[string]any)
+		if !ok {
+			continue
+		}
+		for k, v := range entry {
+			entry[k] = walk(v)
+		}
+	}
+	return changed
+}
+
+// canonicalizeUnitsDoc orders a units document the way every other file this
+// package writes is ordered: each unit's keys in the unit type's declared
+// order (id, name, then its declared fields), the "units" array first.
+func canonicalizeUnitsDoc(doc map[string]any, profile *schema.Profile) orderedFields {
+	order := []string{"id", "name"}
+	for _, nt := range profile.NodeTypes {
+		if nt.Name != profile.UnitTypeName() {
+			continue
+		}
+		for _, f := range nt.Fields {
+			order = append(order, f.Name)
+		}
+		break
+	}
+	vals := make(map[string]any, len(doc))
+	for k, v := range doc {
+		if arr, ok := v.([]any); ok {
+			vals[k] = orderArray(arr, order)
+		} else {
+			vals[k] = v
+		}
+	}
+	return orderedFields{keys: orderedKeys(doc, []string{"units"}), vals: vals}
+}
+
 // nodeLocation is where locateNode found input.ID: which file declares it,
 // what profile-declared type and scope it is, and its current name. Zero
 // value with isModule true means the id names a module instead of a
-// profile-declared node.
+// profile-declared node; isUnit true means it names a unit of a units file
+// (ownerFile is that file).
 type nodeLocation struct {
 	isModule     bool
+	isUnit       bool
 	projectScope bool
 	moduleName   string // "" for project scope
 	moduleDir    string // "" for project scope
@@ -259,6 +386,25 @@ func locateNode(mem validator.MemFS, profile *schema.Profile, id string) (nodeLo
 			}
 			if name, ok := findEntryField(modDoc, nt.PluralKey, id, "name"); ok {
 				return nodeLocation{moduleName: mod.Name, moduleDir: mod.Path, ownerFile: modFile, nodeType: nt, name: name}, nil
+			}
+		}
+	}
+
+	if profile.UnitsFile != nil {
+		keys := []string{profile.UnitsFileName()}
+		for _, mod := range proj.Modules {
+			keys = append(keys, path.Join(mod.Path, profile.UnitsFileName()))
+		}
+		for _, key := range keys {
+			if _, ok := mem[key]; !ok {
+				continue
+			}
+			unitDoc, err := decodeDoc(mem, key)
+			if err != nil {
+				continue
+			}
+			if _, ok := findEntryField(unitDoc, "units", id, "id"); ok {
+				return nodeLocation{isUnit: true, ownerFile: key}, nil
 			}
 		}
 	}
@@ -433,7 +579,7 @@ func patchReferenceFields(doc map[string]any, refFields map[string]bool, oldID, 
 // text alone — display text is prose, and the renamer does not judge
 // whether it still fits").
 func linkTargetPattern(oldID string) *regexp.Regexp {
-	return regexp.MustCompile(`\[\[\s*` + regexp.QuoteMeta(oldID) + `\s*\|`)
+	return regexp.MustCompile(`\[\[\s*` + regexp.QuoteMeta(oldID) + `\s*(\||\]\])`)
 }
 
 // repointLinks rewrites every typed link in data naming oldID to name
@@ -443,7 +589,7 @@ func repointLinks(data []byte, oldID, newID string) ([]byte, bool) {
 	if !pattern.Match(data) {
 		return data, false
 	}
-	return pattern.ReplaceAll(data, []byte("[["+newID+"|")), true
+	return pattern.ReplaceAll(data, []byte("[["+newID+"$1")), true
 }
 
 // repointDotNodeRefs rewrites every bare identity-hash token naming oldID to
