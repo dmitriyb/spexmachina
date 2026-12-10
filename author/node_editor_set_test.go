@@ -469,7 +469,7 @@ func TestN20_OwnershipRefusalsNameTheirSurface(t *testing.T) {
 		{"content", NodeSetInput{ID: f.comp1ID, Fields: map[string]string{"content": "arch_other.md"}}, []string{"derived"}},
 		{"implements", NodeSetInput{ID: f.comp1ID, Fields: map[string]string{"implements": f.r1ID}}, []string{"spex edge add", "spex edge remove"}},
 		{"preq_id", NodeSetInput{ID: f.r1ID, Fields: map[string]string{"preq_id": f.p2ID}}, []string{"spex edge add", "spex edge remove"}},
-		{"module id", NodeSetInput{ID: "000000000001", Fields: map[string]string{"description": "anything"}}, []string{"project.json", "module.json"}},
+		{"module id", NodeSetInput{ID: "000000000001", Fields: map[string]string{"path": "beta"}}, []string{"project.json", "module.json"}},
 		{"set and unset the same field", NodeSetInput{ID: f.comp1ID, Fields: map[string]string{"description": "x"}, Unset: []string{"description"}}, []string{"both"}},
 	}
 
