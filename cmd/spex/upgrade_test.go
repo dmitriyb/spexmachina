@@ -113,7 +113,7 @@ func TestUpgrade_BareInvocationPassesResolvedTargetAndStampedVersion(t *testing.
 	}
 }
 
-func TestUpgrade_VersionPinTravelsAsEnvCheckAndRollbackAsGiven(t *testing.T) {
+func TestUpgrade_VersionPinTravelsAsEnvCheckAppendedAsGiven(t *testing.T) {
 	withStampedVersion(t, "v1.2.3")
 	withStubScript(t, captureStubScript)
 
