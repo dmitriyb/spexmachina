@@ -80,9 +80,31 @@ spex doctor
 
 Validates the spec directory: schema conformance, content path resolution,
 link resolution, ID uniqueness, ID derivation, DAG acyclicity, name
-consistency, test coverage, requirement coverage, coupled sections. The
-removed-name check is not here — it runs in `spex diff`, which has the
-classified changes it needs.
+consistency, test coverage, requirement coverage, coupled sections, and last
+the `format` check. The removed-name check is not here — it runs in `spex diff`,
+which has the classified changes it needs.
+
+The `format` check holds format v1 (see
+[`configuration.md`](configuration.md#units)) and binds only a module that has a
+`claims.json` — and the project, when it has one. A module without one is not
+read by it, so an unmigrated spec validates exactly as it did before. Each
+refusal is an ordinary entry in `errors` whose message opens with the rule
+that refused, quotes the offending text and ends with the fix:
+
+| Rules | Refuse |
+|---|---|
+| `dangling`, `label`, `retired`, `path`, `unlinked`, `collision`, `exitvalue`, `duplicate` | text and links: a link to no node, a wrong label, a retired form, a bare path, an unlinked name, a name that collides with a retired form, two exit codes with one value, an id declared twice |
+| `owner`, `order`, `inline`, `step-ref`, `data-dup`, `fields`, `reach` | units and leaves: a unit with no owner, a leaf that does not list its units once and in order, a link to a statement inside a sentence, a step with no link, two equal data units, a field its kind does not allow, a link to a unit of a module not in `requires_module` |
+
+Beside the refusals the report may carry `notes` — `near_duplicate` entries (and
+a `near_duplicate_count` per module) listing the unit pairs whose word-set
+Jaccard reaches the profile's `similarity_threshold`. They are disclosure for
+triage and never change `valid`, `warning_count` or the exit status.
+
+Two more refusals come before any check runs: a `spec_version` outside the
+supported range 1 to 2, and a spec that holds a `claims.json` but does not
+declare `spec_version` 2. Each names `project.json`, the version it found and
+the range.
 
 Writes a JSON report to stdout (`{"valid":…, "error_count":…, "warning_count":…, "errors":[…]}`),
 colorized when stdout is a terminal. The exit status is read off the report
@@ -209,14 +231,24 @@ Reads the task journal.
 | `spex map list` | List the folded node-to-task linkage |
 | `spex map get <key>` | One node's journal linkage, by identity hash or task ID |
 | `spex map context <key>` | Full spec context for a node — live or removed — by identity hash or task ID |
+| `spex map context <key> --render` | The same context as one markdown bundle |
 
 `map context` is the everyday entry point: it returns `arch_file`,
 `test_files`, `flow_files` and `module_file` for the node, and it answers for
 removed nodes too, because the journal holds their biography.
 
+`--render` prints, instead of the paths, one markdown bundle written through the
+same renderer as `spex render`: the key's leaf with each listed unit's text in
+place, the requirements it implements with the units they own, and the units
+it references from other modules. A requirement or api, which has no leaf,
+renders what it owns. A removed node has no leaf: `--render` on it is refused,
+naming the id, with the exit status an unknown key gets, and writes nothing.
+Without `--render` the output is the paths, as before.
+
 ```sh
 spex map context 96c6c15ecc3e
 spex map context spexmachina-ow43.5     # a task ID works as the key
+spex map context 96c6c15ecc3e --render  # the context as markdown
 ```
 
 ### `spex render`
@@ -230,6 +262,13 @@ Renders the spec.
 
 `--slim` drops inlined content, descriptions and edges, leaving a compact
 name→hash lookup table. Read edges from `module.json`.
+
+The markdown reads the units files: an ordered leaf is shown with each listed
+unit's text in place and each step as written, a requirement with its
+statements and rationale, an api by slot, a module with the units it owns. A
+link inside a sentence is rendered as the term's or exit code's label, or as
+the named node's name; the list after ` — ` that ends a rationale or a step is
+rendered apart from the sentence, each listed unit's text in a nested list.
 
 ```sh
 spex render --format markdown
@@ -277,9 +316,13 @@ terminal.
 
 Prints the resolved profile as one JSON document: `spec/profile.json` when
 present, the built-in default otherwise, after validation. A version 1 profile
-prints with the version 2 conventions filled in. Read it for the declared
+prints with the version 2 conventions filled in, and a document older than
+version 3 prints with the unit declarations filled in. Read it for the declared
 types, their plural keys, fields, reference kinds and targets, coverage chains,
-and per content-bearing type the `content_prefix` and `leaf_sections`.
+per content-bearing type the `content_prefix` and `leaf_sections`, and the
+version 3 keys — `ordered`, `step_sections` and `slots` per type, the
+`units_file` and the `similarity_threshold` (see
+[`configuration.md`](configuration.md#the-profile)).
 
 ```sh
 spex profile show | jq '.node_types[] | {name, scope, fields: [.fields[].name]}'
@@ -332,15 +375,25 @@ retargets it.
 | `--force` | Remove anyway; the same list is printed as what was left dangling |
 
 A module id is refused, forced or not. The report carries the `retired_name`
-for the vocabulary sweep.
+for the vocabulary sweep. A node that owns units, or whose id a unit's text
+links, is refused like any other referenced node, each unit listed; removing a
+unit removes its leaf line.
 
 ### `spex node rename <id> <new-name>`
 
 One transaction: the new id is derived, the entry rewritten, every reference
 field and every typed link naming the old id repointed, and the content file
-moved. A refusal — undeclarable name, collision, module id — writes nothing.
-The report carries the `retired_name`; the pipeline still sees a removal plus
-an addition.
+moved. Every unit the node owns has its `owner` repointed, and every typed link
+naming it in unit text is repointed with the rest. The content path is the
+type's `content_prefix` joined to a snake-case slug of the new name: CamelCase
+is split (`FormatChecker` gives `format_checker`, `DAGChecker` gives
+`dag_checker`) and a trailing plural of the prefix word is dropped (`Format
+conformance tests` under `test_` gives `test_format_conformance`). A hand-chosen
+path therefore becomes the conventional one on rename; existing paths are never
+recomputed otherwise. A refusal — undeclarable name, collision, module id, a
+unit (its name is a drawn token, not authored; edit its text with
+`spex node set`) — writes nothing. The report carries the `retired_name`; the
+pipeline still sees a removal plus an addition.
 
 ### `spex node set <id>`
 
@@ -357,7 +410,10 @@ scope, in whichever file holds the entry. Values are converted by kind as
 Refused, each naming the surface that owns the field: `name` (`spex node
 rename`), `id` and `content` (derived, never set), every reference field
 (`spex edge add` / `spex edge remove`), an undeclared field (the declared
-list), and a module id (the hand edit). Setting a value already held, or
+list), and every field of a module id but `description` (the hand edit). A
+module's `description` is written identically to its entry in `project.json`
+and to its own `module.json`; `--unset` on a module id is refused. A unit's
+`text` is set the same way and keeps its id. Setting a value already held, or
 unsetting an absent field, writes nothing and says so. The report's
 `obligations` carry what the moved hash now reaches — a module requirement's
 description obliges every implementing component's leaf.
@@ -388,7 +444,10 @@ validator's own entries; retarget it with one `spex edge add` instead.
 
 Writes a content leaf's skeleton — `# <name>`, the type's `leaf_sections` as
 `##` headings, and one placeholder line with a typed link per edge the leaf
-owes — for a node whose leaf is absent or empty. A non-empty leaf is never
+owes — for a node whose leaf is absent or empty. In a module with a units file,
+an ordered type's skeleton is the headings alone: an ordered leaf there holds
+only unit items, steps and subheadings, and a placeholder line would be an
+`order` refusal. A non-empty leaf is never
 overwritten; the refusal names the file. A leaf holding exactly the skeleton is
 reported as already scaffolded.
 
@@ -398,7 +457,10 @@ Brings a spec from an earlier format version to the current one: the
 `title`-to-`name` rename on every requirement, removal of every array the
 profile does not declare (each removed entry reported, its content file
 reported as orphaned and left on disk), and `spec_version` stamped in
-`project.json`. A current tree is reported as current and left byte-identical,
+`project.json` — at 2, the current version. From version 1 the stamp is the
+whole change: units are optional, so a version 1 tree is a valid version 2 tree
+with no units file; writing a module's units is a separate authored step. A
+current tree is reported as current and left byte-identical,
 so running it is the check.
 
 ---

@@ -847,11 +847,46 @@ func TestSnakeCase(t *testing.T) {
 		{"Already_snake", "already_snake"},
 		{"Widget [--json]", "widget_json"},
 		{"Mixed123Test", "mixed123test"},
+		{"FormatChecker", "format_checker"},
+		{"DAGChecker", "dag_checker"},
+		{"IDValidator", "id_validator"},
+		{"HTTPServer2", "http_server2"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			if got := snakeCase(tt.name); got != tt.want {
 				t.Errorf("snakeCase(%q) = %q, want %q", tt.name, got, tt.want)
+			}
+		})
+	}
+}
+
+// TestContentSlug_ConventionalPath pins the content-path slug arch_node_editor.md
+// names ("the type's declared content prefix joined to a snake-case slug of
+// the name"): CamelCase split at lower-to-upper and acronym-to-word
+// boundaries, and a trailing word that repeats the type's prefix dropped.
+func TestContentSlug_ConventionalPath(t *testing.T) {
+	tests := []struct {
+		name   string
+		prefix string
+		node   string
+		want   string
+	}{
+		{"camel case", "arch_", "FormatChecker", "arch_format_checker"},
+		{"acronym leading", "arch_", "DAGChecker", "arch_dag_checker"},
+		{"acronym two letters", "arch_", "IDValidator", "arch_id_validator"},
+		{"plural type word dropped", "test_", "Format conformance tests", "test_format_conformance"},
+		{"plural type word dropped, second case", "test_", "Validation pipeline tests", "test_validation_pipeline"},
+		{"singular type word is kept", "flow_", "Demo flow", "flow_demo_flow"},
+		{"type word not trailing is kept", "test_", "Test coverage checker", "test_test_coverage_checker"},
+		{"another prefix's word is kept", "arch_", "Merkle command tests", "arch_merkle_command_tests"},
+		{"a name that is only the type word is kept", "test_", "Tests", "test_tests"},
+		{"empty prefix", "", "FormatChecker", "format_checker"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := tt.prefix + contentSlug(tt.node, tt.prefix); got != tt.want {
+				t.Errorf("%q + contentSlug(%q, %q) = %q, want %q", tt.prefix, tt.node, tt.prefix, got, tt.want)
 			}
 		})
 	}

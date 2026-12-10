@@ -97,7 +97,7 @@ func Add(specDir string, input NodeAddInput) (*WriteReport, []RefusalEntry, erro
 		if nt.ContentPrefix != nil {
 			prefix = *nt.ContentPrefix
 		}
-		contentRel := prefix + snakeCase(input.Name) + ".md"
+		contentRel := prefix + contentSlug(input.Name, prefix) + ".md"
 		entry["content"] = contentRel
 		contentPath = path.Join(moduleDir, contentRel)
 	}

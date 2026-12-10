@@ -56,6 +56,7 @@ func newTestEventBuilder(t *testing.T, graph SpecGraph, journalLines ...mapping.
 	state := EventBuilderState{
 		SpecGraph:        graph,
 		Fold:             fold,
+		LatestChange:     LatestChangeByNode(existing),
 		RegisteredByStem: registeredByStem,
 		HasEID:           func(eid string) bool { return existingEIDs[eid] || batchEIDs[eid] },
 	}
@@ -762,5 +763,69 @@ func TestEventBuilder_EidPredicate_SeesJournalAndBatch(t *testing.T) {
 	}
 	if len(linesBAgain) != 0 {
 		t.Fatalf("BuildCreate B re-derived returned %d lines, want 0 (in-flight batch duplicate): %+v", len(linesBAgain), linesBAgain)
+	}
+}
+
+// TestEventBuilder_BuildCreate_RefreshBornPrior_ModifiedEvent covers "a
+// create's kind comes from the node's latest change event, refresh-born
+// included": a node whose only prior events are refresh-born has no
+// task-bearing fold entry, yet it is not new — the create is a modified
+// event carrying the refresh-born event's after as before.
+func TestEventBuilder_BuildCreate_RefreshBornPrior_ModifiedEvent(t *testing.T) {
+	const node = "cccccccccccc"
+	graph := newFakeSpecGraph()
+	graph.nodes[node] = NodeMetadata{Module: "m", Component: "C", ContentFile: "C.md", SpecHash: "h-new", NodeType: "component"}
+	b, _ := newTestEventBuilder(t, graph,
+		mapping.Event{Event: "added", EID: "refresh-C1", Node: node, Name: "C", NodeType: "component", Module: "m", After: strPtr("h-first"), GitHead: "seedhead"},
+		mapping.Event{Event: "modified", EID: "refresh-C2", Node: node, Name: "C", NodeType: "component", Module: "m", Before: strPtr("h-first"), After: strPtr("h-old"), GitHead: "seedhead"},
+		mapping.Event{Event: "refresh", GitHead: "seedhead", Absorbed: []string{"refresh-C1", "refresh-C2"}},
+	)
+
+	cs := plan.Changeset{Version: plan.ChangesetVersion, GitHead: "cafe1234", Proposal: "p"}
+	op := plan.Op{OpID: "op-1", Type: plan.OpCreate, SpecNodeKind: "component", SpecNodeID: node, Idempotency: idem("spex:cafe1234:op-1")}
+	receipt := adapters.OpReceipt{OpID: "op-1", Status: adapters.OpStatusOk, TaskID: "br-new"}
+
+	lines, err := b.BuildCreate(cs, op, receipt)
+	if err != nil {
+		t.Fatalf("BuildCreate: %v", err)
+	}
+	if len(lines) != 2 {
+		t.Fatalf("BuildCreate returned %d lines, want 2: %+v", len(lines), lines)
+	}
+	if _, err := findEvent(lines, "added"); err == nil {
+		t.Fatalf("BuildCreate built an added event for a node the journal already knows: %+v", lines)
+	}
+	modified := eventByKind(t, lines, "modified")
+	if modified.Before == nil || *modified.Before != "h-old" {
+		t.Errorf("modified event before = %v, want h-old (the latest refresh-born event's after)", modified.Before)
+	}
+	if modified.After == nil || *modified.After != "h-new" {
+		t.Errorf("modified event after = %v, want h-new", modified.After)
+	}
+}
+
+// TestEventBuilder_BuildCreate_RemovedLatest_AddedEvent: a node whose
+// latest change event is a removal — even behind earlier modified events —
+// comes back as an added event with before null.
+func TestEventBuilder_BuildCreate_RemovedLatest_AddedEvent(t *testing.T) {
+	const node = "dddddddddddd"
+	graph := newFakeSpecGraph()
+	graph.nodes[node] = NodeMetadata{Module: "m", Component: "D", ContentFile: "D.md", SpecHash: "h-new", NodeType: "component"}
+	b, _ := newTestEventBuilder(t, graph,
+		mapping.Event{Event: "added", EID: "E1", Node: node, Name: "D", NodeType: "component", Module: "m", After: strPtr("h-1"), GitHead: "seedhead"},
+		mapping.Event{Event: "removed", EID: "E2", Node: node, Name: "D", NodeType: "component", Module: "m", Before: strPtr("h-1"), GitHead: "seedhead"},
+	)
+
+	cs := plan.Changeset{Version: plan.ChangesetVersion, GitHead: "cafe1234", Proposal: "p"}
+	op := plan.Op{OpID: "op-1", Type: plan.OpCreate, SpecNodeKind: "component", SpecNodeID: node, Idempotency: idem("spex:cafe1234:op-1")}
+	receipt := adapters.OpReceipt{OpID: "op-1", Status: adapters.OpStatusOk, TaskID: "br-new"}
+
+	lines, err := b.BuildCreate(cs, op, receipt)
+	if err != nil {
+		t.Fatalf("BuildCreate: %v", err)
+	}
+	added := eventByKind(t, lines, "added")
+	if added.Before != nil {
+		t.Errorf("added event before = %v, want nil", added.Before)
 	}
 }

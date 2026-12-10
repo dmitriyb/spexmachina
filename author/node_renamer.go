@@ -95,7 +95,7 @@ func Rename(specDir string, input RenameInput) (*WriteReport, []RefusalEntry, er
 		if loc.nodeType.ContentPrefix != nil {
 			prefix = *loc.nodeType.ContentPrefix
 		}
-		nv := prefix + snakeCase(input.NewName) + ".md"
+		nv := prefix + contentSlug(input.NewName, prefix) + ".md"
 		newContentValue = &nv
 		newContentFull = path.Join(loc.moduleDir, nv)
 
@@ -720,16 +720,29 @@ func isWordByte(c byte) bool {
 }
 
 // snakeCase is the "snake-case slug of the name" NodeEditor's content-path
-// convention names (arch_node_renamer.md, "rewrites the node's entry in
-// place: ... for a content-bearing type the new conventional content
-// path"): lowercase letters and digits kept, every run of anything else
-// collapsed to one underscore, leading/trailing underscores trimmed.
+// convention names (arch_node_editor.md; arch_node_renamer.md, "rewrites the
+// node's entry in place: ... for a content-bearing type the new conventional
+// content path"): a CamelCase name is split at each lower-to-upper boundary
+// (FormatChecker → format_checker) and each acronym-to-word boundary
+// (DAGChecker → dag_checker), lowercase letters and digits are kept, every
+// run of anything else collapses to one underscore, and leading and trailing
+// underscores are trimmed. Digits join the word they touch.
 func snakeCase(name string) string {
+	runes := []rune(name)
 	var b strings.Builder
 	lastUnderscore := true
-	for _, r := range strings.ToLower(name) {
+	for i, r := range runes {
+		if unicode.IsUpper(r) && i > 0 {
+			prev := runes[i-1]
+			lowerToUpper := unicode.IsLower(prev)
+			acronymToWord := unicode.IsUpper(prev) && i+1 < len(runes) && unicode.IsLower(runes[i+1])
+			if (lowerToUpper || acronymToWord) && !lastUnderscore {
+				b.WriteByte('_')
+				lastUnderscore = true
+			}
+		}
 		if unicode.IsLetter(r) || unicode.IsDigit(r) {
-			b.WriteRune(r)
+			b.WriteRune(unicode.ToLower(r))
 			lastUnderscore = false
 		} else if !lastUnderscore {
 			b.WriteByte('_')
@@ -737,6 +750,32 @@ func snakeCase(name string) string {
 		}
 	}
 	return strings.TrimRight(b.String(), "_")
+}
+
+// contentSlug is the slug NodeEditor and NodeRenamer join to a type's
+// content prefix: snakeCase of the name, less a trailing word that repeats
+// the prefix's own word — the prefix "test_" already says "test", so
+// "Format conformance tests" is test_format_conformance, not
+// test_format_conformance_tests. The repeated word is the prefix without its
+// trailing underscore, in the plural a section's name carries ("tests"). The
+// singular stays: test_leaf_and_profile.md's L8 and L9 name "Demo flow" under
+// flow_ as flow_demo_flow.md, a path the singular rule would turn into
+// flow_demo.md. A name that is only that word keeps it, so the slug is never
+// empty.
+func contentSlug(name, prefix string) string {
+	slug := snakeCase(name)
+	word := strings.Trim(prefix, "_")
+	if word == "" {
+		return slug
+	}
+	i := strings.LastIndexByte(slug, '_')
+	if i < 0 {
+		return slug
+	}
+	if slug[i+1:] == word+"s" {
+		return slug[:i]
+	}
+	return slug
 }
 
 // specDocKeys lists every project.json/module.json path in the tree mem
