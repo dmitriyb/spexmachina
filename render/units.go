@@ -275,8 +275,10 @@ type Bundle struct {
 // requirement or an api, which have no leaf — a `#` heading carrying the
 // node's name. A requirement's bundle is its line and the statements and
 // rationale it owns; an api's is its line and its units by slot; a node with
-// a leaf is that leaf expanded, then the requirements it implements with the
-// units they own. Output is deterministic and opens no file.
+// a leaf is that leaf — expanded to text when b.Expand is set (an ordered type
+// in a module that carries a units file), otherwise inlined as authored — then
+// the requirements it implements with the units they own. Output is
+// deterministic and opens no file.
 func RenderBundle(b *Bundle, w io.Writer) error {
 	v := &unitView{
 		byID:    make(map[string]*Unit, len(b.Units)),
