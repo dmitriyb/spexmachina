@@ -122,7 +122,6 @@ func contentBearingNodeTypes(t *testing.T, doc map[string]any) []map[string]any 
 
 // L5: The printed profile is the resolved profile.
 func TestREQ_7f193910f7ef_L5_PrintedProfileIsResolvedProfile(t *testing.T) {
-	t.Skip("TODO(bead:spexmachina-ooeu.32): fix after spexmachina-ooeu.7 changed the default profile to profile_version 3 — the resolved default prints version 3, not 2")
 	specDir := setupTestSpec(t)
 
 	out, err := runProfileSpex(t, "profile", "show", "--spec-dir", specDir)
@@ -143,8 +142,27 @@ func TestREQ_7f193910f7ef_L5_PrintedProfileIsResolvedProfile(t *testing.T) {
 		t.Fatalf("printed profile does not equal the built-in default profile as a JSON value\ngot:  %s\nwant: %s", out, defBytes)
 	}
 
-	if v, ok := got["profile_version"]; !ok || v != float64(2) {
-		t.Fatalf("want profile_version 2, got %v (present: %v)", v, ok)
+	if v, ok := got["profile_version"]; !ok || v != float64(3) {
+		t.Fatalf("want profile_version 3, got %v (present: %v)", v, ok)
+	}
+
+	// The claim type is declared; ordered sits on component, data flow and
+	// test section; the api type carries its slots.
+	byName := map[string]map[string]any{}
+	for _, nt := range got["node_types"].([]any) {
+		m := nt.(map[string]any)
+		byName[m["name"].(string)] = m
+	}
+	if _, ok := byName["claim"]; !ok {
+		t.Errorf("claim type is not declared in the printed profile")
+	}
+	for _, name := range []string{"component", "data_flow", "test_section"} {
+		if ordered, _ := byName[name]["ordered"].(bool); !ordered {
+			t.Errorf("type %q: want ordered true, got %v", name, byName[name]["ordered"])
+		}
+	}
+	if slots, _ := byName["api"]["slots"].([]any); len(slots) == 0 {
+		t.Errorf("api type: want declared slots, got %v", byName["api"]["slots"])
 	}
 
 	for _, nt := range contentBearingNodeTypes(t, got) {
@@ -194,17 +212,44 @@ func buildProfileDoc(t *testing.T, edit func(doc map[string]any)) string {
 	return string(out)
 }
 
-// L6: A version 1 profile still resolves, a version 3 one is refused.
-func TestREQ_7f193910f7ef_L6_VersionOneResolvesVersionThreeRefused(t *testing.T) {
-	t.Skip("TODO(bead:spexmachina-ooeu.32): fix after spexmachina-ooeu.7 changed the supported profile_version range to 1-3 — version 3 now resolves, the version 1 fixture must omit the version 3 declarations, and data_flow leaf_sections are Data Shapes and Steps")
+// L6: A version 1 profile still resolves, a version 4 one is refused.
+func TestREQ_7f193910f7ef_L6_VersionOneResolvesVersionFourRefused(t *testing.T) {
 	t.Run("version 1 resolves with default conventions filled in", func(t *testing.T) {
 		specDir := setupTestSpec(t)
 		v1 := buildProfileDoc(t, func(doc map[string]any) {
 			doc["profile_version"] = 1
+			// A version 1 document declares the default types without
+			// content_prefix, leaf_sections or any version 3 declaration:
+			// the claim types, ordered, step_sections, slots, the
+			// text_list kind, the units file and the similarity threshold
+			// are all omitted.
+			var kept []any
 			for _, nt := range doc["node_types"].([]any) {
 				m := nt.(map[string]any)
-				delete(m, "content_prefix")
-				delete(m, "leaf_sections")
+				if m["name"] == "claim" {
+					continue
+				}
+				for _, k := range []string{"content_prefix", "leaf_sections", "ordered", "step_sections", "slots"} {
+					delete(m, k)
+				}
+				if fields, ok := m["fields"].([]any); ok {
+					var keptFields []any
+					for _, f := range fields {
+						if f.(map[string]any)["kind"] != "text_list" {
+							keptFields = append(keptFields, f)
+						}
+					}
+					m["fields"] = keptFields
+				}
+				kept = append(kept, m)
+			}
+			doc["node_types"] = kept
+			delete(doc, "units_file")
+			delete(doc, "similarity_threshold")
+			for _, key := range []string{"impact_levels", "absorbable"} {
+				if m, ok := doc[key].(map[string]any); ok {
+					delete(m, "claim")
+				}
 			}
 		})
 		writeTestFile(t, specDir, "profile.json", v1)
@@ -222,7 +267,7 @@ func TestREQ_7f193910f7ef_L6_VersionOneResolvesVersionThreeRefused(t *testing.T)
 		}
 		wantSections := map[string][]string{
 			"component":    {"Responsibilities", "Interface"},
-			"data_flow":    {"Data Shapes"},
+			"data_flow":    {"Data Shapes", "Steps"},
 			"test_section": {"Setup", "Scenarios", "Edge Cases"},
 		}
 		for _, nt := range contentBearingNodeTypes(t, got) {
@@ -244,16 +289,16 @@ func TestREQ_7f193910f7ef_L6_VersionOneResolvesVersionThreeRefused(t *testing.T)
 		}
 	})
 
-	t.Run("version 3 is refused with the file, the version and the supported range", func(t *testing.T) {
+	t.Run("version 4 is refused with the file, the version and the supported range", func(t *testing.T) {
 		specDir := setupTestSpec(t)
-		v3 := buildProfileDoc(t, func(doc map[string]any) {
-			doc["profile_version"] = 3
+		v4 := buildProfileDoc(t, func(doc map[string]any) {
+			doc["profile_version"] = 4
 		})
-		writeTestFile(t, specDir, "profile.json", v3)
+		writeTestFile(t, specDir, "profile.json", v4)
 
 		out, err := runProfileSpex(t, "profile", "show", "--spec-dir", specDir)
 		if err == nil {
-			t.Fatalf("want a non-zero exit for a version 3 profile, got output: %s", out)
+			t.Fatalf("want a non-zero exit for a version 4 profile, got output: %s", out)
 		}
 		if out != "" {
 			t.Fatalf("want no stdout on refusal, got: %s", out)
@@ -261,7 +306,7 @@ func TestREQ_7f193910f7ef_L6_VersionOneResolvesVersionThreeRefused(t *testing.T)
 
 		profilePath := filepath.Join(specDir, "profile.json")
 		msg := err.Error()
-		for _, want := range []string{profilePath, "3", "1-2"} {
+		for _, want := range []string{profilePath, "4", "1-3"} {
 			if !strings.Contains(msg, want) {
 				t.Errorf("profile show error %q does not name %q", msg, want)
 			}
