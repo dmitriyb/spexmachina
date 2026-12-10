@@ -93,8 +93,9 @@ func Report(before, after fs.FS, profile *schema.Profile) (refusals []RefusalEnt
 // IDValidator for id derivation, uniqueness, reference integrity and name
 // declarability (validator.CheckIDsFS and validator.CheckIDDerivationFS
 // both report through IDValidator's "id"/"id_derivation" checks),
-// DAGChecker for acyclicity, and the link check for every typed link in
-// every leaf (spec/author/arch_obligation_reporter.md, "Refusal is the
+// DAGChecker for acyclicity, the link check for every typed link in every
+// leaf, and FormatChecker for format v1 conformance of every module that
+// carries a units file (spec/author/arch_obligation_reporter.md, "Refusal is the
 // validator's predicate"). No other validator checker gates a write; their
 // findings travel as obligations instead, via nonRefusalCheckers.
 func refusalCheckers(fsys fs.FS) []validator.ValidationError {
@@ -104,11 +105,17 @@ func refusalCheckers(fsys fs.FS) []validator.ValidationError {
 	errs = append(errs, validator.CheckIDDerivationFS(fsys)...)
 	errs = append(errs, validator.CheckDAGFS(fsys)...)
 	errs = append(errs, validator.CheckLinksFS(fsys)...)
+	// FormatChecker holds every module that carries a units file to format
+	// v1; a spec with none yields nothing. Its near-duplicate disclosure
+	// notes never gate a write and are dropped, as `spex validate` never
+	// lets them touch the exit status.
+	fmtErrs, _ := validator.CheckFormatFS(fsys)
+	errs = append(errs, fmtErrs...)
 	return errs
 }
 
 // nonRefusalCheckers is every validator check `spex validate` runs beyond
-// refusalCheckers' five: content path resolution, name consistency, test
+// refusalCheckers': content path resolution, name consistency, test
 // coverage, requirement coverage and coupled sections. None of these ever
 // gates a write — the same way `spex diff` never refuses on them either —
 // so every finding they produce on the after-state, new or pre-existing,
@@ -265,6 +272,13 @@ func computeFix(e validator.ValidationError, before fs.FS, profile *schema.Profi
 	case "dag":
 		if m := dagCycleRe.FindStringSubmatch(e.Message); m != nil {
 			return fmt.Sprintf("remove one edge from the cycle %s", m[1])
+		}
+		return e.Message
+	case "format":
+		// A format message opens with the rule that refused, quotes the
+		// offending text and ends with its fix after "; fix: ".
+		if _, fix, ok := strings.Cut(e.Message, "; fix: "); ok {
+			return fix
 		}
 		return e.Message
 	case "link":

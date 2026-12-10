@@ -1008,3 +1008,78 @@ func validatorError(check, message string) validator.ValidationError {
 func emptyFS() fs.FS {
 	return validator.MemFS{}
 }
+
+// formatBaselineFS loads the validator's format v1 baseline — a spec whose
+// modules carry units files and which the format check accepts — into
+// memory, so a scenario can break one rule on a copy.
+func formatBaselineFS(t *testing.T) (string, validator.MemFS) {
+	t.Helper()
+	dir := filepath.Join("..", "validator", "testdata", "format_baseline")
+	m := memFSFromDir(t, dir)
+	if errs, _ := validator.CheckFormatFS(m); len(errs) != 0 {
+		t.Fatalf("format baseline must be format-clean, got %+v", errs)
+	}
+	return dir, m
+}
+
+// FormatChecker is one of the reporter's refusal checkers: a change that
+// introduces a format v1 entry is refused with the validator's own `format`
+// entry, the same check and message `spex validate` earns on the hand copy.
+func TestO_FormatEntryIntroducedByChange_IsRefused(t *testing.T) {
+	dir, before := formatBaselineFS(t)
+	profile := mustProfile(t, dir)
+
+	after := cloneMemFS(before)
+	leaf := "lifecycle/arch_journal.md"
+	after[leaf] = bytes.ReplaceAll(after[leaf], []byte("- [[f60000000004]]\n"), nil)
+	if bytes.Equal(after[leaf], before[leaf]) {
+		t.Fatal("fixture edit did not change the leaf")
+	}
+
+	refusals, obligations, err := Report(before, after, profile)
+	if err != nil {
+		t.Fatalf("Report: %v", err)
+	}
+	if len(obligations) != 0 {
+		t.Fatalf("a refusal carries no obligations, got %+v", obligations)
+	}
+	want, _ := validator.CheckFormatFS(after)
+	if len(want) != 1 {
+		t.Fatalf("parity oracle: want one format entry on the hand copy, got %+v", want)
+	}
+	if len(refusals) != 1 {
+		t.Fatalf("want exactly the validator's format entry as a refusal, got %+v", refusals)
+	}
+	got := refusals[0]
+	if got.Check != "format" || got.Message != want[0].Message || got.Path != want[0].Path {
+		t.Fatalf("want validator entry %+v, got %+v", want[0], got)
+	}
+	if got.Fix == "" || got.Fix == got.Message {
+		t.Fatalf("want a fix distilled from the entry, got %q", got.Fix)
+	}
+}
+
+// A format entry the before-state already carried is not the change's fault:
+// it travels as an obligation and the write is accepted.
+func TestO_FormatEntryAlreadyInBeforeState_IsAnObligation(t *testing.T) {
+	dir, clean := formatBaselineFS(t)
+	profile := mustProfile(t, dir)
+
+	before := cloneMemFS(clean)
+	leaf := "lifecycle/arch_journal.md"
+	before[leaf] = bytes.ReplaceAll(before[leaf], []byte("- [[f60000000004]]\n"), nil)
+
+	after := cloneMemFS(before)
+	after["alpha/extra.md"] = []byte("# unrelated\n")
+
+	refusals, obligations, err := Report(before, after, profile)
+	if err != nil {
+		t.Fatalf("Report: %v", err)
+	}
+	if len(refusals) != 0 {
+		t.Fatalf("a pre-existing format entry must not be refused, got %+v", refusals)
+	}
+	if got := obligationsOfType(obligations, "format"); len(got) != 1 {
+		t.Fatalf("want the pre-existing format entry as one obligation, got %+v", obligations)
+	}
+}
