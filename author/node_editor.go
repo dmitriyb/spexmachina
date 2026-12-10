@@ -149,8 +149,7 @@ func Add(specDir string, input NodeAddInput) (*WriteReport, []RefusalEntry, erro
 			nodeType:     nt,
 			name:         input.Name,
 		}
-		edges := owedEdges(after, profile, loc, entry, id)
-		after[contentPath] = buildSkeleton(input.Name, nt.LeafSections, edges)
+		after[contentPath] = skeletonFor(after, profile, loc, entry, id)
 	}
 
 	refusals, obligations, err := Report(os.DirFS(specDir), after, profile)

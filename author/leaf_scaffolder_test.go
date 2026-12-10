@@ -483,3 +483,56 @@ func TestScaffold_NodeNotFound(t *testing.T) {
 		t.Errorf("refusal fix does not name the arrays searched: %+v", refusals[0])
 	}
 }
+
+// TestREQ_1631cb19fac3_L9_OrderedLeafBareOnlyWhereFormatCheckBinds is L9 at
+// the worker: an ordered type's skeleton drops its placeholder lines exactly
+// when its module carries a units file, and keeps them otherwise.
+func TestREQ_1631cb19fac3_L9_OrderedLeafBareOnlyWhereFormatCheckBinds(t *testing.T) {
+	f := buildUnitRenameFixture(t)
+	comp2Path := filepath.Join(f.dir, "alpha", "arch_comp2.md")
+	if err := os.Remove(comp2Path); err != nil {
+		t.Fatalf("remove arch_comp2.md: %v", err)
+	}
+
+	report, refusals, err := Scaffold(f.dir, ScaffoldInput{ID: f.comp2ID})
+	if err != nil || len(refusals) > 0 || report == nil {
+		t.Fatalf("Scaffold: report=%+v refusals=%+v err=%v", report, refusals, err)
+	}
+	data, err := os.ReadFile(comp2Path)
+	if err != nil {
+		t.Fatalf("read arch_comp2.md: %v", err)
+	}
+	if strings.Contains(string(data), "[[") || !strings.HasPrefix(string(data), "# Comp2\n") {
+		t.Fatalf("units-file module: want title and headings only, got %q", data)
+	}
+	// The fixture's unit owned by Comp2 is not yet listed in the bare leaf —
+	// that is the prose step's to add — but no line of the skeleton itself
+	// may be a format finding.
+	for _, e := range renameFixtureErrors(t, f.dir) {
+		if strings.Contains(e.Message, "neither a unit, a step nor a subheading") {
+			t.Fatalf("bare scaffold carries a line the format check refuses: %+v", e)
+		}
+	}
+
+	// Re-scaffolding the bare leaf is the idempotent no-op.
+	report, refusals, err = Scaffold(f.dir, ScaffoldInput{ID: f.comp2ID})
+	if err != nil || len(refusals) > 0 || report == nil || len(report.Written) != 0 {
+		t.Fatalf("second Scaffold: report=%+v refusals=%+v err=%v", report, refusals, err)
+	}
+
+	// No units file: the ordered mark constrains nothing, placeholder kept.
+	g := buildRenameFixture(t)
+	if err := os.Remove(filepath.Join(g.dir, "alpha", "arch_comp2.md")); err != nil {
+		t.Fatalf("remove arch_comp2.md: %v", err)
+	}
+	if _, refusals, err := Scaffold(g.dir, ScaffoldInput{ID: g.comp2ID}); err != nil || len(refusals) > 0 {
+		t.Fatalf("Scaffold (no units file): refusals=%+v err=%v", refusals, err)
+	}
+	plain, err := os.ReadFile(filepath.Join(g.dir, "alpha", "arch_comp2.md"))
+	if err != nil {
+		t.Fatalf("read arch_comp2.md: %v", err)
+	}
+	if want := "[[" + g.comp1ID + "|Comp1]]"; !strings.Contains(string(plain), want) {
+		t.Fatalf("no units file: want placeholder %s kept, got %q", want, plain)
+	}
+}
