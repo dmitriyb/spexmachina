@@ -1,0 +1,9 @@
+{"units": [
+  {"id": "f60000000001", "name": "f70000000001", "owner": "489d5cf6d42e", "text": "Every task change is recorded as one history line."},
+  {"id": "f60000000002", "name": "f70000000002", "owner": "c3efdc1aa47f", "text": "The history is append only and never rewritten."},
+  {"id": "f60000000003", "name": "f70000000003", "owner": "c3efdc1aa47f", "text": "The history is append only and never rewritten here."},
+  {"id": "f60000000004", "name": "f70000000004", "owner": "c3efdc1aa47f", "kind": "rationale", "text": "A reader replays the history from its first line. — [[f60000000002]]"},
+  {"id": "f60000000005", "name": "f70000000005", "owner": "c3efdc1aa47f", "kind": "data", "lang": "json", "text": "{\"event\": \"created\"}"},
+  {"id": "f60000000007", "name": "f70000000007", "owner": "e1c31b99de6d", "text": "A spec directory holding one task."},
+  {"id": "f60000000006", "name": "f70000000006", "owner": "f10000000001", "kind": "term", "label": "Settled", "text": "A task whose receipt records success."}
+]}

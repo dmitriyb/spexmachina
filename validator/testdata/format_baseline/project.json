@@ -1,0 +1,12 @@
+{
+  "name": "spexbaseline",
+  "description": "The baseline pair for format v1: the lifecycle and adapters modules written as owned, ordered units.",
+  "spec_version": 2,
+  "requirements": [
+    {"id": "f00000000001", "type": "functional", "name": "Recorded work", "description": "Every task change is recorded and applied through receipts.", "priority": 1}
+  ],
+  "modules": [
+    {"id": "f10000000001", "name": "lifecycle", "path": "lifecycle", "description": "The task lifecycle."},
+    {"id": "f10000000002", "name": "adapters", "path": "adapters", "description": "Adapters that apply a changeset.", "requires_module": ["f10000000001"]}
+  ]
+}

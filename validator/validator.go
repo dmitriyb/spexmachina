@@ -9,12 +9,9 @@
 // format. A check emits ValidationError entries on the shared list; the two
 // that disclose as well as refuse — requirement_coverage and format — also
 // emit ValidationNote values, accumulated separately and handed to Report
-// with the entries.
-//
-// TODO(bead:spexmachina-ooeu.19): FormatChecker — the `format` check (format v1
-// conformance over every module carrying a units file and the project's units,
-// plus its similarity notes) is not yet implemented; it emits entries under
-// Check "format" and notes in the ValidationNote shape below.
+// with the entries. The format check is CheckFormat (format_checker.go): format
+// v1 conformance over every module carrying a units file and the project's
+// units, plus its near-duplicate notes.
 package validator
 
 // ValidationError represents a single validation violation found by any checker.
