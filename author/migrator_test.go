@@ -5,6 +5,8 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -601,19 +603,16 @@ func TestM7_FromVersion1MigrationIsTheStampAlone(t *testing.T) {
 	}
 
 	// The only difference in project.json is the stamp.
-	var oldDoc, newDoc map[string]any
-	if err := json.Unmarshal([]byte(before["project.json"]), &oldDoc); err != nil {
-		t.Fatalf("parse old project.json: %v", err)
+	// project.json is byte-identical to the original apart from the
+	// spec_version value: key order, indentation and the trailing newline
+	// (or its absence) all survive.
+	stampRe := regexp.MustCompile(`("spec_version":\s*)1\b`)
+	if n := len(stampRe.FindAllString(before["project.json"], -1)); n != 1 {
+		t.Fatalf("fixture project.json carries %d `spec_version: 1` members, want 1", n)
 	}
-	if err := json.Unmarshal([]byte(after["project.json"]), &newDoc); err != nil {
-		t.Fatalf("parse new project.json: %v", err)
-	}
-	if got := newDoc["spec_version"]; got != float64(schema.MaxSpecVersion) {
-		t.Errorf("spec_version = %v, want %d", got, schema.MaxSpecVersion)
-	}
-	oldDoc["spec_version"] = float64(schema.MaxSpecVersion)
-	if !reflect.DeepEqual(oldDoc, newDoc) {
-		t.Errorf("project.json changed beyond the stamp: old %v, new %v", oldDoc, newDoc)
+	want := stampRe.ReplaceAllString(before["project.json"], "${1}"+strconv.Itoa(schema.MaxSpecVersion))
+	if after["project.json"] != want {
+		t.Errorf("project.json changed beyond the stamp:\nwant:\n%s\ngot:\n%s", want, after["project.json"])
 	}
 
 	assertValidateGreen(t, f.dir)
