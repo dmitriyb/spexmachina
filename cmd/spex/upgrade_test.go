@@ -120,7 +120,7 @@ func TestUpgrade_VersionPinTravelsAsEnvCheckAndRollbackAsGiven(t *testing.T) {
 	captureFile := filepath.Join(t.TempDir(), "capture.txt")
 	t.Setenv("SPEX_UPGRADE_TEST_CAPTURE", captureFile)
 
-	_, stderr, exitCode := runUpgrade(t, "--version", "v9.9.9", "--check", "--rollback")
+	_, stderr, exitCode := runUpgrade(t, "--version", "v9.9.9", "--check")
 	if exitCode != 0 {
 		t.Fatalf("exit code = %d, want 0\nstderr:\n%s", exitCode, stderr)
 	}
@@ -135,8 +135,69 @@ func TestUpgrade_VersionPinTravelsAsEnvCheckAndRollbackAsGiven(t *testing.T) {
 	if !strings.Contains(captured, "--check") {
 		t.Errorf("captured args missing --check:\n%s", captured)
 	}
-	if !strings.Contains(captured, "--rollback") {
+}
+
+func TestUpgrade_RollbackAppendedAsGiven(t *testing.T) {
+	withStampedVersion(t, "v1.2.3")
+	withStubScript(t, captureStubScript)
+
+	captureFile := filepath.Join(t.TempDir(), "capture.txt")
+	t.Setenv("SPEX_UPGRADE_TEST_CAPTURE", captureFile)
+
+	_, stderr, exitCode := runUpgrade(t, "--rollback")
+	if exitCode != 0 {
+		t.Fatalf("exit code = %d, want 0\nstderr:\n%s", exitCode, stderr)
+	}
+	if captured := readCaptureFile(t, captureFile); !strings.Contains(captured, "--rollback") {
 		t.Errorf("captured args missing --rollback:\n%s", captured)
+	}
+}
+
+func TestUpgrade_RollbackCombinationsRefusedBeforeInvocation(t *testing.T) {
+	tests := []struct {
+		name    string
+		args    []string
+		wantFix string
+	}{
+		{"rollback with version", []string{"--rollback", "--version", "v1.0.0"}, "drop --version"},
+		{"rollback with check", []string{"--rollback", "--check"}, "drop --check"},
+		{"rollback with dry-run", []string{"--rollback", "--dry-run"}, "drop --check"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			withStubScript(t, captureStubScript)
+			captureFile := filepath.Join(t.TempDir(), "capture.txt")
+			t.Setenv("SPEX_UPGRADE_TEST_CAPTURE", captureFile)
+
+			root := cli.NewRootCmd()
+			root.AddCommand(newUpgradeCmd())
+			root.SetOut(new(bytes.Buffer))
+			root.SetErr(new(bytes.Buffer))
+			root.SetArgs(append([]string{"upgrade"}, tt.args...))
+			err := root.Execute()
+			if err == nil || !strings.Contains(err.Error(), tt.wantFix) {
+				t.Fatalf("err = %v, want usage error containing %q", err, tt.wantFix)
+			}
+			if _, statErr := os.Stat(captureFile); !os.IsNotExist(statErr) {
+				t.Errorf("installer ran despite refused flag combination")
+			}
+		})
+	}
+}
+
+func TestUpgrade_BareInvocationScrubsInheritedVersionPin(t *testing.T) {
+	withStampedVersion(t, "v1.2.3")
+	withStubScript(t, captureStubScript)
+
+	captureFile := filepath.Join(t.TempDir(), "capture.txt")
+	t.Setenv("SPEX_UPGRADE_TEST_CAPTURE", captureFile)
+	t.Setenv("SPEX_INSTALL_VERSION", "v0.0.1")
+
+	if _, stderr, exitCode := runUpgrade(t); exitCode != 0 {
+		t.Fatalf("exit code = %d, want 0\nstderr:\n%s", exitCode, stderr)
+	}
+	if captured := readCaptureFile(t, captureFile); strings.Contains(captured, "SPEX_INSTALL_VERSION=") {
+		t.Errorf("inherited pin leaked into the bare latest path:\n%s", captured)
 	}
 }
 
