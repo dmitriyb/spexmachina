@@ -1,13 +1,16 @@
 package mapping
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"slices"
 
+	"github.com/dmitriyb/spexmachina/render"
 	"github.com/dmitriyb/spexmachina/schema"
 )
 
@@ -54,16 +57,9 @@ type ContextResult struct {
 func ResolveContext(specDir, journalPath, key string) (ContextResult, error) {
 	store := NewMappingStore(journalPath)
 
-	hash := key
-	if !nodeHashPattern.MatchString(key) {
-		entry, err := store.Get(key)
-		if err != nil {
-			if errors.Is(err, ErrNotFound) {
-				return ContextResult{}, fmt.Errorf("context: %w: task %s", ErrNotFound, key)
-			}
-			return ContextResult{}, fmt.Errorf("context: %w", err)
-		}
-		hash = entry.Key
+	hash, err := resolveKeyHash(store, key)
+	if err != nil {
+		return ContextResult{}, err
 	}
 
 	projPath := filepath.Join(specDir, "project.json")
@@ -105,6 +101,102 @@ func ResolveContext(specDir, journalPath, key string) (ContextResult, error) {
 	}
 
 	return removedResult(store, hash)
+}
+
+// resolveKeyHash maps a key to its node's identity hash: a 12-hex key is the
+// hash, anything else is a task id the journal fold maps to its node. An
+// unknown task id is a not-found error.
+func resolveKeyHash(store *MappingStore, key string) (string, error) {
+	if nodeHashPattern.MatchString(key) {
+		return key, nil
+	}
+	entry, err := store.Get(key)
+	if err != nil {
+		if errors.Is(err, ErrNotFound) {
+			return "", fmt.Errorf("context: %w: task %s", ErrNotFound, key)
+		}
+		return "", fmt.Errorf("context: %w", err)
+	}
+	return entry.Key, nil
+}
+
+// RenderContext is the second output of ResolveContext's resolution: the
+// same key, written as one markdown bundle through render's renderer instead
+// of as the paths. A live node's bundle is its leaf with each listed unit's
+// text in place, the requirements it implements with the units they own, and
+// the units it references from other modules; a live requirement or api has
+// no leaf, and its bundle is what it owns. It writes nothing when it
+// refuses: a unit is refused naming its owner as the key to pass, and a
+// removed node — which has no leaf — is refused naming the id, exactly as a
+// key known to neither spec nor journal is (both wrap ErrNotFound; the
+// removed node's biography stays ResolveContext's to give).
+func RenderContext(specDir, journalPath, key string, w io.Writer) error {
+	store := NewMappingStore(journalPath)
+
+	hash, err := resolveKeyHash(store, key)
+	if err != nil {
+		return err
+	}
+
+	spec, err := render.ReadSpec(specDir)
+	if err != nil {
+		return fmt.Errorf("context: %w", err)
+	}
+
+	for _, mg := range spec.Modules {
+		for _, n := range mg.Nodes {
+			if n.ID != hash {
+				continue
+			}
+			bundle, ok := render.NewBundle(spec, mg.Module.Name, hash)
+			if !ok {
+				return fmt.Errorf("context: render %s: no bundle in module %s", hash, mg.Module.Name)
+			}
+			var buf bytes.Buffer
+			if err := render.RenderBundle(bundle, &buf); err != nil {
+				return fmt.Errorf("context: render %s: %w", hash, err)
+			}
+			if _, err := w.Write(buf.Bytes()); err != nil {
+				return fmt.Errorf("context: render %s: %w", hash, err)
+			}
+			return nil
+		}
+	}
+
+	if u, ok := spec.UnitsByID[hash]; ok {
+		return fmt.Errorf("context: render %s: a unit has no bundle of its own; pass its owner %s (%s) as the key", hash, u.Owner, ownerName(spec, u.Owner))
+	}
+
+	_, err = removedResult(store, hash)
+	switch {
+	case err == nil:
+		return fmt.Errorf("context: %w: %s is a removed node with no leaf to render", ErrNotFound, hash)
+	case errors.Is(err, ErrNotFound):
+		return fmt.Errorf("context: %w: %s unknown to both spec and journal", ErrNotFound, hash)
+	default:
+		return err
+	}
+}
+
+// ownerName names the declaration a unit's owner id points at — a module, a
+// project node or a module's node — or "unknown" when the graph holds none.
+func ownerName(spec *render.SpecGraph, id string) string {
+	for _, n := range spec.ProjectNodes {
+		if n.ID == id {
+			return n.Name
+		}
+	}
+	for _, mg := range spec.Modules {
+		if mg.Module.ID == id {
+			return mg.Module.Name
+		}
+		for _, n := range mg.Nodes {
+			if n.ID == id {
+				return n.Name
+			}
+		}
+	}
+	return "unknown"
 }
 
 // liveResult builds the live shape for the node identified by hash, whose

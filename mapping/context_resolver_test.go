@@ -592,3 +592,130 @@ func slicesContains(haystack []string, needle string) bool {
 	}
 	return false
 }
+
+// --- rendered form: the same resolution, as one markdown bundle ---
+
+// buildRenderFixture lays out a module with a component whose leaf lists a
+// unit, a requirement owning a statement, an api, and a journal that
+// remembers a removed node.
+func buildRenderFixture(t *testing.T) (specDir, journalPath string) {
+	t.Helper()
+	specDir = t.TempDir()
+	writeFile := func(dir, name, body string) {
+		t.Helper()
+		if err := os.MkdirAll(dir, 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	writeFile(specDir, "project.json", `{
+		"name": "p", "description": "d", "spec_version": 2,
+		"requirements": [{"id": "112233445566", "type": "functional", "name": "R", "description": "r"}],
+		"modules": [{"id": "111111111111", "name": "alpha", "path": "alpha", "description": "Alpha"}]
+	}`)
+	alpha := filepath.Join(specDir, "alpha")
+	writeFile(alpha, "module.json", `{
+		"name": "alpha", "description": "Alpha module",
+		"requirements": [{"id": "aabbccddeeff", "type": "functional", "name": "Req", "description": "A req", "preq_id": "112233445566"}],
+		"apis": [{"id": "a00000000001", "name": "spex run", "group": "cli", "description": "Runs.", "provided_by": ["ccccccccccc1"]}],
+		"components": [{"id": "ccccccccccc1", "name": "Comp", "description": "c", "content": "arch_comp.md", "implements": ["aabbccddeeff"]}]
+	}`)
+	writeFile(alpha, "arch_comp.md", "# Comp\n\n## Responsibilities\n\n- [[c00000000003]]\n")
+	writeFile(alpha, "claims.json", `{"units": [
+		{"id": "c00000000002", "name": "aaaaaaaaaaa2", "owner": "aabbccddeeff", "text": "The requirement statement."},
+		{"id": "c00000000003", "name": "aaaaaaaaaaa3", "owner": "ccccccccccc1", "text": "The component statement."}
+	]}`)
+	journalPath = writeJournal(t, specDir, []string{
+		changeLine("added", "e1", "ccccccccccc1", "Comp", "component", "alpha", "", "h1", "beef0001", ""),
+		taskCreatedLine("e1", "", "abc-123"),
+		changeLine("added", "e3", "999999999999", "Widget", "component", "alpha", "", "h3", "beef0001", ""),
+		taskCreatedLine("e3", "", "abc-777"),
+		changeLine("removed", "e4", "999999999999", "Widget", "component", "alpha", "h3", "", "cafe1234", "2026-08-01-task-journal"),
+	})
+	return specDir, journalPath
+}
+
+func TestREQ_2ffaf8067f95_RenderContext_LiveNodeByHashAndTaskID(t *testing.T) {
+	specDir, journalPath := buildRenderFixture(t)
+
+	var byHash, byTask strings.Builder
+	if err := RenderContext(specDir, journalPath, "ccccccccccc1", &byHash); err != nil {
+		t.Fatalf("RenderContext by hash: %v", err)
+	}
+	if err := RenderContext(specDir, journalPath, "abc-123", &byTask); err != nil {
+		t.Fatalf("RenderContext by task id: %v", err)
+	}
+	if byHash.String() != byTask.String() {
+		t.Errorf("task id and hash must render identically:\n%q\n%q", byHash.String(), byTask.String())
+	}
+	got := byHash.String()
+	for _, want := range []string{
+		"# Comp\n",
+		"- The component statement.\n",
+		"## Requirements\n\n- Req — A req\n  - The requirement statement.\n",
+	} {
+		if !strings.Contains(got, want) {
+			t.Errorf("bundle missing %q:\n%s", want, got)
+		}
+	}
+	if strings.Contains(got, "[[") {
+		t.Errorf("bracket syntax reached the bundle:\n%s", got)
+	}
+}
+
+func TestREQ_2ffaf8067f95_RenderContext_RequirementAndAPIHaveNoLeaf(t *testing.T) {
+	specDir, journalPath := buildRenderFixture(t)
+
+	var req strings.Builder
+	if err := RenderContext(specDir, journalPath, "aabbccddeeff", &req); err != nil {
+		t.Fatalf("requirement: %v", err)
+	}
+	if want := "# Req\n\n- Req — A req\n  - The requirement statement.\n"; !strings.HasPrefix(req.String(), want) {
+		t.Errorf("requirement bundle = %q, want prefix %q", req.String(), want)
+	}
+
+	var api strings.Builder
+	if err := RenderContext(specDir, journalPath, "a00000000001", &api); err != nil {
+		t.Fatalf("api: %v", err)
+	}
+	if !strings.HasPrefix(api.String(), "# spex run\n\n- `spex run` (cli) — Runs.\n") {
+		t.Errorf("api bundle = %q", api.String())
+	}
+}
+
+func TestREQ_2ffaf8067f95_RenderContext_UnitRefusedNamingOwner(t *testing.T) {
+	specDir, journalPath := buildRenderFixture(t)
+
+	var out strings.Builder
+	err := RenderContext(specDir, journalPath, "c00000000003", &out)
+	if err == nil {
+		t.Fatal("a unit must be refused")
+	}
+	if !strings.Contains(err.Error(), "ccccccccccc1") || !strings.Contains(err.Error(), "Comp") {
+		t.Errorf("error must name the owner as the key to pass, got %v", err)
+	}
+	if out.Len() != 0 {
+		t.Errorf("a refusal writes nothing, got %q", out.String())
+	}
+}
+
+func TestREQ_2ffaf8067f95_RenderContext_RemovedAndUnknownRefusedAsNotFound(t *testing.T) {
+	specDir, journalPath := buildRenderFixture(t)
+
+	for _, key := range []string{"999999999999", "deadbeefdead", "no-such-task"} {
+		var out strings.Builder
+		err := RenderContext(specDir, journalPath, key, &out)
+		if !errors.Is(err, ErrNotFound) {
+			t.Errorf("RenderContext(%q) = %v, want ErrNotFound", key, err)
+			continue
+		}
+		if !strings.Contains(err.Error(), key) {
+			t.Errorf("RenderContext(%q) error must name the key, got %v", key, err)
+		}
+		if out.Len() != 0 {
+			t.Errorf("RenderContext(%q) wrote %q on refusal", key, out.String())
+		}
+	}
+}
