@@ -588,10 +588,12 @@ func moduleRemoveRefusal(id string) RefusalEntry {
 // test_node_editing.md's N17 asks for ("--field priority=five is refused
 // ... the error document carries the validator's schema entry").
 //
-// name, id and content, every reference field the node's type declares, and
-// a module id are refused before the entry is ever touched — NodeEditor's
-// own ownership guard, not the validator's (arch_node_editor.md, "Every
-// field this command will not touch has a surface that owns it"). A field
+// name, id and content, and every reference field the node's type declares,
+// are refused before the entry is ever touched — NodeEditor's own ownership
+// guard, not the validator's (arch_node_editor.md, "Every field this command
+// will not touch has a surface that owns it"). A module id is refused for
+// every field but description, which setModuleDescription writes to
+// project.json and module.json together. A field
 // the type does not declare at all is not refused here: it is written onto
 // the entry exactly as Add leaves an undeclared field for Report's own
 // schema check to catch, so the fix it carries is the validator's, not a
