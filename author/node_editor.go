@@ -57,6 +57,15 @@ func Add(specDir string, input NodeAddInput) (*WriteReport, []RefusalEntry, erro
 	if input.TypeName == "module" {
 		return addModule(specDir, before, profile, input)
 	}
+	if profile.IsUnitType(input.TypeName) {
+		return addUnit(specDir, before, profile, input)
+	}
+	if input.Name == "" {
+		return nil, nil, fmt.Errorf("author: node add: a name is required for type %q", input.TypeName)
+	}
+	if input.After != "" {
+		return nil, nil, fmt.Errorf("author: node add: the item to insert after is a unit's; type %q has no leaf items", input.TypeName)
+	}
 
 	nt, moduleRequired, ok := resolveAddNodeType(profile, input.TypeName, input.Module)
 	if !ok {
@@ -390,14 +399,9 @@ func convertFieldValue(f schema.Field, raw string) (any, error) {
 		if f.Cardinality == "one" {
 			return raw, nil
 		}
-		var vals []string
-		for _, part := range strings.Split(raw, ",") {
-			part = strings.TrimSpace(part)
-			if part != "" {
-				vals = append(vals, part)
-			}
-		}
-		return vals, nil
+		return splitList(raw), nil
+	case schema.FieldKindTextList:
+		return splitList(raw), nil
 	default:
 		return raw, nil
 	}
@@ -448,6 +452,9 @@ func Remove(specDir string, input NodeRemoveInput) (*WriteReport, []RefusalEntry
 	if loc.isModule {
 		return nil, []RefusalEntry{moduleRemoveRefusal(input.ID)}, nil
 	}
+	if loc.isUnit {
+		return removeUnit(specDir, before, profile, loc, input)
+	}
 
 	ownerDoc, err := decodeDoc(before, loc.ownerFile)
 	if err != nil {
@@ -484,17 +491,27 @@ func Remove(specDir string, input NodeRemoveInput) (*WriteReport, []RefusalEntry
 		return finishRemove(specDir, before, after, contentPath, loc, obligations)
 	}
 
+	obligations, err := forcedObligations(specDir, after, profile)
+	if err != nil {
+		return nil, nil, fmt.Errorf("author: node remove: %w", err)
+	}
+	return finishRemove(specDir, before, after, contentPath, loc, obligations)
+}
+
+// forcedObligations is a forced removal's report: the findings Report would
+// have refused the after-state for, listed as what the removal leaves
+// dangling, beside the completeness and non-refusal obligations.
+func forcedObligations(specDir string, after validator.MemFS, profile *schema.Profile) ([]merkle.DiffError, error) {
 	introduced := introducedFindings(os.DirFS(specDir), after)
 	completeness, err := completenessObligations(os.DirFS(specDir), after, profile)
 	if err != nil {
-		return nil, nil, fmt.Errorf("author: node remove: %w", err)
+		return nil, err
 	}
 	var obligations []merkle.DiffError
 	obligations = append(obligations, completeness...)
 	obligations = append(obligations, validatorObligations(nonRefusalCheckers(after))...)
 	obligations = append(obligations, validatorObligations(introduced)...)
-
-	return finishRemove(specDir, before, after, contentPath, loc, obligations)
+	return obligations, nil
 }
 
 // finishRemove writes after's changed files to disk, removes a
@@ -633,7 +650,7 @@ func Set(specDir string, input NodeSetInput) (*WriteReport, []RefusalEntry, erro
 	if err != nil {
 		return nil, nil, fmt.Errorf("author: node set: %w", err)
 	}
-	entry, ok := findEntryMap(doc, loc.nodeType.PluralKey, input.ID)
+	entry, ok := findEntryMap(doc, edgePluralKey(loc), input.ID)
 	if !ok {
 		return nil, nil, fmt.Errorf("author: node set: entry for %s not found in %s", input.ID, loc.ownerFile)
 	}
@@ -660,7 +677,19 @@ func Set(specDir string, input NodeSetInput) (*WriteReport, []RefusalEntry, erro
 		return &WriteReport{}, nil, nil
 	}
 
-	data, err := marshalIndentNoEscape(canonicalizeDoc(doc, loc.ownerFile, profile))
+	if loc.isUnit {
+		if refusals, err := unitEntryRefusals(profile, loc.nodeType, loc.ownerFile, entry); err != nil {
+			return nil, nil, fmt.Errorf("author: node set: %w", err)
+		} else if len(refusals) > 0 {
+			return nil, refusals, nil
+		}
+	}
+
+	canonical := canonicalizeDoc(doc, loc.ownerFile, profile)
+	if loc.isUnit {
+		canonical = canonicalizeUnitsDoc(doc, profile)
+	}
+	data, err := marshalIndentNoEscape(canonical)
 	if err != nil {
 		return nil, nil, fmt.Errorf("author: node set: marshal %s: %w", loc.ownerFile, err)
 	}
@@ -717,6 +746,11 @@ func setUnsetConflictRefusal(name string, loc nodeLocation, id string) RefusalEn
 // so this returns (zero, false) for it, the same answer it gives for any
 // field this guard does not own.
 func fieldOwnershipRefusal(name string, loc nodeLocation, id string) (RefusalEntry, bool) {
+	if loc.isUnit {
+		if refusal, owned := unitFieldOwnershipRefusal(name, loc, id); owned {
+			return refusal, true
+		}
+	}
 	switch name {
 	case "name":
 		return RefusalEntry{
@@ -763,6 +797,9 @@ func fieldOwnershipRefusal(name string, loc nodeLocation, id string) (RefusalEnt
 // an undeclared field, or the envelope's description — takes the text
 // branch, same as convertFieldValue's own default case.
 func convertSetFieldValue(f schema.Field, raw string) any {
+	if f.Kind == schema.FieldKindTextList {
+		return splitList(raw)
+	}
 	if f.Kind == schema.FieldKindInteger {
 		if n, err := strconv.Atoi(raw); err == nil {
 			return n
@@ -786,6 +823,17 @@ func setValueUnchanged(existing, next any) bool {
 	case string:
 		s, ok := existing.(string)
 		return ok && s == n
+	case []string:
+		arr, ok := existing.([]any)
+		if !ok || len(arr) != len(n) {
+			return false
+		}
+		for i, v := range arr {
+			if s, _ := v.(string); s != n[i] {
+				return false
+			}
+		}
+		return true
 	}
 	return false
 }
@@ -816,4 +864,17 @@ func introducedFindings(before, after fs.FS) []validator.ValidationError {
 		}
 	}
 	return out
+}
+
+// splitList splits a comma-separated flag value into its trimmed, non-empty
+// parts.
+func splitList(raw string) []string {
+	var vals []string
+	for _, part := range strings.Split(raw, ",") {
+		part = strings.TrimSpace(part)
+		if part != "" {
+			vals = append(vals, part)
+		}
+	}
+	return vals
 }

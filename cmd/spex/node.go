@@ -29,25 +29,30 @@ func newNodeCmd() *cobra.Command {
 // (spec/author/arch_author_commands.md, "Five flags are fixed by the
 // spec").
 func newNodeAddCmd() *cobra.Command {
-	var typeName, module string
+	var typeName, module, after string
 	var fields []string
 
 	cmd := &cobra.Command{
-		Use:   "add <name>",
-		Short: "Declare a node of a profile-declared type",
-		Args:  cobra.ExactArgs(1),
+		Use:   "add [name]",
+		Short: "Declare a node of a profile-declared type; a unit takes no name",
+		Args:  cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return runNodeAddE(cmd, args[0], typeName, module, fields)
+			name := ""
+			if len(args) == 1 {
+				name = args[0]
+			}
+			return runNodeAddE(cmd, name, typeName, module, after, fields)
 		},
 	}
 	cmd.Flags().StringVar(&typeName, "type", "", "profile-declared node type, or \"module\"")
 	cmd.Flags().StringVar(&module, "module", "", "module name, for a module-scoped type")
+	cmd.Flags().StringVar(&after, "after", "", "for a unit: the id of the unit whose leaf item the new item follows (default: end of the leaf)")
 	cmd.Flags().StringArrayVar(&fields, "field", nil, "a declared field value as key=value; repeatable")
 	_ = cmd.MarkFlagRequired("type")
 	return cmd
 }
 
-func runNodeAddE(cmd *cobra.Command, name, typeName, module string, rawFields []string) error {
+func runNodeAddE(cmd *cobra.Command, name, typeName, module, after string, rawFields []string) error {
 	specDir, err := resolveSpecDir(cmd)
 	if err != nil {
 		return err
@@ -61,6 +66,7 @@ func runNodeAddE(cmd *cobra.Command, name, typeName, module string, rawFields []
 		TypeName: typeName,
 		Name:     name,
 		Module:   module,
+		After:    after,
 		Fields:   fields,
 	})
 	return finishAuthorResult("node add", report, refusals, err)
