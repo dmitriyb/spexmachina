@@ -57,9 +57,12 @@ func runValidateE(cmd *cobra.Command, args []string) error {
 	errs = append(errs, reqCovErrs...)
 	notes = append(notes, reqCovNotes...)
 	errs = append(errs, validator.CheckCoupledSections(specDir)...)
-	// TODO(bead:spexmachina-ooeu.23): run the eleventh check, `format`, here after
-	// coupled_section once FormatChecker (spexmachina-ooeu.19) exists: append its
-	// entries to errs and its similarity notes to notes.
+	// The eleventh check, `format`: a spec with no units file yields nothing,
+	// so appending it changes no report for an unmigrated spec. Its
+	// near-duplicate disclosures travel as notes and never touch the exit status.
+	fmtErrs, fmtNotes := validator.CheckFormat(specDir)
+	errs = append(errs, fmtErrs...)
+	notes = append(notes, fmtNotes...)
 
 	isTTY := term.IsTerminal(int(os.Stdout.Fd()))
 	report, err := validator.Report(errs, notes, os.Stdout, isTTY)

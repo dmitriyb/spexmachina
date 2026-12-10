@@ -994,3 +994,150 @@ func TestFR7_V18_ValidateCommand_UnimplementedModuleRequirementExit1(t *testing.
 		t.Fatalf("want no requirement_coverage error after the fix, got: %s", out)
 	}
 }
+
+// copyFormatBaseline copies validator/testdata/format_baseline — a migrated
+// (spec_version 2) pair of modules whose units files conform — into a temp
+// directory the test may then edit.
+func copyFormatBaseline(t *testing.T) string {
+	t.Helper()
+	src := filepath.Join("..", "..", "validator", "testdata", "format_baseline")
+	dst := t.TempDir()
+	err := filepath.WalkDir(src, func(p string, d os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		rel, err := filepath.Rel(src, p)
+		if err != nil {
+			return err
+		}
+		if d.IsDir() {
+			return os.MkdirAll(filepath.Join(dst, rel), 0o755)
+		}
+		data, err := os.ReadFile(p)
+		if err != nil {
+			return err
+		}
+		return os.WriteFile(filepath.Join(dst, rel), data, 0o644)
+	})
+	if err != nil {
+		t.Fatalf("copy baseline: %v", err)
+	}
+	return dst
+}
+
+// V9 (format): the eleventh check runs after the ten others and contributes
+// to the same report. adapters/module.json will not parse, so each of the ten
+// earlier checkers reports there; lifecycle's unit has an owner that does not
+// exist, so format reports too. One run must carry all eleven checks — format
+// is not short-circuited by the earlier failures.
+func TestFR7_V9_ValidateCommand_FormatCheckRuns(t *testing.T) {
+	dir := copyFormatBaseline(t)
+	claims := filepath.Join(dir, "lifecycle", "claims.json")
+	data, err := os.ReadFile(claims)
+	if err != nil {
+		t.Fatal(err)
+	}
+	broken := strings.Replace(string(data), `"owner": "489d5cf6d42e"`, `"owner": "ffffffffffff"`, 1)
+	if broken == string(data) {
+		t.Fatal("fixture edit did not apply")
+	}
+	if err := os.WriteFile(claims, []byte(broken), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "adapters", "module.json"), []byte("{not valid json"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	out, err := runSpex(t, "validate", "--spec-dir", dir)
+	if err == nil {
+		t.Fatalf("want exit 1, got nil\noutput: %s", out)
+	}
+	report := parseReport(t, out)
+	if report.Valid {
+		t.Fatal("want valid=false")
+	}
+
+	got := map[string]bool{}
+	for _, e := range report.Errors {
+		got[e.Check] = true
+	}
+	wantChecks := []string{
+		"schema", "content", "link", "id", "id_derivation",
+		"dag", "name_consistency", "test_coverage", "requirement_coverage", "coupled_section",
+		"format",
+	}
+	for _, c := range wantChecks {
+		if !got[c] {
+			t.Errorf("missing entry from checker %q; got checks %v\nerrors: %v", c, got, report.Errors)
+		}
+	}
+}
+
+// V19: a migrated module is held by the format check, and its near-duplicate
+// report moves no exit code.
+func TestFR7_V19_ValidateCommand_MigratedModuleHeldByFormat(t *testing.T) {
+	dir := copyFormatBaseline(t)
+
+	t.Run("conforming units: exit 0 with near-duplicate notes", func(t *testing.T) {
+		out, err := runSpex(t, "validate", "--spec-dir", dir)
+		if err != nil {
+			t.Fatalf("want exit 0, got %v\noutput: %s", err, out)
+		}
+		report := parseReport(t, out)
+		if !report.Valid || report.ErrorCount != 0 {
+			t.Fatalf("want valid with no errors, got: %+v", report.Errors)
+		}
+		var pair, count bool
+		for _, n := range report.Notes {
+			switch n.Type {
+			case "near_duplicate":
+				pair = true
+			case "near_duplicate_count":
+				count = strings.Contains(n.Message, "lifecycle")
+			}
+		}
+		if !pair || !count {
+			t.Fatalf("want a near_duplicate pair note and a lifecycle count note, got: %+v", report.Notes)
+		}
+	})
+
+	t.Run("dropped unit item: exit 1 with an order entry, notes alongside", func(t *testing.T) {
+		leaf := filepath.Join(dir, "lifecycle", "arch_journal.md")
+		data, err := os.ReadFile(leaf)
+		if err != nil {
+			t.Fatal(err)
+		}
+		edited := strings.Replace(string(data), "- [[f60000000004]]\n", "", 1)
+		if edited == string(data) {
+			t.Fatal("fixture edit did not apply")
+		}
+		if err := os.WriteFile(leaf, []byte(edited), 0o644); err != nil {
+			t.Fatal(err)
+		}
+
+		out, err := runSpex(t, "validate", "--spec-dir", dir)
+		if err == nil {
+			t.Fatalf("want exit 1\noutput: %s", out)
+		}
+		report := parseReport(t, out)
+		if report.Valid || report.ErrorCount != 1 || len(report.Errors) != 1 {
+			t.Fatalf("want exactly one error, got: %+v", report.Errors)
+		}
+		e := report.Errors[0]
+		// V19 words the location as the leaf; the checker locates the finding at
+		// the unlisted unit and names the leaf in the message (drift
+		// spexmachina-ooeu.23). Assert the shipped path.
+		if e.Check != "format" || e.Path != "lifecycle/claims.json:/units/f60000000004" || !strings.Contains(e.Message, "lifecycle/arch_journal.md") {
+			t.Fatalf("want format at the unlisted unit, naming lifecycle/arch_journal.md, got %+v", e)
+		}
+		if first, _, _ := strings.Cut(e.Message, " "); first != "order" {
+			t.Fatalf("want message opening with order, got %q", e.Message)
+		}
+		if !strings.Contains(e.Message, "f60000000004") || !strings.Contains(e.Message, "fix: ") {
+			t.Fatalf("want message naming the unlisted unit and a fix, got %q", e.Message)
+		}
+		if len(report.Notes) == 0 {
+			t.Fatal("want the near-duplicate notes beside the error")
+		}
+	})
+}
