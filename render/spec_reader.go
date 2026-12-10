@@ -65,9 +65,6 @@ type ModuleGraph struct {
 // envelope Node.Fields gives a declaration. A unit is a node of type
 // "claim" in the JSON graph with one edge to its owner; it reaches no DOT
 // output, and markdown shows its text, never its id.
-//
-// TODO(bead:spexmachina-ooeu.14): MarkdownRenderer — render unit text in
-// place: ordered leaves' unit items, api slots, module-level units.
 type Unit struct {
 	ID     string
 	Kind   string
