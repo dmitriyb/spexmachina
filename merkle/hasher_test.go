@@ -282,3 +282,57 @@ func TestREQ6_HashChildren_Empty(t *testing.T) {
 		t.Fatalf("want %s, got %s", want, h1)
 	}
 }
+
+// TestREQ1_HashComposedLeaf covers arch_hasher.md "Composed leaf hash":
+// one digest over a leaf's own bytes and the sorted, deduplicated hashes of
+// the units it carries (requirement 6c556c0db942).
+func TestREQ1_HashComposedLeaf(t *testing.T) {
+	own := []byte("# Comp1 architecture\n")
+	u1, u2, u3 := HashBytes([]byte("unit one")), HashBytes([]byte("unit two")), HashBytes([]byte("unit three"))
+
+	sorted := []string{u1, u2, u3}
+	sort.Strings(sorted)
+	want := HashBytes(append(append([]byte{}, own...), []byte(strings.Join(sorted, ""))...))
+
+	tests := []struct {
+		name  string
+		units []string
+		want  string
+	}{
+		{"sorted join after own bytes", []string{u1, u2, u3}, want},
+		{"order independent", []string{u3, u1, u2}, want},
+		{"duplicates collapse", []string{u2, u1, u3, u1, u2}, want},
+		{"no units is the plain leaf hash", nil, HashBytes(own)},
+		{"empty units is the plain leaf hash", []string{}, HashBytes(own)},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := HashComposedLeaf(own, tt.units); got != tt.want {
+				t.Fatalf("want %s, got %s", tt.want, got)
+			}
+		})
+	}
+
+	t.Run("does not mutate the caller's slice", func(t *testing.T) {
+		in := []string{u3, u1, u3, u2}
+		cp := append([]string{}, in...)
+		HashComposedLeaf(own, in)
+		for i := range in {
+			if in[i] != cp[i] {
+				t.Fatalf("input mutated: want %v, got %v", cp, in)
+			}
+		}
+	})
+
+	t.Run("a different unit hash moves the digest", func(t *testing.T) {
+		if HashComposedLeaf(own, []string{u1}) == HashComposedLeaf(own, []string{u2}) {
+			t.Fatal("distinct unit hashes produced the same composed hash")
+		}
+	})
+
+	t.Run("own bytes still matter", func(t *testing.T) {
+		if HashComposedLeaf([]byte("a"), []string{u1}) == HashComposedLeaf([]byte("b"), []string{u1}) {
+			t.Fatal("distinct own bytes produced the same composed hash")
+		}
+	})
+}
