@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 
 	"github.com/dmitriyb/spexmachina/delivery"
 	"github.com/spf13/cobra"
@@ -19,6 +20,20 @@ import (
 // substitute a stub script that captures argv and environment without
 // touching the production copy.
 var installScript = delivery.InstallScript
+
+// pinEnv is the installer script's existing version environment contract.
+const pinEnv = "SPEX_INSTALL_VERSION"
+
+// environWithout returns the process environment minus the named variable.
+func environWithout(name string) []string {
+	var out []string
+	for _, kv := range os.Environ() {
+		if !strings.HasPrefix(kv, name+"=") {
+			out = append(out, kv)
+		}
+	}
+	return out
+}
 
 func newUpgradeCmd() *cobra.Command {
 	var versionPin string
@@ -51,6 +66,13 @@ func newUpgradeCmd() *cobra.Command {
 // contract rather than a new flag, and check/rollback appended as given.
 // The script's exit status becomes the command's own.
 func runUpgradeE(cmd *cobra.Command, versionPin string, check, rollback bool) error {
+	if rollback && versionPin != "" {
+		return errors.New("upgrade: --rollback cannot be combined with --version: a rollback restores the kept backup and takes no target; drop --version")
+	}
+	if rollback && check {
+		return errors.New("upgrade: --rollback cannot be combined with --check or --dry-run: a rollback has no comparison to report; drop --check/--dry-run")
+	}
+
 	target, err := os.Executable()
 	if err != nil {
 		return fmt.Errorf("upgrade: resolve running binary path: %w", err)
@@ -71,9 +93,11 @@ func runUpgradeE(cmd *cobra.Command, versionPin string, check, rollback bool) er
 		scriptArgs = append(scriptArgs, "--rollback")
 	}
 
+	// Unset is precisely what selects the script's forward-only latest
+	// path, so an inherited pin must not leak through a bare invocation.
 	var env []string
 	if versionPin != "" {
-		env = append(env, "SPEX_INSTALL_VERSION="+versionPin)
+		env = append(env, pinEnv+"="+versionPin)
 	}
 
 	exitCode, err := runInstallScript(cmd.Context(), scriptArgs, env, cmd.OutOrStdout(), cmd.ErrOrStderr(), cmd.InOrStdin())
@@ -105,7 +129,7 @@ func runInstallScript(ctx context.Context, args, env []string, stdout, stderr io
 	}
 
 	execCmd := exec.CommandContext(ctx, "bash", append([]string{scriptPath}, args...)...)
-	execCmd.Env = append(os.Environ(), env...)
+	execCmd.Env = append(environWithout(pinEnv), env...)
 	execCmd.Stdout = stdout
 	execCmd.Stderr = stderr
 	execCmd.Stdin = stdin

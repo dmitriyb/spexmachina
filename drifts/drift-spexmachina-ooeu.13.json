@@ -1,0 +1,13 @@
+{
+  "bead": "spexmachina-ooeu.13",
+  "node": "ab15d9e23c4a",
+  "files": [
+    "spec/cli/test_upgrade_command.md",
+    "spec/cli/arch_upgrade_command.md"
+  ],
+  "claim": "test_upgrade_command.md, Cases: '`--version vX.Y.Z` travels to the script via its version environment contract, not a new flag; the check and rollback flags are appended as given.' The Cases list has no entry for the refusals the arch leaf requires.",
+  "authoritative_source": "arch_upgrade_command.md ('The modes combine in two settled ways') is the contract: `--check`/`--dry-run` with `--version` reports the comparison against that release; `--rollback` with `--version`, and `--rollback` with `--check` or `--dry-run`, are refused as usage errors before anything is invoked, each refusal naming the fix.",
+  "evidence": "The test leaf has no case for the `--rollback` + `--version` refusal or the `--rollback` + `--check`/`--dry-run` refusal, so those requirements have no scenario in the leaf (the implementation covers them in TestUpgrade_RollbackCombinationsRefusedBeforeInvocation). The `--version` case's wording 'the check and rollback flags are appended as given' also reads as permitting `--version` together with `--rollback`, which the arch leaf refuses.",
+  "blocking": false,
+  "proposed_fix": "In test_upgrade_command.md, add a case: `--rollback` combined with `--version`, or with `--check`/`--dry-run`, is refused as a usage error before anything is invoked, and the error names the fix (drop `--version`; drop `--check`/`--dry-run`). Reword the `--version` case to: 'the check flag is appended as given (a pinned check reports the comparison against that release); `--rollback` takes no pin — see the refusal case', and add that `--rollback` alone is appended as given."
+}
