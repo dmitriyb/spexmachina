@@ -36,8 +36,24 @@ func TestWithinRetriesOnceOnOvershootThenPasses(t *testing.T) {
 	}
 }
 
-// TestWithinFailsWhenRetryAlsoOvershoots checks that the retry only forgives
-// a lone outlier, not genuine slowness. It re-execs this test binary because
+func TestWithinRetriesPastSeveralOutliersThenPasses(t *testing.T) {
+	if RaceEnabled {
+		t.Skip("budget assertions are not exercised under the race detector")
+	}
+	calls := 0
+	Within(t, 100*time.Millisecond, func() {
+		calls++
+		if calls < maxAttempts {
+			time.Sleep(150 * time.Millisecond)
+		}
+	})
+	if calls != maxAttempts {
+		t.Fatalf("want fn sampled %d times (last one within budget), got %d calls", maxAttempts, calls)
+	}
+}
+
+// TestWithinFailsWhenRetryAlsoOvershoots checks that the retries only forgive
+// transient outliers, not genuine slowness (every sample over budget). It re-execs this test binary because
 // Within calls t.Fatalf, which would otherwise fail this process too.
 func TestWithinFailsWhenRetryAlsoOvershoots(t *testing.T) {
 	if os.Getenv("PERF_TEST_WANT_OVERSHOOT") == "1" {
