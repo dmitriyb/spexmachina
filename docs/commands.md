@@ -374,7 +374,10 @@ that the source type declares the field, that the field permits the target's
 type, that a module-local field stays module-local, and that every
 cycle-checked field stays acyclic. Adding an entry already held changes nothing
 and says so. On a cardinality-one field such as `preq_id`, a different target
-replaces the held one and the report carries it under `replaced_target`.
+replaces the held one and the report carries it under `replaced_target`. A
+unit's `owner` is the one field the edge commands refuse: it is set when the
+unit is created, so the fix names adding a unit under the new owner and
+removing this one.
 
 ### `spex edge remove <source-id> <field> <target-id>`
 
