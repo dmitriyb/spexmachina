@@ -14,7 +14,7 @@ import (
 // conformance baselines have: a module whose component and data flow are
 // ordered leaves of units and steps, a requirement owning a statement and a
 // rationale with a trailing list, an api whose units fill slots, a term and a
-// data unit, and a project-owned exit code.
+// data unit, and an exit code owned by a node absent from the graph.
 func migratedSpec(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
@@ -73,8 +73,8 @@ func renderMigrated(t *testing.T) string {
 	return buf.String()
 }
 
-// S12: a migrated module renders as text — the whole document pinned.
-func TestFR1_S12_MigratedModuleRendersAsText(t *testing.T) {
+// A migrated module renders as text — the whole document pinned.
+func TestFR1_Units_MigratedModuleRendersAsText(t *testing.T) {
 	// The exit code is owned by a node that does not exist in the graph
 	// (ABSENT), so it renders nowhere: only owned units are shown.
 	want := "# p\n\nProject desc.\n\n" +
@@ -112,8 +112,8 @@ func TestFR1_S12_MigratedModuleRendersAsText(t *testing.T) {
 	}
 }
 
-// S12: no link syntax survives in the output.
-func TestFR1_S12_NoLinkSyntaxSurvives(t *testing.T) {
+// no link syntax survives in the output.
+func TestFR1_Units_NoLinkSyntaxSurvives(t *testing.T) {
 	got := renderMigrated(t)
 	if strings.Contains(got, "[[") || strings.Contains(got, "]]") {
 		t.Fatalf("bracket syntax reached the reader:\n%s", got)
@@ -125,9 +125,9 @@ func TestFR1_S12_NoLinkSyntaxSurvives(t *testing.T) {
 	}
 }
 
-// S12: the leaf's own heading is what lands at ####; the node's declared
+// the leaf's own heading is what lands at ####; the node's declared
 // name appears as no heading.
-func TestFR1_S12_LeafHeadingNotName(t *testing.T) {
+func TestFR1_Units_LeafHeadingNotName(t *testing.T) {
 	got := renderMigrated(t)
 	if !strings.Contains(got, "#### Totally Different Title\n") {
 		t.Errorf("leaf heading missing:\n%s", got)
@@ -137,14 +137,14 @@ func TestFR1_S12_LeafHeadingNotName(t *testing.T) {
 	}
 }
 
-func TestFR1_S12_Deterministic(t *testing.T) {
+func TestFR1_Units_Deterministic(t *testing.T) {
 	if renderMigrated(t) != renderMigrated(t) {
 		t.Fatal("two renders of the same spec differ")
 	}
 }
 
 // Project-owned units follow the project description.
-func TestFR1_S12_ProjectOwnedUnits(t *testing.T) {
+func TestFR1_Units_ProjectOwnedUnits(t *testing.T) {
 	dir := migratedSpec(t)
 	writeFile(t, dir, "claims.json", `{"units": [
 		{"id": "e00000000001", "name": "aaaaaaaaaaa1", "owner": "`+schema.IdentityHash("project", "p")+`", "text": "A project statement."}
@@ -162,9 +162,9 @@ func TestFR1_S12_ProjectOwnedUnits(t *testing.T) {
 	}
 }
 
-// S13: a module without a units file renders exactly as before — links in an
+// A module without a units file renders exactly as before — links in an
 // unmigrated leaf are inlined verbatim, no unit text appears.
-func TestFR1_S13_UnmigratedLeafVerbatim(t *testing.T) {
+func TestFR1_Units_UnmigratedLeafVerbatim(t *testing.T) {
 	dir := migratedSpec(t)
 	if err := os.Remove(filepath.Join(dir, "alpha", "claims.json")); err != nil {
 		t.Fatal(err)
@@ -188,7 +188,7 @@ func TestFR1_S13_UnmigratedLeafVerbatim(t *testing.T) {
 
 // Requirement units are text of the owned statement and rationale; a listed
 // unit of a trailing list renders as a nested item, not inside the sentence.
-func TestFR1_S12_RationaleTrailingListNested(t *testing.T) {
+func TestFR1_Units_RationaleTrailingListNested(t *testing.T) {
 	got := renderMigrated(t)
 	want := "  - Because of Widget reasons.\n    - The component statement.\n    - Flow statement.\n"
 	if !strings.Contains(got, want) {
@@ -199,7 +199,7 @@ func TestFR1_S12_RationaleTrailingListNested(t *testing.T) {
 	}
 }
 
-func TestFR1_S12_APISlotOrder(t *testing.T) {
+func TestFR1_Units_APISlotOrder(t *testing.T) {
 	got := renderMigrated(t)
 	if strings.Index(got, "  - usage") > strings.Index(got, "  - options") {
 		t.Errorf("slots not in profile order (usage before options):\n%s", got)
@@ -301,5 +301,30 @@ func TestFR1_Bundle_RequirementAndAPI(t *testing.T) {
 	}
 	if _, ok := NewBundle(g, "nomodule", "ccccccccccc1"); ok {
 		t.Error("NewBundle must report an unknown module")
+	}
+}
+
+// A bundle of a node in a module without a units file is the leaf as it
+// stands: links and ` — ` tails stay verbatim, matching the whole-spec document.
+func TestFR1_Units_UnmigratedBundleVerbatim(t *testing.T) {
+	dir := migratedSpec(t)
+	if err := os.Remove(filepath.Join(dir, "alpha", "claims.json")); err != nil {
+		t.Fatal(err)
+	}
+	g, err := ReadSpec(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, ok := NewBundle(g, "alpha", "d00000000001")
+	if !ok {
+		t.Fatal("NewBundle: node not found")
+	}
+	var buf bytes.Buffer
+	if err := RenderBundle(b, &buf); err != nil {
+		t.Fatal(err)
+	}
+	want := "# Flow\n\n## Steps\n\n- Emit [[c00000000005]] — [[c00000000003]], [[c00000000009]]\n\n"
+	if buf.String() != want {
+		t.Errorf("unmigrated bundle:\n got %q\nwant %q", buf.String(), want)
 	}
 }

@@ -255,12 +255,15 @@ func indentContinuation(s, indent string) string {
 // Bundle is one node's subgraph, as `spex map context --render` hands it to
 // the renderer: the node, its requirements, the units they own and the units
 // its leaf lists. Content is the node's leaf, already read — "" for a
-// requirement or an api, which have none. Units holds every unit the bundle
-// may name by id, Owned the units the node and its requirements own, and
-// Names the nodes a sentence may link, each by id.
+// requirement or an api, which have none. Expand says whether the leaf is
+// expanded to text: it is for an ordered type in a module that carries a
+// units file, and otherwise the leaf stays as authored. Units holds every
+// unit the bundle may name by id, and Names the nodes a sentence may link,
+// each by id.
 type Bundle struct {
 	Node         Node
 	Content      string
+	Expand       bool
 	Requirements []Node
 	Units        []Unit
 	Names        map[string]string
@@ -295,7 +298,11 @@ func RenderBundle(b *Bundle, w io.Writer) error {
 
 	switch {
 	case b.Content != "":
-		fmt.Fprintf(w, "%s\n", v.expandLeaf(b.Content))
+		content := b.Content
+		if b.Expand {
+			content = v.expandLeaf(content)
+		}
+		fmt.Fprintf(w, "%s\n", content)
 	case b.Node.Type == "api":
 		fmt.Fprintf(w, "# %s\n\n", b.Node.Name)
 		writeAPILine(w, b.Node)
@@ -349,7 +356,13 @@ func NewBundle(spec *SpecGraph, moduleName, nodeID string) (*Bundle, bool) {
 	}
 	node := mg.Nodes[idx]
 
-	b := &Bundle{Node: node, Content: mg.Content[node.Content], Names: newUnitView(spec).names}
+	uv := newUnitView(spec)
+	b := &Bundle{
+		Node:    node,
+		Content: mg.Content[node.Content],
+		Expand:  uv.ordered[node.Type] && len(mg.Units) > 0,
+		Names:   uv.names,
+	}
 	if spec.Profile != nil {
 		for _, nt := range spec.Profile.NodeTypes {
 			if nt.Name == "api" {
