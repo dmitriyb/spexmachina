@@ -11,35 +11,28 @@ import (
 	"time"
 )
 
-// maxAttempts bounds how many times Within samples fn before declaring the
-// budget blown.
-const maxAttempts = 5
-
 // Within runs fn and asserts it finished inside budget. In a race-instrumented
 // build the elapsed time is logged and the assertion is skipped.
 //
-// Samples on a shared, concurrently-loaded test runner can overshoot the
-// budget from scheduling contention alone rather than from the code being
-// slow, and contention can outlast a single retry. An overshoot is therefore
-// re-sampled up to maxAttempts times in total and the assertion passes if any
-// sample meets the budget (best-of-N): a transient outlier is ignored, while
-// code that is genuinely over budget misses on every sample and still fails.
+// A single sample on a shared, concurrently-loaded test runner can overshoot
+// the budget from scheduling contention alone rather than from the code
+// being slow, so an overshoot is given one retry before it fails — that
+// keeps the assertion honest about the code while ignoring a lone outlier.
 func Within(t *testing.T, budget time.Duration, fn func()) {
 	t.Helper()
-	best := measure(fn)
+	elapsed := measure(fn)
 	if RaceEnabled {
-		t.Logf("perf: %s elapsed (budget %s) — not asserted under the race detector", best, budget)
+		t.Logf("perf: %s elapsed (budget %s) — not asserted under the race detector", elapsed, budget)
 		return
 	}
-	samples := []time.Duration{best}
-	for len(samples) < maxAttempts && best > budget {
-		elapsed := measure(fn)
-		samples = append(samples, elapsed)
-		best = min(best, elapsed)
+	if elapsed <= budget {
+		return
 	}
-	if best > budget {
-		t.Fatalf("perf: want completion under %s, best of %d samples took %s (samples %v)", budget, len(samples), best, samples)
+	retryElapsed := measure(fn)
+	if retryElapsed <= budget {
+		return
 	}
+	t.Fatalf("perf: want completion under %s, took %s (retry took %s)", budget, elapsed, retryElapsed)
 }
 
 func measure(fn func()) time.Duration {
