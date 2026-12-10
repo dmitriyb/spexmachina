@@ -2392,7 +2392,7 @@ func TestFR3_S14_UnitEdgeToOwner(t *testing.T) {
 	_, edges, _ := renderJSONDoc(t, unitsGraph(t))
 
 	want := map[string]string{
-		"project:claim:c00000000001":      "project:req:112233445566",
+		"project:claim:c00000000001":      "project",
 		"module:alpha:claim:c00000000002": "module:alpha:req:aabbccddeeff",
 		"module:alpha:claim:c00000000003": "module:alpha:comp:ccccccccccc1",
 		"module:alpha:claim:c00000000004": "module:alpha",

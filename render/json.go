@@ -77,6 +77,9 @@ type nodeIndex map[string]string
 // already resolve any target.
 func buildNodeIndex(spec *SpecGraph) nodeIndex {
 	idx := make(nodeIndex)
+	// The project node declares no id; a unit it owns addresses it by the
+	// identity hash of "project/<name>".
+	idx[schema.IdentityHash("project", spec.Project.Name)] = "project"
 	for _, n := range spec.ProjectNodes {
 		idx[n.ID] = fmt.Sprintf("project:%s:%s", nodeIDKind(n.Type), n.ID)
 	}
@@ -181,10 +184,11 @@ func unitNode(u Unit, profile *schema.Profile) map[string]any {
 }
 
 // appendUnits adds every unit of units, in file order, as a node of the
-// unit type with one edge, typed "owner", to its owner. An owner that is not
-// a node of this document — the project itself has no identity hash, and a
-// dangling reference is the validator's finding — yields no edge, as in
-// nodeEdges.
+// unit type with one edge, typed "owner", to its owner. A project-owned unit
+// names IdentityHash("project", <project name>) as its owner, which
+// buildNodeIndex maps to the project node. An owner that is not a node of
+// this document — a dangling reference is the validator's finding — yields
+// no edge, as in nodeEdges.
 func appendUnits(out *graphOutput, units []Unit, profile *schema.Profile, idx nodeIndex) {
 	for _, u := range units {
 		out.Nodes = append(out.Nodes, unitNode(u, profile))

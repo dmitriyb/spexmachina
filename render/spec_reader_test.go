@@ -741,7 +741,7 @@ func setupUnitsSpec(t *testing.T) string {
 		"modules": [{"id": "111111111111", "name": "alpha", "path": "alpha", "description": "Alpha"}]
 	}`)
 	writeFile(t, dir, "claims.json", `{"units": [
-		{"id": "c00000000001", "name": "aaaaaaaaaaa1", "owner": "112233445566", "kind": "exit_code", "label": "ok", "value": 0, "text": "success"}
+		{"id": "c00000000001", "name": "aaaaaaaaaaa1", "owner": "72c63b50a370", "kind": "exit_code", "label": "ok", "value": 0, "text": "success"}
 	]}`)
 	alpha := filepath.Join(dir, "alpha")
 	if err := os.MkdirAll(alpha, 0755); err != nil {
@@ -773,7 +773,7 @@ func TestFR1_S10_UnitsReadAndAttached(t *testing.T) {
 		t.Fatalf("project units = %d, want 1", len(g.Units))
 	}
 	pu := g.Units[0]
-	if pu.ID != "c00000000001" || pu.Kind != "exit_code" || pu.Text != "success" || pu.Owner != "112233445566" || pu.Module != "" {
+	if pu.ID != "c00000000001" || pu.Kind != "exit_code" || pu.Text != "success" || pu.Owner != "72c63b50a370" || pu.Module != "" {
 		t.Errorf("project unit = %+v", pu)
 	}
 	if v, _ := pu.Fields["value"].(float64); v != 0 || pu.Fields["label"] != "ok" {
