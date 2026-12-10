@@ -2206,7 +2206,7 @@ func TestN20_OwnershipRefusalsNameTheirSurface(t *testing.T) {
 		{"content", []string{f.comp1ID, "--field", "content=arch_other.md"}, []string{"derived"}},
 		{"implements", []string{f.comp1ID, "--field", "implements=" + f.r1ID}, []string{"spex edge add", "spex edge remove"}},
 		{"preq_id", []string{f.r1ID, "--field", "preq_id=" + f.p2ID}, []string{"spex edge add", "spex edge remove"}},
-		{"module id", []string{"000000000001", "--field", "description=anything"}, []string{"project.json", "module.json"}},
+		{"module id", []string{"000000000001", "--field", "path=beta"}, []string{"project.json", "module.json"}},
 		{"set and unset the same field", []string{f.comp1ID, "--field", "description=x", "--unset", "description"}, []string{"both"}},
 	}
 
@@ -2619,4 +2619,420 @@ func TestN24_EdgeAddRefusesAUnitsOwnerThroughTheCLI(t *testing.T) {
 			t.Errorf("%s changed by a refused edge add", rel)
 		}
 	}
+}
+
+// buildUnitTreeViaCLI builds N22's tree through the command surface: the
+// fixture at spec_version 2 with an empty alpha/claims.json, Comp1, Comp2
+// and T1 rewritten as ordered leaves, and two units added under Comp1 — the
+// second after the first. It returns the fixture and the two new ids.
+func buildUnitTreeViaCLI(t *testing.T, dir string) (f nodeEditingFixture, first, second string) {
+	t.Helper()
+	f = buildNodeEditingFixture(t, dir)
+	setUnitsSpecVersion(t, dir)
+	alpha := filepath.Join(dir, "alpha")
+	writeAuthorJSON(t, filepath.Join(alpha, "claims.json"), map[string]any{"units": []any{}})
+	writeTestFile(t, alpha, "arch_comp1.md", "# Comp1\n\n## Responsibilities\n\n## Interface\n")
+	writeTestFile(t, alpha, "arch_comp2.md", "# Comp2\n\n## Responsibilities\n\n## Interface\n")
+	writeTestFile(t, alpha, "test_t1.md", "# T1\n\n## Setup\n\n## Scenarios\n\n- Describes [["+f.comp1ID+"|Comp1]] and [["+f.comp2ID+"|Comp2]].\n\n## Edge Cases\n")
+
+	add := func(after string) string {
+		args := []string{"node", "add", "--type", "claim", "--field", "owner=" + f.comp1ID, "--field", "kind=statement", "--field", "text=A statement.", "--spec-dir", dir}
+		if after != "" {
+			args = append(args, "--after", after)
+		}
+		if out, err := runNodeEditingSpex(t, args...); err != nil {
+			t.Fatalf("node add --type claim: %v\n%s", err, out)
+		}
+		units := readClaimUnits(t, dir)
+		return units[len(units)-1]["id"].(string)
+	}
+	first = add("")
+	second = add(first)
+	return f, first, second
+}
+
+// setUnitsSpecVersion stamps spec_version 2 on dir's project.json.
+func setUnitsSpecVersion(t *testing.T, dir string) {
+	t.Helper()
+	var proj map[string]any
+	data, err := os.ReadFile(filepath.Join(dir, "project.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(data, &proj); err != nil {
+		t.Fatal(err)
+	}
+	proj["spec_version"] = 2
+	writeAuthorJSON(t, filepath.Join(dir, "project.json"), proj)
+}
+
+// readClaimUnits decodes dir's alpha/claims.json units, in file order.
+func readClaimUnits(t *testing.T, dir string) []map[string]any {
+	t.Helper()
+	data, err := os.ReadFile(filepath.Join(dir, "alpha", "claims.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var d struct {
+		Units []map[string]any `json:"units"`
+	}
+	if err := json.Unmarshal(data, &d); err != nil {
+		t.Fatal(err)
+	}
+	return d.Units
+}
+
+// assertRefusedTreeUntouched asserts the three-part refusal contract of
+// test_node_editing.md's Setup: a non-zero exit, no byte of the tree
+// changed, and an error document on stdout. It returns the decoded entries.
+func assertRefusedTreeUntouched(t *testing.T, dir string, before map[string][]byte, out string, err error) []author.RefusalEntry {
+	t.Helper()
+	if err == nil {
+		t.Fatalf("want a non-zero exit, got success:\n%s", out)
+	}
+	refusals := decodeRefusals(t, out)
+	if len(refusals) == 0 {
+		t.Fatalf("want an error document, got none:\n%s", out)
+	}
+	after := readTreeFiles(t, dir)
+	if len(after) != len(before) {
+		t.Errorf("the refused command changed the file set: before %d files, after %d", len(before), len(after))
+	}
+	for rel, was := range before {
+		if now, ok := after[rel]; !ok || !bytes.Equal(now, was) {
+			t.Errorf("%s changed by a refused command", rel)
+		}
+	}
+	return refusals
+}
+
+// N23: A linked unit is not removed, and no unit is renamed.
+func TestN23_LinkedUnitNotRemovedNoUnitRenamedThroughTheCLI(t *testing.T) {
+	dir := t.TempDir()
+	_, first, second := buildUnitTreeViaCLI(t, dir)
+	alpha := filepath.Join(dir, "alpha")
+
+	// T1's leaf lists the first new unit as a reference.
+	t1Path := filepath.Join(alpha, "test_t1.md")
+	t1Plain, err := os.ReadFile(t1Path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t1Linked := strings.Replace(string(t1Plain), "\n## Edge Cases", "- [["+first+"]]\n\n## Edge Cases", 1)
+	if t1Linked == string(t1Plain) {
+		t.Fatal("fixture leaf has no Edge Cases heading to insert before")
+	}
+	if err := os.WriteFile(t1Path, []byte(t1Linked), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if out, err := runNodeEditingSpex(t, "validate", "--spec-dir", dir); err != nil {
+		t.Fatalf("the N23 tree must start green: %v\n%s", err, out)
+	}
+
+	// The removal is refused, naming test_t1.md and the line that lists the
+	// unit, the fix being to remove that item first.
+	before := readTreeFiles(t, dir)
+	out, err := runNodeEditingSpex(t, "node", "remove", first, "--spec-dir", dir)
+	refusals := assertRefusedTreeUntouched(t, dir, before, out, err)
+	var named bool
+	for _, r := range refusals {
+		if strings.Contains(r.Message, "test_t1.md") && strings.Contains(r.Message, "line") {
+			named = true
+			if !strings.Contains(r.Fix, "remove the item or link") {
+				t.Errorf("fix = %q, want removing that item first", r.Fix)
+			}
+		}
+	}
+	if !named {
+		t.Errorf("no refusal names test_t1.md and the line that lists the unit: %+v", refusals)
+	}
+
+	// The rename is refused: a unit's name is a drawn token.
+	out, err = runNodeEditingSpex(t, "node", "rename", first, "Anything", "--spec-dir", dir)
+	refusals = assertRefusedTreeUntouched(t, dir, before, out, err)
+	if len(refusals) != 1 || !strings.Contains(refusals[0].Fix, "drawn token") || !strings.Contains(refusals[0].Fix, "spex node set") {
+		t.Errorf("rename fix should say a unit's name is a drawn token and its text is edited with spex node set, got %+v", refusals)
+	}
+
+	// The set exits 0, rewrites only the unit's text and keeps its id.
+	unitsBefore := readClaimUnits(t, dir)
+	out, err = runNodeEditingSpex(t, "node", "set", first, "--field", "text=Reworded.", "--spec-dir", dir)
+	if err != nil {
+		t.Fatalf("node set text: %v\n%s", err, out)
+	}
+	if report := decodeWriteReport(t, out); len(report.Written) != 1 || report.Written[0] != "alpha/claims.json" {
+		t.Errorf("written = %v, want alpha/claims.json alone", report.Written)
+	}
+	unitsAfter := readClaimUnits(t, dir)
+	if len(unitsAfter) != len(unitsBefore) {
+		t.Fatalf("set changed the unit count: %d -> %d", len(unitsBefore), len(unitsAfter))
+	}
+	for i, u := range unitsAfter {
+		want := map[string]any{}
+		for k, v := range unitsBefore[i] {
+			want[k] = v
+		}
+		if u["id"] == first {
+			want["text"] = "Reworded."
+		}
+		if len(u) != len(want) {
+			t.Errorf("unit %d fields = %v, want %v", i, u, want)
+		}
+		for k, v := range want {
+			if u[k] != v {
+				t.Errorf("unit %d field %s = %v, want %v", i, k, u[k], v)
+			}
+		}
+	}
+	for rel, was := range before {
+		if rel == "alpha/claims.json" {
+			continue
+		}
+		if now := readTreeFiles(t, dir)[rel]; !bytes.Equal(now, was) {
+			t.Errorf("%s changed by node set of a unit's text", rel)
+		}
+	}
+
+	// Once T1's item is removed, the removal exits 0 and deletes the unit's
+	// entry and its line in arch_comp1.md, and nothing else.
+	if err := os.WriteFile(t1Path, t1Plain, 0644); err != nil {
+		t.Fatal(err)
+	}
+	before = readTreeFiles(t, dir)
+	out, err = runNodeEditingSpex(t, "node", "remove", first, "--spec-dir", dir)
+	if err != nil {
+		t.Fatalf("node remove after the item went: %v\n%s", err, out)
+	}
+	after := readTreeFiles(t, dir)
+	wantLeaf := strings.Replace(string(before["alpha/arch_comp1.md"]), "- [["+first+"]]\n", "", 1)
+	if string(after["alpha/arch_comp1.md"]) != wantLeaf || wantLeaf == string(before["alpha/arch_comp1.md"]) {
+		t.Errorf("arch_comp1.md = %q, want only the unit's line gone (%q)", after["alpha/arch_comp1.md"], wantLeaf)
+	}
+	remaining := readClaimUnits(t, dir)
+	if len(remaining) != 1 || remaining[0]["id"] != second {
+		t.Errorf("units after removal = %+v, want only %s", remaining, second)
+	}
+	for rel, was := range before {
+		if rel == "alpha/claims.json" || rel == "alpha/arch_comp1.md" {
+			continue
+		}
+		if now := after[rel]; !bytes.Equal(now, was) {
+			t.Errorf("%s changed by the unit's removal", rel)
+		}
+	}
+}
+
+// N24: A unit's owner is not an edge, a first unit needs a migrated module,
+// and an owner of units is not removed. (The edge clause is
+// TestN24_EdgeAddRefusesAUnitsOwnerThroughTheCLI.)
+func TestN24_FirstUnitNeedsMigrationOwnerNotRemovedRenameRepoints(t *testing.T) {
+	dir := t.TempDir()
+	f, first, second := buildUnitTreeViaCLI(t, dir)
+
+	// Over a copy of the original fixture at spec_version 2 with no units
+	// file, the first unit add is refused with the migration named, and no
+	// units file is created.
+	copyDir := t.TempDir()
+	cf := buildNodeEditingFixture(t, copyDir)
+	setUnitsSpecVersion(t, copyDir)
+	copyBefore := readTreeFiles(t, copyDir)
+	out, err := runNodeEditingSpex(t, "node", "add", "--type", "claim", "--field", "owner="+cf.comp1ID, "--field", "kind=statement", "--field", "text=x", "--spec-dir", copyDir)
+	refusals := assertRefusedTreeUntouched(t, copyDir, copyBefore, out, err)
+	if !strings.Contains(refusals[0].Fix, "migrat") {
+		t.Errorf("fix should name the module's migration first, got %q", refusals[0].Fix)
+	}
+	if _, statErr := os.Stat(filepath.Join(copyDir, "alpha", "claims.json")); !os.IsNotExist(statErr) {
+		t.Errorf("a refused first unit created a units file (stat err %v)", statErr)
+	}
+
+	// An owner of units is not removed; the refusal lists each unit by its
+	// units file beside the inbound references.
+	before := readTreeFiles(t, dir)
+	out, err = runNodeEditingSpex(t, "node", "remove", f.comp1ID, "--spec-dir", dir)
+	refusals = assertRefusedTreeUntouched(t, dir, before, out, err)
+	for _, id := range []string{first, second} {
+		var listed bool
+		for _, r := range refusals {
+			if strings.Contains(r.Path+r.Message, "alpha/claims.json") && strings.Contains(r.Path+r.Message, id) {
+				listed = true
+			}
+		}
+		if !listed {
+			t.Errorf("no refusal lists unit %s by alpha/claims.json: %+v", id, refusals)
+		}
+	}
+	var inbound bool
+	for _, r := range refusals {
+		if strings.Contains(r.Path+r.Message, "module.json") {
+			inbound = true
+		}
+	}
+	if !inbound {
+		t.Errorf("the unit listing should sit beside the inbound references: %+v", refusals)
+	}
+
+	// The rename exits 0, and every unit that named Comp1 as owner names
+	// the new id, with spex validate green.
+	out, err = runNodeEditingSpex(t, "node", "rename", f.comp1ID, "Core", "--spec-dir", dir)
+	if err != nil {
+		t.Fatalf("node rename: %v\n%s", err, out)
+	}
+	newID := hashID(t, dir, "component", "alpha", "Core")
+	units := readClaimUnits(t, dir)
+	if len(units) != 2 {
+		t.Fatalf("units = %+v, want two", units)
+	}
+	for _, u := range units {
+		if u["owner"] != newID {
+			t.Errorf("unit %v owner = %v, want the renamed id %s", u["id"], u["owner"], newID)
+		}
+	}
+	if out, err := runNodeEditingSpex(t, "validate", "--spec-dir", dir); err != nil {
+		t.Errorf("validate after the rename: %v\n%s", err, out)
+	}
+}
+
+// N25: A module's description is set in both places at once, and nothing
+// else on a module is.
+func TestN25_ModuleDescriptionSetInBothPlacesNothingElseOnAModuleIs(t *testing.T) {
+	dir := t.TempDir()
+	f := buildNodeEditingFixture(t, dir)
+	const moduleID = "000000000001"
+
+	// The fixture's alpha carries one description in project.json and a
+	// different one in alpha/module.json.
+	var proj map[string]any
+	projData, err := os.ReadFile(filepath.Join(dir, "project.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(projData, &proj); err != nil {
+		t.Fatal(err)
+	}
+	proj["modules"].([]any)[0].(map[string]any)["description"] = "alpha as the project describes it"
+	writeAuthorJSON(t, filepath.Join(dir, "project.json"), proj)
+	var mod map[string]any
+	modData, err := os.ReadFile(filepath.Join(dir, "alpha", "module.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(modData, &mod); err != nil {
+		t.Fatal(err)
+	}
+	mod["description"] = "alpha as its own module.json describes it"
+	writeAuthorJSON(t, filepath.Join(dir, "alpha", "module.json"), mod)
+
+	tree, err := merkle.BuildTree(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	seedProjectState(t, dir, tree, time.Now())
+	stateBefore := readTreeFiles(t, projectStateDir(dir))
+	before := readTreeFiles(t, dir)
+
+	// The second and third runs are refused with the tree untouched, the
+	// fix naming the hand edit.
+	for _, args := range [][]string{
+		{"node", "set", moduleID, "--field", "path=beta", "--spec-dir", dir},
+		{"node", "set", moduleID, "--unset", "description", "--spec-dir", dir},
+	} {
+		out, err := runNodeEditingSpex(t, args...)
+		refusals := assertRefusedTreeUntouched(t, dir, before, out, err)
+		if len(refusals) != 1 || !strings.Contains(refusals[0].Fix, "by hand") || !strings.Contains(refusals[0].Fix, "module.json") {
+			t.Errorf("%v: fix should name the hand edit of project.json's entry and module.json, got %+v", args[3:], refusals)
+		}
+	}
+
+	// The first exits 0; both places carry the new description.
+	const newDesc = "alpha, described once for both places"
+	out, err := runNodeEditingSpex(t, "node", "set", moduleID, "--field", "description="+newDesc, "--spec-dir", dir)
+	if err != nil {
+		t.Fatalf("node set module description: %v\n%s", err, out)
+	}
+	report := decodeWriteReport(t, out)
+	if len(report.Written) != 2 || !containsStr(report.Written, "project.json") || !containsStr(report.Written, "alpha/module.json") {
+		t.Errorf("written = %v, want project.json and alpha/module.json", report.Written)
+	}
+
+	var projAfter map[string]any
+	if err := json.Unmarshal(readTreeFiles(t, dir)["project.json"], &projAfter); err != nil {
+		t.Fatal(err)
+	}
+	var modAfter map[string]any
+	if err := json.Unmarshal(readTreeFiles(t, dir)["alpha/module.json"], &modAfter); err != nil {
+		t.Fatal(err)
+	}
+	entry := projAfter["modules"].([]any)[0].(map[string]any)
+	if entry["description"] != newDesc || modAfter["description"] != newDesc {
+		t.Errorf("descriptions = %v and %v, want both %q", entry["description"], modAfter["description"], newDesc)
+	}
+	// No other field of either file changed.
+	entry["description"] = proj["modules"].([]any)[0].(map[string]any)["description"]
+	modAfter["description"] = mod["description"]
+	projAfter["modules"].([]any)[0] = entry
+	if !jsonEqual(t, projAfter, proj) || !jsonEqual(t, modAfter, mod) {
+		t.Errorf("fields other than the description changed:\nproject.json %v\nmodule.json %v", projAfter, modAfter)
+	}
+	for rel, was := range before {
+		if rel == "project.json" || rel == "alpha/module.json" {
+			continue
+		}
+		if now := readTreeFiles(t, dir)[rel]; !bytes.Equal(now, was) {
+			t.Errorf("%s changed by a module description set", rel)
+		}
+	}
+	for rel, was := range stateBefore {
+		if now := readTreeFiles(t, projectStateDir(dir))[rel]; !bytes.Equal(now, was) {
+			t.Errorf(".spex/%s changed", rel)
+		}
+	}
+
+	// The report lists the meta obligations spex diff --json then reports.
+	diffOut, _ := runNodeEditingSpex(t, "diff", "--json", "--spec-dir", dir)
+	diff := decodeDiffJSON(t, diffOut)
+	var meta int
+	for _, c := range diff.Changes {
+		if c.NodeType == "meta" && c.Module == "alpha" {
+			meta++
+		}
+	}
+	if meta != 1 {
+		t.Errorf("want one meta change of alpha, got %+v", diff.Changes)
+	}
+	if len(report.Obligations) == 0 {
+		t.Fatal("a module.json change obliges every component of the module; the report carried none")
+	}
+	if len(report.Obligations) != len(diff.Errors) {
+		t.Fatalf("report obligations = %+v, diff errors = %+v", report.Obligations, diff.Errors)
+	}
+	for i, o := range report.Obligations {
+		if o.Path != diff.Errors[i].Path || o.Message != diff.Errors[i].Message {
+			t.Errorf("obligation %d = %+v, diff reports %+v", i, o, diff.Errors[i])
+		}
+	}
+	for _, comp := range []string{f.comp1ID, f.comp2ID} {
+		var found bool
+		for _, o := range report.Obligations {
+			if slices.Contains(o.Related, comp) {
+				found = true
+			}
+		}
+		if !found {
+			t.Errorf("no meta obligation on component %s: %+v", comp, report.Obligations)
+		}
+	}
+}
+
+// jsonEqual compares two decoded JSON values by their canonical encoding.
+func jsonEqual(t *testing.T, a, b any) bool {
+	t.Helper()
+	ab, err := json.Marshal(a)
+	if err != nil {
+		t.Fatal(err)
+	}
+	bb, err := json.Marshal(b)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return bytes.Equal(ab, bb)
 }

@@ -588,10 +588,12 @@ func moduleRemoveRefusal(id string) RefusalEntry {
 // test_node_editing.md's N17 asks for ("--field priority=five is refused
 // ... the error document carries the validator's schema entry").
 //
-// name, id and content, every reference field the node's type declares, and
-// a module id are refused before the entry is ever touched — NodeEditor's
-// own ownership guard, not the validator's (arch_node_editor.md, "Every
-// field this command will not touch has a surface that owns it"). A field
+// name, id and content, and every reference field the node's type declares,
+// are refused before the entry is ever touched — NodeEditor's own ownership
+// guard, not the validator's (arch_node_editor.md, "Every field this command
+// will not touch has a surface that owns it"). A module id is refused for
+// every field but description, which setModuleDescription writes to
+// project.json and module.json together. A field
 // the type does not declare at all is not refused here: it is written onto
 // the entry exactly as Add leaves an undeclared field for Report's own
 // schema check to catch, so the fix it carries is the validator's, not a
@@ -625,7 +627,7 @@ func Set(specDir string, input NodeSetInput) (*WriteReport, []RefusalEntry, erro
 		return nil, nil, fmt.Errorf("author: node set: %w", err)
 	}
 	if loc.isModule {
-		return nil, []RefusalEntry{moduleSetRefusal(input.ID)}, nil
+		return setModuleDescription(specDir, profile, before, input)
 	}
 
 	for name := range input.Fields {
@@ -711,17 +713,85 @@ func Set(specDir string, input NodeSetInput) (*WriteReport, []RefusalEntry, erro
 	return &WriteReport{Written: written, Obligations: obligations}, nil, nil
 }
 
-// moduleSetRefusal is Set's own guard for input.ID naming a module: a
-// module's fields are project.json's own modules entry and module.json's
-// declarations, never a single node's field-edit path could safely reach,
-// exactly as Remove and Rename refuse a module id too (arch_node_editor.md,
-// "Setting a field": "a module id | the hand edit").
+// setModuleDescription is Set for input.ID naming a module. A module is
+// described twice — by its entry in project.json and by its own module.json
+// — and `description` is the one module field the command sets: the value
+// is written identically to both, so the two cannot drift apart. Every
+// other field, and --unset of any, is refused naming the hand edit, as
+// Remove and Rename refuse a module id too (arch_node_editor.md, "Setting a
+// field": "a module id, for every field but description | the hand edit").
+// The after-state goes through Report like every other write.
+func setModuleDescription(specDir string, profile *schema.Profile, before validator.MemFS, input NodeSetInput) (*WriteReport, []RefusalEntry, error) {
+	if len(input.Unset) > 0 {
+		return nil, []RefusalEntry{moduleSetRefusal(input.ID)}, nil
+	}
+	for name := range input.Fields {
+		if name != "description" {
+			return nil, []RefusalEntry{moduleSetRefusal(input.ID)}, nil
+		}
+	}
+	desc, ok := input.Fields["description"]
+	if !ok {
+		return &WriteReport{}, nil, nil
+	}
+
+	after := cloneSpecFS(before)
+	projDoc, err := decodeDoc(after, "project.json")
+	if err != nil {
+		return nil, nil, fmt.Errorf("author: node set: %w", err)
+	}
+	entry, ok := findEntryMap(projDoc, "modules", input.ID)
+	if !ok {
+		return nil, nil, fmt.Errorf("author: node set: module entry for %s not found in project.json", input.ID)
+	}
+	modPath, _ := entry["path"].(string)
+	modFile := path.Join(modPath, "module.json")
+	modDoc, err := decodeDoc(after, modFile)
+	if err != nil {
+		return nil, nil, fmt.Errorf("author: node set: %w", err)
+	}
+
+	inProject, _ := entry["description"].(string)
+	inModule, _ := modDoc["description"].(string)
+	if _, has := entry["description"]; has && inProject == desc && inModule == desc {
+		return &WriteReport{}, nil, nil
+	}
+	entry["description"] = desc
+	modDoc["description"] = desc
+
+	for file, doc := range map[string]map[string]any{"project.json": projDoc, modFile: modDoc} {
+		data, err := marshalIndentNoEscape(canonicalizeDoc(doc, file, profile))
+		if err != nil {
+			return nil, nil, fmt.Errorf("author: node set: marshal %s: %w", file, err)
+		}
+		after[file] = append(data, '\n')
+	}
+
+	refusals, obligations, err := Report(os.DirFS(specDir), after, profile)
+	if err != nil {
+		return nil, nil, fmt.Errorf("author: node set: %w", err)
+	}
+	if len(refusals) > 0 {
+		return nil, refusals, nil
+	}
+
+	written := changedPaths(before, after)
+	if err := writeChanges(specDir, after, written); err != nil {
+		return nil, nil, fmt.Errorf("author: node set: %w", err)
+	}
+	return &WriteReport{Written: written, Obligations: obligations}, nil, nil
+}
+
+// moduleSetRefusal is Set's own ownership guard for a module id given
+// anything but a description to set: a module's other fields are
+// project.json's own modules entry and module.json's declarations, which no
+// single node's field-edit path could safely reach.
 func moduleSetRefusal(id string) RefusalEntry {
 	return RefusalEntry{
 		Check:   "node",
-		Message: fmt.Sprintf("%s is a module id; spex node set does not edit modules", id),
+		Message: fmt.Sprintf("%s is a module id; spex node set sets only its description", id),
 		Path:    "project.json:/modules/" + id,
-		Fix:     "spex node set does not edit modules: edit the project.json modules entry and the module's module.json by hand",
+		Fix:     "spex node set sets only a module's description: edit the project.json modules entry and the module's module.json by hand",
 	}
 }
 
