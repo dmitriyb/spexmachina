@@ -61,3 +61,25 @@ func HashChildren(childHashes []string) string {
 	}
 	return hex.EncodeToString(h.Sum(nil))
 }
+
+// HashComposedLeaf computes a leaf's composed hash: one SHA-256 digest over
+// the leaf's own bytes followed by the hashes of the units it carries, sorted
+// ascending and deduplicated, joined with no separator. The order and any
+// repetition of the units are already in the leaf's own bytes, so they are
+// normalised away. With no units the result is HashBytes(ownBytes), the plain
+// leaf hash. Composition is depth one: unitHashes are the carried units' own
+// leaf hashes, never folded with the units their text links.
+func HashComposedLeaf(ownBytes []byte, unitHashes []string) string {
+	units := make([]string, len(unitHashes))
+	copy(units, unitHashes)
+	sort.Strings(units)
+	h := sha256.New()
+	h.Write(ownBytes)
+	for i, u := range units {
+		if i > 0 && u == units[i-1] {
+			continue
+		}
+		h.Write([]byte(u))
+	}
+	return hex.EncodeToString(h.Sum(nil))
+}

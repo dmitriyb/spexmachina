@@ -24,8 +24,9 @@ import (
 // identity hash, under its module's interior node or, for a project unit,
 // under the root.
 //
-// TODO(bead:spexmachina-ooeu.9): Hasher — the composed leaf hash (a leaf's own
-// bytes plus the hashes of the units it carries) that unit-carrying leaves need.
+// Hasher provides HashComposedLeaf for unit-carrying leaves (a leaf's own bytes
+// plus the hashes of the units it carries); TreeBuilder does not use it yet
+// (see TODO below).
 // TODO(bead:spexmachina-ooeu.16): TreeBuilder — read the units files, emit the
 // "claim" unit leaves, and hash their carriers with the composed leaf hash.
 type Node struct {
