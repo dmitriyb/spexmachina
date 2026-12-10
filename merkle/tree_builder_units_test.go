@@ -18,6 +18,17 @@ var (
 	unitModOwned  = schema.IdentityHash("alpha", "claim", "mod-owned")
 )
 
+// stampSpecVersion2 declares spec_version 2 in dir's project.json, the version
+// at which a spec may hold claims.json.
+func stampSpecVersion2(t *testing.T, dir string) {
+	t.Helper()
+	data := readBytes(t, dir, "project.json")
+	if !strings.HasPrefix(string(data), "{") {
+		t.Fatalf("project.json does not start with an object: %q", data)
+	}
+	writeFile(t, dir, "project.json", `{"spec_version": 2,`+string(data[1:]))
+}
+
 // unitsFixture extends setupSpecDir at spec_version 2 with alpha/claims.json:
 // one unit owned by an alpha requirement, one owned by Comp1 and listed in
 // arch_comp1.md as a unit item, one owned by the alpha module. The Comp1-owned
@@ -32,8 +43,10 @@ type unitsFixture struct {
 
 func newUnitsFixture(t *testing.T) *unitsFixture {
 	t.Helper()
+	dir := setupSpecDir(t)
+	stampSpecVersion2(t, dir)
 	f := &unitsFixture{
-		dir:        setupSpecDir(t),
+		dir:        dir,
 		alphaModID: schema.IdentityHash("module", "Alpha"),
 		betaModID:  schema.IdentityHash("module", "Beta"),
 		alphaReq1:  schema.IdentityHash("alpha", "requirement", "Alpha req 1"),
@@ -177,6 +190,7 @@ func TestS13_BuildTree_UnitEditReach(t *testing.T) {
 
 func TestS13_BuildTree_ProjectUnits(t *testing.T) {
 	dir := setupSpecDir(t)
+	stampSpecVersion2(t, dir)
 	projUnit := schema.IdentityHash("project", "claim", "p1")
 	writeFile(t, dir, "claims.json", `{"units": [{"id": "`+projUnit+`", "name": "`+projUnit+`", "owner": "`+fixtureProjReq1ID+`", "text": "Project unit."}]}`)
 
@@ -212,8 +226,9 @@ func TestS13_BuildTree_UnitItemsReferenceUnitsFromElsewhere(t *testing.T) {
 	}
 }
 
-func TestS13_BuildTree_UnitsFileErrors(t *testing.T) {
+func TestE1_BuildTree_UnitsFileErrors(t *testing.T) {
 	dir := setupSpecDir(t)
+	stampSpecVersion2(t, dir)
 	writeFile(t, filepath.Join(dir, "alpha"), "claims.json", "{not json")
 	_, err := BuildTree(dir)
 	if err == nil || !strings.Contains(err.Error(), "claims.json") {
