@@ -1026,7 +1026,10 @@ func copyFormatBaseline(t *testing.T) string {
 }
 
 // V9 (format): the eleventh check runs after the ten others and contributes
-// its own entry — a unit whose owner does not exist — to the one report.
+// to the same report. adapters/module.json will not parse, so each of the ten
+// earlier checkers reports there; lifecycle's unit has an owner that does not
+// exist, so format reports too. One run must carry all eleven checks — format
+// is not short-circuited by the earlier failures.
 func TestFR7_V9_ValidateCommand_FormatCheckRuns(t *testing.T) {
 	dir := copyFormatBaseline(t)
 	claims := filepath.Join(dir, "lifecycle", "claims.json")
@@ -1041,17 +1044,32 @@ func TestFR7_V9_ValidateCommand_FormatCheckRuns(t *testing.T) {
 	if err := os.WriteFile(claims, []byte(broken), 0o644); err != nil {
 		t.Fatal(err)
 	}
+	if err := os.WriteFile(filepath.Join(dir, "adapters", "module.json"), []byte("{not valid json"), 0o644); err != nil {
+		t.Fatal(err)
+	}
 
 	out, err := runSpex(t, "validate", "--spec-dir", dir)
 	if err == nil {
-		t.Fatalf("want exit 1 for a unit with no owner\noutput: %s", out)
+		t.Fatalf("want exit 1, got nil\noutput: %s", out)
 	}
 	report := parseReport(t, out)
 	if report.Valid {
 		t.Fatal("want valid=false")
 	}
-	if !hasCheck(report, "format") {
-		t.Fatalf("want a format check error, got: %v", report.Errors)
+
+	got := map[string]bool{}
+	for _, e := range report.Errors {
+		got[e.Check] = true
+	}
+	wantChecks := []string{
+		"schema", "content", "link", "id", "id_derivation",
+		"dag", "name_consistency", "test_coverage", "requirement_coverage", "coupled_section",
+		"format",
+	}
+	for _, c := range wantChecks {
+		if !got[c] {
+			t.Errorf("missing entry from checker %q; got checks %v\nerrors: %v", c, got, report.Errors)
+		}
 	}
 }
 
