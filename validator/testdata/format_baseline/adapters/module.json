@@ -1,0 +1,13 @@
+{
+  "name": "adapters",
+  "description": "Adapters that apply a changeset.",
+  "requirements": [
+    {"id": "0003458d4ca0", "type": "functional", "name": "Receipts", "description": "An adapter writes one receipt per task.", "preq_id": "f00000000001"}
+  ],
+  "components": [
+    {"id": "bb59e9f33a5b", "name": "Writer", "description": "Writes receipts.", "content": "arch_writer.md", "implements": ["0003458d4ca0"]}
+  ],
+  "test_sections": [
+    {"id": "c7de563d5358", "name": "Writer conformance", "description": "Tests of the writer.", "content": "test_writer.md", "describes": ["bb59e9f33a5b"]}
+  ]
+}

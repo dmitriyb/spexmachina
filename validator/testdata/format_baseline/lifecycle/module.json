@@ -1,0 +1,13 @@
+{
+  "name": "lifecycle",
+  "description": "The task lifecycle.",
+  "requirements": [
+    {"id": "489d5cf6d42e", "type": "functional", "name": "Journal of changes", "description": "Task changes are journaled.", "preq_id": "f00000000001"}
+  ],
+  "components": [
+    {"id": "c3efdc1aa47f", "name": "Journal", "description": "Holds the task history.", "content": "arch_journal.md", "implements": ["489d5cf6d42e"]}
+  ],
+  "test_sections": [
+    {"id": "e1c31b99de6d", "name": "Journal conformance", "description": "Tests of the journal.", "content": "test_journal.md", "describes": ["c3efdc1aa47f"]}
+  ]
+}

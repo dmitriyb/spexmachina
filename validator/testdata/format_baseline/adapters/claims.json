@@ -1,0 +1,8 @@
+{"units": [
+  {"id": "f60000000011", "name": "f70000000011", "owner": "0003458d4ca0", "text": "An adapter applies a changeset and writes one receipt per task."},
+  {"id": "f60000000012", "name": "f70000000012", "owner": "bb59e9f33a5b", "text": "Each receipt names the task it settles."},
+  {"id": "f60000000013", "name": "f70000000013", "owner": "bb59e9f33a5b", "text": "A failed apply exits with [[f20000000002]]."},
+  {"id": "f60000000014", "name": "f70000000014", "owner": "bb59e9f33a5b", "kind": "rationale", "text": "Replay needs a stable order. — [[f60000000002]]"},
+  {"id": "f60000000015", "name": "f70000000015", "owner": "bb59e9f33a5b", "kind": "data", "lang": "json", "text": "{\"task\": \"t1\", \"status\": \"ok\"}"},
+  {"id": "f60000000016", "name": "f70000000016", "owner": "c7de563d5358", "text": "A spec directory holding one finished task."}
+]}

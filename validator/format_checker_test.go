@@ -590,3 +590,82 @@ func TestFormat_NormalizeName(t *testing.T) {
 		}
 	}
 }
+
+// F1: the baseline pair — the lifecycle and adapters modules written as owned,
+// ordered units at spec_version 2, with a project units file holding the exit
+// codes — validates with zero entries; its near-duplicate notes, which the
+// fixture plants on purpose, move nothing.
+func TestFormat_F1_BaselinePairValidates(t *testing.T) {
+	root := filepath.Join("testdata", "format_baseline")
+	errs, notes := CheckFormat(root)
+	if len(errs) != 0 {
+		t.Fatalf("baseline pair: entries %+v, want none", errs)
+	}
+	if len(notes) == 0 {
+		t.Fatalf("baseline pair carries no near-duplicate notes, but plants one pair")
+	}
+	for _, n := range notes {
+		if n.Type != "near_duplicate" && n.Type != "near_duplicate_count" {
+			t.Fatalf("unexpected note %+v", n)
+		}
+	}
+}
+
+// A leaf finding is located at the leaf; where one node is at fault, the path
+// adds its identity hash. No line number travels in the path.
+func TestFormat_LeafFindingPaths(t *testing.T) {
+	f := newFmtFixture(t)
+	f.replace(t, archBuilder, "## Interface\n", "## Interface\n\n- [[ffffffffffff]]\n")
+	errs, _ := f.check(t)
+	if len(errs) != 1 || errs[0].Path != archBuilder {
+		t.Fatalf("leaf line finding path = %+v, want exactly %q", errs, archBuilder)
+	}
+
+	f = newFmtFixture(t)
+	f.replace(t, archBuilder, "- [["+uC2+"]]\n", "- [["+uC2+"]]\n- [["+uC2+"]]\n")
+	errs, _ = f.check(t)
+	if len(errs) != 1 || errs[0].Path != archBuilder+"#"+uC2 {
+		t.Fatalf("listed-twice path = %+v, want %q", errs, archBuilder+"#"+uC2)
+	}
+}
+
+// duplicate: an id declared twice anywhere in the spec — a module.json node
+// repeating another node's id is refused as well as a unit.
+func TestFormat_DuplicateNonUnitID(t *testing.T) {
+	f := newFmtFixture(t)
+	f.replace(t, "beta/module.json", `"components": [`, `"components": [
+  {"id": "`+idBuilder+`", "name": "Echo", "description": "x"},`)
+	errs, _ := f.check(t)
+	e := wantOne(t, errs, "duplicate", idBuilder, "draw a new token")
+	if !strings.HasPrefix(e.Path, "beta/module.json") {
+		t.Fatalf("path = %q, want the later declaration in beta/module.json", e.Path)
+	}
+}
+
+// owner: refused when it names no node; an owner that exists is accepted
+// wherever it sits (the spec does not decide cross-module ownership).
+func TestFormat_OwnerExistsAnywhere(t *testing.T) {
+	f := newFmtFixture(t)
+	f.unit(t, uB1)["owner"] = idGate // beta's unit owned by gamma's component
+	for _, e := range func() []ValidationError { errs, _ := f.check(t); return errs }() {
+		if strings.HasPrefix(e.Message, "owner ") {
+			t.Fatalf("owner that exists refused: %+v", e)
+		}
+	}
+}
+
+// The near-duplicate report compares every pair of units, a data unit included.
+func TestFormat_NearDuplicateIncludesData(t *testing.T) {
+	f := newFmtFixture(t)
+	f.add(alphaUnitsFile, map[string]any{"id": "a10000000097", "owner": idBuilder, "kind": "data", "lang": "json", "text": "{\"valid\": true}"})
+	_, notes := f.check(t)
+	found := false
+	for _, n := range notes {
+		if n.Type == "near_duplicate" && slices.Contains(n.Related, uData) && slices.Contains(n.Related, "a10000000097") {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("data units %s and a10000000097 share a word set, but no note names the pair: %+v", uData, notes)
+	}
+}

@@ -1,0 +1,4 @@
+{"units": [
+  {"id": "f20000000001", "name": "f30000000001", "owner": "5d167c2ae949", "kind": "exit_code", "label": "exit 0", "value": 0, "text": "The run succeeded."},
+  {"id": "f20000000002", "name": "f30000000002", "owner": "5d167c2ae949", "kind": "exit_code", "label": "exit 1", "value": 1, "text": "The run found a defect."}
+]}

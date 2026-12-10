@@ -228,10 +228,18 @@ func (c *formatChecker) load() bool {
 	return true
 }
 
-// declare registers a node; the first declaration of an id wins the lookup,
-// and a later one is the duplicate rule's to report.
+// declare registers a node; the first declaration of an id wins the lookup.
+// A later declaration of a module or project node, in a bound file, is
+// reported here as a `duplicate`; a unit's repeated id is reported by readUnits
+// before it reaches declare. Between the two, an id declared twice anywhere in
+// a bound file is refused once.
 func (c *formatChecker) declare(n *fnode) {
-	if _, dup := c.nodes[n.id]; dup {
+	if prev, dup := c.nodes[n.id]; dup {
+		if n.bound && n.id != "" {
+			c.add("duplicate", n.loc,
+				"%s %s is declared twice: %q is already declared at %s; fix: draw a new token for the later node, as `spex node add` does",
+				n.typ, n.id, n.id, prev.loc)
+		}
 		return
 	}
 	c.nodes[n.id] = n
@@ -410,19 +418,18 @@ func (c *formatChecker) checkModule(m *fmodule) {
 	c.checkDataDup(m)
 }
 
-// owners returns whether id is a node a unit of module may name as owner: any
-// node of its module, the module itself, a project node or the project.
-func (c *formatChecker) ownerExists(module, owner string) bool {
-	n, ok := c.nodes[owner]
-	if !ok {
-		return false
-	}
-	return n.module == module || n.module == "" && n.typ != "module"
+// ownerExists reports whether owner is a declared node. The owner rule's
+// trigger is "a unit with no owner or one that does not exist"; whether an
+// owner may sit in another module is not decided by the spec (see
+// drifts/drift-spexmachina-ooeu.19.json), so existence is all it refuses on.
+func (c *formatChecker) ownerExists(owner string) bool {
+	_, ok := c.nodes[owner]
+	return ok
 }
 
 func (c *formatChecker) checkUnits(units []*funit, module string) {
 	for _, u := range units {
-		c.checkOwner(u, module)
+		c.checkOwner(u)
 		c.checkFields(u)
 		if u.kind == "exit_code" && u.has("value") {
 			v := strings.TrimSpace(string(u.fields["value"]))
@@ -445,12 +452,12 @@ func (c *formatChecker) checkUnits(units []*funit, module string) {
 	}
 }
 
-func (c *formatChecker) checkOwner(u *funit, module string) {
+func (c *formatChecker) checkOwner(u *funit) {
 	switch {
 	case u.owner == "":
 		c.add("owner", u.node.loc, "unit %s has no owner (text %q); fix: name the owner, or remove the unit", u.id, clip(u.text))
-	case !c.ownerExists(module, u.owner):
-		c.add("owner", u.node.loc, "unit %s names owner %q, which is no node reachable from its file (text %q); fix: name the owner, or remove the unit", u.id, u.owner, clip(u.text))
+	case !c.ownerExists(u.owner):
+		c.add("owner", u.node.loc, "unit %s names owner %q, which is no node (text %q); fix: name the owner, or remove the unit", u.id, u.owner, clip(u.text))
 	}
 }
 
@@ -588,7 +595,7 @@ func (c *formatChecker) checkLeaf(m *fmodule, n *fnode) {
 
 	for i, line := range strings.Split(string(data), "\n") {
 		lineNo := i + 1
-		loc := fmt.Sprintf("%s:%d", leaf, lineNo)
+		loc := leaf // the leaf; the line travels in the message's subject
 		if strings.TrimSpace(line) == "" {
 			continue
 		}
@@ -624,7 +631,7 @@ func (c *formatChecker) checkLeaf(m *fmodule, n *fnode) {
 			case target.unit != nil:
 				listed[id]++
 				if owned[id] && listed[id] == 2 {
-					c.add("order", loc, "%s: unit %s is listed twice (second at %q); fix: list the unit once where it belongs", subject(lineNo), id, line)
+					c.add("order", leaf+"#"+id, "%s: unit %s is listed twice (second at %q); fix: list the unit once where it belongs", subject(lineNo), id, line)
 				}
 				c.checkReach(m.name, target, loc, subject(lineNo), line)
 			default:
@@ -846,7 +853,7 @@ func clip(s string) string {
 
 // similarityNotes lists, per bound module in name order, every pair of units
 // whose word-set Jaccard reaches the profile's threshold, and the module's
-// pair count. A code unit is not prose and is not compared.
+// pair count. Every unit is compared, whatever its kind.
 func (c *formatChecker) similarityNotes() []ValidationNote {
 	if c.profile == nil || c.mods == nil {
 		return nil
@@ -860,9 +867,6 @@ func (c *formatChecker) similarityNotes() []ValidationNote {
 		var cand []*funit
 		var sets []map[string]bool
 		for _, u := range m.units {
-			if u.kind == "data" {
-				continue
-			}
 			cand = append(cand, u)
 			sets = append(sets, wordSet(u.text))
 		}
