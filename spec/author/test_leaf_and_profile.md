@@ -56,11 +56,11 @@ The fixture of the node editing tests — `tmp/spec/` with module `alpha`, compo
 
 **Given** `tmp/spec/`.
 **When** `spex node add` is run with type `data_flow`, module `alpha`, name `Demo flow`, and then `spex leaf scaffold` with the new node's id.
-**Then** `flow_demo_flow.md` exists after the add with the `data_flow` headings the profile declares, and the scaffold run reports the skeleton already present and changes nothing.
+**Then** `flow_demo.md` exists after the add — the trailing `flow` the prefix already says is dropped — with the `data_flow` headings the profile declares, and the scaffold run reports the skeleton already present and changes nothing.
 
 ### L9: In a module with a units file, an ordered leaf is scaffolded bare, and data flows get the version 3 headings
 
 **Given** `tmp/spec/` at `spec_version` 2 with an `alpha/claims.json` holding one statement owned by Comp1, `arch_comp1.md` and `test_t1.md` rewritten as ordered leaves — Comp1's listing its statement — and `arch_comp2.md` deleted.
 **When** `spex leaf scaffold` is run with Comp2's id, then `spex node add` with type `data_flow`, module `alpha`, name `Unit flow`, then `spex validate`.
-**Then** `arch_comp2.md` holds `# Comp2` and the component headings and no placeholder line; `flow_unit_flow.md` holds `## Data Shapes` and `## Steps` and nothing under them; `spex validate` reports no `format` entry for either leaf. Run over `tmp/spec/` intact, which has no units file, the same scaffold of Comp2 writes the placeholder line L1 asserts.
+**Then** `arch_comp2.md` holds `# Comp2` and the component headings and no placeholder line; `flow_unit.md` holds `## Data Shapes` and `## Steps` and nothing under them; `spex validate` reports no `format` entry for either leaf. Run over `tmp/spec/` intact, which has no units file, the same scaffold of Comp2 writes the placeholder line L1 asserts.
 

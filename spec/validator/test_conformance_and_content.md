@@ -41,6 +41,12 @@ Each scenario reads one checked-in fixture directory under `validator/testdata/`
 **When** `CheckContentPaths(specDir)` is called.
 **Then** one `content` error for the endpoint's declared path — ContentResolver walks whichever types the resolved profile marks content-bearing, not a fixed three; under the default profile the walked set is exactly components, data_flows and test_sections.
 
+### S19: Units files are held by the composed units schema
+
+**Given** a fixture spec at `spec_version` 2, otherwise valid, whose module `alpha` carries a `claims.json` beside its `module.json` and whose module `beta` carries none, with a project `claims.json` holding one `exit_code` unit; and three copies of it, each breaking one unit's shape against the composed units schema — a unit of `alpha` with `kind` `remark`, a `term` of `alpha` with `retired` given as a string instead of a list, the project's exit code with `value` given as a string.
+**When** `spex validate` is run over the fixture, over each broken copy, and over each copy with the field restored.
+**Then** the fixture and every restored copy exit 0. Each broken copy exits 1 with exactly one `check: "schema"` entry, its `path` the units file followed by the JSON pointer to the unit's index and the field — `alpha/claims.json:/units/<index>/kind`, `alpha/claims.json:/units/<index>/retired`, `claims.json:/units/0/value`. No entry names `beta`: a module without a units file is untouched by the check, and the absence is no error. The three copies are S28's breakages in [[96f944302b78|Schema validation tests]], so these runs assert that scenario's `spex validate` half.
+
 ---
 
 

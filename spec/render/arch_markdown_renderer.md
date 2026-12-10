@@ -67,7 +67,7 @@ The per-module sections iterate the node types the resolved profile declares, so
 - an api is rendered by slot, its owned units grouped under `usage`, `options`, `output` and `exit_codes` in the profile's slot order;
 - a module's own units follow its description.
 
-Inside a sentence, a link to a term or an exit code is rendered as that unit's `label`, and a link to a named node as the node's name; the bracket syntax never reaches the reader. The list after an em dash that ends a rationale or a step is rendered apart from the sentence, as a nested list holding each listed unit's text. A `data` unit is rendered verbatim in a fence carrying its `lang`. A module without a units file renders exactly as it did before units existed, so the golden files for unmigrated modules do not move; each migrated baseline module has a golden file of its own.
+Inside a sentence, a link to a term or an exit code is rendered as that unit's `label`, and a link to a named node as the node's name; the bracket syntax never reaches the reader. The list after an em dash that ends a rationale or a step is rendered apart from the sentence, as a nested list holding each listed unit's text. A `data` unit is rendered verbatim in a fence carrying its `lang`. A module without a units file renders exactly as it did before units existed, so the golden files for unmigrated modules do not move; the migrated baseline fixture, which holds both migrated modules in one spec directory, has one golden file for its whole rendering.
 
 ## Sections Rendering
 
