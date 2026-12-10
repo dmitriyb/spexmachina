@@ -1,0 +1,15 @@
+{
+  "bead": "spexmachina-ooeu.28",
+  "node": "cb8ef2b70999",
+  "files": [
+    "spec/author/arch_node_editor.md",
+    "spec/schema/arch_schema_loader.md",
+    "spec/validator/arch_schema_checker.md",
+    "spec/validator/arch_format_checker.md"
+  ],
+  "claim": "arch_node_editor.md (\"Adding and removing a unit\"): \"Because the write is checked by the validator's own predicate, a unit the format check would refuse — an owner that does not exist, a kind that is not declared — is refused here, before any file moves, with the same fix.\" Two seams are open. (1) Who checks a units file against its generated schema: arch_schema_loader.md says a claims.json \"is held by a generated schema exactly as its neighbour is\" and arch_format_checker.md refers to \"a units file that failed schema conformance\", but arch_schema_checker.md scopes SchemaChecker to project.json and every module.json only. (2) arch_node_editor.md says a unit added to a module with no units file is refused, and for a project-level owner says only that the unit \"is appended to the units file beside project.json\"; it does not say what happens when that file does not exist.",
+  "authoritative_source": "(1) arch_schema_loader.md and arch_format_checker.md establish that a units file is held by the composed units schema, and arch_node_editor.md establishes that the command and the validator agree (the parity oracle). Nothing assigns the check to a component, so the owner is undecided: SchemaChecker (extend its scope to units files), FormatChecker (its `fields` rule), or the command alone. (2) The undecided case: `spex node add --type claim` with the project as owner and no claims.json beside project.json — create the file, or refuse as for a module.",
+  "evidence": "(1) In the implementation `spex validate` runs no schema check over a units file, so a hand edit of claims.json with `kind: opinion` (undeclared) or a unit with no `text` passes `spex validate`, while `spex node add` refuses the same entry. author/node_units.go `unitEntryRefusals` therefore composes the units schema through schema.ComposeUnitsSchema and validates the new entry itself, which is a check the validator does not run — the parity oracle fails for this input, and the check lives in author only because no leaf places it elsewhere. (2) The project has no ordered leaves, so the module reason for refusing a first units file (a module comes under the format check only whole, binding every leaf at once) does not apply to the project; the implementation now refuses only the module case and creates a project claims.json, a reading the spec neither licenses nor rules out.",
+  "blocking": false,
+  "proposed_fix": "(1) Extend arch_schema_checker.md's scope to every units file, validated against the composed units schema, reporting `check: \"schema\"`, and have the NodeEditor call that predicate rather than carry its own copy; then remove `unitEntryRefusals` from author. (2) State in arch_node_editor.md whether a project-level add creates claims.json beside project.json when absent."
+}

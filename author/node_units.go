@@ -125,7 +125,7 @@ func addUnit(specDir string, before validator.MemFS, profile *schema.Profile, in
 		return nil, []RefusalEntry{undeclaredNodeTypeRefusal(input.TypeName, profile)}, nil
 	}
 
-	if place.ownerFound {
+	if place.ownerFound && !place.projectScope {
 		if _, present := before[place.unitsFile]; !present {
 			return nil, []RefusalEntry{unitsFileMissingRefusal(place, input.TypeName)}, nil
 		}
@@ -240,7 +240,6 @@ func insertUnitItem(data []byte, leafPath, id, after string) ([]byte, *RefusalEn
 	lines := strings.Split(string(data), "\n")
 	item := "- [[" + id + "]]"
 	at := -1
-	blankBefore := false
 	if after != "" {
 		for i, l := range lines {
 			if m := unitItemLineRE.FindStringSubmatch(l); m != nil && m[1] == after {
@@ -263,18 +262,10 @@ func insertUnitItem(data []byte, leafPath, id, after string) ([]byte, *RefusalEn
 				break
 			}
 		}
-		if at < 0 {
-			at = -1
-		} else {
-			blankBefore = !isListLine(lines[at])
-		}
 	}
 
-	out := make([]string, 0, len(lines)+2)
+	out := make([]string, 0, len(lines)+1)
 	out = append(out, lines[:at+1]...)
-	if blankBefore {
-		out = append(out, "")
-	}
 	out = append(out, item)
 	out = append(out, lines[at+1:]...)
 	res := strings.Join(out, "\n")
@@ -282,11 +273,6 @@ func insertUnitItem(data []byte, leafPath, id, after string) ([]byte, *RefusalEn
 		res += "\n"
 	}
 	return []byte(res), nil
-}
-
-func isListLine(l string) bool {
-	t := strings.TrimSpace(l)
-	return strings.HasPrefix(t, "- ") || strings.HasPrefix(t, "* ")
 }
 
 // removeUnitItem returns leaf's bytes without the unit item lines naming id.
@@ -307,12 +293,10 @@ func removeUnitItem(data []byte, id string) ([]byte, bool) {
 // unitsFileMissingRefusal is addUnit's own guard for an owner in a module
 // that carries no units file: a module comes under the format check only
 // whole, so the first units file is the module's migration, not a side
-// effect of adding one unit.
+// effect of adding one unit. It guards a module only: the spec licenses no
+// such refusal for a project-level owner (see the drift report).
 func unitsFileMissingRefusal(p unitPlacement, typeName string) RefusalEntry {
-	where := "the project"
-	if !p.projectScope {
-		where = fmt.Sprintf("module %q", p.moduleName)
-	}
+	where := fmt.Sprintf("module %q", p.moduleName)
 	return RefusalEntry{
 		Check:   "node",
 		Message: fmt.Sprintf("%s carries no units file (%s); the first units file binds every leaf of %s to the unit format at once", where, p.unitsFile, where),

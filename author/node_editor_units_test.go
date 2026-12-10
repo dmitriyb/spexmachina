@@ -114,8 +114,14 @@ func TestN22_AddUnitWritesUnitsFileAndOneLeafLine(t *testing.T) {
 
 	leaf1, _ := os.ReadFile(leafPath)
 	// arch_comp1.md ends on its empty "## Interface" heading: the item goes
-	// at the end of the leaf, after one blank line.
-	wantLeaf1 := string(leaf0) + "\n- [[" + id1 + "]]\n"
+	// at the end of the leaf, as exactly one added line.
+	wantLeaf1 := string(leaf0) + "- [[" + id1 + "]]\n"
+	if n := strings.Count(string(leaf1), "\n") - strings.Count(string(leaf0), "\n"); n != 1 {
+		t.Errorf("first add changed %d lines of the leaf, want exactly one", n)
+	}
+	if len(report.Obligations) != 0 {
+		t.Errorf("obligations = %+v, want none", report.Obligations)
+	}
 	if string(leaf1) != wantLeaf1 {
 		t.Errorf("leaf after first add:\n%s\nwant:\n%s", leaf1, wantLeaf1)
 	}
@@ -132,23 +138,6 @@ func TestN22_AddUnitWritesUnitsFileAndOneLeafLine(t *testing.T) {
 
 	if errs := renameFixtureErrors(t, f.dir); len(errs) > 0 {
 		t.Errorf("tree not green after two adds: %+v", errs)
-	}
-}
-
-// TestAddUnit_AppendsAfterHeadingWithBlankLine pins the append rule for a
-// leaf whose last non-blank line is a heading: one blank line, then the item.
-func TestAddUnit_AppendsAfterHeadingWithBlankLine(t *testing.T) {
-	f := buildUnitRenameFixture(t)
-	leafPath := filepath.Join(f.dir, "alpha", "arch_comp2.md")
-	// arch_comp2's last line is the "## Interface" heading.
-	leaf0, _ := os.ReadFile(leafPath)
-	id, _ := addClaim(t, f.dir, f.comp2ID, "Under the last heading.", "")
-	leaf1, _ := os.ReadFile(leafPath)
-	if want := string(leaf0) + "\n- [[" + id + "]]\n"; string(leaf1) != want {
-		t.Errorf("leaf = %q, want %q", leaf1, want)
-	}
-	if errs := renameFixtureErrors(t, f.dir); len(errs) > 0 {
-		t.Errorf("tree not green: %+v", errs)
 	}
 }
 
@@ -190,6 +179,27 @@ func TestAddUnit_ProjectAndModuleOwnersWriteNoLeaf(t *testing.T) {
 	retired, _ := u[len(u)-1]["retired"].([]any)
 	if len(retired) != 2 || retired[0] != "gadget" {
 		t.Errorf("retired = %v, want the two comma-separated forms", retired)
+	}
+}
+
+// TestAddUnit_ProjectOwnerWithoutUnitsFileNotRefused pins that the one first-units-file
+// refusal the spec licenses — a module's — and that a project owner is not
+// refused for lacking claims.json (the open question is in the drift report).
+func TestAddUnit_ProjectOwnerWithoutUnitsFileNotRefused(t *testing.T) {
+	f := buildUnitRenameFixture(t)
+	var proj schema.Project
+	b, _ := os.ReadFile(filepath.Join(f.dir, "project.json"))
+	if err := json.Unmarshal(b, &proj); err != nil {
+		t.Fatal(err)
+	}
+	_, refusals, err := Add(f.dir, NodeAddInput{TypeName: "claim", Fields: map[string]string{"owner": schema.IdentityHash("project", proj.Name), "text": "A project statement."}})
+	if err != nil {
+		t.Fatalf("project owner without claims.json: %v", err)
+	}
+	for _, r := range refusals {
+		if strings.Contains(r.Message, "no units file") {
+			t.Errorf("project owner refused for a missing units file: %+v", r)
+		}
 	}
 }
 
@@ -454,6 +464,11 @@ func TestInsertUnitItem(t *testing.T) {
 	}
 	if _, refusal := insertUnitItem(leaf, "a.md", "333333333333", "999999999999"); refusal == nil || refusal.Fix == "" {
 		t.Errorf("after naming no item: want a refusal with a fix, got %+v", refusal)
+	}
+	// A leaf ending on a heading gains the item as the one added line.
+	got, _ = insertUnitItem([]byte("# A\n\n## Interface\n"), "a.md", "333333333333", "")
+	if want := "# A\n\n## Interface\n- [[333333333333]]\n"; string(got) != want {
+		t.Errorf("after heading = %q", got)
 	}
 	// Trailing blank lines stay where they were.
 	got, _ = insertUnitItem([]byte("# A\n\n- [[111111111111]]\n\n"), "a.md", "333333333333", "")
