@@ -92,8 +92,7 @@ func Scaffold(specDir string, input ScaffoldInput) (*WriteReport, []RefusalEntry
 	contentRel, _ := entry["content"].(string)
 	contentPath := path.Join(loc.moduleDir, contentRel)
 
-	edges := owedEdges(before, profile, loc, entry, input.ID)
-	skeleton := buildSkeleton(loc.name, loc.nodeType.LeafSections, edges)
+	skeleton := skeletonFor(before, profile, loc, entry, input.ID)
 
 	existing, exists := before[contentPath]
 	if exists && len(existing) > 0 {
@@ -194,6 +193,35 @@ func patchedContentFindings(patchedAfter, trueAfter validator.MemFS) []validator
 		}
 	}
 	return out
+}
+
+// skeletonFor is the one place a leaf skeleton is decided, shared by Scaffold
+// and NodeEditor's add so both write the same bytes
+// (arch_leaf_scaffolder.md, "What a skeleton is"). A type the profile marks
+// ordered, in a module that carries a units file, gets the declared headings
+// and nothing under them: the format check binds that module, so a
+// placeholder line in an ordered leaf there would be an "order" finding the
+// moment it was written. Everywhere else — an unordered type, or an ordered
+// type in a module without a units file, where the mark constrains nothing —
+// the skeleton carries one placeholder line per owed edge.
+func skeletonFor(mem validator.MemFS, profile *schema.Profile, loc nodeLocation, entry map[string]any, id string) []byte {
+	var edges []owedLink
+	if !orderedLeafBound(mem, profile, loc) {
+		edges = owedEdges(mem, profile, loc, entry, id)
+	}
+	return buildSkeleton(loc.name, loc.nodeType.LeafSections, edges)
+}
+
+// orderedLeafBound reports whether loc's leaf is one the format check holds
+// to unit items, steps and subheadings: its type is marked ordered and its
+// module carries the profile's units file. A project-scoped node is never
+// bound — the format check reads leaves per module.
+func orderedLeafBound(mem validator.MemFS, profile *schema.Profile, loc nodeLocation) bool {
+	if !loc.nodeType.Ordered || loc.projectScope || loc.isModule || profile.UnitsFile == nil {
+		return false
+	}
+	_, ok := mem[path.Join(loc.moduleDir, profile.UnitsFileName())]
+	return ok
 }
 
 // owedLink is one placeholder line's worth of typed link: the reference

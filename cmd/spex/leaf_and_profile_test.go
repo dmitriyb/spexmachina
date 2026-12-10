@@ -656,3 +656,88 @@ func TestREQ_1631cb19fac3_L8_NodeAddScaffoldsThroughSamePath(t *testing.T) {
 		t.Fatalf("leaf scaffold changed the just-added flow leaf:\nbefore: %s\nafter:  %s", data, again)
 	}
 }
+
+// L9: In a module with a units file, an ordered leaf is scaffolded bare, and
+// data flows get the version 3 headings. Run over the same fixture without
+// a units file, the same scaffold of Comp2 writes the placeholder line L1
+// asserts.
+func TestREQ_1631cb19fac3_L9_OrderedLeafBareInModuleWithUnitsFile(t *testing.T) {
+	dir := t.TempDir()
+	f := buildAuthorCmdFixture(t, dir)
+
+	// spec_version 2, alpha/claims.json with one statement owned by Comp1,
+	// arch_comp1.md and test_t1.md rewritten as ordered leaves, arch_comp2.md
+	// deleted.
+	var proj map[string]any
+	projData, err := os.ReadFile(filepath.Join(dir, "project.json"))
+	if err != nil {
+		t.Fatalf("read project.json: %v", err)
+	}
+	if err := json.Unmarshal(projData, &proj); err != nil {
+		t.Fatalf("parse project.json: %v", err)
+	}
+	proj["spec_version"] = 2
+	writeAuthorJSON(t, filepath.Join(dir, "project.json"), proj)
+
+	unitID := schema.IdentityHash("alpha", "claim", "a1b2c3d4e5f6")
+	writeAuthorJSON(t, filepath.Join(dir, "alpha", "claims.json"), map[string]any{"units": []any{
+		map[string]any{"id": unitID, "name": "a1b2c3d4e5f6", "owner": f.comp1ID, "kind": "statement", "text": "This stands alone."},
+	}})
+	alpha := filepath.Join(dir, "alpha")
+	writeTestFile(t, alpha, "arch_comp1.md", "# Comp1\n\n## Responsibilities\n\n- [["+unitID+"]]\n\n## Interface\n")
+	writeTestFile(t, alpha, "test_t1.md", "# T1\n\n## Setup\n\n## Scenarios\n\n- Describes [["+f.comp1ID+"|Comp1]] and [["+f.comp2ID+"|Comp2]].\n\n## Edge Cases\n")
+	comp2Path := filepath.Join(alpha, "arch_comp2.md")
+	if err := os.Remove(comp2Path); err != nil {
+		t.Fatalf("remove arch_comp2.md: %v", err)
+	}
+
+	if out, err := runLeafSpex(t, "leaf", "scaffold", f.comp2ID, "--spec-dir", dir); err != nil {
+		t.Fatalf("leaf scaffold: unexpected error: %v\n%s", err, out)
+	}
+	comp2, err := os.ReadFile(comp2Path)
+	if err != nil {
+		t.Fatalf("read arch_comp2.md: %v", err)
+	}
+	if !strings.HasPrefix(string(comp2), "# Comp2\n") {
+		t.Fatalf("arch_comp2.md does not open with '# Comp2': %q", comp2)
+	}
+	if strings.Contains(string(comp2), "[[") {
+		t.Fatalf("ordered leaf in a module with a units file carries a placeholder line: %q", comp2)
+	}
+	if strings.Contains(string(comp2), "uses:") {
+		t.Fatalf("ordered leaf carries a placeholder: %q", comp2)
+	}
+
+	if out, err := runLeafSpex(t, "node", "add", "Unit flow", "--type", "data_flow", "--module", "alpha", "--spec-dir", dir); err != nil {
+		t.Fatalf("node add: unexpected error: %v\n%s", err, out)
+	}
+	flow, err := os.ReadFile(filepath.Join(alpha, "flow_unit_flow.md"))
+	if err != nil {
+		t.Fatalf("read flow_unit_flow.md: %v", err)
+	}
+	if want := "# Unit flow\n\n## Data Shapes\n\n## Steps\n"; string(flow) != want {
+		t.Fatalf("flow_unit_flow.md = %q, want exactly %q", flow, want)
+	}
+
+	if out, err := runLeafSpex(t, "validate", "--spec-dir", dir); err != nil {
+		t.Fatalf("validate: want green over the scaffolded leaves, got %v\n%s", err, out)
+	}
+
+	// Without a units file the same scaffold keeps the placeholder line.
+	dir2 := t.TempDir()
+	f2 := buildAuthorCmdFixture(t, dir2)
+	plain := filepath.Join(dir2, "alpha", "arch_comp2.md")
+	if err := os.Remove(plain); err != nil {
+		t.Fatalf("remove arch_comp2.md: %v", err)
+	}
+	if out, err := runLeafSpex(t, "leaf", "scaffold", f2.comp2ID, "--spec-dir", dir2); err != nil {
+		t.Fatalf("leaf scaffold (no units file): %v\n%s", err, out)
+	}
+	plainData, err := os.ReadFile(plain)
+	if err != nil {
+		t.Fatalf("read arch_comp2.md: %v", err)
+	}
+	if want := "[[" + f2.comp1ID + "|Comp1]]"; !strings.Contains(string(plainData), want) {
+		t.Fatalf("without a units file the skeleton keeps the placeholder %s, got %q", want, plainData)
+	}
+}
