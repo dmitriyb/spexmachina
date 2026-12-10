@@ -357,12 +357,32 @@ func NewBundle(spec *SpecGraph, moduleName, nodeID string) (*Bundle, bool) {
 		return nil, false
 	}
 	node := mg.Nodes[idx]
+	return newBundle(spec, node, mg.Content[node.Content], len(mg.Units) > 0, mg.Nodes), true
+}
 
+// NewProjectBundle assembles the subgraph for the project-scoped node with
+// the given id — a project requirement, for one: the node, its content leaf
+// (read from the graph's project Content), the project requirements it
+// implements, and every unit of the graph. It reports false when the project
+// holds no such node.
+func NewProjectBundle(spec *SpecGraph, nodeID string) (*Bundle, bool) {
+	idx := slices.IndexFunc(spec.ProjectNodes, func(n Node) bool { return n.ID == nodeID })
+	if idx < 0 {
+		return nil, false
+	}
+	node := spec.ProjectNodes[idx]
+	return newBundle(spec, node, spec.Content[node.Content], len(spec.Units) > 0, spec.ProjectNodes), true
+}
+
+// newBundle is the shared assembly: the node, its already-read leaf, whether
+// its scope carries a units file, and the scope's nodes its implements edges
+// resolve against.
+func newBundle(spec *SpecGraph, node Node, content string, hasUnits bool, scope []Node) *Bundle {
 	uv := newUnitView(spec)
 	b := &Bundle{
 		Node:    node,
-		Content: mg.Content[node.Content],
-		Expand:  uv.ordered[node.Type] && len(mg.Units) > 0,
+		Content: content,
+		Expand:  uv.ordered[node.Type] && hasUnits,
 		Names:   uv.names,
 	}
 	if spec.Profile != nil {
@@ -373,7 +393,7 @@ func NewBundle(spec *SpecGraph, moduleName, nodeID string) (*Bundle, bool) {
 		}
 	}
 	for _, id := range node.Edges["implements"] {
-		for _, n := range mg.Nodes {
+		for _, n := range scope {
 			if n.ID == id && n.Type == "requirement" {
 				b.Requirements = append(b.Requirements, n)
 			}
@@ -383,5 +403,5 @@ func NewBundle(spec *SpecGraph, moduleName, nodeID string) (*Bundle, bool) {
 	for _, m := range spec.Modules {
 		b.Units = append(b.Units, m.Units...)
 	}
-	return b, true
+	return b
 }
