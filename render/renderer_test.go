@@ -2304,3 +2304,208 @@ func equalStrings(got, want []string) bool {
 	}
 	return true
 }
+
+// unitsGraph reads the units fixture (project claims.json with one exit code,
+// module claims.json with a statement, a statement and a term) through
+// ReadSpec, so the renderers see exactly what the pipeline hands them.
+func unitsGraph(t *testing.T) *SpecGraph {
+	t.Helper()
+	g, err := ReadSpec(setupUnitsSpec(t))
+	if err != nil {
+		t.Fatalf("ReadSpec: %v", err)
+	}
+	return g
+}
+
+func renderJSONDoc(t *testing.T, g *SpecGraph) (nodes []map[string]any, edges []map[string]any, raw []byte) {
+	t.Helper()
+	var buf bytes.Buffer
+	if err := RenderJSON(g, &buf); err != nil {
+		t.Fatalf("RenderJSON: %v", err)
+	}
+	var doc struct {
+		Nodes []map[string]any `json:"nodes"`
+		Edges []map[string]any `json:"edges"`
+	}
+	if err := json.Unmarshal(buf.Bytes(), &doc); err != nil {
+		t.Fatalf("invalid JSON: %v\n%s", err, buf.String())
+	}
+	return doc.Nodes, doc.Edges, buf.Bytes()
+}
+
+func findNode(nodes []map[string]any, id string) map[string]any {
+	for _, n := range nodes {
+		if n["id"] == id {
+			return n
+		}
+	}
+	return nil
+}
+
+// S14: every unit is a claim node carrying its kind, text and kind fields.
+func TestFR3_S14_UnitsAreClaimNodes(t *testing.T) {
+	nodes, _, _ := renderJSONDoc(t, unitsGraph(t))
+
+	tests := []struct {
+		id     string
+		name   string
+		kind   string
+		text   string
+		module string
+		extra  map[string]any
+	}{
+		{"project:claim:c00000000001", "aaaaaaaaaaa1", "exit_code", "success", "", map[string]any{"label": "ok", "value": float64(0)}},
+		{"module:alpha:claim:c00000000002", "aaaaaaaaaaa2", "statement", "The requirement statement.", "alpha", nil},
+		{"module:alpha:claim:c00000000003", "aaaaaaaaaaa3", "statement", "The component statement.", "alpha", nil},
+		{"module:alpha:claim:c00000000004", "aaaaaaaaaaa4", "term", "A widget is a thing.", "alpha", map[string]any{"label": "Widget"}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.id, func(t *testing.T) {
+			n := findNode(nodes, tt.id)
+			if n == nil {
+				t.Fatalf("no node %q in graph", tt.id)
+			}
+			if n["type"] != "claim" || n["name"] != tt.name || n["kind"] != tt.kind || n["text"] != tt.text {
+				t.Errorf("node = %v, want type claim name %s kind %s text %q", n, tt.name, tt.kind, tt.text)
+			}
+			if tt.module == "" {
+				if _, ok := n["module"]; ok {
+					t.Errorf("project unit carries module: %v", n)
+				}
+			} else if n["module"] != tt.module {
+				t.Errorf("module = %v, want %s", n["module"], tt.module)
+			}
+			if _, ok := n["owner"]; ok {
+				t.Errorf("unit carries owner key, the edge should: %v", n)
+			}
+			for k, want := range tt.extra {
+				if n[k] != want {
+					t.Errorf("field %s = %v, want %v", k, n[k], want)
+				}
+			}
+		})
+	}
+}
+
+// S14: each unit has exactly one edge, to its owner's node.
+func TestFR3_S14_UnitEdgeToOwner(t *testing.T) {
+	_, edges, _ := renderJSONDoc(t, unitsGraph(t))
+
+	want := map[string]string{
+		"project:claim:c00000000001":      "project",
+		"module:alpha:claim:c00000000002": "module:alpha:req:aabbccddeeff",
+		"module:alpha:claim:c00000000003": "module:alpha:comp:ccccccccccc1",
+		"module:alpha:claim:c00000000004": "module:alpha",
+	}
+	got := map[string][]string{}
+	for _, e := range edges {
+		from, _ := e["from"].(string)
+		if strings.Contains(from, ":claim:") {
+			got[from] = append(got[from], e["to"].(string)+"|"+e["type"].(string))
+		}
+	}
+	for from, to := range want {
+		if len(got[from]) != 1 || got[from][0] != to+"|owner" {
+			t.Errorf("edges from %s = %v, want exactly one owner edge to %s", from, got[from], to)
+		}
+	}
+	if len(got) != len(want) {
+		t.Errorf("claim edges = %v, want one per unit", got)
+	}
+}
+
+// Units follow the declaration walk: project units after the project's own
+// declarations, a module's units after its declared arrays, and two
+// renderings are byte-identical.
+func TestFR3_S14_UnitOrderAndDeterminism(t *testing.T) {
+	g := unitsGraph(t)
+	nodes, _, raw := renderJSONDoc(t, g)
+
+	var ids []string
+	for _, n := range nodes {
+		ids = append(ids, n["id"].(string))
+	}
+	want := []string{
+		"project", "project:req:112233445566", "project:claim:c00000000001",
+		"module:alpha", "module:alpha:req:aabbccddeeff", "module:alpha:comp:ccccccccccc1",
+		"module:alpha:claim:c00000000002", "module:alpha:claim:c00000000003", "module:alpha:claim:c00000000004",
+	}
+	if strings.Join(ids, ",") != strings.Join(want, ",") {
+		t.Errorf("node order = %v, want %v", ids, want)
+	}
+
+	_, _, again := renderJSONDoc(t, g)
+	if !bytes.Equal(raw, again) {
+		t.Error("two renderings of one graph differ")
+	}
+}
+
+// S14: the slim table carries every unit's declared id, type, name and module.
+func TestFR3_S14_SlimCarriesUnits(t *testing.T) {
+	out, _ := decodeSlim(t, unitsGraph(t))
+	nodes := out["nodes"].([]any)
+
+	got := map[string]map[string]any{}
+	for _, n := range nodes {
+		obj := n.(map[string]any)
+		got[obj["id"].(string)] = obj
+	}
+	tests := []struct{ id, name, module string }{
+		{"c00000000001", "aaaaaaaaaaa1", ""},
+		{"c00000000002", "aaaaaaaaaaa2", "alpha"},
+		{"c00000000003", "aaaaaaaaaaa3", "alpha"},
+		{"c00000000004", "aaaaaaaaaaa4", "alpha"},
+	}
+	for _, tt := range tests {
+		n, ok := got[tt.id]
+		if !ok {
+			t.Errorf("slim table has no unit %s", tt.id)
+			continue
+		}
+		if n["type"] != "claim" || n["name"] != tt.name {
+			t.Errorf("unit %s = %v, want type claim name %s", tt.id, n, tt.name)
+		}
+		if tt.module == "" {
+			if _, present := n["module"]; present {
+				t.Errorf("project unit %s carries module: %v", tt.id, n)
+			}
+		} else if n["module"] != tt.module {
+			t.Errorf("unit %s module = %v, want %s", tt.id, n["module"], tt.module)
+		}
+		for k := range n {
+			if k != "id" && k != "type" && k != "name" && k != "module" {
+				t.Errorf("unit %s carries key %q beyond id/type/name/module", tt.id, k)
+			}
+		}
+	}
+}
+
+// S14: a spec with no units file renders no claim node.
+func TestFR3_S14_NoUnitsNoClaims(t *testing.T) {
+	g, err := ReadSpec(setupMultiModuleSpec(t))
+	if err != nil {
+		t.Fatalf("ReadSpec: %v", err)
+	}
+	_, _, raw := renderJSONDoc(t, g)
+	if bytes.Contains(raw, []byte(`"claim"`)) {
+		t.Errorf("unmigrated spec rendered a claim:\n%s", raw)
+	}
+	out, slimRaw := decodeSlim(t, g)
+	_ = out
+	if bytes.Contains(slimRaw, []byte(`"claim"`)) {
+		t.Errorf("unmigrated spec slim rendered a claim:\n%s", slimRaw)
+	}
+}
+
+// S14: units reach no DOT output.
+func TestFR3_S14_UnitsNotInDOT(t *testing.T) {
+	var buf bytes.Buffer
+	if err := RenderDOT(unitsGraph(t), &buf); err != nil {
+		t.Fatalf("RenderDOT: %v", err)
+	}
+	for _, s := range []string{"c00000000001", "c00000000002", "c00000000003", "c00000000004", "aaaaaaaaaaa", "claim"} {
+		if strings.Contains(buf.String(), s) {
+			t.Errorf("DOT output mentions unit marker %q:\n%s", s, buf.String())
+		}
+	}
+}

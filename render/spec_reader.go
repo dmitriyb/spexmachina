@@ -66,8 +66,6 @@ type ModuleGraph struct {
 // "claim" in the JSON graph with one edge to its owner; it reaches no DOT
 // output, and markdown shows its text, never its id.
 //
-// TODO(bead:spexmachina-ooeu.11): JSONRenderer — emit each unit as a "claim"
-// node carrying its kind, text and fields, with one edge to its owner.
 // TODO(bead:spexmachina-ooeu.14): MarkdownRenderer — render unit text in
 // place: ordered leaves' unit items, api slots, module-level units.
 type Unit struct {

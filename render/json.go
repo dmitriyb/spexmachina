@@ -77,6 +77,9 @@ type nodeIndex map[string]string
 // already resolve any target.
 func buildNodeIndex(spec *SpecGraph) nodeIndex {
 	idx := make(nodeIndex)
+	// The project node declares no id; a unit it owns addresses it by the
+	// identity hash of "project/<name>".
+	idx[schema.IdentityHash("project", spec.Project.Name)] = "project"
 	for _, n := range spec.ProjectNodes {
 		idx[n.ID] = fmt.Sprintf("project:%s:%s", nodeIDKind(n.Type), n.ID)
 	}
@@ -135,6 +138,66 @@ func nodeEdges(n Node, idx nodeIndex, profile *schema.Profile) []GraphEdge {
 	return edges
 }
 
+// unitName returns a unit's name: the random token its entry declares under
+// "name", falling back to the unit's id for an entry that carries none, so
+// every node the document emits has a name.
+func unitName(u Unit) string {
+	if name := str(u.Fields, "name"); name != "" {
+		return name
+	}
+	return u.ID
+}
+
+// unitNodeID is a unit's synthetic ID, built like every other node's:
+// project:<type>:<id> for a project unit, module:<name>:<type>:<id> for a
+// module's.
+func unitNodeID(u Unit, profile *schema.Profile) string {
+	kind := nodeIDKind(profile.UnitTypeName())
+	if u.Module == "" {
+		return fmt.Sprintf("project:%s:%s", kind, u.ID)
+	}
+	return fmt.Sprintf("module:%s:%s:%s", u.Module, kind, u.ID)
+}
+
+// unitNode builds the JSON node for one unit — a node of the profile's unit
+// type ("claim" under the default profile) carrying its kind, its text and
+// its kind's own fields (label, value, lang, slot, ...). The unit's raw
+// entry supplies the kind fields; the envelope keys (id, type, name, kind,
+// text, module) are authoritative over a colliding entry key, and "owner" is
+// left out because the unit's one edge to its owner carries it.
+func unitNode(u Unit, profile *schema.Profile) map[string]any {
+	node := make(map[string]any, len(u.Fields)+4)
+	for k, v := range u.Fields {
+		node[k] = v
+	}
+	delete(node, "owner")
+	delete(node, "module")
+	if u.Module != "" {
+		node["module"] = u.Module
+	}
+	node["id"] = unitNodeID(u, profile)
+	node["type"] = profile.UnitTypeName()
+	node["name"] = unitName(u)
+	node["kind"] = u.Kind
+	node["text"] = u.Text
+	return node
+}
+
+// appendUnits adds every unit of units, in file order, as a node of the
+// unit type with one edge, typed "owner", to its owner. A project-owned unit
+// names IdentityHash("project", <project name>) as its owner, which
+// buildNodeIndex maps to the project node. An owner that is not a node of
+// this document — a dangling reference is the validator's finding — yields
+// no edge, as in nodeEdges.
+func appendUnits(out *graphOutput, units []Unit, profile *schema.Profile, idx nodeIndex) {
+	for _, u := range units {
+		out.Nodes = append(out.Nodes, unitNode(u, profile))
+		if to, ok := idx[u.Owner]; ok {
+			out.Edges = append(out.Edges, GraphEdge{From: unitNodeID(u, profile), To: to, Type: "owner"})
+		}
+	}
+}
+
 // RenderJSON generates a machine-readable JSON graph from the spec.
 //
 // Both arrays follow one declaration walk: the project node, the project's
@@ -182,6 +245,9 @@ func RenderJSON(spec *SpecGraph, w io.Writer) error {
 		}
 	}
 
+	// Project units, after the project's own declarations.
+	appendUnits(&out, spec.Units, spec.Profile, idx)
+
 	for _, mg := range spec.Modules {
 		modName := mg.Module.Name
 		modNodeID := fmt.Sprintf("module:%s", modName)
@@ -213,6 +279,9 @@ func RenderJSON(spec *SpecGraph, w io.Writer) error {
 			out.Nodes = append(out.Nodes, graphNode(n, idx, mg.Content))
 			out.Edges = append(out.Edges, nodeEdges(n, idx, spec.Profile)...)
 		}
+
+		// The module's units follow its declared arrays.
+		appendUnits(&out, mg.Units, spec.Profile, idx)
 	}
 
 	enc := json.NewEncoder(w)
@@ -257,6 +326,9 @@ func slimNodes(spec *SpecGraph) []SlimNode {
 	for _, s := range spec.Project.Sections {
 		nodes = append(nodes, SlimNode{ID: s.ID, Type: "section", Name: s.Name})
 	}
+	for _, u := range spec.Units {
+		nodes = append(nodes, SlimNode{ID: u.ID, Type: spec.Profile.UnitTypeName(), Name: unitName(u)})
+	}
 
 	for _, mg := range spec.Modules {
 		modName := mg.Module.Name
@@ -264,6 +336,9 @@ func slimNodes(spec *SpecGraph) []SlimNode {
 
 		for _, n := range mg.Nodes {
 			nodes = append(nodes, SlimNode{ID: n.ID, Type: n.Type, Name: n.Name, Module: modName})
+		}
+		for _, u := range mg.Units {
+			nodes = append(nodes, SlimNode{ID: u.ID, Type: spec.Profile.UnitTypeName(), Name: unitName(u), Module: modName})
 		}
 	}
 
