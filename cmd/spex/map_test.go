@@ -579,3 +579,201 @@ func TestFR_MapCommand_NoSubcommand(t *testing.T) {
 		t.Fatalf("map with no subcommand should not error, got %v", err)
 	}
 }
+
+// --- context --render ---
+
+// copyRenderFixture copies the committed render_units baseline fixture into
+// <tmp>/spec and seeds a project state beside it, whose journal pairs the
+// fixture's component with a task and remembers one removed node.
+func copyRenderFixture(t *testing.T) (specDir string) {
+	t.Helper()
+	specDir = filepath.Join(t.TempDir(), "spec")
+	err := filepath.WalkDir(unitsFixture, func(p string, d os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		rel, _ := filepath.Rel(unitsFixture, p)
+		dst := filepath.Join(specDir, rel)
+		if d.IsDir() {
+			return os.MkdirAll(dst, 0755)
+		}
+		if rel == "golden.md" {
+			return nil
+		}
+		b, err := os.ReadFile(p)
+		if err != nil {
+			return err
+		}
+		return os.WriteFile(dst, b, 0644)
+	})
+	if err != nil {
+		t.Fatalf("copy fixture: %v", err)
+	}
+	seedMapSnapshot(t, specDir)
+	writeTestJournal(t, specDir, []string{
+		`{"event":"added","eid":"e1","node":"ccccccccccc1","name":"Comp","node_type":"component","module":"alpha","before":null,"after":"h1","git_head":"beef0001","proposal":"p1"}`,
+		`{"event":"task_created","for":"e1","task_id":"abc-123"}`,
+		`{"event":"added","eid":"e3","node":"999999999999","name":"Widget","node_type":"component","module":"alpha","before":null,"after":"h3","git_head":"beef0001","proposal":"p1"}`,
+		`{"event":"task_created","for":"e3","task_id":"abc-777"}`,
+		`{"event":"removed","eid":"e4","node":"999999999999","name":"Widget","node_type":"component","module":"alpha","before":"h3","after":null,"git_head":"cafe1234","proposal":"p2"}`,
+	})
+	return specDir
+}
+
+// runMapSpexStderr runs the spex command tree capturing stdout, stderr and
+// the error, since runSpex discards stderr.
+func runMapSpexStderr(t *testing.T, args ...string) (stdout, stderr string, err error) {
+	t.Helper()
+	binPath := buildSpexBinary(t)
+	cmd := exec.Command(binPath, args...)
+	var so, se strings.Builder
+	cmd.Stdout = &so
+	cmd.Stderr = &se
+	err = cmd.Run()
+	return so.String(), se.String(), err
+}
+
+func TestFR_MapContext_Render_GoldenBundle(t *testing.T) {
+	specDir := copyRenderFixture(t)
+
+	out, err := runSpex(t, "map", "context", "--spec-dir", specDir, "ccccccccccc1", "--render")
+	if err != nil {
+		t.Fatalf("want no error, got %v", err)
+	}
+	if want := readGolden(t, "map_render_golden.md"); out != want {
+		t.Fatalf("rendered bundle differs from golden\n--- got ---\n%s\n--- want ---\n%s", out, want)
+	}
+	if strings.Contains(out, "[[") {
+		t.Fatalf("link syntax survived in output:\n%s", out)
+	}
+
+	// By task id: the same bundle.
+	byTask, err := runSpex(t, "map", "context", "--spec-dir", specDir, "--render", "abc-123")
+	if err != nil {
+		t.Fatalf("by task id: %v", err)
+	}
+	if byTask != out {
+		t.Fatalf("task-id bundle differs from hash bundle:\n%s", byTask)
+	}
+
+	// Without --render: the JSON blob of paths and bracket, unchanged.
+	plain, err := runSpex(t, "map", "context", "--spec-dir", specDir, "ccccccccccc1")
+	if err != nil {
+		t.Fatalf("without --render: %v", err)
+	}
+	var got map[string]any
+	if err := json.Unmarshal([]byte(plain), &got); err != nil {
+		t.Fatalf("without --render stdout should be JSON: %v\n%s", err, plain)
+	}
+	for _, k := range []string{"arch_file", "module_file", "eid", "event", "after_head"} {
+		if _, ok := got[k]; !ok {
+			t.Errorf("JSON blob missing key %q: %s", k, plain)
+		}
+	}
+	if af, _ := got["arch_file"].(string); !strings.HasSuffix(af, "alpha/arch_comp.md") {
+		t.Errorf("arch_file = %v", got["arch_file"])
+	}
+}
+
+func TestFR_MapContext_Render_RemovedAndUnknownRefused(t *testing.T) {
+	specDir := copyRenderFixture(t)
+	seedStateSibling := specDir // spec-dir is <root>/spec; state is its sibling
+
+	for _, tt := range []struct {
+		name, key, wantStderr string
+	}{
+		{"removed node", "999999999999", "999999999999"},
+		{"unknown key", "deadbeefdead", "deadbeefdead"},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			stdout, stderr, err := runMapSpexStderr(t, "map", "context", "--spec-dir", seedStateSibling, tt.key, "--render")
+			var ee *exec.ExitError
+			if !errorsAsExit(err, &ee) || ee.ExitCode() != 1 {
+				t.Fatalf("want exit 1, got %v", err)
+			}
+			if stdout != "" {
+				t.Errorf("stdout should be empty, got %q", stdout)
+			}
+			if !strings.Contains(stderr, tt.wantStderr) {
+				t.Errorf("stderr should name %s, got %q", tt.wantStderr, stderr)
+			}
+			if tt.name == "removed node" && !strings.Contains(stderr, "no leaf to render") {
+				t.Errorf("stderr should say there is no leaf to render, got %q", stderr)
+			}
+		})
+	}
+
+	// The removed node's biography is still served without --render.
+	out, err := runSpex(t, "map", "context", "--spec-dir", specDir, "999999999999")
+	if err != nil {
+		t.Fatalf("removed node without --render: %v", err)
+	}
+	var got map[string]any
+	if err := json.Unmarshal([]byte(out), &got); err != nil {
+		t.Fatalf("not JSON: %v\n%s", err, out)
+	}
+	if got["name"] != "Widget" || got["eid"] != "e4" || got["event"] != "removed" {
+		t.Errorf("biography/bracket wrong: %s", out)
+	}
+}
+
+func TestFR_MapContext_Render_RequirementRendersUnitRefused(t *testing.T) {
+	specDir := copyRenderFixture(t)
+
+	out, err := runSpex(t, "map", "context", "--spec-dir", specDir, "aabbccddeeff", "--render")
+	if err != nil {
+		t.Fatalf("requirement --render: %v", err)
+	}
+	for _, want := range []string{"The requirement statement.", "Because of"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("requirement bundle should contain %q:\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, "[[") {
+		t.Errorf("link syntax survived:\n%s", out)
+	}
+
+	stdout, stderr, err := runMapSpexStderr(t, "map", "context", "--spec-dir", specDir, "c00000000002", "--render")
+	var ee *exec.ExitError
+	if !errorsAsExit(err, &ee) || ee.ExitCode() != 1 {
+		t.Fatalf("unit key: want exit 1, got %v", err)
+	}
+	if stdout != "" {
+		t.Errorf("unit key: stdout should be empty, got %q", stdout)
+	}
+	if !strings.Contains(stderr, "aabbccddeeff") {
+		t.Errorf("unit key: stderr should name the owner as the key to pass, got %q", stderr)
+	}
+}
+
+// `spex map` with no subcommand is a dispatcher and a help page: it opens
+// nothing, so it cannot fail for want of a journal or a project.
+func TestFR_MapCommand_NoSubcommandNeedsNoProject(t *testing.T) {
+	empty := t.TempDir()
+	binPath, err := filepath.Abs(buildSpexBinary(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	cmd := exec.Command(binPath, "map", "--spec-dir", filepath.Join(empty, "spec"))
+	cmd.Dir = empty
+	out, err := cmd.CombinedOutput()
+	if err != nil {
+		t.Fatalf("map with no subcommand should not fail: %v\n%s", err, out)
+	}
+	for _, sub := range []string{"get", "list", "context"} {
+		if !strings.Contains(string(out), sub) {
+			t.Errorf("help should list %q:\n%s", sub, out)
+		}
+	}
+	if entries, _ := os.ReadDir(empty); len(entries) != 0 {
+		t.Errorf("help created files in %s: %v", empty, entries)
+	}
+}
+
+func errorsAsExit(err error, target **exec.ExitError) bool {
+	ee, ok := err.(*exec.ExitError)
+	if ok {
+		*target = ee
+	}
+	return ok
+}
