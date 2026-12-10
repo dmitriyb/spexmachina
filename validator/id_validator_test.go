@@ -2,7 +2,6 @@ package validator
 
 import (
 	"fmt"
-	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -841,18 +840,33 @@ func TestREQ5_ComponentNameLongerThanBoundRejected(t *testing.T) {
 
 // --- Unit owner edge (arch_id_validator.md ## Cross-Reference Integrity) ---
 
-// ownerFixture is the id_valid tree held in memory, plus the units files the
+// Identity hashes the owner tests use. Each exists in exactly one place, so a
+// resolution that succeeds names the set it came from.
+const (
+	ownerModuleID    = "0000000000a0" // core's own identity in project.json
+	ownerProjectReq  = "0000000000b1" // project requirement
+	ownerComponent   = "0000000000c1" // component of core only
+	ownerTestSection = "0000000000c2" // test_section of core only
+	ownerDataFlow    = "0000000000c3" // data_flow of core only
+	ownerModuleReq   = "0000000000c5" // module requirement of core only
+)
+
+const ownerProjectJSON = `{"name":"id-valid-test",
+ "modules":[{"id":"` + ownerModuleID + `","name":"core","path":"core"}],
+ "requirements":[{"id":"` + ownerProjectReq + `","name":"Req A","type":"functional","priority":1}]}`
+
+const ownerModuleJSON = `{"name":"core",
+ "requirements":[{"id":"` + ownerModuleReq + `","preq_id":"` + ownerProjectReq + `","name":"Feature A","type":"functional"}],
+ "components":[{"id":"` + ownerComponent + `","name":"Engine","implements":["` + ownerModuleReq + `"]}],
+ "data_flows":[{"id":"` + ownerDataFlow + `","name":"Ingest","uses":["` + ownerComponent + `"]}],
+ "test_sections":[{"id":"` + ownerTestSection + `","name":"Engine tests","describes":["` + ownerComponent + `"]}]}`
+
+// ownerFixture is a one-module spec held in memory, plus the units files the
 // caller passes: "claims.json" at the project root and/or "core/claims.json".
-func ownerFixture(t *testing.T, units map[string]string) MemFS {
-	t.Helper()
-	base := filepath.Join("testdata", "id_valid")
-	fsys := MemFS{}
-	for _, rel := range []string{"project.json", "core/module.json"} {
-		data, err := os.ReadFile(filepath.Join(base, rel))
-		if err != nil {
-			t.Fatalf("read fixture %s: %v", rel, err)
-		}
-		fsys[rel] = data
+func ownerFixture(units map[string]string) MemFS {
+	fsys := MemFS{
+		"project.json":     []byte(ownerProjectJSON),
+		"core/module.json": []byte(ownerModuleJSON),
 	}
 	for name, body := range units {
 		fsys[name] = []byte(body)
@@ -860,7 +874,17 @@ func ownerFixture(t *testing.T, units map[string]string) MemFS {
 	return fsys
 }
 
-func ownerErrs(errs []ValidationError, pathSub, msgSub string) bool {
+// unitsBody renders a units file holding one unit per owner, ids
+// <prefix>00 … <prefix>NN.
+func unitsBody(prefix string, owners ...string) string {
+	var units []string
+	for i, o := range owners {
+		units = append(units, fmt.Sprintf(`{"id":"%s%02d","name":"u%d","owner":%q,"text":"t"}`, prefix, i, i, o))
+	}
+	return `{"units":[` + strings.Join(units, ",") + `]}`
+}
+
+func hasOwnerErr(errs []ValidationError, pathSub, msgSub string) bool {
 	for _, e := range errs {
 		if e.Check == "id" && strings.Contains(e.Path, pathSub) && strings.Contains(e.Message, msgSub) {
 			return true
@@ -869,45 +893,79 @@ func ownerErrs(errs []ValidationError, pathSub, msgSub string) bool {
 	return false
 }
 
-// TestREQ6_UnitOwnerResolvesAnyDeclaredType: a unit's owner may name a node of
-// any declared type in its own module, a project node, the module itself or
-// the project itself; none of those is dangling.
-func TestREQ6_UnitOwnerResolvesAnyDeclaredType(t *testing.T) {
-	projectHash := schema.IdentityHash("project", "id-valid-test")
-	owners := []string{
-		"000000000001", // component / requirement in the module (set union)
-		"000000000002", // test_section
-		projectHash,    // the project's own identity
+// TestREQ6_ModuleUnitOwnerResolvesAnyDeclaredType: a module unit's owner may
+// name a node of any declared type in its own module, the module's own
+// identity, a project node, the project's identity, or a unit — module or
+// project. Every owner below exists in exactly one place, so dropping any one
+// set from the targets makes its case dangle.
+func TestREQ6_ModuleUnitOwnerResolvesAnyDeclaredType(t *testing.T) {
+	const projectUnit = "000000000a01"
+	const moduleUnit = "000000000b01"
+	owners := map[string]string{
+		"component":          ownerComponent,
+		"test_section":       ownerTestSection,
+		"data_flow":          ownerDataFlow,
+		"module requirement": ownerModuleReq,
+		"module identity":    ownerModuleID,
+		"project req":        ownerProjectReq,
+		"project identity":   schema.IdentityHash("project", "id-valid-test"),
+		"project unit":       projectUnit,
+		"module unit":        moduleUnit,
 	}
-	var units []string
-	for i, o := range owners {
-		units = append(units, fmt.Sprintf(`{"id":"00000000010%d","name":"u%d","owner":%q,"text":"t"}`, i, i, o))
-	}
-	body := `{"units":[` + strings.Join(units, ",") + `]}`
-	errs := CheckIDsFS(ownerFixture(t, map[string]string{"core/claims.json": body}))
-	if len(errs) != 0 {
-		t.Fatalf("every owner resolves, got %v", errs)
+	for name, owner := range owners {
+		t.Run(name, func(t *testing.T) {
+			fsys := ownerFixture(map[string]string{
+				"claims.json": fmt.Sprintf(`{"units":[{"id":%q,"name":"p","owner":%q,"text":"t"}]}`, projectUnit, ownerProjectReq),
+				"core/claims.json": fmt.Sprintf(`{"units":[{"id":%q,"name":"m","owner":%q,"text":"t"},`+
+					`{"id":"000000000c01","name":"x","owner":%q,"text":"t"}]}`, moduleUnit, ownerComponent, owner),
+			})
+			if errs := CheckIDsFS(fsys); len(errs) != 0 {
+				t.Fatalf("owner %s must resolve, got %v", owner, errs)
+			}
+		})
 	}
 }
 
-// TestREQ6_UnitOwnerModuleIdentity: the unit's module is a valid owner by its
-// identity hash (project.json's module entry).
-func TestREQ6_UnitOwnerModuleIdentity(t *testing.T) {
-	body := `{"units":[{"id":"000000000101","name":"u","owner":"000000000001","text":"t"}]}`
-	// The module's id in id_valid is 000000000001, which also exists as a
-	// component id; the case below uses a project-only owner to isolate it.
-	errs := CheckIDsFS(ownerFixture(t, map[string]string{"claims.json": body}))
-	if len(errs) != 0 {
-		t.Fatalf("project unit owned by a module id must resolve, got %v", errs)
+// TestREQ6_ProjectUnitOwnerResolution: a project unit has no module of its
+// own, so its owner resolves against the project's nodes (project units
+// included) and the project identity — never a module's identity or a node
+// that lives in a module.
+func TestREQ6_ProjectUnitOwnerResolution(t *testing.T) {
+	const peer = "000000000a01"
+	ok := map[string]string{
+		"project req":      ownerProjectReq,
+		"project identity": schema.IdentityHash("project", "id-valid-test"),
+		"project unit":     peer,
+	}
+	for name, owner := range ok {
+		t.Run("resolves "+name, func(t *testing.T) {
+			body := fmt.Sprintf(`{"units":[{"id":%q,"name":"p","owner":%q,"text":"t"},`+
+				`{"id":"000000000a02","name":"q","owner":%q,"text":"t"}]}`, peer, ownerProjectReq, owner)
+			if errs := CheckIDsFS(ownerFixture(map[string]string{"claims.json": body})); len(errs) != 0 {
+				t.Fatalf("owner %s must resolve, got %v", owner, errs)
+			}
+		})
+	}
+	dangling := map[string]string{
+		"module identity":  ownerModuleID,
+		"module component": ownerComponent,
+		"unknown":          "deadbeefdead",
+	}
+	for name, owner := range dangling {
+		t.Run("dangles "+name, func(t *testing.T) {
+			errs := CheckIDsFS(ownerFixture(map[string]string{"claims.json": unitsBody("000000000a", owner)}))
+			if !hasOwnerErr(errs, "claims.json:/units/000000000a00", "owner references non-existent node "+owner) {
+				t.Fatalf("expected dangling project unit owner %s, got %v", owner, errs)
+			}
+		})
 	}
 }
 
 // TestREQ6_DanglingUnitOwner: an owner naming no node is reported at the unit,
 // naming the field and the dangling hash.
 func TestREQ6_DanglingUnitOwner(t *testing.T) {
-	body := `{"units":[{"id":"000000000101","name":"u","owner":"deadbeefdead","text":"t"}]}`
-	errs := CheckIDsFS(ownerFixture(t, map[string]string{"core/claims.json": body}))
-	if !ownerErrs(errs, "core/claims.json:/units/000000000101", "owner references non-existent node deadbeefdead") {
+	errs := CheckIDsFS(ownerFixture(map[string]string{"core/claims.json": unitsBody("000000000c", "deadbeefdead")}))
+	if !hasOwnerErr(errs, "core/claims.json:/units/000000000c00", "owner references non-existent node deadbeefdead") {
 		t.Fatalf("expected dangling owner error, got %v", errs)
 	}
 }
@@ -915,49 +973,48 @@ func TestREQ6_DanglingUnitOwner(t *testing.T) {
 // TestREQ6_MissingUnitOwner: a missing owner is reported the same way, naming
 // the field in place of a target.
 func TestREQ6_MissingUnitOwner(t *testing.T) {
-	body := `{"units":[{"id":"000000000101","name":"u","text":"t"}]}`
-	errs := CheckIDsFS(ownerFixture(t, map[string]string{"core/claims.json": body}))
-	if !ownerErrs(errs, "core/claims.json:/units/000000000101", "missing owner") {
+	body := `{"units":[{"id":"000000000c01","name":"u","text":"t"}]}`
+	errs := CheckIDsFS(ownerFixture(map[string]string{"core/claims.json": body}))
+	if !hasOwnerErr(errs, "core/claims.json:/units/000000000c01", "missing owner") {
 		t.Fatalf("expected missing owner error, got %v", errs)
 	}
 }
 
 // TestREQ6_UnitOwnerIsScopedToOwnModule: a module unit may not own a node of
-// another module; the owner must be in the unit's module or the project.
+// another module, nor another module's identity, nor another module's unit;
+// the owner must be in the unit's module or the project.
 func TestREQ6_UnitOwnerIsScopedToOwnModule(t *testing.T) {
-	fsys := ownerFixture(t, nil)
-	fsys["project.json"] = []byte(strings.Replace(string(fsys["project.json"]),
-		`"modules": [`, `"modules": [
-    {"id": "000000000009", "name": "other", "path": "other"},`, 1))
-	fsys["other/module.json"] = []byte(`{"name":"other","requirements":[],"components":[{"id":"0000000000c9","name":"Elsewhere"}]}`)
-	body := `{"units":[{"id":"000000000101","name":"u","owner":"0000000000c9","text":"t"}]}`
-	fsys["core/claims.json"] = []byte(body)
+	const otherComp, otherModule, otherUnit = "0000000000d1", "0000000000a9", "000000000d01"
+	fsys := ownerFixture(map[string]string{
+		"core/claims.json":  unitsBody("000000000c", otherComp, otherModule, otherUnit),
+		"other/claims.json": fmt.Sprintf(`{"units":[{"id":%q,"name":"o","owner":%q,"text":"t"}]}`, otherUnit, otherComp),
+	})
+	fsys["project.json"] = []byte(strings.Replace(ownerProjectJSON, `"modules":[`,
+		`"modules":[{"id":"`+otherModule+`","name":"other","path":"other"},`, 1))
+	fsys["other/module.json"] = []byte(`{"name":"other","requirements":[],"components":[{"id":"` + otherComp + `","name":"Elsewhere"}]}`)
 	errs := CheckIDsFS(fsys)
-	if !ownerErrs(errs, "core/claims.json:/units/000000000101", "owner references non-existent node 0000000000c9") {
-		t.Fatalf("expected out-of-module owner to dangle, got %v", errs)
+	for i, owner := range []string{otherComp, otherModule, otherUnit} {
+		loc := fmt.Sprintf("core/claims.json:/units/000000000c%02d", i)
+		if !hasOwnerErr(errs, loc, "owner references non-existent node "+owner) {
+			t.Errorf("owner %s of another module must dangle at %s, got %v", owner, loc, errs)
+		}
 	}
-}
-
-// TestREQ6_ProjectUnitOwnerDangling: project-level units resolve their owner
-// against project nodes, the modules and the project itself.
-func TestREQ6_ProjectUnitOwnerDangling(t *testing.T) {
-	body := `{"units":[{"id":"000000000101","name":"u","owner":"deadbeefdead","text":"t"}]}`
-	errs := CheckIDsFS(ownerFixture(t, map[string]string{"claims.json": body}))
-	if !ownerErrs(errs, "claims.json:/units/000000000101", "owner references non-existent node deadbeefdead") {
-		t.Fatalf("expected dangling project unit owner, got %v", errs)
+	if hasOwnerErr(errs, "other/claims.json", "owner") {
+		t.Errorf("the other module's own unit resolves its own component, got %v", errs)
 	}
 }
 
 // TestREQ6_UnitOwnerSkippedWhileDuplicatesExist: reference resolution does not
 // run in a run that reports uniqueness errors.
 func TestREQ6_UnitOwnerSkippedWhileDuplicatesExist(t *testing.T) {
-	fsys := ownerFixture(t, nil)
-	data := ownerFixture(t, nil)["core/module.json"]
-	fsys["core/module.json"] = []byte(strings.Replace(string(data), `"id": "000000000002",
-      "implements"`, `"id": "000000000001",
-      "implements"`, 1))
-	fsys["core/claims.json"] = []byte(`{"units":[{"id":"000000000101","name":"u","owner":"deadbeefdead","text":"t"}]}`)
-	for _, e := range CheckIDsFS(fsys) {
+	fsys := ownerFixture(map[string]string{"core/claims.json": unitsBody("000000000c", "deadbeefdead")})
+	fsys["core/module.json"] = []byte(strings.Replace(ownerModuleJSON,
+		`"components":[`, `"components":[{"id":"`+ownerComponent+`","name":"Twin"},`, 1))
+	errs := CheckIDsFS(fsys)
+	if len(errs) == 0 {
+		t.Fatal("fixture must report a uniqueness error")
+	}
+	for _, e := range errs {
 		if strings.Contains(e.Message, "owner") {
 			t.Fatalf("owner resolved despite uniqueness errors: %v", e)
 		}

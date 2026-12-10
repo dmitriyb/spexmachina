@@ -124,15 +124,17 @@ func CheckIDsFS(fsys fs.FS) []ValidationError {
 
 // checkUnitOwners resolves the unit type's one reference, owner, which the
 // resolved profile declares as targeting every type: a unit's owner is any
-// node of a declared type in the unit's own module or in the project, the
-// unit's module by its identity hash, or the project by the identity hash of
+// node of a declared type — the unit type included, so a unit may own a
+// unit — in the unit's own module or in the project, the unit's module by
+// its identity hash, or the project by the identity hash of
 // project/<project name>. A project-level unit has no module of its own, so
-// its owner resolves against the project's nodes, the project and the
-// modules. Units live in the profile's units file beside project.json and
-// each module.json, never in an array of either, so the file is read here.
-// A missing owner is reported naming the field in place of a target. A
-// units file that cannot be read or parsed is not this check's to report —
-// SchemaChecker and FormatChecker meet it under their own names.
+// its owner resolves against the project's nodes (the project units among
+// them) and the project identity only. Units live in the profile's units
+// file beside project.json and each module.json, never in an array of
+// either, so the file is read here. A missing owner is reported naming the
+// field in place of a target. A units file that cannot be read or parsed is
+// skipped without a report from this check: no checker reads units files
+// yet, so such a file goes unreported until one does.
 func checkUnitOwners(fsys fs.FS, modNames []string, project *schema.Project, modules map[string]*schema.ModuleSpec, profile *schema.Profile) []ValidationError {
 	if profile.UnitsFile == nil {
 		return nil
@@ -140,8 +142,8 @@ func checkUnitOwners(fsys fs.FS, modNames []string, project *schema.Project, mod
 	unitType := profile.UnitTypeName()
 	file := profile.UnitsFileName()
 
-	// Project-scoped targets: every declared project-scoped type except the
-	// unit type, plus the project's own identity.
+	// Project-scoped targets: every declared project-scoped type, the
+	// project's own units among them, plus the project's own identity.
 	projectTargets := map[string]bool{schema.IdentityHash("project", project.Name): true}
 	for _, nt := range profile.NodeTypes {
 		if nt.Scope != "project" || nt.Name == unitType {
@@ -153,14 +155,9 @@ func checkUnitOwners(fsys fs.FS, modNames []string, project *schema.Project, mod
 		}
 		maps.Copy(projectTargets, set)
 	}
+	maps.Copy(projectTargets, unitFileIDSet(fsys, file))
 
-	// The project's own units: the modules are in reach beside the project's
-	// nodes.
-	projectUnitTargets := maps.Clone(projectTargets)
-	for _, m := range project.Modules {
-		projectUnitTargets[m.ID] = true
-	}
-	errs := checkUnitFileOwners(fsys, file, projectUnitTargets)
+	errs := checkUnitFileOwners(fsys, file, projectTargets)
 
 	for _, modName := range modNames {
 		mod := modules[modName]
@@ -184,9 +181,25 @@ func checkUnitOwners(fsys fs.FS, modNames []string, project *schema.Project, mod
 			}
 			maps.Copy(targets, set)
 		}
-		errs = append(errs, checkUnitFileOwners(fsys, path.Join(modPath, file), targets)...)
+		modFile := path.Join(modPath, file)
+		maps.Copy(targets, unitFileIDSet(fsys, modFile))
+		errs = append(errs, checkUnitFileOwners(fsys, modFile, targets)...)
 	}
 	return errs
+}
+
+// unitFileIDSet returns the identity hashes of the units in one units file;
+// an unreadable or unparseable file contributes none.
+func unitFileIDSet(fsys fs.FS, file string) map[string]bool {
+	data, err := fs.ReadFile(fsys, file)
+	if err != nil {
+		return nil
+	}
+	entries, err := rawArrayEntries(data, "units")
+	if err != nil {
+		return nil
+	}
+	return entriesIDSet(entries)
 }
 
 // checkUnitFileOwners checks the owner of every unit in one units file

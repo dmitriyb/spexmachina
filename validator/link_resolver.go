@@ -12,8 +12,10 @@ import (
 
 // CheckLinks resolves typed cross-node links written in content leaves.
 //
-// The syntax is [[<identity hash>|<display text>]]: a 12-character hex
-// identity hash, a pipe, and free-form display text that is never checked.
+// The syntax is [[<identity hash>|<display text>]] or the bare
+// [[<identity hash>]]: a 12-character hex identity hash and, optionally, a
+// pipe and free-form display text that is never checked. A pipe must be
+// followed by text.
 // Name-based links are rejected — a name carries no <type> segment, so it
 // cannot be turned back into an identity hash, and one module may carry the
 // same name on nodes of two different types.
@@ -153,8 +155,11 @@ func resolveLink(ref linkRef, path string, leafKeys, moduleKeys map[string]bool)
 		if !isIdentityHash(ref.Target) {
 			return fail("link %s target %q is not a 12-character identity hash; links are hash-based, not name-based", ref.Raw, ref.Target)
 		}
-		if !ref.HasDisplay || ref.Display == "" {
-			return fail("link %s has no display text; write [[%s|<display text>]]", ref.Raw, ref.Target)
+		// The bare form [[<id>]] is accepted and resolves exactly as the
+		// labelled form does; a pipe followed by nothing is a half-written
+		// label, not a bare link.
+		if ref.HasDisplay && ref.Display == "" {
+			return fail("link %s has empty display text; write [[%s]] or [[%s|<display text>]]", ref.Raw, ref.Target, ref.Target)
 		}
 	}
 

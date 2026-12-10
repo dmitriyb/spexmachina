@@ -87,16 +87,31 @@ func TestREQ6_LinkToRemovedNodeErrors(t *testing.T) {
 	}
 }
 
-func TestREQ6_LinkWithoutDisplayTextErrors(t *testing.T) {
+// TestREQ4_BareTypedLinkAccepted: [[<id>]] with no display half resolves
+// exactly as the labelled form does (arch_id_validator.md ## Cross-Reference
+// Integrity); a bare link to a removed node still dangles.
+func TestREQ4_BareTypedLinkAccepted(t *testing.T) {
+	bare := newLinkFixture(t, "Comp1 calls [["+alphaCompID("Comp2")+"]] today.\n")
+	if errs := CheckLinks(bare); len(errs) != 0 {
+		t.Fatalf("bare link to a live leaf must resolve, got %v", errs)
+	}
+	dead := newLinkFixture(t, "Comp1 calls [["+deadHash+"]] today.\n")
+	wantOneLinkError(t, CheckLinks(dead), "does not resolve to any spec node")
+	mod := newLinkFixture(t, "See [["+alphaModuleID()+"]].\n")
+	wantOneLinkError(t, CheckLinks(mod), "module nodes are not linkable")
+}
+
+// TestREQ6_LinkWithEmptyDisplayTextErrors: a pipe with nothing after it is a
+// half-written label, still refused; only the bare form drops the label.
+func TestREQ6_LinkWithEmptyDisplayTextErrors(t *testing.T) {
 	tests := []struct{ name, body string }{
-		{"no pipe", "Comp1 calls [[" + alphaCompID("Comp2") + "]] today.\n"},
 		{"empty display", "Comp1 calls [[" + alphaCompID("Comp2") + "|]] today.\n"},
 		{"blank display", "Comp1 calls [[" + alphaCompID("Comp2") + "|   ]] today.\n"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			errs := CheckLinks(newLinkFixture(t, tt.body))
-			wantOneLinkError(t, errs, "has no display text")
+			wantOneLinkError(t, errs, "has empty display text")
 		})
 	}
 }
@@ -170,7 +185,7 @@ func TestREQ6_DotFenceHashesResolve(t *testing.T) {
 
 func TestREQ6_MultipleLinkErrorsReported(t *testing.T) {
 	body := "One [[" + deadHash + "|Gone]].\n" +
-		"Two [[" + alphaCompID("Comp2") + "]].\n" +
+		"Two [[" + alphaCompID("Comp2") + "|]].\n" +
 		"Three [[Comp2|name]].\n"
 	errs := CheckLinks(newLinkFixture(t, body))
 
