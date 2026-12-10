@@ -1089,15 +1089,16 @@ func TestFR_MapContext_NoBracketIsNull(t *testing.T) {
 		t.Errorf("file set should resolve normally, got %s", out)
 	}
 	for _, k := range []string{"eid", "event", "before_head", "after_head"} {
-		if v, ok := raw[k]; ok && v != nil && v != "" {
-			t.Errorf("%s: want null, got %v", k, v)
+		if v, ok := raw[k]; ok && v != nil {
+			t.Errorf("%s: want absent or JSON null, got %#v", k, v)
 		}
 	}
 }
 
-// TestFR_MapGet_OutputFormat: get output is one valid JSON document whose
-// every key is one the journal-line vocabulary defines, all string-valued
-// — what `jq .` consumes.
+// TestFR_MapGet_OutputFormat: get output is one valid JSON document — what
+// `jq .` consumes — whose keys are limited to the mapEntryView shape that
+// arch_map_command.md documents (all string-valued except the boolean
+// `removed`), with task_id always present.
 func TestFR_MapGet_OutputFormat(t *testing.T) {
 	dir := setupMapCmdFixture(t)
 
