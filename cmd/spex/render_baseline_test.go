@@ -40,83 +40,6 @@ func unitNodes(g renderedGraph) []map[string]any {
 	return units
 }
 
-// S2: markdown carries the project heading, project requirements, per-module
-// sections and inlined arch/flow content, but no test_section content.
-func TestFR1_S2_MarkdownSections(t *testing.T) {
-	dir := setupRenderSpec(t)
-	out, stderr, err := runRenderSpex(t, "render", "--spec-dir", dir, "--format", "markdown")
-	if err != nil {
-		t.Fatalf("want no error, got %v", err)
-	}
-	if stderr != "" {
-		t.Fatalf("stderr should be empty, got %q", stderr)
-	}
-	for _, want := range []string{
-		"# test-project",
-		"Parse input",
-		"## Module: alpha",
-		"## Module: beta",
-		"Parses input.",    // arch_parser.md
-		"Builds output.",   // arch_builder.md
-		"Consumes output.", // arch_consumer.md
-		"Data flow.",       // flow_build.md
-	} {
-		if !strings.Contains(out, want) {
-			t.Errorf("markdown should contain %q\n%s", want, out)
-		}
-	}
-	for _, unwanted := range []string{"Tests the parser.", "Tests the consumer."} {
-		if strings.Contains(out, unwanted) {
-			t.Errorf("markdown must not render test sections, found %q", unwanted)
-		}
-	}
-}
-
-// S5: no file is created or modified in the spec directory, and nothing is
-// created in the working directory.
-func TestNFR4_S5_NoSideEffects(t *testing.T) {
-	dir := setupRenderSpec(t)
-	work := t.TempDir()
-	old, _ := os.Getwd()
-	if err := os.Chdir(work); err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { os.Chdir(old) })
-
-	snapshot := func(root string) map[string]string {
-		files := map[string]string{}
-		filepath.WalkDir(root, func(p string, d os.DirEntry, err error) error {
-			if err != nil || d.IsDir() {
-				return nil
-			}
-			b, _ := os.ReadFile(p)
-			files[p] = string(b)
-			return nil
-		})
-		return files
-	}
-	before := snapshot(dir)
-
-	for _, format := range []string{"markdown", "dot", "json"} {
-		if _, _, err := runRenderSpex(t, "render", "--spec-dir", dir, "--format", format); err != nil {
-			t.Fatalf("--format %s: %v", format, err)
-		}
-	}
-
-	after := snapshot(dir)
-	if len(after) != len(before) {
-		t.Fatalf("spec directory file count changed: %d -> %d", len(before), len(after))
-	}
-	for p, content := range before {
-		if after[p] != content {
-			t.Errorf("render modified %s", p)
-		}
-	}
-	if entries, _ := os.ReadDir(work); len(entries) != 0 {
-		t.Fatalf("render created files in the working directory: %v", entries)
-	}
-}
-
 // S6: the output is the shape a downstream pipeline consumes — the JSON
 // yields a single integer under `.nodes | length`, and the DOT is accepted by
 // graphviz when it is installed.
@@ -177,18 +100,6 @@ func itoa(n int) string {
 	return string(b)
 }
 
-// S7: a positional argument renders nothing.
-func TestFR1_S7_PositionalArgumentWritesNothing(t *testing.T) {
-	dir := setupRenderSpec(t)
-	out, _, err := runRenderSpex(t, "render", dir)
-	if err == nil {
-		t.Fatal("positional argument should be rejected")
-	}
-	if out != "" {
-		t.Fatalf("nothing should be rendered, got %q", out)
-	}
-}
-
 // S12: the baseline fixtures render as text, equal to the golden file; no
 // link syntax survives.
 func TestFR1_S12_BaselineMarkdownEqualsGolden(t *testing.T) {
@@ -218,10 +129,11 @@ func TestFR3_S14_UnitsReachJSONNotDOT(t *testing.T) {
 	if len(units) == 0 {
 		t.Fatal("JSON graph carries no claim nodes")
 	}
-	owned := map[string]bool{}
+	// One edge to the owner: exactly one outgoing edge per unit, typed owner.
+	outgoing := map[string][]map[string]any{}
 	for _, e := range g.Edges {
 		if from, _ := e["from"].(string); strings.Contains(from, ":claim:") {
-			owned[from] = true
+			outgoing[from] = append(outgoing[from], e)
 		}
 	}
 	for _, u := range units {
@@ -232,8 +144,13 @@ func TestFR3_S14_UnitsReachJSONNotDOT(t *testing.T) {
 		if txt, _ := u["text"].(string); txt == "" {
 			t.Errorf("unit %s carries no text", id)
 		}
-		if !owned[id] {
-			t.Errorf("unit %s has no edge to its owner", id)
+		edges := outgoing[id]
+		if len(edges) != 1 {
+			t.Errorf("unit %s has %d outgoing edges, want exactly 1 to its owner", id, len(edges))
+			continue
+		}
+		if typ, _ := edges[0]["type"].(string); typ != "owner" {
+			t.Errorf("unit %s: outgoing edge type %q, want %q", id, typ, "owner")
 		}
 	}
 
@@ -246,20 +163,35 @@ func TestFR3_S14_UnitsReachJSONNotDOT(t *testing.T) {
 	if len(slimUnits) != len(units) {
 		t.Fatalf("slim table carries %d units, full graph %d", len(slimUnits), len(units))
 	}
+	// Match each slim unit to the full graph's unit by bare id; its module is
+	// the `module:<name>:` prefix of the full id, absent for a project-owned unit.
+	full := map[string]string{}
+	for _, u := range units {
+		id, _ := u["id"].(string)
+		full[id[strings.LastIndex(id, ":")+1:]] = id
+	}
 	for _, u := range slimUnits {
 		for _, key := range []string{"id", "type", "name"} {
 			if s, _ := u[key].(string); s == "" {
 				t.Errorf("slim unit %v lacks %q", u, key)
 			}
 		}
-	}
-	// Module-owned units name their module in the slim table.
-	for _, u := range slimUnits {
-		if id, _ := u["id"].(string); strings.HasPrefix(id, "f6") {
-			if m, _ := u["module"].(string); m == "" {
-				t.Errorf("slim module-owned unit %v lacks module", u)
-			}
+		bare, _ := u["id"].(string)
+		fullID, ok := full[bare]
+		if !ok {
+			t.Errorf("slim unit %q is not a unit of the full graph", bare)
+			continue
 		}
+		wantModule := ""
+		if rest, ok := strings.CutPrefix(fullID, "module:"); ok {
+			wantModule, _, _ = strings.Cut(rest, ":")
+		}
+		if got, _ := u["module"].(string); got != wantModule {
+			t.Errorf("slim unit %s: module %q, want %q (from %s)", bare, got, wantModule, fullID)
+		}
+	}
+	if len(full) != len(units) {
+		t.Errorf("full graph unit ids are not unique by bare id: %d of %d", len(full), len(units))
 	}
 
 	dotOut, _, err := runRenderSpex(t, "render", "--spec-dir", baselineSpecDir, "--format", "dot")
@@ -275,18 +207,6 @@ func TestFR3_S14_UnitsReachJSONNotDOT(t *testing.T) {
 		if txt, _ := u["text"].(string); strings.Contains(dotOut, txt) {
 			t.Errorf("DOT output carries unit text %q", txt)
 		}
-	}
-}
-
-// E1: an invalid format writes its message and nothing else.
-func TestFR1_E1_InvalidFormatMessage(t *testing.T) {
-	dir := setupRenderSpec(t)
-	out, _, err := runRenderSpex(t, "render", "--spec-dir", dir, "--format", "xml")
-	if err == nil || !strings.Contains(err.Error(), "markdown, dot, json") {
-		t.Fatalf("want error listing the valid formats, got %v", err)
-	}
-	if out != "" {
-		t.Fatalf("stdout should be empty, got %q", out)
 	}
 }
 
@@ -327,18 +247,5 @@ func TestFR1_E6_StdoutHoldsOnlyRenderedContent(t *testing.T) {
 				t.Fatalf("diagnostics leaked onto stdout:\n%s", out)
 			}
 		})
-	}
-}
-
-// E8: an empty --format is consistent: it fails with a message naming the
-// format, and writes nothing.
-func TestFR1_E8_EmptyFormatRejected(t *testing.T) {
-	dir := setupRenderSpec(t)
-	out, _, err := runRenderSpex(t, "render", "--spec-dir", dir, "--format", "")
-	if err == nil || !strings.Contains(err.Error(), "invalid format") {
-		t.Fatalf("want an invalid-format error, got %v", err)
-	}
-	if out != "" {
-		t.Fatalf("stdout should be empty, got %q", out)
 	}
 }

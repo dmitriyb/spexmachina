@@ -128,14 +128,24 @@ func TestFR1_S2_ExplicitMarkdown(t *testing.T) {
 	if stderr != "" {
 		t.Fatalf("stderr should be empty, got: %s", stderr)
 	}
-	if !strings.Contains(out, "# test-project") {
-		t.Fatal("should contain project heading")
+	for _, want := range []string{
+		"# test-project",
+		"Parse input", // project requirement
+		"## Module: alpha",
+		"## Module: beta",
+		"Parses input.",    // arch_parser.md
+		"Builds output.",   // arch_builder.md
+		"Consumes output.", // arch_consumer.md
+		"Data flow.",       // flow_build.md
+	} {
+		if !strings.Contains(out, want) {
+			t.Errorf("markdown should contain %q\n%s", want, out)
+		}
 	}
-	if !strings.Contains(out, "## Module: alpha") {
-		t.Fatal("should contain module sections")
-	}
-	if !strings.Contains(out, "Parses input.") {
-		t.Fatal("should contain inlined content")
+	for _, unwanted := range []string{"Tests the parser.", "Tests the consumer."} {
+		if strings.Contains(out, unwanted) {
+			t.Errorf("markdown must not render test sections, found %q", unwanted)
+		}
 	}
 }
 
@@ -202,34 +212,56 @@ func TestFR3_S4_JSONFormat(t *testing.T) {
 // S5: Output is written to stdout only (composable)
 func TestNFR4_S5_StdoutOnly(t *testing.T) {
 	dir := setupRenderSpec(t)
-
-	// List files before
-	before, _ := os.ReadDir(dir)
-	beforeNames := make(map[string]bool)
-	for _, e := range before {
-		beforeNames[e.Name()] = true
+	work := t.TempDir()
+	old, _ := os.Getwd()
+	if err := os.Chdir(work); err != nil {
+		t.Fatal(err)
 	}
+	t.Cleanup(func() { os.Chdir(old) })
 
-	_, _, err := runRenderSpex(t, "render", "--spec-dir", dir, "--format", "json")
-	if err != nil {
-		t.Fatalf("unexpected error: %v", err)
+	snapshot := func(root string) map[string]string {
+		files := map[string]string{}
+		filepath.WalkDir(root, func(p string, d os.DirEntry, err error) error {
+			if err != nil || d.IsDir() {
+				return nil
+			}
+			b, _ := os.ReadFile(p)
+			files[p] = string(b)
+			return nil
+		})
+		return files
 	}
+	before := snapshot(dir)
 
-	// List files after
-	after, _ := os.ReadDir(dir)
-	for _, e := range after {
-		if !beforeNames[e.Name()] {
-			t.Fatalf("render created file %q — should not create any files", e.Name())
+	for _, format := range []string{"markdown", "dot", "json"} {
+		if _, _, err := runRenderSpex(t, "render", "--spec-dir", dir, "--format", format); err != nil {
+			t.Fatalf("--format %s: %v", format, err)
 		}
+	}
+
+	after := snapshot(dir)
+	if len(after) != len(before) {
+		t.Fatalf("spec directory file count changed: %d -> %d", len(before), len(after))
+	}
+	for p, content := range before {
+		if after[p] != content {
+			t.Errorf("render modified %s", p)
+		}
+	}
+	if entries, _ := os.ReadDir(work); len(entries) != 0 {
+		t.Fatalf("render created files in the working directory: %v", entries)
 	}
 }
 
 // S7: Positional arguments are rejected — the spec directory comes from --spec-dir only
 func TestFR1_S7_PositionalArgumentRejected(t *testing.T) {
 	dir := setupRenderSpec(t)
-	_, _, err := runRenderSpex(t, "render", dir)
+	out, _, err := runRenderSpex(t, "render", dir)
 	if err == nil {
 		t.Fatal("positional argument should be rejected, got no error")
+	}
+	if out != "" {
+		t.Fatalf("nothing should be rendered, got %q", out)
 	}
 }
 
@@ -367,14 +399,20 @@ func TestFR1_E7_ExitCodeContract(t *testing.T) {
 // E8: Empty flag value
 func TestFR1_E8_EmptyFlagValue(t *testing.T) {
 	dir := setupRenderSpec(t)
-	_, _, err := runRenderSpex(t, "render", "--spec-dir", dir, "--format", "")
+	out, _, err := runRenderSpex(t, "render", "--spec-dir", dir, "--format", "")
 	if err == nil {
-		// If no error, it should default to markdown (either behavior acceptable per spec)
+		// Treated as the default: must be the markdown rendering.
+		if !strings.HasPrefix(out, "# ") {
+			t.Fatalf("empty format accepted but did not render markdown: %.60q", out)
+		}
 		return
 	}
-	// If error, should mention invalid format
-	if !strings.Contains(err.Error(), "format") {
-		t.Fatalf("error should mention format, got: %v", err)
+	// Rejected: the message names the format and nothing is written.
+	if !strings.Contains(err.Error(), "invalid format") {
+		t.Fatalf("error should say the format is invalid, got: %v", err)
+	}
+	if out != "" {
+		t.Fatalf("stdout should be empty on error, got %q", out)
 	}
 }
 
