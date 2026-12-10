@@ -1025,7 +1025,7 @@ func TestFR8_DiffCommand_SweptRemovalPasses(t *testing.T) {
 // The endpoint is live at snapshot time and its name survives in prose
 // elsewhere in the module; the caller then removes it to exercise the same
 // sweep the built-in component/api pair gets, per test_merkle_commands.md's
-// second S8: "the sweep iterates the node types the resolved profile marks
+// S11: "the sweep iterates the node types the resolved profile marks
 // name-declarable ... rather than a fixed pair".
 func setupProfileEndpointRemovalSpec(t *testing.T) (specDir, endpointHash string) {
 	t.Helper()
@@ -1081,11 +1081,11 @@ func setupProfileEndpointRemovalSpec(t *testing.T) (specDir, endpointHash string
 	return dir, endpointHash
 }
 
-// TestFR8_S8_DiffCommand_ProfileDeclaredTypeSwept covers test_merkle_commands.md's
-// second S8: a profile-declared type flagged name-declarable is swept on the
+// TestFR8_S11_DiffCommand_ProfileDeclaredTypeSwept covers test_merkle_commands.md's
+// S11: a profile-declared type flagged name-declarable is swept on the
 // same terms as the built-in component/api pair, because the sweep iterates
 // profile.NodeTypes' NameDeclarable flag rather than a fixed pair.
-func TestFR8_S8_DiffCommand_ProfileDeclaredTypeSwept(t *testing.T) {
+func TestFR8_S11_DiffCommand_ProfileDeclaredTypeSwept(t *testing.T) {
 	specDir, endpointHash := setupProfileEndpointRemovalSpec(t)
 
 	out, _, exitCode := runDiff(t, "--json", "--spec-dir", specDir)
@@ -1670,4 +1670,189 @@ func TestFR5_S7_DiffCommand_ModuleLevelAggregation(t *testing.T) {
 	if result.Summary.ByImpact["arch_impl"] != 1 {
 		t.Fatalf("want 1 arch_impl in summary.by_impact, got %+v", result.Summary.ByImpact)
 	}
+}
+
+// unitsDiffFixture is the S9/S10 fixture: a spec at spec_version 2 whose alpha
+// module holds one requirement implemented by Comp1, and alpha/claims.json
+// carrying a statement owned by that requirement and a statement owned by
+// Comp1 and listed in arch_comp1.md as a unit item. It holds the identity
+// hashes of the owners and units, and writers that rewrite claims.json and
+// arch_comp1.md.
+type unitsDiffFixture struct {
+	specDir                string
+	reqID, compID          string
+	reqUnitID, compUnitID  string
+	writeClaims            func(t *testing.T, reqText, compText string)
+	writeArch              func(t *testing.T, body string)
+	archBody               string
+	originalReq, originalC string
+}
+
+// setupUnitsDiffSpec writes the fixture and snapshots it, as spex init and a
+// complete ingest would have left it.
+func setupUnitsDiffSpec(t *testing.T) *unitsDiffFixture {
+	t.Helper()
+	dir := t.TempDir()
+
+	f := &unitsDiffFixture{
+		specDir:     dir,
+		reqID:       schema.IdentityHash("alpha", "requirement", "Req 1"),
+		compID:      schema.IdentityHash("alpha", "component", "Comp1"),
+		reqUnitID:   schema.IdentityHash("alpha", "claim", "req-owned"),
+		compUnitID:  schema.IdentityHash("alpha", "claim", "comp-owned"),
+		originalReq: "The requirement-owned statement.",
+		originalC:   "The component-owned statement.",
+	}
+	test1 := schema.IdentityHash("alpha", "test_section", "Test1")
+	const projReqID = "000000000002"
+
+	writeTestFile(t, dir, "project.json", `{
+		"spec_version": 2,
+		"name": "test-project",
+		"requirements": [
+			{"id": "`+projReqID+`", "type": "functional", "title": "Proj Req 1"}
+		],
+		"modules": [
+			{"id": "000000000001", "name": "alpha", "path": "alpha"}
+		]
+	}`)
+	alphaDir := filepath.Join(dir, "alpha")
+	if err := os.MkdirAll(alphaDir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	writeTestFile(t, alphaDir, "module.json", `{
+		"name": "alpha",
+		"requirements": [
+			{"id": "`+f.reqID+`", "type": "functional", "title": "Req 1", "preq_id": "`+projReqID+`"}
+		],
+		"components": [
+			{"id": "`+f.compID+`", "name": "Comp1", "content": "arch_comp1.md", "implements": ["`+f.reqID+`"]}
+		],
+		"test_sections": [
+			{"id": "`+test1+`", "name": "Test1", "content": "test_comp1.md"}
+		]
+	}`)
+	writeTestFile(t, alphaDir, "test_comp1.md", "# Comp1 tests\n")
+
+	f.archBody = "# Comp1 architecture\n\nSteps:\n\n- [[" + f.compUnitID + "]]\n"
+	f.writeArch = func(t *testing.T, body string) {
+		t.Helper()
+		writeTestFile(t, alphaDir, "arch_comp1.md", body)
+	}
+	f.writeClaims = func(t *testing.T, reqText, compText string) {
+		t.Helper()
+		writeTestFile(t, alphaDir, "claims.json", `{"units": [
+			{"id": "`+f.reqUnitID+`", "name": "`+f.reqUnitID+`", "owner": "`+f.reqID+`", "text": "`+reqText+`"},
+			{"id": "`+f.compUnitID+`", "name": "`+f.compUnitID+`", "owner": "`+f.compID+`", "text": "`+compText+`"}
+		]}`)
+	}
+	f.writeArch(t, f.archBody)
+	f.writeClaims(t, f.originalReq, f.originalC)
+
+	tree, err := merkle.BuildTree(dir)
+	if err != nil {
+		t.Fatalf("build tree: %v", err)
+	}
+	seedProjectState(t, dir, tree, time.Now())
+	return f
+}
+
+// changedPaths returns the set of change paths in a parsed diff report.
+func changedPaths(res diffOutput) map[string]string {
+	got := map[string]string{}
+	for _, c := range res.Changes {
+		got[c.Path] = c.Type
+	}
+	return got
+}
+
+// S9: a Comp1-owned statement's text edit changes exactly the unit and Comp1 —
+// the leaf listing it — and obliges nothing else: no errors, exit 0.
+func TestFR8_S9_DiffCommand_UnitEditReachesItsCarriers(t *testing.T) {
+	f := setupUnitsDiffSpec(t)
+	f.writeClaims(t, f.originalReq, "The component-owned statement, edited.")
+
+	out, _, exitCode := runDiff(t, "--json", "--spec-dir", f.specDir)
+	if exitCode != 0 {
+		t.Fatalf("want exit code 0, got %d\noutput: %s", exitCode, out)
+	}
+	var result diffOutput
+	if err := json.Unmarshal([]byte(out), &result); err != nil {
+		t.Fatalf("invalid JSON: %v\noutput: %s", err, out)
+	}
+
+	got := changedPaths(result)
+	want := map[string]string{f.compUnitID: "modified", f.compID: "modified"}
+	if len(got) != len(want) || len(result.Changes) != len(want) {
+		t.Fatalf("want exactly the unit and Comp1 modified, got %+v", result.Changes)
+	}
+	for path, typ := range want {
+		if got[path] != typ {
+			t.Fatalf("want %s %s, got %+v", path, typ, result.Changes)
+		}
+	}
+	if len(result.Errors) != 0 {
+		t.Fatalf("a component-owned unit edit must oblige no other node, got errors: %+v", result.Errors)
+	}
+}
+
+// S10: a requirement-owned statement's edit is a change of the requirement
+// that owns it, so the completeness rule demands its implementer change too;
+// a real edit of arch_comp1.md clears it.
+func TestFR8_S10_DiffCommand_UnitEditObligesRequirementImplementers(t *testing.T) {
+	f := setupUnitsDiffSpec(t)
+	f.writeClaims(t, "The requirement-owned statement, edited.", f.originalC)
+
+	t.Run("implementer unchanged is incomplete", func(t *testing.T) {
+		out, _, exitCode := runDiff(t, "--json", "--spec-dir", f.specDir)
+		if exitCode != 2 {
+			t.Fatalf("want exit code 2, got %d\noutput: %s", exitCode, out)
+		}
+		var result diffOutput
+		if err := json.Unmarshal([]byte(out), &result); err != nil {
+			t.Fatalf("invalid JSON: %v\noutput: %s", err, out)
+		}
+		got := changedPaths(result)
+		want := map[string]string{f.reqUnitID: "modified", f.reqID: "modified"}
+		if len(got) != len(want) || len(result.Changes) != len(want) {
+			t.Fatalf("want exactly the unit and the requirement modified, got %+v", result.Changes)
+		}
+		for path, typ := range want {
+			if got[path] != typ {
+				t.Fatalf("want %s %s, got %+v", path, typ, result.Changes)
+			}
+		}
+		if len(result.Errors) != 1 {
+			t.Fatalf("want one incomplete_change error, got %+v", result.Errors)
+		}
+		e := result.Errors[0]
+		if e.Type != "incomplete_change" || e.Path != f.reqID || !strings.Contains(e.Message, "Comp1") {
+			t.Fatalf("want incomplete_change on the requirement naming Comp1, got %+v", e)
+		}
+		if !strings.Contains(e.Message, "Req 1") && !strings.Contains(e.Message, f.reqID) {
+			t.Fatalf("want the error to name the requirement, got %q", e.Message)
+		}
+	})
+
+	t.Run("implementer edited completes", func(t *testing.T) {
+		f.writeArch(t, f.archBody+"\nA real edit of the architecture.\n")
+
+		out, _, exitCode := runDiff(t, "--json", "--spec-dir", f.specDir)
+		if exitCode != 0 {
+			t.Fatalf("want exit code 0, got %d\noutput: %s", exitCode, out)
+		}
+		var result diffOutput
+		if err := json.Unmarshal([]byte(out), &result); err != nil {
+			t.Fatalf("invalid JSON: %v\noutput: %s", err, out)
+		}
+		got := changedPaths(result)
+		for _, id := range []string{f.reqUnitID, f.reqID, f.compID} {
+			if got[id] != "modified" {
+				t.Fatalf("want %s modified, got %+v", id, result.Changes)
+			}
+		}
+		if len(result.Errors) != 0 {
+			t.Fatalf("want empty errors array, got %+v", result.Errors)
+		}
+	})
 }
