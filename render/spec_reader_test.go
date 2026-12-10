@@ -727,3 +727,158 @@ func TestFR1_E8_ModuleWithNoContent(t *testing.T) {
 		t.Fatalf("want empty content map, got %d entries", len(graph.Modules[0].Content))
 	}
 }
+
+// setupUnitsSpec builds the S10 fixture: a spec_version 2 spec whose module
+// carries a claims.json (a statement owned by a requirement, a term owned by
+// the module, a statement owned by a component) and whose project carries a
+// claims.json with one exit code.
+func setupUnitsSpec(t *testing.T) string {
+	t.Helper()
+	dir := t.TempDir()
+	writeFile(t, dir, "project.json", `{
+		"name": "p", "description": "d", "spec_version": 2,
+		"requirements": [{"id": "112233445566", "type": "functional", "name": "R", "description": "r"}],
+		"modules": [{"id": "111111111111", "name": "alpha", "path": "alpha", "description": "Alpha"}]
+	}`)
+	writeFile(t, dir, "claims.json", `{"units": [
+		{"id": "c00000000001", "name": "aaaaaaaaaaa1", "owner": "112233445566", "kind": "exit_code", "label": "ok", "value": 0, "text": "success"}
+	]}`)
+	alpha := filepath.Join(dir, "alpha")
+	if err := os.MkdirAll(alpha, 0755); err != nil {
+		t.Fatal(err)
+	}
+	writeFile(t, alpha, "module.json", `{
+		"name": "alpha", "description": "Alpha module",
+		"requirements": [{"id": "aabbccddeeff", "type": "functional", "name": "Req", "preq_id": "112233445566"}],
+		"components": [{"id": "ccccccccccc1", "name": "Comp", "description": "c", "content": "arch_comp.md", "implements": ["aabbccddeeff"]}]
+	}`)
+	writeFile(t, alpha, "arch_comp.md", "# Comp\n\n## Responsibilities\n\n- [[c00000000003|u]]\n")
+	writeFile(t, alpha, "claims.json", `{"units": [
+		{"id": "c00000000002", "name": "aaaaaaaaaaa2", "owner": "aabbccddeeff", "text": "The requirement statement."},
+		{"id": "c00000000003", "name": "aaaaaaaaaaa3", "owner": "ccccccccccc1", "kind": "statement", "text": "The component statement."},
+		{"id": "c00000000004", "name": "aaaaaaaaaaa4", "owner": "111111111111", "kind": "term", "label": "Widget", "text": "A widget is a thing.", "retired": ["gadget"]}
+	]}`)
+	return dir
+}
+
+func TestFR1_S10_UnitsReadAndAttached(t *testing.T) {
+	dir := setupUnitsSpec(t)
+
+	g, err := ReadSpec(dir)
+	if err != nil {
+		t.Fatalf("ReadSpec: %v", err)
+	}
+
+	if len(g.Units) != 1 {
+		t.Fatalf("project units = %d, want 1", len(g.Units))
+	}
+	pu := g.Units[0]
+	if pu.ID != "c00000000001" || pu.Kind != "exit_code" || pu.Text != "success" || pu.Owner != "112233445566" || pu.Module != "" {
+		t.Errorf("project unit = %+v", pu)
+	}
+	if v, _ := pu.Fields["value"].(float64); v != 0 || pu.Fields["label"] != "ok" {
+		t.Errorf("project unit fields = %v, want value 0 and label ok", pu.Fields)
+	}
+
+	if len(g.Modules) != 1 {
+		t.Fatalf("modules = %d", len(g.Modules))
+	}
+	mu := g.Modules[0].Units
+	if len(mu) != 3 {
+		t.Fatalf("module units = %d, want 3", len(mu))
+	}
+	wantIDs := []string{"c00000000002", "c00000000003", "c00000000004"}
+	wantOwners := []string{"aabbccddeeff", "ccccccccccc1", "111111111111"}
+	wantKinds := []string{"statement", "statement", "term"}
+	for i, u := range mu {
+		if u.ID != wantIDs[i] || u.Owner != wantOwners[i] || u.Kind != wantKinds[i] || u.Module != "alpha" {
+			t.Errorf("module unit %d = %+v, want id %s owner %s kind %s module alpha", i, u, wantIDs[i], wantOwners[i], wantKinds[i])
+		}
+	}
+	if mu[2].Text != "A widget is a thing." || mu[2].Fields["label"] != "Widget" {
+		t.Errorf("term unit = %+v", mu[2])
+	}
+
+	if len(g.UnitsByID) != 4 {
+		t.Fatalf("UnitsByID = %d entries, want 4", len(g.UnitsByID))
+	}
+	for _, id := range append([]string{"c00000000001"}, wantIDs...) {
+		if g.UnitsByID[id] == nil || g.UnitsByID[id].ID != id {
+			t.Errorf("UnitsByID[%s] = %v", id, g.UnitsByID[id])
+		}
+	}
+
+	// The leaf of an ordered owner is handed on as bytes, whole.
+	if got := g.Modules[0].Content["arch_comp.md"]; !strings.Contains(got, "[[c00000000003|u]]") {
+		t.Errorf("leaf content = %q, want the raw unit item kept", got)
+	}
+}
+
+func TestFR1_S10_UnitsAbsentReadsAsBefore(t *testing.T) {
+	g, err := ReadSpec(setupMultiModuleSpec(t))
+	if err != nil {
+		t.Fatalf("ReadSpec: %v", err)
+	}
+	if len(g.Units) != 0 || len(g.UnitsByID) != 0 {
+		t.Errorf("units = %d, by id = %d, want none", len(g.Units), len(g.UnitsByID))
+	}
+	for _, m := range g.Modules {
+		if len(m.Units) != 0 {
+			t.Errorf("module %s units = %d, want none", m.Module.Name, len(m.Units))
+		}
+	}
+}
+
+func TestFR1_S10_MalformedModuleUnitsFile(t *testing.T) {
+	dir := setupUnitsSpec(t)
+	writeFile(t, filepath.Join(dir, "alpha"), "claims.json", "{not json")
+
+	g, err := ReadSpec(dir)
+	if err == nil || g != nil {
+		t.Fatalf("ReadSpec = %v, %v; want nil graph and an error", g, err)
+	}
+	for _, want := range []string{"claims.json", `"alpha"`} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("error %q does not name %s", err, want)
+		}
+	}
+}
+
+func TestFR1_S10_MalformedProjectUnitsFile(t *testing.T) {
+	dir := setupUnitsSpec(t)
+	writeFile(t, dir, "claims.json", `{"units": "nope"}`)
+
+	_, err := ReadSpec(dir)
+	if err == nil || !strings.Contains(err.Error(), filepath.Join(dir, "claims.json")) {
+		t.Fatalf("error = %v, want one naming the project claims.json", err)
+	}
+}
+
+func TestFR1_UnitsFileNameComesFromProfile(t *testing.T) {
+	dir := setupUnitsSpec(t)
+	def, err := os.ReadFile(filepath.Join("..", "schema", "defaultProfile.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	custom := strings.Replace(string(def), `"file": "claims.json"`, `"file": "units.json"`, 1)
+	if custom == string(def) {
+		t.Fatal("default profile no longer names claims.json; update the fixture")
+	}
+	writeFile(t, dir, "profile.json", custom)
+	if err := os.Rename(filepath.Join(dir, "claims.json"), filepath.Join(dir, "units.json")); err != nil {
+		t.Fatal(err)
+	}
+	// The module's claims.json is not the units file under this profile.
+	writeFile(t, filepath.Join(dir, "alpha"), "claims.json", "{not json")
+
+	g, err := ReadSpec(dir)
+	if err != nil {
+		t.Fatalf("ReadSpec: %v", err)
+	}
+	if len(g.Units) != 1 || g.Units[0].ID != "c00000000001" {
+		t.Errorf("project units = %+v, want the one read from units.json", g.Units)
+	}
+	if len(g.Modules[0].Units) != 0 {
+		t.Errorf("module units = %d, want none (no units.json beside module.json)", len(g.Modules[0].Units))
+	}
+}

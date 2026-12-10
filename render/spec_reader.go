@@ -2,7 +2,9 @@ package render
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 
@@ -29,11 +31,8 @@ import (
 // scans the declarations it already holds. Nothing is read from disk after
 // the graph is built, so a renderer inlines only what the reader put here.
 //
-// TODO(bead:spexmachina-ooeu.10): SpecReader — read the project's units file
-// (its name comes from the resolved profile) and fill Units and UnitsByID; a
-// units file that will not parse fails the whole read, naming the file.
-// Until then both stay empty and every format renders as it did before
-// units existed.
+// ReadSpec fills both from the units files the resolved profile names; a spec
+// with no units file leaves them empty and reads exactly as before.
 type SpecGraph struct {
 	Project      schema.Project
 	Modules      []ModuleGraph
@@ -133,7 +132,20 @@ func ReadSpec(specDir string) (*SpecGraph, error) {
 		projectContent[n.Content] = string(data)
 	}
 
-	graph := &SpecGraph{Project: proj, Profile: profile, ProjectNodes: projectNodes, Content: projectContent}
+	graph := &SpecGraph{
+		Project:      proj,
+		Profile:      profile,
+		ProjectNodes: projectNodes,
+		Content:      projectContent,
+		UnitsByID:    make(map[string]*Unit),
+	}
+
+	// Units are authored spec like project.json: the project's units file
+	// sits beside it, its name read from the resolved profile.
+	graph.Units, err = readUnitsFile(filepath.Join(specDir, profile.UnitsFileName()), profile, "", "project")
+	if err != nil {
+		return nil, err
+	}
 
 	for _, mod := range proj.Modules {
 		modDir := filepath.Join(specDir, mod.Path)
@@ -178,13 +190,78 @@ func ReadSpec(specDir string) (*SpecGraph, error) {
 			content[n.Content] = string(data)
 		}
 
+		units, err := readUnitsFile(filepath.Join(modDir, profile.UnitsFileName()), profile, mod.Name, fmt.Sprintf("module %q", mod.Name))
+		if err != nil {
+			return nil, err
+		}
+
 		graph.Modules = append(graph.Modules, ModuleGraph{
 			Module:  mod,
 			Spec:    spec,
 			Content: content,
 			Nodes:   nodes,
+			Units:   units,
 		})
 	}
 
+	// Index every unit, project and module, by id. The slices are final
+	// here, so each pointer addresses the unit as the graph holds it; the
+	// first of two units sharing an id keeps the entry — duplicate ids are
+	// the validator's finding, not a read failure.
+	for i := range graph.Units {
+		indexUnit(graph.UnitsByID, &graph.Units[i])
+	}
+	for m := range graph.Modules {
+		for i := range graph.Modules[m].Units {
+			indexUnit(graph.UnitsByID, &graph.Modules[m].Units[i])
+		}
+	}
+
 	return graph, nil
+}
+
+func indexUnit(byID map[string]*Unit, u *Unit) {
+	if _, ok := byID[u.ID]; !ok {
+		byID[u.ID] = u
+	}
+}
+
+// readUnitsFile reads one units file into its units, in file order, each
+// stamped with the owning module's name ("" for the project). A profile that
+// declares no units file, or a file that is absent, yields no units; a file
+// that cannot be read or parsed fails the whole read, naming the file and the
+// scope (project, or the module by name).
+func readUnitsFile(path string, profile *schema.Profile, moduleName, scope string) ([]Unit, error) {
+	if profile.UnitsFile == nil {
+		return nil, nil
+	}
+	data, err := os.ReadFile(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, fmt.Errorf("render: read units %s (%s): %w", path, scope, err)
+	}
+	var doc struct {
+		Units []map[string]any `json:"units"`
+	}
+	if err := json.Unmarshal(data, &doc); err != nil {
+		return nil, fmt.Errorf("render: parse units %s (%s): %w", path, scope, err)
+	}
+	units := make([]Unit, 0, len(doc.Units))
+	for _, entry := range doc.Units {
+		kind := str(entry, "kind")
+		if kind == "" {
+			kind = "statement"
+		}
+		units = append(units, Unit{
+			ID:     str(entry, "id"),
+			Kind:   kind,
+			Text:   str(entry, "text"),
+			Owner:  str(entry, "owner"),
+			Module: moduleName,
+			Fields: entry,
+		})
+	}
+	return units, nil
 }

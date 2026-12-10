@@ -62,7 +62,8 @@ func rawTopLevelFields(data []byte) (map[string]json.RawMessage, error) {
 func nodesForScope(raw map[string]json.RawMessage, profile *schema.Profile, scope, moduleName string) ([]Node, error) {
 	var nodes []Node
 	for _, nt := range profile.NodeTypes {
-		if nt.Scope != scope {
+		// Units live in their own file, never as an array of the document.
+		if nt.Scope != scope || profile.IsUnitType(nt.Name) {
 			continue
 		}
 		data, ok := raw[nt.PluralKey]
