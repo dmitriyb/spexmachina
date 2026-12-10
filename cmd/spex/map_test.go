@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -582,20 +583,17 @@ func TestFR_MapCommand_NoSubcommand(t *testing.T) {
 
 // --- context --render ---
 
-// copyRenderFixture copies the committed render_units baseline fixture into
-// <tmp>/spec and seeds a project state beside it, whose journal pairs the
-// fixture's component with a task and remembers one removed node.
-func copyRenderFixture(t *testing.T) (specDir string) {
+// copyFixtureTree copies the fixture directory src to dst, skipping golden.md.
+func copyFixtureTree(t *testing.T, src, dst string) {
 	t.Helper()
-	specDir = filepath.Join(t.TempDir(), "spec")
-	err := filepath.WalkDir(unitsFixture, func(p string, d os.DirEntry, err error) error {
+	err := filepath.WalkDir(src, func(p string, d os.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
-		rel, _ := filepath.Rel(unitsFixture, p)
-		dst := filepath.Join(specDir, rel)
+		rel, _ := filepath.Rel(src, p)
+		out := filepath.Join(dst, rel)
 		if d.IsDir() {
-			return os.MkdirAll(dst, 0755)
+			return os.MkdirAll(out, 0755)
 		}
 		if rel == "golden.md" {
 			return nil
@@ -604,11 +602,20 @@ func copyRenderFixture(t *testing.T) (specDir string) {
 		if err != nil {
 			return err
 		}
-		return os.WriteFile(dst, b, 0644)
+		return os.WriteFile(out, b, 0644)
 	})
 	if err != nil {
-		t.Fatalf("copy fixture: %v", err)
+		t.Fatalf("copy fixture %s: %v", src, err)
 	}
+}
+
+// copyRenderFixture copies the committed render_units fixture into
+// <tmp>/spec and seeds a project state beside it, whose journal pairs the
+// fixture's component with a task and remembers one removed node.
+func copyRenderFixture(t *testing.T) (specDir string) {
+	t.Helper()
+	specDir = filepath.Join(t.TempDir(), "spec")
+	copyFixtureTree(t, unitsFixture, specDir)
 	seedMapSnapshot(t, specDir)
 	writeTestJournal(t, specDir, []string{
 		`{"event":"added","eid":"e1","node":"ccccccccccc1","name":"Comp","node_type":"component","module":"alpha","before":null,"after":"h1","git_head":"beef0001","proposal":"p1"}`,
@@ -616,6 +623,33 @@ func copyRenderFixture(t *testing.T) (specDir string) {
 		`{"event":"added","eid":"e3","node":"999999999999","name":"Widget","node_type":"component","module":"alpha","before":null,"after":"h3","git_head":"beef0001","proposal":"p1"}`,
 		`{"event":"task_created","for":"e3","task_id":"abc-777"}`,
 		`{"event":"removed","eid":"e4","node":"999999999999","name":"Widget","node_type":"component","module":"alpha","before":"h3","after":null,"git_head":"cafe1234","proposal":"p2"}`,
+	})
+	return specDir
+}
+
+// baselineFixture is the format-conformance pair — lifecycle and adapters
+// written as owned, ordered units — that the validator tests commit.
+const baselineFixture = "../../validator/testdata/format_baseline"
+
+// Identity hashes of the baseline's one component per module.
+const (
+	baselineJournal = "c3efdc1aa47f" // lifecycle's Journal
+	baselineWriter  = "bb59e9f33a5b" // adapters' Writer
+)
+
+// copyBaselineFixture copies the baseline pair into <tmp>/spec and seeds a
+// project state beside it whose journal pairs each module's component with
+// a task.
+func copyBaselineFixture(t *testing.T) (specDir string) {
+	t.Helper()
+	specDir = filepath.Join(t.TempDir(), "spec")
+	copyFixtureTree(t, baselineFixture, specDir)
+	seedMapSnapshot(t, specDir)
+	writeTestJournal(t, specDir, []string{
+		`{"event":"added","eid":"e1","node":"c3efdc1aa47f","name":"Journal","node_type":"component","module":"lifecycle","before":null,"after":"h1","git_head":"beef0001","proposal":"p1"}`,
+		`{"event":"task_created","for":"e1","task_id":"task-journal"}`,
+		`{"event":"added","eid":"e2","node":"bb59e9f33a5b","name":"Writer","node_type":"component","module":"adapters","before":null,"after":"h2","git_head":"beef0001","proposal":"p1"}`,
+		`{"event":"task_created","for":"e2","task_id":"task-writer"}`,
 	})
 	return specDir
 }
@@ -633,52 +667,118 @@ func runMapSpexStderr(t *testing.T, args ...string) (stdout, stderr string, err 
 	return so.String(), se.String(), err
 }
 
+// One golden bundle per baseline module. The adapters bundle also carries
+// units its leaf references from another module: Writer's rationale cites
+// lifecycle's append-only unit, and its statement cites a project-level
+// exit-code unit.
 func TestFR_MapContext_Render_GoldenBundle(t *testing.T) {
-	specDir := copyRenderFixture(t)
+	specDir := copyBaselineFixture(t)
 
-	out, err := runSpex(t, "map", "context", "--spec-dir", specDir, "ccccccccccc1", "--render")
+	for _, tt := range []struct {
+		module, hash, taskID, golden string
+	}{
+		{"lifecycle", baselineJournal, "task-journal", "map_render_lifecycle_golden.md"},
+		{"adapters", baselineWriter, "task-writer", "map_render_adapters_golden.md"},
+	} {
+		t.Run(tt.module, func(t *testing.T) {
+			out, err := runSpex(t, "map", "context", "--spec-dir", specDir, tt.hash, "--render")
+			if err != nil {
+				t.Fatalf("want no error, got %v", err)
+			}
+			if want := readGolden(t, tt.golden); out != want {
+				t.Fatalf("rendered bundle differs from golden\n--- got ---\n%s\n--- want ---\n%s", out, want)
+			}
+			if strings.Contains(out, "[[") {
+				t.Fatalf("link syntax survived in output:\n%s", out)
+			}
+
+			// By task id: the same bundle.
+			byTask, err := runSpex(t, "map", "context", "--spec-dir", specDir, "--render", tt.taskID)
+			if err != nil {
+				t.Fatalf("by task id: %v", err)
+			}
+			if byTask != out {
+				t.Fatalf("task-id bundle differs from hash bundle:\n%s", byTask)
+			}
+		})
+	}
+
+	// The cross-module part of the contract, named: the adapters bundle holds
+	// the lifecycle unit and the project-level unit its leaf references.
+	adapters := readGolden(t, "map_render_adapters_golden.md")
+	for _, want := range []string{"The history is append only and never rewritten.", "A failed apply exits with exit 1."} {
+		if !strings.Contains(adapters, want) {
+			t.Errorf("adapters golden should carry the referenced unit %q", want)
+		}
+	}
+}
+
+// Without --render the command prints the JSON blob of paths and bracket
+// exactly as it did before units existed: every key, in order, with the
+// same absolute paths. Lifecycle's module gains a data flow using Journal
+// and the journal a modification, so test_files, flow_files and both heads
+// are all present.
+func TestFR_MapContext_PlainJSONUnchanged(t *testing.T) {
+	specDir := copyBaselineFixture(t)
+	modDir := filepath.Join(specDir, "lifecycle")
+
+	modPath := filepath.Join(modDir, "module.json")
+	raw, err := os.ReadFile(modPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var mod map[string]any
+	if err := json.Unmarshal(raw, &mod); err != nil {
+		t.Fatal(err)
+	}
+	mod["data_flows"] = []any{map[string]any{
+		"id": "f40000000001", "name": "Replay", "description": "Replay.",
+		"content": "flow_replay.md", "uses": []string{baselineJournal},
+	}}
+	raw, err = json.MarshalIndent(mod, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(modPath, raw, 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(modDir, "flow_replay.md"), []byte("# Replay\n"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	writeTestJournal(t, specDir, []string{
+		`{"event":"added","eid":"e1","node":"c3efdc1aa47f","name":"Journal","node_type":"component","module":"lifecycle","before":null,"after":"h1","git_head":"beef0001","proposal":"p1"}`,
+		`{"event":"task_created","for":"e1","task_id":"task-journal"}`,
+		`{"event":"modified","eid":"e2","node":"c3efdc1aa47f","name":"Journal","node_type":"component","module":"lifecycle","before":"h1","after":"h2","git_head":"beef0002","proposal":"p2"}`,
+		`{"event":"task_created","for":"e2","task_id":"task-journal-2"}`,
+	})
+
+	out, err := runSpex(t, "map", "context", "--spec-dir", specDir, baselineJournal)
 	if err != nil {
 		t.Fatalf("want no error, got %v", err)
 	}
-	if want := readGolden(t, "map_render_golden.md"); out != want {
-		t.Fatalf("rendered bundle differs from golden\n--- got ---\n%s\n--- want ---\n%s", out, want)
-	}
-	if strings.Contains(out, "[[") {
-		t.Fatalf("link syntax survived in output:\n%s", out)
-	}
-
-	// By task id: the same bundle.
-	byTask, err := runSpex(t, "map", "context", "--spec-dir", specDir, "--render", "abc-123")
-	if err != nil {
-		t.Fatalf("by task id: %v", err)
-	}
-	if byTask != out {
-		t.Fatalf("task-id bundle differs from hash bundle:\n%s", byTask)
-	}
-
-	// Without --render: the JSON blob of paths and bracket, unchanged.
-	plain, err := runSpex(t, "map", "context", "--spec-dir", specDir, "ccccccccccc1")
-	if err != nil {
-		t.Fatalf("without --render: %v", err)
-	}
-	var got map[string]any
-	if err := json.Unmarshal([]byte(plain), &got); err != nil {
-		t.Fatalf("without --render stdout should be JSON: %v\n%s", err, plain)
-	}
-	for _, k := range []string{"arch_file", "module_file", "eid", "event", "after_head"} {
-		if _, ok := got[k]; !ok {
-			t.Errorf("JSON blob missing key %q: %s", k, plain)
-		}
-	}
-	if af, _ := got["arch_file"].(string); !strings.HasSuffix(af, "alpha/arch_comp.md") {
-		t.Errorf("arch_file = %v", got["arch_file"])
+	want := fmt.Sprintf(`{
+  "arch_file": %q,
+  "test_files": [
+    %q
+  ],
+  "flow_files": [
+    %q
+  ],
+  "module_file": %q,
+  "eid": "e2",
+  "event": "modified",
+  "before_head": "beef0001",
+  "after_head": "beef0002"
+}
+`, filepath.Join(modDir, "arch_journal.md"), filepath.Join(modDir, "test_journal.md"),
+		filepath.Join(modDir, "flow_replay.md"), modPath)
+	if out != want {
+		t.Fatalf("plain JSON blob changed\n--- got ---\n%s\n--- want ---\n%s", out, want)
 	}
 }
 
 func TestFR_MapContext_Render_RemovedAndUnknownRefused(t *testing.T) {
 	specDir := copyRenderFixture(t)
-	seedStateSibling := specDir // spec-dir is <root>/spec; state is its sibling
-
 	for _, tt := range []struct {
 		name, key, wantStderr string
 	}{
@@ -686,7 +786,7 @@ func TestFR_MapContext_Render_RemovedAndUnknownRefused(t *testing.T) {
 		{"unknown key", "deadbeefdead", "deadbeefdead"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
-			stdout, stderr, err := runMapSpexStderr(t, "map", "context", "--spec-dir", seedStateSibling, tt.key, "--render")
+			stdout, stderr, err := runMapSpexStderr(t, "map", "context", "--spec-dir", specDir, tt.key, "--render")
 			var ee *exec.ExitError
 			if !errorsAsExit(err, &ee) || ee.ExitCode() != 1 {
 				t.Fatalf("want exit 1, got %v", err)
