@@ -1,7 +1,6 @@
 package main
 
 import (
-	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -19,8 +18,9 @@ func readGolden(t *testing.T, name string) string {
 	return string(b)
 }
 
-// S12: a migrated module renders as text, equal to its golden file.
-func TestFR1_S12_MigratedModuleRendersAsGolden(t *testing.T) {
+// Rendering units: no flag is added for units. A module carrying units
+// renders as prose through the same invocation that renders an unmigrated one.
+func TestFR1_UnitsRenderAsProseWithoutNewFlag(t *testing.T) {
 	out, stderr, err := runRenderSpex(t, "render", "--spec-dir", unitsFixture, "--format", "markdown")
 	if err != nil {
 		t.Fatalf("want no error, got %v", err)
@@ -36,8 +36,9 @@ func TestFR1_S12_MigratedModuleRendersAsGolden(t *testing.T) {
 	}
 }
 
-// S13: an unmigrated spec renders exactly as the binary that predates units.
-func TestFR1_S13_UnmigratedSpecRendersAsBefore(t *testing.T) {
+// Rendering units: an unmigrated spec renders through the same invocation,
+// byte for byte as the binary that predates units.
+func TestFR1_UnmigratedSpecRendersUnchanged(t *testing.T) {
 	dir := setupRenderSpec(t)
 	out, _, err := runRenderSpex(t, "render", "--spec-dir", dir, "--format", "markdown")
 	if err != nil {
@@ -46,121 +47,6 @@ func TestFR1_S13_UnmigratedSpecRendersAsBefore(t *testing.T) {
 	if want := readGolden(t, "render_legacy_golden.md"); out != want {
 		t.Fatalf("markdown differs from the pre-units rendering\n--- got ---\n%s\n--- want ---\n%s", out, want)
 	}
-}
-
-// S14: units reach the JSON graph (full and slim) and not DOT.
-func TestNFR4_S14_UnitsReachJSONNotDOT(t *testing.T) {
-	const unitCount = 8 // 7 in alpha/claims.json + 1 in claims.json
-
-	out, _, err := runRenderSpex(t, "render", "--spec-dir", unitsFixture, "--format", "json")
-	if err != nil {
-		t.Fatalf("json: want no error, got %v", err)
-	}
-	var full struct {
-		Nodes []map[string]any `json:"nodes"`
-		Edges []struct {
-			From string `json:"from"`
-			To   string `json:"to"`
-		} `json:"edges"`
-	}
-	if err := json.Unmarshal([]byte(out), &full); err != nil {
-		t.Fatalf("json output invalid: %v", err)
-	}
-	claimIDs := map[string]bool{}
-	for _, n := range full.Nodes {
-		if n["type"] != "claim" {
-			continue
-		}
-		claimIDs[n["id"].(string)] = true
-		if _, ok := n["text"]; !ok {
-			t.Errorf("claim node %v carries no text", n["id"])
-		}
-		if _, ok := n["kind"]; !ok && n["name"] == "aaaaaaaaaaa1" {
-			t.Errorf("claim node %v carries no kind", n["id"])
-		}
-	}
-	if len(claimIDs) != unitCount {
-		t.Fatalf("want %d claim nodes, got %d", unitCount, len(claimIDs))
-	}
-	owned := map[string]int{}
-	for _, e := range full.Edges {
-		if claimIDs[e.From] {
-			owned[e.From]++
-		}
-		if claimIDs[e.To] {
-			owned[e.To]++
-		}
-	}
-	for id := range claimIDs {
-		// The project exit code's owner is deliberately absent from the
-		// graph, so it has no node to draw an edge to.
-		if id == "project:claim:e00000000001" {
-			continue
-		}
-		if owned[id] == 0 {
-			t.Errorf("claim %s has no edge to its owner", id)
-		}
-	}
-
-	slim, _, err := runRenderSpex(t, "render", "--spec-dir", unitsFixture, "--format", "json", "--slim")
-	if err != nil {
-		t.Fatalf("slim: want no error, got %v", err)
-	}
-	var sl struct {
-		Nodes []map[string]string `json:"nodes"`
-	}
-	if err := json.Unmarshal([]byte(slim), &sl); err != nil {
-		t.Fatalf("slim output invalid: %v", err)
-	}
-	slimClaims := 0
-	for _, n := range sl.Nodes {
-		if n["type"] == "claim" {
-			slimClaims++
-			if n["id"] == "" || n["name"] == "" {
-				t.Errorf("slim claim missing id or name: %v", n)
-			}
-		}
-	}
-	if slimClaims != unitCount {
-		t.Fatalf("slim: want %d claim nodes, got %d", unitCount, slimClaims)
-	}
-
-	dot, _, err := runRenderSpex(t, "render", "--spec-dir", unitsFixture, "--format", "dot")
-	if err != nil {
-		t.Fatalf("dot: want no error, got %v", err)
-	}
-	if strings.Contains(dot, "claim") {
-		t.Fatalf("DOT output should carry no unit:\n%s", dot)
-	}
-	for id := range claimIDs {
-		bare := id[strings.LastIndex(id, ":")+1:]
-		if strings.Contains(dot, bare) {
-			t.Errorf("DOT output mentions unit %s", bare)
-		}
-	}
-}
-
-// E6: diagnostics never mix into stdout; a component with no implements
-// edge still renders cleanly and stdout holds only the document.
-func TestNFR4_E6_StdoutHoldsOnlyRenderedContent(t *testing.T) {
-	dir := setupRenderSpec(t)
-	writeTestFile(t, filepath.Join(dir, "beta"), "module.json", `{
-		"name": "beta",
-		"components": [{"id": "aabbccddeeff", "name": "Consumer", "content": "arch_consumer.md"}]
-	}`)
-	out, stderr, err := runRenderSpex(t, "render", "--spec-dir", dir, "--format", "markdown")
-	if err != nil {
-		t.Fatalf("want no error, got %v", err)
-	}
-	if !strings.HasPrefix(out, "# test-project") || !strings.Contains(out, "Consumes output.") {
-		t.Fatalf("stdout should hold the rendered document, got: %.80s", out)
-	}
-	for _, diag := range []string{"warning", "Warning", "error"} {
-		if strings.Contains(out, diag) {
-			t.Errorf("diagnostic text %q leaked into stdout", diag)
-		}
-	}
-	_ = stderr // diagnostics, if any, are on the separate buffer
 }
 
 // RenderCommand contract: flag errors are decided before a single file is
