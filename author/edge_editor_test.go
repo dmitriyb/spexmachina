@@ -826,3 +826,39 @@ func TestEdgeField(t *testing.T) {
 		t.Errorf("edgeField(component, uses) = %+v, %v, want the declared uses field", f, ok)
 	}
 }
+
+// TestN24_EdgeCommandsRefuseAUnitsOwner covers N24's first clause: a unit's
+// owner is the one reference field the edge commands refuse, for add and
+// remove alike, with the tree untouched and a fix naming adding a unit under
+// the new owner and removing this one.
+func TestN24_EdgeCommandsRefuseAUnitsOwner(t *testing.T) {
+	f := buildUnitRenameFixture(t)
+	cases := []struct {
+		name string
+		run  func() (*WriteReport, []RefusalEntry, error)
+	}{
+		{"add", func() (*WriteReport, []RefusalEntry, error) {
+			return AddEdge(f.dir, EdgeInput{SourceID: f.unit1ID, Field: "owner", TargetID: f.comp2ID})
+		}},
+		{"remove", func() (*WriteReport, []RefusalEntry, error) {
+			return RemoveEdge(f.dir, EdgeInput{SourceID: f.unit1ID, Field: "owner", TargetID: f.comp1ID})
+		}},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			before := treeBytes(t, f.dir)
+			report, refusals, err := tc.run()
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if report != nil || len(refusals) != 1 {
+				t.Fatalf("want exactly one refusal, got report=%+v refusals=%+v", report, refusals)
+			}
+			fix := refusals[0].Fix
+			if !strings.Contains(fix, "spex node add") || !strings.Contains(fix, "spex node remove") {
+				t.Errorf("fix should name adding a unit under the new owner and removing this one, got: %s", fix)
+			}
+			assertTreeUnchanged(t, before, treeBytes(t, f.dir))
+		})
+	}
+}

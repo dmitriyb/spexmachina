@@ -2546,3 +2546,77 @@ func TestN22_AddUnitThroughTheCLI(t *testing.T) {
 		t.Error("a component without a name must be refused")
 	}
 }
+
+// TestN24_EdgeAddRefusesAUnitsOwnerThroughTheCLI covers N24's first clause at
+// the command surface: `spex edge add <unit> owner <other component>` is
+// refused with the tree untouched, the fix naming adding a unit under the new
+// owner and removing this one.
+func TestN24_EdgeAddRefusesAUnitsOwnerThroughTheCLI(t *testing.T) {
+	dir := t.TempDir()
+	f := buildNodeEditingFixture(t, dir)
+
+	var proj map[string]any
+	projData, err := os.ReadFile(filepath.Join(dir, "project.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(projData, &proj); err != nil {
+		t.Fatal(err)
+	}
+	proj["spec_version"] = 2
+	writeAuthorJSON(t, filepath.Join(dir, "project.json"), proj)
+	writeAuthorJSON(t, filepath.Join(dir, "alpha", "claims.json"), map[string]any{"units": []any{}})
+	alpha := filepath.Join(dir, "alpha")
+	writeTestFile(t, alpha, "arch_comp1.md", "# Comp1\n\n## Responsibilities\n\n## Interface\n")
+	writeTestFile(t, alpha, "arch_comp2.md", "# Comp2\n\n## Responsibilities\n\n## Interface\n")
+	writeTestFile(t, alpha, "test_t1.md", "# T1\n\n## Setup\n\n## Scenarios\n\n- Describes [["+f.comp1ID+"|Comp1]] and [["+f.comp2ID+"|Comp2]].\n\n## Edge Cases\n")
+
+	out, err := runNodeEditingSpex(t, "node", "add", "--type", "claim", "--field", "owner="+f.comp1ID, "--field", "text=A statement.", "--spec-dir", dir)
+	if err != nil {
+		t.Fatalf("node add --type claim: %v\n%s", err, out)
+	}
+	if !strings.Contains(out, "alpha/claims.json") {
+		t.Fatalf("unit add wrote no units file: %s", out)
+	}
+	var d struct {
+		Units []map[string]any `json:"units"`
+	}
+	data, err := os.ReadFile(filepath.Join(alpha, "claims.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(data, &d); err != nil || len(d.Units) != 1 {
+		t.Fatalf("want one unit, got %s (%v)", data, err)
+	}
+	unitID := d.Units[0]["id"].(string)
+
+	snapshot := map[string][]byte{}
+	for _, rel := range []string{"project.json", "alpha/module.json", "alpha/claims.json", "alpha/arch_comp1.md", "alpha/arch_comp2.md", "alpha/test_t1.md"} {
+		b, err := os.ReadFile(filepath.Join(dir, filepath.FromSlash(rel)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		snapshot[rel] = b
+	}
+
+	out, err = runNodeEditingSpex(t, "edge", "add", unitID, "owner", f.comp2ID, "--spec-dir", dir)
+	if err == nil {
+		t.Fatal("want a non-zero exit for an edge add of a unit's owner")
+	}
+	refusals := decodeRefusals(t, out)
+	if len(refusals) != 1 {
+		t.Fatalf("want exactly one refusal, got %+v", refusals)
+	}
+	if !strings.Contains(refusals[0].Fix, "spex node add") || !strings.Contains(refusals[0].Fix, "spex node remove") {
+		t.Errorf("fix should name adding a unit under the new owner and removing this one, got: %s", refusals[0].Fix)
+	}
+	for rel, was := range snapshot {
+		now, err := os.ReadFile(filepath.Join(dir, filepath.FromSlash(rel)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if string(now) != string(was) {
+			t.Errorf("%s changed by a refused edge add", rel)
+		}
+	}
+}

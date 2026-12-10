@@ -64,6 +64,10 @@ func AddEdge(specDir string, input EdgeInput) (*WriteReport, []RefusalEntry, err
 	}
 	srcTypeName := edgeTypeName(srcLoc)
 
+	if refusal, refused := unitOwnerRefusal(srcLoc, input); refused {
+		return nil, []RefusalEntry{refusal}, nil
+	}
+
 	field, declared := edgeField(srcLoc, input.Field)
 	if !declared {
 		return nil, []RefusalEntry{undeclaredEdgeFieldRefusal(srcLoc, srcTypeName, input)}, nil
@@ -154,6 +158,10 @@ func RemoveEdge(specDir string, input EdgeInput) (*WriteReport, []RefusalEntry, 
 		return nil, nil, fmt.Errorf("author: edge remove: %w", err)
 	}
 	srcTypeName := edgeTypeName(srcLoc)
+
+	if refusal, refused := unitOwnerRefusal(srcLoc, input); refused {
+		return nil, []RefusalEntry{refusal}, nil
+	}
 
 	field, declared := edgeField(srcLoc, input.Field)
 	if !declared {
@@ -372,6 +380,23 @@ func clearEdgeField(entry map[string]any, field schema.Field, targetID string) b
 		entry[field.Name] = out
 	}
 	return true
+}
+
+// unitOwnerRefusal is EdgeEditor's refusal of the one reference field the
+// edge commands do not edit: a unit's owner is set when the unit is created
+// and never moved (arch_edge_editor.md, "Obligations"), so the fix names
+// adding a unit under the new owner and removing this one. It applies to
+// add and remove alike, before any other check.
+func unitOwnerRefusal(loc nodeLocation, input EdgeInput) (RefusalEntry, bool) {
+	if !loc.isUnit || input.Field != "owner" {
+		return RefusalEntry{}, false
+	}
+	return RefusalEntry{
+		Check:   "edge",
+		Message: "a unit's owner is set at creation only; spex edge does not move it",
+		Path:    entryPathFor(loc, input.SourceID),
+		Fix:     fmt.Sprintf("add a unit under the new owner with spex node add --type %s and remove this one with spex node remove %s", loc.nodeType.Name, input.SourceID),
+	}, true
 }
 
 // undeclaredEdgeFieldRefusal is EdgeEditor's own check that the source's
