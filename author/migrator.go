@@ -1,10 +1,13 @@
 package author
 
 import (
+	"bytes"
+	"encoding/json"
 	"fmt"
 	"os"
 	"path"
 	"sort"
+	"strconv"
 
 	"github.com/dmitriyb/spexmachina/merkle"
 	"github.com/dmitriyb/spexmachina/schema"
@@ -130,6 +133,17 @@ func Migrate(specDir string) (*MigrateReport, []RefusalEntry, error) {
 
 		if !docRenamed && !docPruned && !docVersioned {
 			continue
+		}
+
+		// A document whose only edit is the stamp is not re-serialised:
+		// from version 1 the migration is the stamp alone, "nothing else
+		// is rewritten" (arch_migrator.md, "What it rewrites"), so the
+		// stamp's value is spliced into the original bytes.
+		if docVersioned && !docRenamed && !docPruned {
+			if stamped, ok := spliceSpecVersion(before[key]); ok {
+				after[key] = stamped
+				continue
+			}
 		}
 
 		data, err := marshalIndentNoEscape(canonicalizeDoc(doc, key, profile))
@@ -288,4 +302,37 @@ func stampSpecVersion(doc map[string]any) bool {
 	}
 	doc["spec_version"] = schema.MaxSpecVersion
 	return true
+}
+
+// spliceSpecVersion returns data with the value of its top-level
+// `spec_version` member replaced by schema.MaxSpecVersion, every other byte
+// — key order, indentation, trailing newline — untouched. It reports false
+// when data has no such member (or is not a JSON object), in which case the
+// caller has no value to swap and falls back to serialising the document.
+func spliceSpecVersion(data []byte) ([]byte, bool) {
+	dec := json.NewDecoder(bytes.NewReader(data))
+	if tok, err := dec.Token(); err != nil || tok != json.Delim('{') {
+		return nil, false
+	}
+	for dec.More() {
+		keyTok, err := dec.Token()
+		if err != nil {
+			return nil, false
+		}
+		var raw json.RawMessage
+		if err := dec.Decode(&raw); err != nil {
+			return nil, false
+		}
+		if keyTok != "spec_version" {
+			continue
+		}
+		end := int(dec.InputOffset())
+		start := end - len(raw)
+		out := make([]byte, 0, len(data))
+		out = append(out, data[:start]...)
+		out = strconv.AppendInt(out, int64(schema.MaxSpecVersion), 10)
+		out = append(out, data[end:]...)
+		return out, true
+	}
+	return nil, false
 }

@@ -5,14 +5,17 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 
+	"github.com/dmitriyb/spexmachina/merkle"
 	"github.com/dmitriyb/spexmachina/schema"
 	"github.com/dmitriyb/spexmachina/validator"
 )
 
-// This file is spec/author/test_migration.md's scenarios M1 through M6,
+// This file is spec/author/test_migration.md's scenarios M1 through M7,
 // driving Migrate directly — AuthorCommands (the `spex migrate` CLI entry
 // point) is its own later bead, the same way node_renamer_test.go's TestN8
 // and leaf_scaffolder_test.go's L-series drive Rename and Scaffold ahead of
@@ -534,5 +537,92 @@ func TestM6_NoInitNeededTouchesNothingOutsideSpec(t *testing.T) {
 	specTree := treeSnapshot(t, specDir)
 	if !reflect.DeepEqual(bareTree, specTree) {
 		t.Errorf("migrated trees under spec/ differ between the no-.spex/ run and the .spex/-adjacent run: bare %v, adopter %v", bareTree, specTree)
+	}
+}
+
+// buildV1Fixture is test_migration.md's Setup "tmp/v1/": a valid spec
+// format version 1 tree, spec_version: 1 stamped, carrying no units file.
+func buildV1Fixture(t *testing.T) obligationFixture {
+	t.Helper()
+	f := buildRenameFixture(t)
+	stampRawSpecVersion(t, filepath.Join(f.dir, "project.json"), 1)
+	return f
+}
+
+// TestM7_FromVersion1MigrationIsTheStampAlone is M7: migrating tmp/v1/
+// reports exactly one change, spec_version stamped 2 in project.json;
+// no other byte of the tree changes, no units file is written, spex
+// validate is green, and the merkle diff against a snapshot taken before
+// the run has the inert meta/project leaf as its only entry.
+func TestM7_FromVersion1MigrationIsTheStampAlone(t *testing.T) {
+	f := buildV1Fixture(t)
+	assertValidateGreen(t, f.dir)
+
+	beforeTree, err := merkle.BuildTree(f.dir)
+	if err != nil {
+		t.Fatalf("build tree before: %v", err)
+	}
+	before := treeSnapshot(t, f.dir)
+
+	report, refusals, err := Migrate(f.dir)
+	if err != nil {
+		t.Fatalf("Migrate: unexpected error: %v", err)
+	}
+	if len(refusals) > 0 {
+		t.Fatalf("Migrate: unexpected refusals: %+v", refusals)
+	}
+	if report == nil || report.AlreadyCurrent {
+		t.Fatalf("Migrate: want a write, got %+v", report)
+	}
+	if !reflect.DeepEqual(report.Written, []string{"project.json"}) {
+		t.Errorf("Written = %v, want [project.json]", report.Written)
+	}
+	if len(report.Renamed) != 0 || len(report.Removed) != 0 {
+		t.Errorf("want no renames or removals, got renamed %+v removed %+v", report.Renamed, report.Removed)
+	}
+
+	after := treeSnapshot(t, f.dir)
+	if len(after) != len(before) {
+		t.Errorf("file set changed: before %d files, after %d", len(before), len(after))
+	}
+	for p, content := range before {
+		if p == "project.json" {
+			continue
+		}
+		if after[p] != content {
+			t.Errorf("%s changed; the version 1 migration rewrites nothing but the stamp", p)
+		}
+		if strings.HasSuffix(p, "units.json") {
+			t.Errorf("unexpected units file %s", p)
+		}
+	}
+	for p := range after {
+		if strings.HasSuffix(p, "units.json") {
+			t.Errorf("migrate wrote a units file: %s", p)
+		}
+	}
+
+	// The only difference in project.json is the stamp.
+	// project.json is byte-identical to the original apart from the
+	// spec_version value: key order, indentation and the trailing newline
+	// (or its absence) all survive.
+	stampRe := regexp.MustCompile(`("spec_version":\s*)1\b`)
+	if n := len(stampRe.FindAllString(before["project.json"], -1)); n != 1 {
+		t.Fatalf("fixture project.json carries %d `spec_version: 1` members, want 1", n)
+	}
+	want := stampRe.ReplaceAllString(before["project.json"], "${1}"+strconv.Itoa(schema.MaxSpecVersion))
+	if after["project.json"] != want {
+		t.Errorf("project.json changed beyond the stamp:\nwant:\n%s\ngot:\n%s", want, after["project.json"])
+	}
+
+	assertValidateGreen(t, f.dir)
+
+	afterTree, err := merkle.BuildTree(f.dir)
+	if err != nil {
+		t.Fatalf("build tree after: %v", err)
+	}
+	changes := merkle.Diff(afterTree, beforeTree)
+	if len(changes) != 1 || changes[0].Key != "meta/project" || changes[0].Type != merkle.Modified {
+		t.Errorf("diff = %+v, want only meta/project modified", changes)
 	}
 }
