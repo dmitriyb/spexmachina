@@ -195,7 +195,7 @@ func TestREQ_7f193910f7ef_L5_PrintedProfileIsResolvedProfile(t *testing.T) {
 }
 
 // buildProfileDoc decodes the default profile to a mutable JSON document
-// and applies edit to it, for constructing the version-1 and version-3
+// and applies edit to it, for constructing the version-1 and version-4
 // fixtures L6 needs without hand-authoring the default vocabulary twice.
 func buildProfileDoc(t *testing.T, edit func(doc map[string]any)) string {
 	t.Helper()
