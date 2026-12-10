@@ -1,0 +1,5 @@
+{
+  "name": "p", "description": "Project desc.", "spec_version": 2,
+  "requirements": [{"id": "112233445566", "type": "functional", "name": "R", "description": "r"}],
+  "modules": [{"id": "111111111111", "name": "alpha", "path": "alpha", "description": "Alpha"}]
+}

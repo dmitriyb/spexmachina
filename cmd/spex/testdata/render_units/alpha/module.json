@@ -1,0 +1,7 @@
+{
+  "name": "alpha", "description": "Alpha module",
+  "requirements": [{"id": "aabbccddeeff", "type": "functional", "name": "Req", "description": "A req", "preq_id": "112233445566"}],
+  "apis": [{"id": "a00000000001", "name": "spex run", "group": "cli", "description": "Runs.", "provided_by": ["ccccccccccc1"]}],
+  "components": [{"id": "ccccccccccc1", "name": "Comp", "description": "c", "content": "arch_comp.md", "implements": ["aabbccddeeff"]}],
+  "data_flows": [{"id": "d00000000001", "name": "Flow", "description": "f", "content": "flow_f.md"}]
+}

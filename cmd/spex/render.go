@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"fmt"
 	"os"
 
@@ -76,17 +77,26 @@ func runRenderE(cmd *cobra.Command, args []string) error {
 		return err
 	}
 
+	// Render into a buffer and write once: a renderer that fails midway
+	// leaves stdout empty rather than holding a partial document.
+	var buf bytes.Buffer
 	switch format {
 	case "markdown":
-		return render.RenderMarkdown(spec, os.Stdout)
+		err = render.RenderMarkdown(spec, &buf)
 	case "dot":
-		return render.RenderDOT(spec, os.Stdout)
+		err = render.RenderDOT(spec, &buf)
 	case "json":
 		if slim {
-			return render.RenderJSONSlim(spec, os.Stdout)
+			err = render.RenderJSONSlim(spec, &buf)
+		} else {
+			err = render.RenderJSON(spec, &buf)
 		}
-		return render.RenderJSON(spec, os.Stdout)
 	}
-
+	if err != nil {
+		return err
+	}
+	if _, err := buf.WriteTo(os.Stdout); err != nil {
+		return fmt.Errorf("render: write stdout: %w", err)
+	}
 	return nil
 }
