@@ -24,6 +24,13 @@ type EventBuilderState struct {
 	// Fold is the journal's live pairings, epic slugs and legacy lines, as
 	// of the start of this run.
 	Fold mapping.Fold
+	// LatestChange is each node's latest change event — added, modified or
+	// removed, whoever wrote it: an op-born, refresh-born or absorbed
+	// event — keyed by identity hash, as of the start of this run. It
+	// tells a create whether its node is new, modified or coming back,
+	// which the task-bearing Fold cannot: a node whose only events are
+	// refresh-born has no entry there. Build it with LatestChangeByNode.
+	LatestChange map[string]mapping.Event
 	// RegisteredByStem maps a proposal stem to its `registered` event's
 	// eid, for proposal-epic creates.
 	RegisteredByStem map[string]string
@@ -168,8 +175,9 @@ func (b *EventBuilder) BuildAbsorbed(cs plan.Changeset) ([]mapping.Event, error)
 
 // buildNodeCreate builds the change event plus its task_created for a
 // node-bearing create — not a cleanup, not an epic. The event's kind is
-// derived from the journal fold's latest change event for the node, not
-// carried by the op: no entry at all, or one whose after is null (the
+// derived from the node's latest change event in the journal — refresh-born
+// and absorbed events included, not only the task-bearing fold — and not
+// carried by the op: no event at all, or one whose after is null (the
 // node was removed and is now coming back), yields an added event with
 // before null; an entry carrying an after hash yields a modified event
 // with that hash as before. A node's earlier pairing (if any) is left
@@ -375,16 +383,31 @@ func (b *EventBuilder) foldEntryByTask(taskID string) (mapping.FoldEntry, bool) 
 	return mapping.FoldEntry{}, false
 }
 
+// LatestChangeByNode answers each node's latest change event in a parsed
+// journal — the last added, modified or removed line naming it, in file
+// order. Task receipts, refresh receipts and registered events are not
+// change events and never answer.
+func LatestChangeByNode(events []mapping.Event) map[string]mapping.Event {
+	latest := make(map[string]mapping.Event)
+	for _, ev := range events {
+		switch ev.Event {
+		case "added", "modified", "removed":
+			latest[ev.Node] = ev
+		}
+	}
+	return latest
+}
+
 // priorHash answers specNodeID's content hash immediately before this
-// batch, off the journal's live fold entry — nil when the node has no
-// live entry yet (a genuinely new node) or when its latest entry is a
+// batch, off the node's latest change event — nil when the journal has no
+// change event for the node (a genuinely new node) or when its latest is a
 // removal (After is null there too).
 func (b *EventBuilder) priorHash(specNodeID string) *string {
-	entry, found := b.foldEntryByKey(specNodeID)
+	latest, found := b.State.LatestChange[specNodeID]
 	if !found {
 		return nil
 	}
-	return entry.Source.After
+	return latest.After
 }
 
 // lookupMetadata turns a missing SpecGraph or a missing node into a

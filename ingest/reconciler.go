@@ -116,6 +116,7 @@ func (r *Reconciler) Apply(cs plan.Changeset, rc adapters.Receipts) (ReconcileSu
 	builder := NewEventBuilder(EventBuilderState{
 		SpecGraph:        r.SpecGraph,
 		Fold:             fold,
+		LatestChange:     LatestChangeByNode(existing),
 		RegisteredByStem: registeredByStem,
 		HasEID:           hasEID,
 	})

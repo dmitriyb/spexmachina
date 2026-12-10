@@ -14,17 +14,19 @@ what the fields mean and why they are shaped that way.
 ```
 spec/
 ├── project.json          required — the root
+├── claims.json           optional — the project's units
 ├── proposals/            why each change was made
 └── <module>/
     ├── module.json       one per declared module
+    ├── claims.json       optional — the module's units
     └── *.md              content leaves referenced by `content` fields
 .spex/
 ├── snapshot.json         generated — the merkle baseline, written by ingest
 └── history.jsonl         generated — the task journal, appended by ingest
 ```
 
-Only `project.json`, an optional `profile.json` and the module directories
-`project.json` declares are authored — by hand, or through the authoring
+Only `project.json`, an optional `profile.json`, the optional `claims.json`
+files and the module directories `project.json` declares are authored — by hand, or through the authoring
 commands (`spex node`, `spex edge`, `spex leaf`, `spex migrate`, see
 [`commands.md`](commands.md#authoring)), which write the same files and refuse
 what `spex validate` would reject. The two files under `.spex/` are created by
@@ -38,7 +40,7 @@ name, plural array key, scope, fields (kind, requiredness, hash participation,
 enumerations, and for reference kinds the permitted targets and cardinality),
 whether it carries a content leaf, the coverage chains, the plan-relevant
 types, and what refresh may absorb. Absent, the built-in default applies — the
-five types this document describes. `spex profile show` prints the resolved
+five types this document describes, and `claim`, the unit type ([Units](#units)). `spex profile show` prints the resolved
 profile either way.
 
 The document declares `profile_version`. Version 2 adds two per-type
@@ -49,10 +51,79 @@ conventions for content-bearing types, which the authoring commands read:
 | `content_prefix` | The filename prefix a new node's leaf gets — `arch_`, `flow_`, `test_` under the default profile — joined to a slug of the node name |
 | `leaf_sections` | The ordered `##` headings a scaffolded leaf of that type carries; empty means none |
 
-A version 1 profile resolves with the defaults for both. A binary refuses a
-profile outside its supported range with one message naming the file, its
-version and the range. `project.json` declares `spec_version` for the spec
-format itself; `spex migrate` moves a pre-versioning spec to the current one.
+Version 3 adds the unit declarations, each a declaration the binary reads so
+that no consumer names a type:
+
+| Key | Where | Purpose |
+|---|---|---|
+| `ordered` | node type | The type's content leaf is the order of the units it owns and lists. The default profile marks component, `data_flow` and `test_section` |
+| `step_sections` | ordered node type | The leaf sections that hold steps: `Scenarios` and `Edge Cases` for `test_section`, `Steps` for `data_flow` |
+| `slots` | node type without content | The named sections the units it owns fill; api has `usage`, `options`, `output`, `exit_codes` |
+| `units_file` | profile | `{type, file}` — which declared type is the unit type and the file its nodes live in; `{claim, claims.json}` by default. The composition of `project.json` and `module.json` skips that type |
+| `similarity_threshold` | profile | The word-set Jaccard value at or above which `spex validate` lists a unit pair in its near-duplicate notes; 0.8 by default |
+
+Version 3 also adds two field kinds the default profile uses — a reference whose
+targets are every node type, the project and the modules (a unit's `owner`),
+and a list of text (`retired`, on a term, a component and an api).
+
+**Version ranges.** Two versions are checked, each against the range this
+binary supports, each failing early with one message naming the file, the
+version found and the range:
+
+| Version | Declared in | Supported | Notes |
+|---|---|---|---|
+| `profile_version` | `profile.json` | 1 to 3 | version 1 and 2 documents resolve unchanged, with the version 2 conventions and version 3 declarations filled in |
+| `spec_version` | `project.json` | 1 to 2 | absent means 1; a spec holding any `claims.json` must declare 2 |
+
+New profile keys take a version so that an older reader fails with the range
+message, not a decode error. A binary from before the `spec_version` check
+does not check it, so forward protection starts with the release that
+introduced the check: from it on, a binary refuses a newer spec with the range
+message.
+`spex migrate` moves a spec to the current `spec_version`, 2; from 1 it
+stamps the version and rewrites nothing else.
+
+## Units
+
+Format v1 states every statement once, with an id, in the module whose
+behaviour it is. A **unit** is any statement, rationale, code block, term or
+exit code, and it has exactly one **owner**. A unit is a leaf of the merkle
+tree like any node: it has its own hash, diff and journal entry, and a link
+can name it.
+
+A unit is `{id, name, owner, kind, text}`, in the `claims.json` beside the owner's
+`module.json` (or beside `project.json`) as `{"units": [...]}`. Units never live in
+`module.json` or `project.json`, so editing a unit's text does not move the
+module's meta leaf.
+
+| Field | Purpose |
+|---|---|
+| `name` | A random token — 12 lowercase hex characters, drawn once at creation, never derived from the text. Editing the text keeps the id; a unit is never renamed |
+| `id` | The identity hash of `<module>/claim/<token>`, or `project/claim/<token>` for a project unit |
+| `owner` | The identity hash of one node: a requirement, component, data flow, test section, api, a module, or the project (the identity hash of `project/<project name>`). Set at creation only |
+| `kind` | `statement` (the default), `rationale`, `data`, `term` or `exit_code` |
+| `text` | The statement; a term's definition; a data unit's verbatim block |
+
+Per kind: `data` adds `lang`; `term` adds `label` (its name as prose writes it) and
+`retired` (forms prose may not use); `exit_code` adds `label` and an integer `value`
+and is owned by the project; a unit owned by an api adds `slot`, one of the api
+type's slots. A rationale links the units it explains in a list after ` — `.
+
+A node whose order matters — a component, data flow or test section, the types
+the profile marks `ordered` — keeps its content leaf, and the leaf is that order.
+Under the headings its type declares in `leaf_sections` the leaf holds one list
+item a line, each either `- [[<id>]]` (a unit, the owner's own or one within
+reach) or a step: `- <text>` holding at least one `[[<id>]]`, only in a section the
+type's `step_sections` names. `###` and deeper headings group items inside a
+section. A requirement, a module, the project and an api own unordered sets;
+`spex render` writes the text.
+
+Link only named nodes — terms, exit codes, components, apis, requirements,
+modules — inside a sentence; a statement, rationale or data unit is listed, not
+linked inline. A unit reaches a unit of another module only through that
+module's place in `requires_module`; the project's units are in reach
+everywhere. `spex validate`'s `format` check holds all of this, and only for a
+module that has a `claims.json`: a module without one is left as it was.
 
 ## Identity hashes
 
@@ -69,7 +140,7 @@ spex hash-id --type component --module merkle --name "Hasher"
 ```
 
 `spex validate` recomputes every ID from its name and rejects any that does
-not match, so a hand-edited or stale hash fails the gate rather than silently
+not match (a unit's from its `<module>/claim/<token>`), so a hand-edited or stale hash fails the gate rather than silently
 pointing somewhere wrong.
 
 **Renaming a node changes its ID.** `spex node rename` performs it as one
@@ -217,8 +288,12 @@ Run `spex validate` before anything else. It checks:
 - **Link resolution** — every cross-reference resolves to a live node
 - **Name consistency** — declared names agree across files
 - **Coupled sections** — typed section envelopes are well formed
+- **Format** — every module with a `claims.json`, and the project's units, hold
+  format v1: owners, ordered leaves, link and text rules, reach. Near-duplicate
+  unit pairs are reported as notes, never refusals. See [Units](#units)
 
-Each check lives in its own file under `validator/`, and each reports with the
+Before any check runs, `spec_version` is held to its supported range (see
+[Version ranges](#the-profile)). Each check lives in its own file under `validator/`, and each reports with the
 path of the offending field.
 
 One related check deliberately lives elsewhere: the *removed-name* check runs
