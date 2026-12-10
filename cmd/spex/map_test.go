@@ -877,3 +877,296 @@ func errorsAsExit(err error, target **exec.ExitError) bool {
 	}
 	return ok
 }
+
+// --- test_map_command.md: gap-filling scenarios ---
+
+// mapCmdJournal is the populated journal of test_map_command.md's Setup:
+// several live nodes with task_created receipts, one removed node with its
+// full biography, one registered event with its epic task_created, and one
+// legacy epic receipt keyed by proposal slug.
+func mapCmdJournal() []string {
+	return []string{
+		`{"event":"added","eid":"e1","node":"aabbccddeeff","name":"Comp1","node_type":"component","module":"alpha","before":null,"after":"h1","git_head":"cafe1234","proposal":"prop1"}`,
+		`{"event":"task_created","for":"e1","task_id":"test-abc"}`,
+		`{"event":"added","eid":"e2","node":"dddddddddddd","name":"Retired","node_type":"component","module":"alpha","before":null,"after":"h2","git_head":"babe0000","proposal":"prop2"}`,
+		`{"event":"task_created","for":"e2","task_id":"test-def"}`,
+		`{"event":"removed","eid":"e3","node":"dddddddddddd","name":"Retired","node_type":"component","module":"alpha","before":"h2","after":null,"git_head":"cafe5678","proposal":"prop3"}`,
+		`{"event":"registered","eid":"e4","proposal":"2026-08-11-slug","git_head":"g4"}`,
+		`{"event":"task_created","for":"e4","task_id":"epic-1"}`,
+		`{"event":"added","eid":"e5","node":"0f1e2d3c4b5a","name":"Comp3","node_type":"component","module":"beta","before":null,"after":"h5","git_head":"feed0005","proposal":"prop5"}`,
+		`{"event":"task_created","for":"e5","task_id":"test-ghi"}`,
+		`{"event":"task_created","proposal":"legacy-slug","task_id":"epic-legacy"}`,
+	}
+}
+
+func setupMapCmdFixture(t *testing.T) string {
+	t.Helper()
+	dir := t.TempDir()
+	seedMapSnapshot(t, dir)
+	writeTestFile(t, dir, "project.json", `{
+		"name": "test-project",
+		"modules": [
+			{"id": "000000000001", "name": "alpha", "path": "alpha"},
+			{"id": "000000000002", "name": "beta", "path": "beta"}
+		]
+	}`)
+	for _, m := range []string{"alpha", "beta"} {
+		if err := os.MkdirAll(filepath.Join(dir, m), 0755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	writeTestFile(t, filepath.Join(dir, "alpha"), "module.json", `{
+		"name": "alpha",
+		"components": [
+			{"id": "aabbccddeeff", "name": "Comp1", "content": "arch_comp1.md"}
+		],
+		"data_flows": [
+			{"id": "444444444444", "name": "Flow1", "content": "flow_one.md", "uses": ["aabbccddeeff"]}
+		],
+		"test_sections": [
+			{"id": "333333333333", "name": "Comp1 tests", "content": "test_comp1.md", "describes": ["aabbccddeeff"]}
+		]
+	}`)
+	writeTestFile(t, filepath.Join(dir, "alpha"), "arch_comp1.md", "# Comp1\n")
+	writeTestFile(t, filepath.Join(dir, "alpha"), "flow_one.md", "# Flow1\n")
+	writeTestFile(t, filepath.Join(dir, "alpha"), "test_comp1.md", "# Comp1 tests\n")
+	writeTestFile(t, filepath.Join(dir, "beta"), "module.json", `{
+		"name": "beta",
+		"components": [
+			{"id": "0f1e2d3c4b5a", "name": "Comp3", "content": "arch_comp3.md"}
+		]
+	}`)
+	writeTestFile(t, filepath.Join(dir, "beta"), "arch_comp3.md", "# Comp3\n")
+	writeTestJournal(t, dir, mapCmdJournal())
+	return dir
+}
+
+// TestFR_MapGet_CarriesFoldedLinkage: get by identity hash carries the
+// node's identity hash, task id, name, node_type, module, and the sourcing
+// event's git_head and proposal — on one line.
+func TestFR_MapGet_CarriesFoldedLinkage(t *testing.T) {
+	dir := setupMapCmdFixture(t)
+
+	out, err := runSpex(t, "map", "get", "--spec-dir", dir, "aabbccddeeff")
+	if err != nil {
+		t.Fatalf("want no error, got %v", err)
+	}
+	if strings.Count(strings.TrimRight(out, "\n"), "\n") != 0 {
+		t.Errorf("want one-line output, got %q", out)
+	}
+	var got map[string]any
+	if err := json.Unmarshal([]byte(out), &got); err != nil {
+		t.Fatalf("output should be valid JSON: %v\noutput: %s", err, out)
+	}
+	want := map[string]any{
+		"node":      "aabbccddeeff",
+		"task_id":   "test-abc",
+		"name":      "Comp1",
+		"node_type": "component",
+		"module":    "alpha",
+		"git_head":  "cafe1234",
+		"proposal":  "prop1",
+	}
+	for k, v := range want {
+		if got[k] != v {
+			t.Errorf("%s: want %v, got %v (output %s)", k, v, got[k], out)
+		}
+	}
+}
+
+// TestFR_MapGet_ExitCodeOne runs the real binary: an unknown key and an
+// integer-shaped key both exit with code 1, the error naming the key.
+func TestFR_MapGet_ExitCodeOne(t *testing.T) {
+	dir := setupMapCmdFixture(t)
+	for _, key := range []string{"deadbeefdead", "1"} {
+		t.Run(key, func(t *testing.T) {
+			stdout, stderr, err := runMapSpexStderr(t, "map", "get", "--spec-dir", dir, key)
+			var ee *exec.ExitError
+			if !errorsAsExit(err, &ee) {
+				t.Fatalf("want an exit error, got %v", err)
+			}
+			if ee.ExitCode() != 1 {
+				t.Errorf("want exit code 1, got %d", ee.ExitCode())
+			}
+			if stdout != "" {
+				t.Errorf("want empty stdout, got %q", stdout)
+			}
+			if !strings.Contains(stderr, key) {
+				t.Errorf("want stderr naming key %q, got %q", key, stderr)
+			}
+		})
+	}
+}
+
+// TestFR_MapList_JournalOrder: one entry per task-bearing node, in journal
+// order, from the Setup journal.
+func TestFR_MapList_JournalOrder(t *testing.T) {
+	dir := setupMapCmdFixture(t)
+
+	out, err := runSpex(t, "map", "list", "--spec-dir", dir)
+	if err != nil {
+		t.Fatalf("want no error, got %v", err)
+	}
+	var entries []map[string]any
+	if err := json.Unmarshal([]byte(out), &entries); err != nil {
+		t.Fatalf("output should be valid JSON array: %v\noutput: %s", err, out)
+	}
+	// Node-keyed entries are named by their identity hash, epics (no node)
+	// by their proposal slug.
+	var keys []string
+	for _, e := range entries {
+		if n, ok := e["node"].(string); ok {
+			keys = append(keys, n)
+		} else {
+			keys = append(keys, fmt.Sprint(e["proposal"]))
+		}
+	}
+	want := []string{"aabbccddeeff", "dddddddddddd", "2026-08-11-slug", "0f1e2d3c4b5a", "legacy-slug"}
+	if strings.Join(keys, ",") != strings.Join(want, ",") {
+		t.Errorf("want entries in journal order %v, got %v", want, keys)
+	}
+}
+
+// TestFR_MapContext_LiveNode_PathsFromSpec: every path derives from the
+// spec — arch file from the component's content, test and flow files from
+// describes/uses, the module file — each under its module's directory; the
+// bracket rides alongside, and a task-id key answers the same as the hash.
+func TestFR_MapContext_LiveNode_PathsFromSpec(t *testing.T) {
+	dir := setupMapCmdFixture(t)
+
+	out, err := runSpex(t, "map", "context", "--spec-dir", dir, "aabbccddeeff")
+	if err != nil {
+		t.Fatalf("want no error, got %v", err)
+	}
+	var got mapping.ContextResult
+	if err := json.Unmarshal([]byte(out), &got); err != nil {
+		t.Fatalf("output should be valid JSON: %v\noutput: %s", err, out)
+	}
+	wantPath := func(name string) string { return filepath.Join(dir, "alpha", name) }
+	if got.ArchFile != wantPath("arch_comp1.md") {
+		t.Errorf("arch_file: want %s, got %s", wantPath("arch_comp1.md"), got.ArchFile)
+	}
+	if len(got.TestFiles) != 1 || got.TestFiles[0] != wantPath("test_comp1.md") {
+		t.Errorf("test_files: want [%s], got %v", wantPath("test_comp1.md"), got.TestFiles)
+	}
+	if len(got.FlowFiles) != 1 || got.FlowFiles[0] != wantPath("flow_one.md") {
+		t.Errorf("flow_files: want [%s], got %v", wantPath("flow_one.md"), got.FlowFiles)
+	}
+	if got.ModuleFile != wantPath("module.json") {
+		t.Errorf("module_file: want %s, got %s", wantPath("module.json"), got.ModuleFile)
+	}
+	if got.Eid != "e1" || got.Event != "added" || got.AfterHead != "cafe1234" || got.BeforeHead != "" {
+		t.Errorf("want bracket e1/added/-/cafe1234, got %+v", got)
+	}
+
+	byTask, err := runSpex(t, "map", "context", "--spec-dir", dir, "test-abc")
+	if err != nil {
+		t.Fatalf("task-id key: want no error, got %v", err)
+	}
+	if byTask != out {
+		t.Errorf("task-id context should equal hash context:\n%s\nvs\n%s", byTask, out)
+	}
+}
+
+// TestFR_MapContext_NoBracketIsNull: a live node with no task-bearing
+// event carries no bracket values — null (or absent) under jq semantics.
+func TestFR_MapContext_NoBracketIsNull(t *testing.T) {
+	dir := setupMapCmdFixture(t)
+	// Drop the task receipt for Comp1: its change event stays, but it no
+	// longer bears a task.
+	lines := mapCmdJournal()
+	writeTestJournal(t, dir, append(lines[:1:1], lines[2:]...))
+
+	out, err := runSpex(t, "map", "context", "--spec-dir", dir, "aabbccddeeff")
+	if err != nil {
+		t.Fatalf("want no error, got %v", err)
+	}
+	var raw map[string]any
+	if err := json.Unmarshal([]byte(out), &raw); err != nil {
+		t.Fatalf("output should be valid JSON: %v\noutput: %s", err, out)
+	}
+	if raw["arch_file"] == nil || raw["module_file"] == nil {
+		t.Errorf("file set should resolve normally, got %s", out)
+	}
+	for _, k := range []string{"eid", "event", "before_head", "after_head"} {
+		if v, ok := raw[k]; ok && v != nil {
+			t.Errorf("%s: want absent or JSON null, got %#v", k, v)
+		}
+	}
+}
+
+// TestFR_MapGet_OutputFormat: get output is one valid JSON document — what
+// `jq .` consumes — whose keys are limited to the mapEntryView shape that
+// arch_map_command.md documents (all string-valued except the boolean
+// `removed`), with task_id always present.
+func TestFR_MapGet_OutputFormat(t *testing.T) {
+	dir := setupMapCmdFixture(t)
+
+	for _, key := range []string{"aabbccddeeff", "test-abc", "epic-1", "epic-legacy"} {
+		out, err := runSpex(t, "map", "get", "--spec-dir", dir, key)
+		if err != nil {
+			t.Fatalf("%s: want no error, got %v", key, err)
+		}
+		if !strings.HasSuffix(out, "\n") {
+			t.Errorf("%s: want newline-terminated output, got %q", key, out)
+		}
+		var got map[string]any
+		if err := json.Unmarshal([]byte(out), &got); err != nil {
+			t.Fatalf("%s: output should be valid JSON: %v\noutput: %s", key, err, out)
+		}
+		allowed := map[string]bool{"node": true, "proposal": true, "task_id": true, "name": true,
+			"node_type": true, "module": true, "git_head": true, "removed": true}
+		for k, v := range got {
+			if !allowed[k] {
+				t.Errorf("%s: unexpected key %q in %s", key, k, out)
+			}
+			if _, isStr := v.(string); !isStr && k != "removed" {
+				t.Errorf("%s: key %q should be a string, got %T", key, k, v)
+			}
+		}
+		if got["task_id"] == nil {
+			t.Errorf("%s: task_id is required, got %s", key, out)
+		}
+	}
+}
+
+// TestFR_MapCommand_ConcurrentReadsLeaveJournalUntouched: concurrent reads leave the
+// append-only journal byte-for-byte untouched.
+func TestFR_MapCommand_ConcurrentReadsLeaveJournalUntouched(t *testing.T) {
+	dir := setupMapCmdFixture(t)
+	journal := filepath.Join(projectStateDir(dir), lifecycle.JournalFileName)
+	before, err := os.ReadFile(journal)
+	if err != nil {
+		t.Fatal(err)
+	}
+	binPath := buildSpexBinary(t)
+
+	var wg sync.WaitGroup
+	for _, key := range []string{"aabbccddeeff", "0f1e2d3c4b5a", "epic-1", "test-ghi"} {
+		wg.Add(1)
+		go func(key string) {
+			defer wg.Done()
+			if out, err := exec.Command(binPath, "map", "get", "--spec-dir", dir, key).CombinedOutput(); err != nil {
+				t.Errorf("key %s: %v\n%s", key, err, out)
+			}
+		}(key)
+	}
+	wg.Wait()
+
+	after, err := os.ReadFile(journal)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(before) != string(after) {
+		t.Error("reads must not modify the journal")
+	}
+	entries, err := os.ReadDir(projectStateDir(dir))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range entries {
+		if strings.Contains(e.Name(), "lock") {
+			t.Errorf("reads must take no lock, found %s", e.Name())
+		}
+	}
+}
