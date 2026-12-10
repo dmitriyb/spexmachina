@@ -413,3 +413,32 @@ func TestREQ5_Classify_NilModuleNames_FallsBackToHash(t *testing.T) {
 		t.Errorf("expected module hash fallback %q, got %q", classifyAlphaHash, classified[0].Module)
 	}
 }
+
+// TestREQ5_Classify_DefaultProfileRules is a unit test for the six rules the
+// default profile assigns (arch_impact_classifier.md ## Rules), plus the
+// unknown arm: every built-in node type lands at its documented level, read
+// from node_type alone.
+func TestREQ5_Classify_DefaultProfileRules(t *testing.T) {
+	tests := []struct {
+		nodeType string
+		want     ImpactLevel
+	}{
+		{"test_section", ImplOnly},
+		{"data_flow", Contract},
+		{"api", Contract},
+		{"component", ArchImpl},
+		{"meta", Structural},
+		{"requirement", Structural},
+		{"claim", Structural},
+		{"not_a_declared_type", Unknown},
+	}
+	for _, tt := range tests {
+		t.Run(tt.nodeType, func(t *testing.T) {
+			changes := []Change{{Key: "k", NodeType: tt.nodeType, Type: Modified}}
+			got := Classify(changes, nil, schema.DefaultProfile())
+			if len(got) != 1 || got[0].Impact != tt.want {
+				t.Fatalf("node_type %q: got %+v, want impact %s", tt.nodeType, got, tt.want)
+			}
+		})
+	}
+}
