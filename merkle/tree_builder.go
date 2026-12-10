@@ -24,11 +24,9 @@ import (
 // identity hash, under its module's interior node or, for a project unit,
 // under the root.
 //
-// Hasher provides HashComposedLeaf for unit-carrying leaves (a leaf's own bytes
-// plus the hashes of the units it carries); TreeBuilder does not use it yet
-// (see TODO below).
-// TODO(bead:spexmachina-ooeu.16): TreeBuilder — read the units files, emit the
-// "claim" unit leaves, and hash their carriers with the composed leaf hash.
+// A carrier of units — a requirement, an api, a module's meta leaf, an
+// ordered content leaf — is hashed with Hasher's HashComposedLeaf over its own
+// bytes and the hashes of the units it carries.
 type Node struct {
 	Key  string `json:"key"`
 	Hash string `json:"hash"`
@@ -88,7 +86,7 @@ func buildTree(fsys fs.FS, displayDir string) (*Node, error) {
 		return nil, fmt.Errorf("merkle: build tree: %w", err)
 	}
 
-	projLeaf, err := hashLeaf(fsys, "project.json", "meta/project", "meta", "", displayDir)
+	projLeaf, err := hashLeaf(fsys, "project.json", "meta/project", "meta", "", displayDir, nil, nil)
 	if err != nil {
 		return nil, fmt.Errorf("merkle: build tree: %w", err)
 	}
@@ -103,12 +101,20 @@ func buildTree(fsys fs.FS, displayDir string) (*Node, error) {
 		return nil, fmt.Errorf("merkle: build tree: %w", err)
 	}
 
-	var projNodes []*Node
+	// Units first: every carrier's hash composes the hashes of its units, and
+	// an ordered leaf may list a unit of another module, so every units file
+	// is read before any carrier is hashed.
+	units, err := loadUnits(fsys, profile, modules, displayDir)
+	if err != nil {
+		return nil, fmt.Errorf("merkle: build tree: %w", err)
+	}
+
+	projNodes := append([]*Node(nil), units.project...)
 	for _, nt := range profile.NodeTypes {
-		if nt.Scope != "project" {
+		if nt.Scope != "project" || profile.IsUnitType(nt.Name) {
 			continue
 		}
-		nodes, err := buildTypeNodes(fsys, rawProj, nt, "", "", profile, displayDir)
+		nodes, err := buildTypeNodes(fsys, rawProj, nt, "", "", profile, displayDir, units)
 		if err != nil {
 			return nil, fmt.Errorf("merkle: build tree: %w", err)
 		}
@@ -117,7 +123,7 @@ func buildTree(fsys fs.FS, displayDir string) (*Node, error) {
 
 	var moduleNodes []*Node
 	for _, mod := range modules {
-		mNode, err := buildModule(fsys, mod, profile, displayDir)
+		mNode, err := buildModule(fsys, mod, profile, displayDir, units)
 		if err != nil {
 			return nil, fmt.Errorf("merkle: build tree: %w", err)
 		}
@@ -142,14 +148,16 @@ func buildTree(fsys fs.FS, displayDir string) (*Node, error) {
 	}, nil
 }
 
-func buildModule(fsys fs.FS, mod schema.Module, profile *schema.Profile, displayDir string) (*Node, error) {
+func buildModule(fsys fs.FS, mod schema.Module, profile *schema.Profile, displayDir string, units *unitIndex) (*Node, error) {
 	modDir := mod.Path
 	modJSONPath := path.Join(modDir, "module.json")
 
 	moduleHash := mod.ID
 
 	metaKey := "meta/" + moduleHash
-	modLeaf, err := hashLeaf(fsys, modJSONPath, metaKey, "meta", moduleHash, displayDir)
+	// The meta leaf composes only the units the module itself owns, never the
+	// units file whole.
+	modLeaf, err := hashLeaf(fsys, modJSONPath, metaKey, "meta", moduleHash, displayDir, units.ownedBy(moduleHash), nil)
 	if err != nil {
 		return nil, fmt.Errorf("merkle: build module %s: %w", mod.Name, err)
 	}
@@ -160,12 +168,13 @@ func buildModule(fsys fs.FS, mod schema.Module, profile *schema.Profile, display
 	}
 
 	children := []*Node{modLeaf}
+	children = append(children, units.module[moduleHash]...)
 
 	for _, nt := range profile.NodeTypes {
-		if nt.Scope != "module" {
+		if nt.Scope != "module" || profile.IsUnitType(nt.Name) {
 			continue
 		}
-		nodes, err := buildTypeNodes(fsys, rawMod, nt, modDir, moduleHash, profile, displayDir)
+		nodes, err := buildTypeNodes(fsys, rawMod, nt, modDir, moduleHash, profile, displayDir, units)
 		if err != nil {
 			return nil, fmt.Errorf("merkle: build module %s: %w", mod.Name, err)
 		}
@@ -194,11 +203,14 @@ func buildModule(fsys fs.FS, mod schema.Module, profile *schema.Profile, display
 // module.json's top-level fields). A content-bearing type hashes each
 // entry's referenced file, resolved against baseDir; a non-content type
 // hashes a deterministic JSON serialization of the fields the resolved
-// profile's allowlist names for "<scope>:<name>". An entry whose content
+// profile's allowlist names for "<scope>:<name>", composed with the hashes of
+// the units it owns. An ordered content-bearing type composes the units its
+// leaf lists as unit items; any other content-bearing type hashes from file
+// bytes alone. An entry whose content
 // field is the empty string is skipped silently — see "Empty content is not
 // a node" in arch_tree_builder.md. A type absent from raw (no module in this
 // spec declares it) contributes no nodes.
-func buildTypeNodes(fsys fs.FS, raw map[string]json.RawMessage, nt schema.NodeType, baseDir, moduleHash string, profile *schema.Profile, displayDir string) ([]*Node, error) {
+func buildTypeNodes(fsys fs.FS, raw map[string]json.RawMessage, nt schema.NodeType, baseDir, moduleHash string, profile *schema.Profile, displayDir string, units *unitIndex) ([]*Node, error) {
 	data, ok := raw[nt.PluralKey]
 	if !ok {
 		return nil, nil
@@ -217,7 +229,11 @@ func buildTypeNodes(fsys fs.FS, raw map[string]json.RawMessage, nt schema.NodeTy
 			if content == "" {
 				continue
 			}
-			node, err := hashLeaf(fsys, path.Join(baseDir, content), id, nt.Name, moduleHash, displayDir)
+			var listed func([]byte) []string
+			if nt.Ordered {
+				listed = units.listedIn
+			}
+			node, err := hashLeaf(fsys, path.Join(baseDir, content), id, nt.Name, moduleHash, displayDir, nil, listed)
 			if err != nil {
 				return nil, err
 			}
@@ -226,7 +242,7 @@ func buildTypeNodes(fsys fs.FS, raw map[string]json.RawMessage, nt schema.NodeTy
 		}
 
 		allowlist := profile.HashedFields[nt.Scope+":"+nt.Name]
-		node, err := hashFields(entry, allowlist, id, nt.Name, moduleHash)
+		node, err := hashFields(entry, allowlist, id, nt.Name, moduleHash, units.ownedBy(id))
 		if err != nil {
 			return nil, err
 		}
@@ -247,7 +263,7 @@ func buildTypeNodes(fsys fs.FS, raw map[string]json.RawMessage, nt schema.NodeTy
 // omitempty, so a decoded float64(0) is only "unset" when the key was never
 // there — see isZeroJSONValue. Marshaling a map[string]interface{} sorts
 // keys, so the serialization is sorted by construction.
-func hashFields(entry map[string]interface{}, allowlist []string, key, nodeType, module string) (*Node, error) {
+func hashFields(entry map[string]interface{}, allowlist []string, key, nodeType, module string, unitHashes []string) (*Node, error) {
 	fields := map[string]interface{}{}
 	for _, name := range allowlist {
 		v, ok := entry[name]
@@ -263,7 +279,7 @@ func hashFields(entry map[string]interface{}, allowlist []string, key, nodeType,
 	}
 	return &Node{
 		Key:      key,
-		Hash:     HashBytes(data),
+		Hash:     HashComposedLeaf(data, unitHashes),
 		Type:     "leaf",
 		NodeType: nodeType,
 		Module:   module,
@@ -336,14 +352,21 @@ func extractModules(raw map[string]json.RawMessage) ([]schema.Module, error) {
 	return modules, nil
 }
 
-func hashLeaf(fsys fs.FS, name, key, nodeType string, module string, displayDir string) (*Node, error) {
-	h, err := HashFileFS(fsys, name)
+// hashLeaf creates a file-backed leaf: one composed hash over the file's bytes
+// and the hashes of the units it carries — owned, passed in as unitHashes, and
+// listed, read off the bytes by listed when non-nil. With no units the hash is
+// the plain file hash.
+func hashLeaf(fsys fs.FS, name, key, nodeType string, module string, displayDir string, unitHashes []string, listed func([]byte) []string) (*Node, error) {
+	data, err := fs.ReadFile(fsys, name)
 	if err != nil {
-		return nil, fmt.Errorf("merkle: hash leaf %s (%s): %w", key, dispPath(displayDir, name), err)
+		return nil, fmt.Errorf("merkle: hash leaf %s (%s): merkle: hash %s: %w", key, dispPath(displayDir, name), name, err)
+	}
+	if listed != nil {
+		unitHashes = append(append([]string(nil), unitHashes...), listed(data)...)
 	}
 	return &Node{
 		Key:      key,
-		Hash:     h,
+		Hash:     HashComposedLeaf(data, unitHashes),
 		Type:     "leaf",
 		NodeType: nodeType,
 		Module:   module,
