@@ -15,16 +15,16 @@
   "name": "core",
   "requirements": [
     {
-      "id": "000000000001",
+      "id": "000000000011",
       "preq_id": "000000000001",
       "name": "Base feature",
       "type": "functional"
     },
     {
       "depends_on": [
-        "000000000001"
+        "000000000011"
       ],
-      "id": "000000000002",
+      "id": "000000000012",
       "preq_id": "000000000001",
       "name": "Extended feature",
       "type": "functional"

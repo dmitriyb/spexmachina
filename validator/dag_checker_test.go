@@ -503,9 +503,12 @@ func TestREQ3_OwnerEdgeCyclicExemptUnderDefaultProfile(t *testing.T) {
 	}
 }
 
-// End to end: units whose owners point at each other would close a loop if
-// owner were walked; under the default profile CheckDAGFS reports nothing for
-// them, while a depends_on loop beside them is still reported.
+// End to end: units whose owners point at each other close a loop in the
+// cardinality-one owner reference. Under the default profile (owner declared
+// cyclic: true) CheckDAGFS reports nothing for them, while a depends_on loop
+// beside them is still reported; with a profile that redeclares owner
+// without cyclic: true, the same data is reported — the scalar owner hash is
+// read as a one-element target list, so the exemption is what silences it.
 func TestREQ3_OwnerLoopNotReported(t *testing.T) {
 	mod := func(reqs string) []byte {
 		return []byte(`{"name":"alpha","requirements":[` + reqs + `],
@@ -525,5 +528,23 @@ func TestREQ3_OwnerLoopNotReported(t *testing.T) {
 	errs = CheckDAGFS(MemFS{"project.json": project, "alpha/module.json": mod(cyc)})
 	if len(errs) != 1 || !strings.Contains(errs[0].Message, "requirement dependency cycle") {
 		t.Fatalf("want exactly the requirement cycle, got: %v", errs)
+	}
+}
+
+// The counterpart that makes TestREQ3_OwnerLoopNotReported prove the
+// exemption: a cardinality-one reference not marked cyclic: true is
+// cycle-checked like any other, its scalar identity hash read as a
+// one-element target list.
+func TestREQ3_ScalarReferenceLoopReportedWithoutCyclic(t *testing.T) {
+	project := []byte(`{"name":"p","modules":[{"id":"000000000001","name":"alpha","path":"alpha"}]}`)
+	module := []byte(`{"name":"alpha","claims":[
+ {"id":"aaaaaaaaaaaa","name":"0123456789ab","owner":"bbbbbbbbbbbb","text":"x"},
+ {"id":"bbbbbbbbbbbb","name":"123456789abc","owner":"aaaaaaaaaaaa","text":"y"}]}`)
+	profile := []byte(`{"profile_version":3,"node_types":[{"name":"claim","plural_key":"claims","scope":"module","fields":[
+ {"name":"owner","kind":"reference","any_type":true,"cardinality":"one"}]}]}`)
+
+	errs := CheckDAGFS(MemFS{"project.json": project, "alpha/module.json": module, "profile.json": profile})
+	if len(errs) != 1 || !strings.Contains(errs[0].Message, "owner cycle") {
+		t.Fatalf("want exactly one owner cycle once cyclic: true is removed, got: %v", errs)
 	}
 }
