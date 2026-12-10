@@ -477,3 +477,53 @@ func TestREQ3_D7_CyclesInMultipleGraphsReportedIndependently(t *testing.T) {
 			moduleCycle, requirementCycle, errs)
 	}
 }
+
+// Profile format version 3's seventh reference kind, owner, is declared
+// cyclic: true by the default profile at both scopes its unit type is
+// declared at, so it builds no graph: no generic edge for it survives
+// extraCycleEdgesForScope, and edgeActive treats it as exempt. The other
+// default reference kinds that can close a loop stay checked.
+func TestREQ3_OwnerEdgeCyclicExemptUnderDefaultProfile(t *testing.T) {
+	profile := schema.DefaultProfile()
+	for _, scope := range []string{"module", "project"} {
+		for _, e := range extraCycleEdgesForScope(profile, scope) {
+			if e.Kind == "owner" {
+				t.Fatalf("owner is declared cyclic: true, but %s-scope generic walk still carries it: %+v", scope, e)
+			}
+		}
+	}
+	if edgeActive(profile, "owner", "claim") {
+		t.Fatal("owner from claim must be exempt (cyclic: true) under the default profile")
+	}
+	for _, kind := range []string{"depends_on", "uses"} {
+		from := map[string]string{"depends_on": "requirement", "uses": "component"}[kind]
+		if !edgeActive(profile, kind, from) {
+			t.Fatalf("%s from %s must stay cycle-checked under the default profile", kind, from)
+		}
+	}
+}
+
+// End to end: units whose owners point at each other would close a loop if
+// owner were walked; under the default profile CheckDAGFS reports nothing for
+// them, while a depends_on loop beside them is still reported.
+func TestREQ3_OwnerLoopNotReported(t *testing.T) {
+	mod := func(reqs string) []byte {
+		return []byte(`{"name":"alpha","requirements":[` + reqs + `],
+"claims":[
+ {"id":"aaaaaaaaaaaa","name":"0123456789ab","owner":"bbbbbbbbbbbb","text":"x"},
+ {"id":"bbbbbbbbbbbb","name":"123456789abc","owner":"aaaaaaaaaaaa","text":"y"}]}`)
+	}
+	project := []byte(`{"name":"p","modules":[{"id":"000000000001","name":"alpha","path":"alpha"}]}`)
+
+	errs := CheckDAGFS(MemFS{"project.json": project, "alpha/module.json": mod("")})
+	if len(errs) != 0 {
+		t.Fatalf("an owner loop must build no graph, got: %v", errs)
+	}
+
+	cyc := `{"id":"000000000011","name":"R1","type":"functional","depends_on":["000000000012"]},
+{"id":"000000000012","name":"R2","type":"functional","depends_on":["000000000011"]}`
+	errs = CheckDAGFS(MemFS{"project.json": project, "alpha/module.json": mod(cyc)})
+	if len(errs) != 1 || !strings.Contains(errs[0].Message, "requirement dependency cycle") {
+		t.Fatalf("want exactly the requirement cycle, got: %v", errs)
+	}
+}
