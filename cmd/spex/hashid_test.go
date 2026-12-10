@@ -244,3 +244,27 @@ func TestFR58_E5_ModuleIgnoredForProjectLevelTypes(t *testing.T) {
 		t.Errorf("want %q (module flag ignored), got %q", want, got)
 	}
 }
+
+// TestFR58_ClaimScopes pins the arch table's two claim rows: module-scoped
+// with --module, project-scoped without it.
+func TestFR58_ClaimScopes(t *testing.T) {
+	tests := []struct {
+		name string
+		args []string
+		want string
+	}{
+		{"with module", []string{"--module", "plan", "--type", "claim", "--name", "Foo"}, schema.IdentityHash("plan", "claim", "Foo")},
+		{"without module", []string{"--type", "claim", "--name", "Foo"}, schema.IdentityHash("project", "claim", "Foo")},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			stdout, _, err := runHashID(t, tt.args...)
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if got := strings.TrimSpace(stdout); got != tt.want {
+				t.Errorf("want %q, got %q", tt.want, got)
+			}
+		})
+	}
+}
