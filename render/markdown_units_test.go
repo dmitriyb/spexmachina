@@ -328,3 +328,30 @@ func TestFR1_Units_UnmigratedBundleVerbatim(t *testing.T) {
 		t.Errorf("unmigrated bundle:\n got %q\nwant %q", buf.String(), want)
 	}
 }
+
+// A project-scoped node has a bundle too, assembled from the project's own
+// declarations; a module's node is not one.
+func TestFR1_Bundle_ProjectRequirement(t *testing.T) {
+	g, err := ReadSpec(migratedSpec(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(g.ProjectNodes) == 0 {
+		t.Fatal("fixture has no project node")
+	}
+	id := g.ProjectNodes[0].ID
+	b, ok := NewProjectBundle(g, id)
+	if !ok {
+		t.Fatalf("project node %s not found", id)
+	}
+	var buf bytes.Buffer
+	if err := RenderBundle(b, &buf); err != nil {
+		t.Fatal(err)
+	}
+	if want := "# " + g.ProjectNodes[0].Name + "\n\n- "; !strings.HasPrefix(buf.String(), want) {
+		t.Errorf("project requirement bundle = %q, want prefix %q", buf.String(), want)
+	}
+	if _, ok := NewProjectBundle(g, "ccccccccccc1"); ok {
+		t.Error("NewProjectBundle must not find a module's node")
+	}
+}

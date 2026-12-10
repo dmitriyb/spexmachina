@@ -685,6 +685,25 @@ func TestREQ_2ffaf8067f95_RenderContext_RequirementAndAPIHaveNoLeaf(t *testing.T
 	}
 }
 
+// A live project-level requirement is a live node: its bundle is what it
+// owns, as the whole-spec markdown renders it, never a not-found refusal.
+func TestREQ_2ffaf8067f95_RenderContext_ProjectRequirementRendersWhatItOwns(t *testing.T) {
+	specDir, journalPath := buildRenderFixture(t)
+	if err := os.WriteFile(filepath.Join(specDir, "claims.json"), []byte(`{"units": [
+		{"id": "c00000000004", "name": "aaaaaaaaaaa4", "owner": "112233445566", "text": "The project statement."}
+	]}`), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	var out strings.Builder
+	if err := RenderContext(specDir, journalPath, "112233445566", &out); err != nil {
+		t.Fatalf("project requirement: %v", err)
+	}
+	if want := "# R\n\n- R — r\n  - The project statement.\n"; !strings.HasPrefix(out.String(), want) {
+		t.Errorf("project requirement bundle = %q, want prefix %q", out.String(), want)
+	}
+}
+
 func TestREQ_2ffaf8067f95_RenderContext_UnitRefusedNamingOwner(t *testing.T) {
 	specDir, journalPath := buildRenderFixture(t)
 

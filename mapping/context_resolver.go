@@ -143,24 +143,33 @@ func RenderContext(specDir, journalPath, key string, w io.Writer) error {
 		return fmt.Errorf("context: %w", err)
 	}
 
+	// A live node is declared either in a module or at the project scope (a
+	// project requirement); the bundle is assembled from whichever declares it.
+	var bundle *render.Bundle
 	for _, mg := range spec.Modules {
 		for _, n := range mg.Nodes {
 			if n.ID != hash {
 				continue
 			}
-			bundle, ok := render.NewBundle(spec, mg.Module.Name, hash)
+			b, ok := render.NewBundle(spec, mg.Module.Name, hash)
 			if !ok {
 				return fmt.Errorf("context: render %s: no bundle in module %s", hash, mg.Module.Name)
 			}
-			var buf bytes.Buffer
-			if err := render.RenderBundle(bundle, &buf); err != nil {
-				return fmt.Errorf("context: render %s: %w", hash, err)
-			}
-			if _, err := w.Write(buf.Bytes()); err != nil {
-				return fmt.Errorf("context: render %s: %w", hash, err)
-			}
-			return nil
+			bundle = b
 		}
+	}
+	if bundle == nil {
+		bundle, _ = render.NewProjectBundle(spec, hash)
+	}
+	if bundle != nil {
+		var buf bytes.Buffer
+		if err := render.RenderBundle(bundle, &buf); err != nil {
+			return fmt.Errorf("context: render %s: %w", hash, err)
+		}
+		if _, err := w.Write(buf.Bytes()); err != nil {
+			return fmt.Errorf("context: render %s: %w", hash, err)
+		}
+		return nil
 	}
 
 	if u, ok := spec.UnitsByID[hash]; ok {
