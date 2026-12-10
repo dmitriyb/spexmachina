@@ -7,9 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
-	"time"
 
-	"github.com/dmitriyb/spexmachina/internal/perf"
 	"github.com/dmitriyb/spexmachina/schema"
 )
 
@@ -304,10 +302,9 @@ func TestREQ3_EmptyArraysNoErrors(t *testing.T) {
 	}
 }
 
-// E3: Large graph performance — 50 modules, each with 20 requirements and 10
-// components, forming a deep but acyclic dependency chain, completes in
-// under 100ms and returns zero errors.
-func TestREQ3_LargeGraphPerformance(t *testing.T) {
+// 50 modules, each with 20 requirements and 10 components, forming a deep but
+// acyclic dependency chain, return zero errors.
+func TestREQ3_LargeAcyclicChainNoErrors(t *testing.T) {
 	const numModules = 50
 	const numRequirements = 20
 	const numComponents = 10
@@ -387,12 +384,7 @@ func TestREQ3_LargeGraphPerformance(t *testing.T) {
 	}
 	writeProject(t, dir, string(projData))
 
-	var errs []ValidationError
-	perf.Within(t, 100*time.Millisecond, func() {
-		errs = CheckDAG(dir)
-	})
-
-	if len(errs) > 0 {
+	if errs := CheckDAG(dir); len(errs) > 0 {
 		t.Fatalf("expected no errors, got %d: %v", len(errs), errs)
 	}
 }

@@ -571,14 +571,11 @@ func TestFR7_ValidateCommand_EmptyDirNoProjectJSON(t *testing.T) {
 	_ = parseReport(t, out) // must still be valid JSON, not a panic trace
 }
 
-// E2: project.json with zero modules. test_validation_pipeline.md's E2 says
-// this exits 0, but schema/project.schema.json puts minItems:1 on modules,
-// so today's shipped schema rejects the array before any other check runs.
-// That contradiction is filed as drifts/drift-spexmachina-okib.7.json rather
-// than resolved here; this test pins the behavior the current schema
-// actually produces — exit 1, rejected by the schema check alone — so it
-// fails if either the schema or the checker pipeline changes that outcome
-// without the drift being triaged first.
+// E2: project.json with zero modules exits 1 with a schema check error:
+// schema/project.schema.json puts minItems:1 on modules, so SchemaChecker
+// rejects the file before any structural check runs. Structural validation
+// alone would pass — no nodes to check — so the schema is the only checker
+// with something to say, and the test asserts nothing else reports.
 func TestFR7_ValidateCommand_ZeroModules(t *testing.T) {
 	dir := t.TempDir()
 	writeTestFile(t, dir, "project.json", `{"name": "empty-project", "modules": []}`)
@@ -593,6 +590,11 @@ func TestFR7_ValidateCommand_ZeroModules(t *testing.T) {
 	}
 	if !hasCheck(report, "schema") {
 		t.Fatalf("zero modules should be rejected by the schema check, got: %v", report.Errors)
+	}
+	for _, e := range report.Errors {
+		if e.Check != "schema" {
+			t.Errorf("want only schema errors for a zero-module project, got %s at %s: %s", e.Check, e.Path, e.Message)
+		}
 	}
 }
 
@@ -1069,6 +1071,14 @@ func TestFR7_V9_ValidateCommand_FormatCheckRuns(t *testing.T) {
 	for _, c := range wantChecks {
 		if !got[c] {
 			t.Errorf("missing entry from checker %q; got checks %v\nerrors: %v", c, got, report.Errors)
+		}
+	}
+
+	// The aggregated report is sorted by path, so entries from different
+	// checkers interleave by location rather than grouping by checker.
+	for i := 1; i < len(report.Errors); i++ {
+		if report.Errors[i-1].Path > report.Errors[i].Path {
+			t.Errorf("report not sorted by path: %q before %q", report.Errors[i-1].Path, report.Errors[i].Path)
 		}
 	}
 }
