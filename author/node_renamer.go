@@ -397,20 +397,25 @@ func locateNode(mem validator.MemFS, profile *schema.Profile, id string) (nodeLo
 	}
 
 	if profile.UnitsFile != nil {
-		keys := []string{profile.UnitsFileName()}
+		type unitsSite struct{ file, module, dir string }
+		sites := []unitsSite{{file: profile.UnitsFileName()}}
 		for _, mod := range proj.Modules {
-			keys = append(keys, path.Join(mod.Path, profile.UnitsFileName()))
+			sites = append(sites, unitsSite{file: path.Join(mod.Path, profile.UnitsFileName()), module: mod.Name, dir: mod.Path})
 		}
-		for _, key := range keys {
-			if _, ok := mem[key]; !ok {
+		for _, site := range sites {
+			if _, ok := mem[site.file]; !ok {
 				continue
 			}
-			unitDoc, err := decodeDoc(mem, key)
+			unitDoc, err := decodeDoc(mem, site.file)
 			if err != nil {
 				continue
 			}
 			if _, ok := findEntryField(unitDoc, "units", id, "id"); ok {
-				return nodeLocation{isUnit: true, ownerFile: key}, nil
+				unitLoc := nodeLocation{isUnit: true, projectScope: site.module == "", moduleName: site.module, moduleDir: site.dir, ownerFile: site.file}
+				if nt, declared := unitNodeType(profile, unitLoc.projectScope); declared {
+					unitLoc.nodeType = nt
+				}
+				return unitLoc, nil
 			}
 		}
 	}

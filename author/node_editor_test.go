@@ -581,7 +581,7 @@ func TestN4_UndeclaredTypeRefused(t *testing.T) {
 	if len(refusals) != 1 {
 		t.Fatalf("Add: want exactly one refusal, got %+v", refusals)
 	}
-	for _, want := range []string{"requirement", "component", "data_flow", "test_section", "api", "module"} {
+	for _, want := range []string{"requirement", "component", "data_flow", "test_section", "api", "claim", "module"} {
 		if !strings.Contains(refusals[0].Fix, want) {
 			t.Errorf("fix should list declared type %q, got: %s", want, refusals[0].Fix)
 		}
@@ -1042,9 +1042,8 @@ func TestFindField(t *testing.T) {
 }
 
 func TestDeclaredTypeNames(t *testing.T) {
-	t.Skip("TODO(bead:spexmachina-ooeu.28): fix after spexmachina-ooeu.7 changed the default profile — it now declares the unit type claim, so declaredTypeNames lists it")
 	names := declaredTypeNames(schema.DefaultProfile())
-	want := []string{"requirement", "component", "data_flow", "test_section", "api", "module"}
+	want := []string{"requirement", "component", "data_flow", "test_section", "api", "claim", "module"}
 	if len(names) != len(want) {
 		t.Fatalf("got %v, want %v", names, want)
 	}

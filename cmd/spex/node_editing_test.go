@@ -2428,3 +2428,121 @@ func TestN21_NoOpIsCanonicalWrite(t *testing.T) {
 		t.Errorf("node set over a differently hand-formatted copy produced a different file:\nfirst:\n%s\nsecond:\n%s", afterData, after2)
 	}
 }
+
+// TestN22_AddUnitThroughTheCLI covers N22 at the command surface: `spex node
+// add --type claim` takes no name, draws the token, appends one unit to the
+// owner's units file and one item to its ordered leaf, and --after inserts
+// directly after a named item; `spex validate` stays green.
+func TestN22_AddUnitThroughTheCLI(t *testing.T) {
+	dir := t.TempDir()
+	f := buildNodeEditingFixture(t, dir)
+
+	var proj map[string]any
+	projData, err := os.ReadFile(filepath.Join(dir, "project.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(projData, &proj); err != nil {
+		t.Fatal(err)
+	}
+	proj["spec_version"] = 2
+	writeAuthorJSON(t, filepath.Join(dir, "project.json"), proj)
+	writeAuthorJSON(t, filepath.Join(dir, "alpha", "claims.json"), map[string]any{"units": []any{}})
+	alpha := filepath.Join(dir, "alpha")
+	writeTestFile(t, alpha, "arch_comp1.md", "# Comp1\n\n## Responsibilities\n\n## Interface\n")
+	writeTestFile(t, alpha, "arch_comp2.md", "# Comp2\n\n## Responsibilities\n\n## Interface\n")
+	writeTestFile(t, alpha, "test_t1.md", "# T1\n\n## Setup\n\n## Scenarios\n\n- Describes [["+f.comp1ID+"|Comp1]] and [["+f.comp2ID+"|Comp2]].\n\n## Edge Cases\n")
+
+	snapshotTree, err := merkle.BuildTree(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	seedProjectState(t, dir, snapshotTree, time.Now())
+	leaf0, err := os.ReadFile(filepath.Join(alpha, "arch_comp1.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	run := func(after string) string {
+		args := []string{"node", "add", "--type", "claim", "--field", "owner=" + f.comp1ID, "--field", "text=A statement.", "--spec-dir", dir}
+		if after != "" {
+			args = append(args, "--after", after)
+		}
+		out, err := runNodeEditingSpex(t, args...)
+		if err != nil {
+			t.Fatalf("node add --type claim: %v\n%s", err, out)
+		}
+		report := decodeWriteReport(t, out)
+		if !containsStr(report.Written, "alpha/claims.json") || !containsStr(report.Written, "alpha/arch_comp1.md") {
+			t.Fatalf("written = %v", report.Written)
+		}
+		if len(report.Written) != 2 {
+			t.Errorf("written = %v, want claims.json and arch_comp1.md alone", report.Written)
+		}
+		if len(report.Obligations) != 0 {
+			t.Errorf("obligations = %+v, want none", report.Obligations)
+		}
+		data, _ := os.ReadFile(filepath.Join(alpha, "claims.json"))
+		var d struct {
+			Units []map[string]any `json:"units"`
+		}
+		if err := json.Unmarshal(data, &d); err != nil {
+			t.Fatal(err)
+		}
+		u := d.Units[len(d.Units)-1]
+		token, _ := u["name"].(string)
+		if len(token) != 12 {
+			t.Fatalf("token %q is not 12 characters", token)
+		}
+		if want := schema.IdentityHash("alpha", "claim", token); u["id"] != want {
+			t.Fatalf("id = %v, want %s", u["id"], want)
+		}
+		return u["id"].(string)
+	}
+
+	first := run("")
+	second := run(first)
+	leaf, _ := os.ReadFile(filepath.Join(alpha, "arch_comp1.md"))
+	// Exactly one line is added per run: the first at the end of the leaf,
+	// the second directly after the first.
+	want := string(leaf0) + "- [[" + first + "]]\n- [[" + second + "]]\n"
+	if string(leaf) != want {
+		t.Errorf("arch_comp1.md = %q, want %q", leaf, want)
+	}
+
+	// spex validate is green, and spex diff --json reports the two units
+	// added and Comp1's leaf modified, with an empty errors array.
+	if out, err := runNodeEditingSpex(t, "validate", "--spec-dir", dir); err != nil {
+		t.Errorf("validate after two adds: %v\n%s", err, out)
+	}
+	diffOut, diffErr := runNodeEditingSpex(t, "diff", "--json", "--spec-dir", dir)
+	if diffErr != nil {
+		t.Errorf("diff exited non-zero: %v\n%s", diffErr, diffOut)
+	}
+	diff := decodeDiffJSON(t, diffOut)
+	if len(diff.Errors) != 0 {
+		t.Errorf("diff errors = %+v, want none", diff.Errors)
+	}
+	added := map[string]bool{}
+	comp1Modified := false
+	for _, c := range diff.Changes {
+		switch {
+		case c.Type == "added":
+			added[c.Path] = true
+		case c.Type == "modified" && c.Path == f.comp1ID:
+			comp1Modified = true
+		}
+	}
+	if len(added) != 2 || !added[first] || !added[second] || !comp1Modified || len(diff.Changes) != 3 {
+		t.Errorf("diff changes = %+v, want %s and %s added and Comp1 modified", diff.Changes, first, second)
+	}
+
+	// A name for a unit is an input error: the token is drawn, not given.
+	if _, err := runNodeEditingSpex(t, "node", "add", "Named", "--type", "claim", "--field", "owner="+f.comp1ID, "--field", "text=x", "--spec-dir", dir); err == nil {
+		t.Error("a unit with a given name must be refused")
+	}
+	// A type that needs a name refuses its absence.
+	if _, err := runNodeEditingSpex(t, "node", "add", "--type", "component", "--module", "alpha", "--spec-dir", dir); err == nil {
+		t.Error("a component without a name must be refused")
+	}
+}

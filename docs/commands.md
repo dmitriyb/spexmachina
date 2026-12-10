@@ -285,7 +285,7 @@ and per content-bearing type the `content_prefix` and `leaf_sections`.
 spex profile show | jq '.node_types[] | {name, scope, fields: [.fields[].name]}'
 ```
 
-### `spex node add <name>`
+### `spex node add [name]`
 
 Declares a node. File, array, id, required fields and content path are decided
 from the profile; a content-bearing node gets its leaf skeleton at the same
@@ -296,10 +296,21 @@ time.
 | `--type <type>` | A type the resolved profile declares, or `module`. Required |
 | `--module <module>` | The owning module, for a module-scoped type |
 | `--field <name>=<value>` | One declared field value; repeatable. Reference fields take an id, or a comma-separated list for many |
+| `--after <id>` | For a unit: the id of the unit whose leaf item the new item follows; default is the end of the leaf |
 
 `--type module` appends the module to `project.json` and writes a
 `module.json` skeleton declaring its name, so the module is visible to every
 gate from its first moment.
+
+`--type claim` declares a unit and takes no name: the token is drawn (12
+random lowercase hex characters) and the id follows from it. The owner, kind
+and text travel as `--field owner=<id>`, `--field kind=<kind>` and
+`--field text=<text>`; the unit is appended to the units file beside the
+owner's `module.json` (or `project.json`), and for an owner whose type the
+profile marks ordered, one `- [[<id>]]` item is written into the owner's leaf.
+A module with no units file refuses the add and names its migration first.
+Removing a unit also removes its leaf line, and is refused while another leaf
+lists it or any text links it.
 
 ```sh
 spex node add widgets --type module

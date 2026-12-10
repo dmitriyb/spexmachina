@@ -32,18 +32,15 @@ const (
 // (spec/author/arch_node_editor.md, "Adding and removing a unit").
 //
 // The existing leaf item a new unit's item is inserted after is not a
-// declared field and so cannot travel in Fields; the flow's "Into a
-// worker" shape does not list it either, so this struct has no slot for
-// it. Its form is reported in drifts/drift-spexmachina-ooeu.4.json, not
-// settled here.
-//
-// TODO(bead:spexmachina-ooeu.28): NodeEditor — accept an empty Name for
-// a unit, draw its token, write the units file and the owner's leaf item
-// (appended, or inserted after the item the caller names).
+// declared field and so cannot travel in Fields: it travels in After, the
+// id of the unit whose item the new one follows (empty: append at the end
+// of the owner's leaf). Where the flow's "Into a worker" shape should list
+// it is reported in drifts/drift-spexmachina-ooeu.4.json.
 type NodeAddInput struct {
 	TypeName string
 	Name     string
 	Module   string
+	After    string
 	Fields   map[string]string
 }
 

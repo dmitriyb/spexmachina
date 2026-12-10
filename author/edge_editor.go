@@ -226,6 +226,9 @@ func edgePluralKey(loc nodeLocation) string {
 	if loc.isModule {
 		return "modules"
 	}
+	if loc.isUnit {
+		return "units"
+	}
 	return loc.nodeType.PluralKey
 }
 
