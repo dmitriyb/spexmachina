@@ -128,7 +128,7 @@ func buildLegacyFixture(t *testing.T) obligationFixture {
 func buildCurrentFixture(t *testing.T) obligationFixture {
 	t.Helper()
 	f := buildRenameFixture(t)
-	stampRawSpecVersion(t, filepath.Join(f.dir, "project.json"), schema.SupportedSpecVersion)
+	stampRawSpecVersion(t, filepath.Join(f.dir, "project.json"), schema.MaxSpecVersion)
 	return f
 }
 
@@ -248,8 +248,8 @@ func TestM1_TitleToNameRenameValidates(t *testing.T) {
 	if err := json.Unmarshal(projData, &proj); err != nil {
 		t.Fatalf("parse project.json: %v", err)
 	}
-	if proj.SpecVersion == nil || *proj.SpecVersion != schema.SupportedSpecVersion {
-		t.Errorf("project.json spec_version = %v, want %d", proj.SpecVersion, schema.SupportedSpecVersion)
+	if proj.SpecVersion == nil || *proj.SpecVersion != schema.MaxSpecVersion {
+		t.Errorf("project.json spec_version = %v, want %d", proj.SpecVersion, schema.MaxSpecVersion)
 	}
 
 	projIDsAfter := requirementIDs(t, filepath.Join(f.dir, "project.json"), "requirements")

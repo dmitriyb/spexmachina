@@ -5,6 +5,7 @@ import (
 	"os"
 
 	"github.com/dmitriyb/spexmachina/render"
+	"github.com/dmitriyb/spexmachina/schema"
 	"github.com/spf13/cobra"
 )
 
@@ -57,6 +58,17 @@ func runRenderE(cmd *cobra.Command, args []string) error {
 
 	if slim && format != "json" {
 		return fmt.Errorf("render: --slim requires --format json (got %q)", format)
+	}
+
+	// The spec format version is checked before the spec is read: an
+	// out-of-range spec_version, or a units file under a version that does
+	// not admit one, is one message naming project.json.
+	profile, err := schema.ResolveProfile(specDir)
+	if err != nil {
+		return fmt.Errorf("render: %w", err)
+	}
+	if err := schema.CheckSpecFormat(specDir, profile); err != nil {
+		return fmt.Errorf("render: %w", err)
 	}
 
 	spec, err := render.ReadSpec(specDir)

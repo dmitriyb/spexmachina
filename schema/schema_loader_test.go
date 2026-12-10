@@ -1622,8 +1622,8 @@ func TestFR9_P8_ProfileVersionOutOfRangeFailsEarly(t *testing.T) {
 		// A version 1 document resolves to the current format: the version 2
 		// and 3 declarations are filled in, so the resolved document is
 		// stamped with the version that carries them.
-		if p.ProfileVersion == nil || *p.ProfileVersion != maxProfileVersion {
-			t.Fatalf("resolved ProfileVersion = %v, want %d (the resolved document carries the filled-in version 3 declarations)", p.ProfileVersion, maxProfileVersion)
+		if p.ProfileVersion == nil || *p.ProfileVersion != MaxProfileVersion {
+			t.Fatalf("resolved ProfileVersion = %v, want %d (the resolved document carries the filled-in version 3 declarations)", p.ProfileVersion, MaxProfileVersion)
 		}
 	})
 
@@ -1804,14 +1804,17 @@ func TestFR9_P10_PlanRelevantValidatedAsOrderedListOfDeclaredTypes(t *testing.T)
 }
 
 // TestFR3_FormatVersionDeclarations covers arch_schema_loader.md's format
-// version declarations beyond profile_version (pinned separately by
-// TestFR9_P8_ProfileVersionOutOfRangeFailsEarly): SchemaLoader carries the
-// binary's supported spec_version and the journal-line version writers
-// stamp, so a future spec_version check or journal writer has a constant to
-// consume rather than a bare literal 1.
+// version declarations: SchemaLoader carries the binary's supported ranges
+// for the profile format (profile_version 1 to 3) and the spec format
+// (spec_version 1 to 2), and the journal-line version (1). Each is a named
+// constant; the profile and spec ranges are what the profile validation,
+// CheckSpecFormat and the migrator read rather than a bare literal.
 func TestFR3_FormatVersionDeclarations(t *testing.T) {
-	if SupportedSpecVersion != 1 {
-		t.Fatalf("SupportedSpecVersion = %d, want 1", SupportedSpecVersion)
+	if MinProfileVersion != 1 || MaxProfileVersion != 3 {
+		t.Fatalf("profile_version range = %d to %d, want 1 to 3", MinProfileVersion, MaxProfileVersion)
+	}
+	if MinSpecVersion != 1 || MaxSpecVersion != 2 {
+		t.Fatalf("spec_version range = %d to %d, want 1 to 2", MinSpecVersion, MaxSpecVersion)
 	}
 	if JournalLineVersion != 1 {
 		t.Fatalf("JournalLineVersion = %d, want 1", JournalLineVersion)

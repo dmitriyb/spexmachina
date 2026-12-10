@@ -32,7 +32,14 @@ func runValidateE(cmd *cobra.Command, args []string) error {
 	// once every checker resolves it internally. See
 	// arch_profile_loader.md "Resolution happens once per run before any
 	// check" and diff.go's identical pre-flight.
-	if _, err := schema.ResolveProfile(specDir); err != nil {
+	profile, err := schema.ResolveProfile(specDir)
+	if err != nil {
+		return fmt.Errorf("validate: %w", err)
+	}
+	// The spec format version is checked next, still ahead of any conformance
+	// check: an out-of-range spec_version, or a units file under a version
+	// that does not admit one, is one message naming project.json.
+	if err := schema.CheckSpecFormat(specDir, profile); err != nil {
 		return fmt.Errorf("validate: %w", err)
 	}
 

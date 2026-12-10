@@ -1,8 +1,9 @@
 // Package schema defines JSON Schema documents and Go types for Spex Machina
 // spec files (project.json and module.json).
 //
-// [ProjectSchema] and [ModuleSchema] compose the effective project and
-// module schemas from the resolved profile on every call, rather than
+// [ProjectSchema], [ModuleSchema] and [UnitsSchema] compose the effective project,
+// module and units-file schemas from the default profile on every call (the
+// resolve-then-compose entry points take a project's own), rather than
 // loading two fixed documents; [JournalLineSchema] hands back the embedded
 // journal-line schema unparsed. The Go types mirror the schema structure
 // for unmarshaling.
