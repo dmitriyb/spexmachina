@@ -2607,8 +2607,8 @@ func TestN24_EdgeAddRefusesAUnitsOwnerThroughTheCLI(t *testing.T) {
 	if len(refusals) != 1 {
 		t.Fatalf("want exactly one refusal, got %+v", refusals)
 	}
-	if !strings.Contains(refusals[0].Fix, "spex node add") || !strings.Contains(refusals[0].Fix, "spex node remove") {
-		t.Errorf("fix should name adding a unit under the new owner and removing this one, got: %s", refusals[0].Fix)
+	if !strings.Contains(refusals[0].Fix, "spex node add") || !strings.Contains(refusals[0].Fix, "spex node remove") || !strings.Contains(refusals[0].Fix, f.comp2ID) {
+		t.Errorf("fix should name adding a unit under %s and removing this one, got: %s", f.comp2ID, refusals[0].Fix)
 	}
 	for rel, was := range snapshot {
 		now, err := os.ReadFile(filepath.Join(dir, filepath.FromSlash(rel)))

@@ -64,7 +64,7 @@ func AddEdge(specDir string, input EdgeInput) (*WriteReport, []RefusalEntry, err
 	}
 	srcTypeName := edgeTypeName(srcLoc)
 
-	if refusal, refused := unitOwnerRefusal(srcLoc, input); refused {
+	if refusal, refused := unitOwnerRefusal(srcLoc, input, true); refused {
 		return nil, []RefusalEntry{refusal}, nil
 	}
 
@@ -159,7 +159,7 @@ func RemoveEdge(specDir string, input EdgeInput) (*WriteReport, []RefusalEntry, 
 	}
 	srcTypeName := edgeTypeName(srcLoc)
 
-	if refusal, refused := unitOwnerRefusal(srcLoc, input); refused {
+	if refusal, refused := unitOwnerRefusal(srcLoc, input, false); refused {
 		return nil, []RefusalEntry{refusal}, nil
 	}
 
@@ -386,16 +386,24 @@ func clearEdgeField(entry map[string]any, field schema.Field, targetID string) b
 // edge commands do not edit: a unit's owner is set when the unit is created
 // and never moved (arch_edge_editor.md, "Obligations"), so the fix names
 // adding a unit under the new owner and removing this one. It applies to
-// add and remove alike, before any other check.
-func unitOwnerRefusal(loc nodeLocation, input EdgeInput) (RefusalEntry, bool) {
+// add and remove alike, before any other check. On add the fix names the
+// target the caller passed as the new owner; on remove there is no new
+// owner to name.
+func unitOwnerRefusal(loc nodeLocation, input EdgeInput, adding bool) (RefusalEntry, bool) {
 	if !loc.isUnit || input.Field != "owner" {
 		return RefusalEntry{}, false
+	}
+	newOwner := "the new owner"
+	addCmd := fmt.Sprintf("spex node add --type %s", loc.nodeType.Name)
+	if adding {
+		newOwner = input.TargetID
+		addCmd = fmt.Sprintf("spex node add --type %s --field owner=%s", loc.nodeType.Name, input.TargetID)
 	}
 	return RefusalEntry{
 		Check:   "edge",
 		Message: "a unit's owner is set at creation only; spex edge does not move it",
 		Path:    entryPathFor(loc, input.SourceID),
-		Fix:     fmt.Sprintf("add a unit under the new owner with spex node add --type %s and remove this one with spex node remove %s", loc.nodeType.Name, input.SourceID),
+		Fix:     fmt.Sprintf("add a unit under %s with %s and remove this one with spex node remove %s", newOwner, addCmd, input.SourceID),
 	}, true
 }
 

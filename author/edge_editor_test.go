@@ -858,6 +858,9 @@ func TestN24_EdgeCommandsRefuseAUnitsOwner(t *testing.T) {
 			if !strings.Contains(fix, "spex node add") || !strings.Contains(fix, "spex node remove") {
 				t.Errorf("fix should name adding a unit under the new owner and removing this one, got: %s", fix)
 			}
+			if tc.name == "add" && !strings.Contains(fix, "owner="+f.comp2ID) {
+				t.Errorf("add fix should name the target %s as the new owner, got: %s", f.comp2ID, fix)
+			}
 			assertTreeUnchanged(t, before, treeBytes(t, f.dir))
 		})
 	}
