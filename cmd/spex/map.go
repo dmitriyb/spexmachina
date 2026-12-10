@@ -46,7 +46,7 @@ func newMapEntryView(e mapping.FoldEntry) mapEntryView {
 func newMapCmd() *cobra.Command {
 	mapCmd := &cobra.Command{
 		Use:   "map",
-		Short: "Manage bead mapping records",
+		Short: "Query the task journal",
 	}
 
 	getCmd := &cobra.Command{
@@ -68,6 +68,8 @@ func newMapCmd() *cobra.Command {
 		Args:  cobra.ExactArgs(1),
 		RunE:  runMapContextE,
 	}
+
+	contextCmd.Flags().Bool("render", false, "print a live node's context as one markdown bundle instead of the JSON")
 
 	mapCmd.AddCommand(getCmd, listCmd, contextCmd)
 	return mapCmd
@@ -135,6 +137,18 @@ func runMapContextE(cmd *cobra.Command, args []string) error {
 	specDir, ctx, err := resolveMapProject(cmd)
 	if err != nil {
 		return err
+	}
+	render, err := cmd.Flags().GetBool("render")
+	if err != nil {
+		return fmt.Errorf("map context: %w", err)
+	}
+	if render {
+		// Stdout is the markdown bundle and nothing else; a refusal writes
+		// nothing and travels as the error on stderr with exit 1.
+		if err := mapping.RenderContext(specDir, ctx.JournalPath, args[0], os.Stdout); err != nil {
+			return fmt.Errorf("map context: %w", err)
+		}
+		return nil
 	}
 	result, err := mapping.ResolveContext(specDir, ctx.JournalPath, args[0])
 	if err != nil {
