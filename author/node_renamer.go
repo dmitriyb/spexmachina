@@ -22,9 +22,11 @@ import (
 // derive the new id, rewrite the node's own entry (name, id, and for a
 // content-bearing type the new conventional content path), rewrite every
 // reference field entry naming the old id in every project.json and
-// module.json in the tree, repoint every typed link naming the old id in
-// every content leaf, and move the content file — all applied to an
-// in-memory copy and gated through Report before any of it reaches disk.
+// module.json in the tree, rewrite every reference field and repoint every
+// typed link in the text of every unit in every units file, repoint every
+// typed link naming the old id in every content leaf, and move the content
+// file — all applied to an in-memory copy and gated through Report before
+// any of it reaches disk.
 //
 // Three outcomes:
 //
@@ -33,7 +35,8 @@ import (
 //     node) — arch_node_renamer.md's "What it refuses": "a new name equal
 //     to the old is a no-op that says so", not a refusal.
 //   - A refusal: (nil, refusals, nil). Nothing is written. A refusal is
-//     either NodeRenamer's own module-id guard or whatever Report's
+//     either one of NodeRenamer's own guards (a module id or a unit id, neither
+//     of which has an authored name to change) or whatever Report's
 //     validator pass finds newly wrong with the after-state — a name
 //     collision (duplicate id) or a name the declarability tokenizer would
 //     not reproduce, both reported through the same "id" check `spex
@@ -58,7 +61,7 @@ func Rename(specDir string, input RenameInput) (*WriteReport, []RefusalEntry, er
 		return nil, []RefusalEntry{moduleRenameRefusal(input.ID)}, nil
 	}
 	if loc.isUnit {
-		return nil, []RefusalEntry{unitRenameRefusal(input.ID, loc.ownerFile)}, nil
+		return nil, []RefusalEntry{unitRenameRefusal(input.ID, loc.ownerFile, profile.UnitTypeName())}, nil
 	}
 	if input.NewName == loc.name {
 		return &WriteReport{}, nil, nil
@@ -223,12 +226,13 @@ func moduleRenameRefusal(id string) RefusalEntry {
 // names a unit: arch_node_renamer.md's "What it refuses" — a unit's name is
 // a drawn token, never authored, so there is no name to change; its text is
 // edited in place with spex node set and keeps its id.
-func unitRenameRefusal(id, file string) RefusalEntry {
+// unitType is the profile's unit type name, named in the fix.
+func unitRenameRefusal(id, file, unitType string) RefusalEntry {
 	return RefusalEntry{
 		Check:   "rename",
 		Message: fmt.Sprintf("%s is a unit; a unit's name is a drawn token, never authored, so there is no name to change", id),
 		Path:    file + ":/units/" + id,
-		Fix:     "a unit's name is a drawn token and its text is edited in place with spex node set --field text=<text>, which keeps its id; to replace the unit, add one under the owner with spex node add --type claim and remove this one",
+		Fix:     fmt.Sprintf("a unit's name is a drawn token and its text is edited in place with spex node set --field text=<text>, which keeps its id; to replace the unit, add one under the owner with spex node add --type %s and remove this one", unitType),
 	}
 }
 
@@ -342,7 +346,9 @@ type nodeLocation struct {
 // project.json, then among every module-scoped node type's array in each
 // module's module.json — the same generic, profile-driven array search
 // id_validator.go's checks use, so a profile-declared type beyond the five
-// built-ins is found exactly the same way.
+// built-ins is found exactly the same way. Last, the units files (beside
+// project.json and each module.json): an id found there is a unit, reported
+// distinctly as isUnit since a unit has no authored name.
 func locateNode(mem validator.MemFS, profile *schema.Profile, id string) (nodeLocation, error) {
 	projDoc, err := decodeDoc(mem, "project.json")
 	if err != nil {

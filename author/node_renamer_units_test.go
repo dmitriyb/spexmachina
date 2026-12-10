@@ -125,9 +125,9 @@ func TestN24_RenameRepointsUnitOwnersAndTexts(t *testing.T) {
 	}
 }
 
-// TestN24_RenameLeavesUnrelatedUnitsFileUntouched: a units file naming
+// TestRename_LeavesUnrelatedUnitsFileUntouched: a units file naming
 // nothing about the renamed node is not rewritten.
-func TestN24_RenameLeavesUnrelatedUnitsFileUntouched(t *testing.T) {
+func TestRename_LeavesUnrelatedUnitsFileUntouched(t *testing.T) {
 	f := buildUnitRenameFixture(t)
 	path := filepath.Join(f.dir, "alpha", "claims.json")
 	before, err := os.ReadFile(path)
@@ -171,6 +171,13 @@ func TestN23_RenameRefusesAUnit(t *testing.T) {
 	fix := refusals[0].Fix
 	if !strings.Contains(fix, "drawn token") || !strings.Contains(fix, "spex node set") {
 		t.Errorf("fix = %q, want it to say the name is a drawn token and the text is edited with spex node set", fix)
+	}
+	profile, err := schema.ResolveProfile(f.dir)
+	if err != nil {
+		t.Fatalf("ResolveProfile: %v", err)
+	}
+	if want := "--type " + profile.UnitTypeName() + " "; !strings.Contains(fix, want) {
+		t.Errorf("fix = %q, want it to name the profile's unit type via %q", fix, want)
 	}
 
 	after := memFSFromDir(t, f.dir)
