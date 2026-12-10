@@ -1207,6 +1207,7 @@ const (
 	refreshTypeAPIID        = "aabbccddee53"
 	refreshTypeFlowID       = "aabbccddee54"
 	refreshTypeTestID       = "aabbccddee55"
+	refreshTypeClaimID      = "aabbccddee66"
 	refreshTypeModuleReqID  = "aabbccddee56"
 	refreshTypeProjectReqID = "aabbccddee57"
 	refreshTypeGammaID      = "aabbccddee58"
@@ -1252,7 +1253,14 @@ func writeRefreshTypeSpec(t *testing.T, specDir, variant string, present bool) {
 			{"id": "` + refreshTypeProjectReqID + `", "type": "functional", "title": "Fixture project requirement"}
 		]`
 	}
-	writeFile(t, specDir, "project.json", `{
+	// Units live in claims.json, which only a spec_version 2 tree reads;
+	// the stamp is constant across both states so it is never part of the
+	// toggled drift.
+	specVersion := ""
+	if variant == "claim" {
+		specVersion = `"spec_version": 2,`
+	}
+	writeFile(t, specDir, "project.json", `{`+specVersion+`
 		"name": "refresh-type-filter",
 		"modules": [
 			{"id": "`+refreshTypeAlphaID+`", "name": "alpha", "path": "alpha"}`+gammaModule+`
@@ -1287,6 +1295,12 @@ func writeRefreshTypeSpec(t *testing.T, specDir, variant string, present bool) {
 		sections = append(sections, `"test_sections": [{"id": "`+refreshTypeTestID+`", "name": "Extra tests", "content": "test_extra.md"}]`)
 	}
 	writeFile(t, alphaDir, "module.json", "{"+strings.Join(sections, ",")+"}")
+
+	if on("claim") {
+		writeFile(t, alphaDir, "claims.json", `{"units": [{"id": "`+refreshTypeClaimID+`", "name": "`+refreshTypeClaimID+`", "owner": "`+refreshTypeAnchorID+`", "text": "The anchor holds."}]}`)
+	} else if err := os.Remove(filepath.Join(alphaDir, "claims.json")); err != nil && !errors.Is(err, os.ErrNotExist) {
+		t.Fatalf("remove claims.json: %v", err)
+	}
 
 	writeFile(t, alphaDir, "arch_anchor.md", "# Anchor\n")
 	setContentFile(t, alphaDir, "arch_extra.md", "# Extra component\n", on("component"))
@@ -1353,6 +1367,8 @@ func TestREQ_e68653819f38_Refresh_TypeFilterMatrix(t *testing.T) {
 		{"data_flow removed", "data_flow", refreshTypeFlowID, false, ""},
 		{"test_section added", "test_section", refreshTypeTestID, true, ""},
 		{"test_section removed", "test_section", refreshTypeTestID, false, ""},
+		{"claim added", "claim", refreshTypeClaimID, true, ""},
+		{"claim removed", "claim", refreshTypeClaimID, false, ""},
 	}
 
 	for _, tc := range cases {
@@ -1446,10 +1462,9 @@ func TestREQ_e68653819f38_Refresh_TypeFilterMatrix(t *testing.T) {
 // profile lookup, regardless of what any profile declares — see
 // TestREQ_e68653819f38_Refresh_MetaAndModuleAlwaysRefusedBothDirections.
 func TestREQ_e68653819f38_Refresh_AbsorbableNamesOnlyReachableTypes(t *testing.T) {
-	t.Skip("TODO(bead:spexmachina-ooeu.30): fix after spexmachina-ooeu.7 added claim to the default profile's absorbable table — no merkle diff carries units until the tree builder hashes them")
 	variants := []string{
 		"module_requirement", "project_requirement",
-		"api", "component", "meta", "data_flow", "test_section",
+		"api", "component", "meta", "data_flow", "test_section", "claim",
 	}
 	reachable := map[string]bool{}
 	for _, variant := range variants {
