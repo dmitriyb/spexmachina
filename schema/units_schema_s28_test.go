@@ -8,7 +8,8 @@ import (
 // s28ModuleUnits is the module `m` units file of S28: one unit of each kind —
 // a statement owned by a component, a rationale owned by a module
 // requirement, a data unit with lang, a term with label and retired, and an
-// api-owned statement with slot usage. %s slots are the three mutable fields.
+// api-owned statement with slot usage. The two %s slots are the rationale's
+// kind and the term's retired.
 const s28ModuleUnits = `{"units":[
 	{"id":"a00000000001","name":"statement 1","owner":"c00000000001","kind":"statement","text":"A statement."},
 	{"id":"a00000000002","name":"rationale 1","owner":"d00000000001","kind":%s,"text":"A rationale."},
