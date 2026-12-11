@@ -754,14 +754,11 @@ func snakeCase(name string) string {
 
 // contentSlug is the slug NodeEditor and NodeRenamer join to a type's
 // content prefix: snakeCase of the name, less a trailing word that repeats
-// the prefix's own word — the prefix "test_" already says "test", so
-// "Format conformance tests" is test_format_conformance, not
-// test_format_conformance_tests. The repeated word is the prefix without its
-// trailing underscore, in the plural a section's name carries ("tests"). The
-// singular stays: test_leaf_and_profile.md's L8 and L9 name "Demo flow" under
-// flow_ as flow_demo_flow.md, a path the singular rule would turn into
-// flow_demo.md. A name that is only that word keeps it, so the slug is never
-// empty.
+// the prefix's own word, singular or plural — the prefix "test_" already says
+// "test", so "Format conformance tests" is test_format_conformance, and the
+// prefix "flow_" already says "flow", so "Demo flow" is flow_demo
+// (arch_node_editor.md, "Adding a node"). A name that is only that word keeps
+// it, so the slug is never empty.
 func contentSlug(name, prefix string) string {
 	slug := snakeCase(name)
 	word := strings.Trim(prefix, "_")
@@ -772,7 +769,7 @@ func contentSlug(name, prefix string) string {
 	if i < 0 {
 		return slug
 	}
-	if slug[i+1:] == word+"s" {
+	if last := slug[i+1:]; last == word || last == word+"s" {
 		return slug[:i]
 	}
 	return slug

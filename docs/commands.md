@@ -351,7 +351,9 @@ and text travel as `--field owner=<id>`, `--field kind=<kind>` and
 `--field text=<text>`; the unit is appended to the units file beside the
 owner's `module.json` (or `project.json`), and for an owner whose type the
 profile marks ordered, one `- [[<id>]]` item is written into the owner's leaf.
-A module with no units file refuses the add and names its migration first.
+A unit whose owner's units file does not exist — in a module, or beside
+`project.json` for the project — refuses the add and creates nothing: the fix
+names the module's migration first, or writing the project's units file first.
 Removing a unit also removes its leaf line, and is refused while another leaf
 lists it or any text links it.
 
@@ -387,8 +389,8 @@ moved. Every unit the node owns has its `owner` repointed, and every typed link
 naming it in unit text is repointed with the rest. The content path is the
 type's `content_prefix` joined to a snake-case slug of the new name: CamelCase
 is split (`FormatChecker` gives `format_checker`, `DAGChecker` gives
-`dag_checker`) and a trailing plural of the prefix word is dropped (`Format
-conformance tests` under `test_` gives `test_format_conformance`). A hand-chosen
+`dag_checker`) and a trailing word repeating the prefix word, singular or plural, is dropped (`Format
+conformance tests` under `test_` gives `test_format_conformance`, `Demo flow` under `flow_` gives `flow_demo`). A hand-chosen
 path therefore becomes the conventional one on rename; existing paths are never
 recomputed otherwise. A refusal — undeclarable name, collision, module id, a
 unit (its name is a drawn token, not authored; edit its text with

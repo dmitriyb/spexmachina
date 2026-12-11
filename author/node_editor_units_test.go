@@ -212,25 +212,53 @@ func TestAddUnit_ProjectAndModuleOwnersWriteNoLeaf(t *testing.T) {
 	}
 }
 
-// TestAddUnit_ProjectOwnerWithoutUnitsFileNotRefused pins that the one first-units-file
-// refusal the spec licenses — a module's — and that a project owner is not
-// refused for lacking claims.json (the open question is in the drift report).
-func TestAddUnit_ProjectOwnerWithoutUnitsFileNotRefused(t *testing.T) {
+// TestN24_ProjectOwnerFirstUnitNeedsProjectUnitsFile covers N24's project
+// half: a unit whose owner is the project, over a tree with no units file
+// beside project.json, is refused with the tree untouched and no file created,
+// the fix naming the writing of the project's units file first.
+func TestN24_ProjectOwnerFirstUnitNeedsProjectUnitsFile(t *testing.T) {
 	f := buildUnitRenameFixture(t)
 	var proj schema.Project
 	b, _ := os.ReadFile(filepath.Join(f.dir, "project.json"))
 	if err := json.Unmarshal(b, &proj); err != nil {
 		t.Fatal(err)
 	}
-	_, refusals, err := Add(f.dir, NodeAddInput{TypeName: "claim", Fields: map[string]string{"owner": schema.IdentityHash("project", proj.Name), "text": "A project statement."}})
-	if err != nil {
-		t.Fatalf("project owner without claims.json: %v", err)
+	before := treeBytes(t, f.dir)
+	report, refusals, err := Add(f.dir, NodeAddInput{TypeName: "claim", Fields: map[string]string{"owner": schema.IdentityHash("project", proj.Name), "text": "A project statement."}})
+	if err != nil || report != nil {
+		t.Fatalf("want a refusal, got report=%+v err=%v", report, err)
 	}
-	for _, r := range refusals {
-		if strings.Contains(r.Message, "no units file") {
-			t.Errorf("project owner refused for a missing units file: %+v", r)
-		}
+	if len(refusals) != 1 {
+		t.Fatalf("refusals = %+v, want exactly the missing-units-file one", refusals)
 	}
+	r := refusals[0]
+	if r.Path != "claims.json" || !strings.Contains(r.Message, "no units file") ||
+		!strings.Contains(r.Fix, "project's units file") || !strings.Contains(r.Fix, "first") {
+		t.Errorf("refusal = %+v, want one on claims.json whose fix names writing the project's units file first", r)
+	}
+	assertTreeUnchanged(t, before, treeBytes(t, f.dir))
+	if _, err := os.Stat(filepath.Join(f.dir, "claims.json")); err == nil {
+		t.Error("a first project units file was created")
+	}
+}
+
+// TestN24_ModuleOwnerFirstUnitFixNamesMigration pins the module half of the
+// same refusal: no units file in alpha, none created, the fix naming the
+// module's migration.
+func TestN24_ModuleOwnerFirstUnitFixNamesMigration(t *testing.T) {
+	f := buildUnitRenameFixture(t)
+	if err := os.Remove(filepath.Join(f.dir, "alpha", "claims.json")); err != nil {
+		t.Fatal(err)
+	}
+	before := treeBytes(t, f.dir)
+	_, refusals, err := Add(f.dir, NodeAddInput{TypeName: "claim", Fields: map[string]string{"owner": f.comp1ID, "text": "x"}})
+	if err != nil || len(refusals) != 1 {
+		t.Fatalf("err=%v refusals=%+v, want one refusal", err, refusals)
+	}
+	if !strings.Contains(refusals[0].Fix, "migrate") {
+		t.Errorf("fix = %q, want it to name the module's migration", refusals[0].Fix)
+	}
+	assertTreeUnchanged(t, before, treeBytes(t, f.dir))
 }
 
 func (f unitRenameFixture) alphaID(t *testing.T) string {
