@@ -1,9 +1,12 @@
 package validator
 
 import (
+	"encoding/json"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/dmitriyb/spexmachina/schema"
 )
 
 // REQ-1: JSON schema conformance — validate project.json and module.json
@@ -278,5 +281,131 @@ func TestREQ9_SelfValidate(t *testing.T) {
 	errs := CheckSchema(specDir)
 	if len(errs) > 0 {
 		t.Fatalf("spex-machina's own spec should be valid, got %d errors: %v", len(errs), errs)
+	}
+}
+
+// S19: units files are held by the composed units schema. The baseline is
+// the format fixture — a project claims.json and an alpha claims.json, with
+// beta and gamma carrying their own — each copy breaks one unit's shape.
+
+func TestS19_UnitsFilesConformToComposedSchema(t *testing.T) {
+	base := newFmtFixture(t)
+	if errs := CheckSchemaFS(base.fs(t)); len(errs) != 0 {
+		t.Fatalf("baseline: expected no schema errors, got %v", errs)
+	}
+
+	tests := []struct {
+		name     string
+		file     string
+		id       string
+		field    string
+		broken   any
+		restored any
+		wantPath string
+	}{
+		{"alpha unit kind remark", alphaUnitsFile, uC1, "kind", "remark", "statement", alphaUnitsFile + ":/units/2/kind"},
+		{"alpha term retired a string", alphaUnitsFile, uTerm, "retired", "summary", []string{"summary"}, alphaUnitsFile + ":/units/1/retired"},
+		{"project exit code value a string", projectUnits, uExit0, "value", "zero", 0, projectUnits + ":/units/0/value"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			f := newFmtFixture(t)
+			u := f.unit(t, tt.id)
+			u[tt.field] = tt.broken
+			errs := CheckSchemaFS(f.fs(t))
+			if len(errs) != 1 {
+				t.Fatalf("expected exactly 1 error, got %d: %v", len(errs), errs)
+			}
+			e := errs[0]
+			if e.Check != "schema" || e.Severity != "error" {
+				t.Fatalf("expected a schema error, got check=%q severity=%q", e.Check, e.Severity)
+			}
+			if e.Path != tt.wantPath {
+				t.Fatalf("expected path %q, got %q", tt.wantPath, e.Path)
+			}
+			if e.SchemaPath == "" {
+				t.Fatalf("expected a schema_path, got none: %v", e)
+			}
+			if strings.Contains(e.Path, "beta") {
+				t.Fatalf("beta must not be named: %v", e)
+			}
+
+			u[tt.field] = tt.restored
+			if errs := CheckSchemaFS(f.fs(t)); len(errs) != 0 {
+				t.Fatalf("restored copy: expected no errors, got %v", errs)
+			}
+		})
+	}
+}
+
+// A module without a units file is untouched by the check: its absence is
+// no error.
+func TestS19_ModuleWithoutUnitsFileIsNotAnError(t *testing.T) {
+	f := newFmtFixture(t)
+	delete(f.units, "beta/claims.json")
+	if errs := CheckSchemaFS(f.fs(t)); len(errs) != 0 {
+		t.Fatalf("expected no errors, got %v", errs)
+	}
+}
+
+// A units file that cannot be parsed is a schema entry at that file, and
+// does not stop the other files being checked.
+func TestS19_UnparseableUnitsFile(t *testing.T) {
+	f := newFmtFixture(t)
+	m := f.fs(t)
+	m["beta/claims.json"] = []byte("{not json")
+	m["gamma/module.json"] = []byte("{}")
+	errs := CheckSchemaFS(m)
+	var sawUnits, sawGamma bool
+	for _, e := range errs {
+		if e.Check != "schema" {
+			t.Fatalf("unexpected check %q", e.Check)
+		}
+		if e.Path == "beta/claims.json" && strings.Contains(e.Message, "invalid JSON") {
+			sawUnits = true
+		}
+		if strings.HasPrefix(e.Path, "gamma/module.json") {
+			sawGamma = true
+		}
+	}
+	if !sawUnits || !sawGamma {
+		t.Fatalf("expected units-file parse entry and gamma module entry, got %v", errs)
+	}
+}
+
+// A project.json that cannot be parsed yields that single entry: no units
+// file is opened.
+func TestS19_UnparseableProjectOpensNoUnitsFile(t *testing.T) {
+	f := newFmtFixture(t)
+	m := f.fs(t)
+	m["project.json"] = []byte("{not json")
+	m[projectUnits] = []byte("{also not json")
+	errs := CheckSchemaFS(m)
+	if len(errs) != 1 || errs[0].Path != "project.json" {
+		t.Fatalf("expected the single project.json entry, got %v", errs)
+	}
+}
+
+// A profile declaring no units file composes no units schema, and none is
+// read: a malformed claims.json beside project.json goes unexamined.
+func TestS19_NoUnitsFileDeclaredReadsNone(t *testing.T) {
+	f := newFmtFixture(t)
+	m := f.fs(t)
+	p := schema.DefaultProfile()
+	p.UnitsFile = nil
+	data, err := json.Marshal(p)
+	if err != nil {
+		t.Fatalf("marshal profile: %v", err)
+	}
+	m["profile.json"] = data
+	m[projectUnits] = []byte("{not json")
+	m[alphaUnitsFile] = []byte("{not json")
+	for _, e := range CheckSchemaFS(m) {
+		if strings.Contains(e.Path, "claims.json") {
+			t.Fatalf("units file read despite no declaration: %v", e)
+		}
+		if e.Path == "profile.json" {
+			t.Fatalf("test profile did not resolve: %v", e)
+		}
 	}
 }
