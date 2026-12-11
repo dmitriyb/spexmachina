@@ -207,6 +207,9 @@ func TestS16_SameModuleFailsUnderDefaultProfile(t *testing.T) {
 	if !strings.Contains(e.Path, "alpha/module.json") {
 		t.Fatalf("expected path referencing alpha/module.json, got %q", e.Path)
 	}
+	if !strings.Contains(e.SchemaPath, "additionalProperties") || !strings.Contains(e.Message, "endpoints") {
+		t.Fatalf("expected an additionalProperties error naming endpoints, got message=%q schema_path=%q", e.Message, e.SchemaPath)
+	}
 }
 
 // S17: a malformed profile fails before any conformance check runs — one
