@@ -15,7 +15,7 @@
 | `impl_only` | Node type is `test_section` | Implementation detail changed, architecture stable |
 | `contract` | Node type is `data_flow` or `api` | A surface shared beyond one component changed — for a data_flow, every component in its `uses` array must be updated in lockstep |
 | `arch_impl` | Node type is `component` | Architecture changed, dependent modules may be affected |
-| `structural` | Node type is `meta` or `requirement` | Spec structure changed — new/removed nodes, changed edges, changed requirements |
+| `structural` | Node type is `meta`, `requirement` or `claim` | Spec structure changed — new/removed nodes, changed edges, changed requirements |
 
 The four levels are fixed; the mapping from declared node type to level is the resolved profile's graph-rules declaration, joined by one fixed rule — `meta` leaves are the frame's, always `structural` — and the table above states the default profile's assignment: a profile-declared type is classified by its declared level through the same rules, and under the default profile every built-in type lands exactly where it always has.
 

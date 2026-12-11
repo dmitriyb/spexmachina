@@ -141,7 +141,7 @@ Output goes to stdout as JSON. Exit code is the primary assertion target for CLI
 #### V19: A migrated module is held by the format check, and its near-duplicate report moves no exit code
 **Given** an otherwise valid spec at `spec_version` 2 whose module `alpha` carries a conforming units file — Comp1's leaf listing each unit Comp1 owns once under its declared headings — and two of whose statements share all but one word, with the profile's similarity threshold below their Jaccard.
 **When** `spex validate --spec-dir tmp/spec/` is executed, then again after Comp1's leaf drops one of its unit items.
-**Then** the first run exits 0 with `valid: true`, no entry, and a `notes` array naming the near-duplicate pair and `alpha`'s pair count. The second exits 1 with one error, `check: "format"`, located at `alpha/arch_comp1.md`, whose message opens with `order`, names the unlisted unit and states the fix; the same notes appear beside it.
+**Then** the first run exits 0 with `valid: true`, no entry, and a `notes` array naming the near-duplicate pair and `alpha`'s pair count. The second exits 1 with one error, `check: "format"`, located at the unlisted unit's node in the units file — `alpha/claims.json:/units/<unit id>` — whose message opens with `order`, names the unit and the leaf `alpha/arch_comp1.md` that does not list it, and states the fix; the same notes appear beside it.
 
 ---
 

@@ -86,6 +86,36 @@ func addClaim(t *testing.T, dir, owner, text, after string) (string, *WriteRepor
 	return after2.Units[len(after2.Units)-1]["id"].(string), report
 }
 
+// TestAuthoringFlow_UnitAddCarriesNoNameAndNoModule pins flow_authoring.md's
+// "Into a worker" shape for a unit: the name and the module are empty.
+func TestAuthoringFlow_UnitAddCarriesNoNameAndNoModule(t *testing.T) {
+	cases := []struct {
+		name    string
+		input   func(owner string) NodeAddInput
+		wantMsg string
+	}{
+		{"name given", func(owner string) NodeAddInput {
+			return NodeAddInput{TypeName: "claim", Name: "chosen",
+				Fields: map[string]string{"owner": owner, "kind": "statement", "text": "A statement."}}
+		}, "name is a drawn token, not given"},
+		{"module given", func(owner string) NodeAddInput {
+			return NodeAddInput{TypeName: "claim", Module: "alpha",
+				Fields: map[string]string{"owner": owner, "kind": "statement", "text": "A statement."}}
+		}, "placed by its owner, not by --module"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			f := buildUnitRenameFixture(t)
+			before := treeBytes(t, f.dir)
+			report, refusals, err := Add(f.dir, tc.input(f.comp1ID))
+			if err == nil || !strings.Contains(err.Error(), tc.wantMsg) {
+				t.Errorf("err = %v, want one containing %q (report %+v, refusals %+v)", err, tc.wantMsg, report, refusals)
+			}
+			assertTreeUnchanged(t, before, treeBytes(t, f.dir))
+		})
+	}
+}
+
 // TestN22_AddUnitWritesUnitsFileAndOneLeafLine covers N22: each add appends
 // one unit with a drawn token whose id is the identity hash, adds exactly one
 // unit item to the owner's leaf — at the end, then directly after the first

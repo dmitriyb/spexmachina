@@ -76,9 +76,9 @@ modified.
   - key: string — identity_hash or `meta/*`
   - node_type: string — a type name the resolved profile declares, or `meta` for
     envelope leaves. The vocabulary is open per profile: the default profile
-    declares `component` | `requirement` | `data_flow` | `test_section` | `api`,
-    and a profile-declared type contributes its declared name. A removed leaf
-    carries whatever the snapshot recorded, so a value outside the current
+    declares `component` | `requirement` | `data_flow` | `test_section` |
+    `api` | `claim`, and a profile-declared type contributes its declared name.
+    A removed leaf carries whatever the snapshot recorded, so a value outside the current
     profile's declarations is reachable here
   - module: string — identity_hash of the parent module, empty for project-level
   - change_type: string enum — `added` | `removed` | `modified`
@@ -108,7 +108,7 @@ graph-rules declaration, joined by the frame's one fixed rule — `meta` is alwa
 | test_section | impl_only |
 | data_flow, api | contract     |
 | component   | arch_impl    |
-| meta, requirement | structural |
+| meta, requirement, claim | structural |
 
 The `contract` level is a surface shared beyond a single component: for a
 data_flow, a cross-component shape inside a module; for an api, a surface the

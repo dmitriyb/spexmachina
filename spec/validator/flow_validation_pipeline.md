@@ -53,8 +53,8 @@ the components this flow is made of; dashed are the directory the run is pointed
 document it produces, and the two checks — `link` and `id_derivation` — that run in the same
 sequence but that this module declares no component for.
 
-[[651d5315eebf|SchemaChecker]] validates `project.json` and each `module.json` against the
-composed JSON Schemas. [[5dcca0dab9bd|ContentResolver]] asks whether every declared `content`
+[[651d5315eebf|SchemaChecker]] validates `project.json`, each `module.json` and each units file
+against the composed JSON Schemas. [[5dcca0dab9bd|ContentResolver]] asks whether every declared `content`
 path resolves to a file, without opening any of them. [[00beeeda5ddd|IDValidator]] covers
 identity-hash uniqueness, cross-reference targets, mandatory `preq_id` and `priority`
 presence. [[c6c770a59d68|DAGChecker]] walks every non-exempt reference kind the resolved profile
@@ -92,7 +92,8 @@ Disclosure notes travel beside that list, never in it: `requirement_coverage` an
 
 - Every checker takes the resolved spec directory and nothing else. There is no
   shared parsed graph threaded between them: each loads `project.json` and the
-  `module.json` files it needs for itself, reads them, and mutates nothing. The
+  `module.json` files it needs for itself — the schema and format checks the units
+  files beside them too — reads them, and mutates nothing. The
   cost of re-reading is accepted in exchange for checkers that stay independent
   and individually testable.
 

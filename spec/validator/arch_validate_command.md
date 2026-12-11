@@ -15,7 +15,7 @@ CLI entry point for [[528f91e5fb7d|`spex validate`]]. Orchestrates the checks th
 
 The order is fixed in the command and is the same on every run:
 
-1. `schema` — [[651d5315eebf|SchemaChecker]], JSON Schema conformance of `project.json` and each `module.json`
+1. `schema` — [[651d5315eebf|SchemaChecker]], JSON Schema conformance of `project.json`, each `module.json` and each units file
 2. `content` — [[5dcca0dab9bd|ContentResolver]], every declared `content` path resolves to a file
 3. `link` — every typed cross-node link written in a content leaf resolves to a spec node
 4. `id` — [[00beeeda5ddd|IDValidator]], identity-hash uniqueness, cross-reference targets, `preq_id`, `priority`
