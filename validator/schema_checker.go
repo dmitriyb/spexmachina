@@ -2,6 +2,7 @@ package validator
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io/fs"
 	"os"
@@ -13,13 +14,17 @@ import (
 	"github.com/santhosh-tekuri/jsonschema/v6/kind"
 )
 
-// compiledSchemas holds precompiled JSON Schemas for project.json and module.json.
+// compiledSchemas holds precompiled JSON Schemas for project.json, module.json
+// and the units file. units is nil, with unitsFile empty, when the resolved
+// profile declares no units file.
 type compiledSchemas struct {
-	project *jsonschema.Schema
-	module  *jsonschema.Schema
+	project   *jsonschema.Schema
+	module    *jsonschema.Schema
+	units     *jsonschema.Schema
+	unitsFile string
 }
 
-// compileSchemas composes the project and module JSON Schemas from the
+// compileSchemas composes the project, module and units-file JSON Schemas from the
 // given resolved profile and compiles them. Composition and compilation
 // happen once per CheckSchema call and are reused for every file that call
 // validates, so a spec of a hundred modules costs one compilation and one
@@ -62,10 +67,32 @@ func compileSchemas(profile *schema.Profile) (*compiledSchemas, error) {
 		return nil, fmt.Errorf("validator: compile module schema: %w", err)
 	}
 
-	return &compiledSchemas{project: projSchema, module: modSchema}, nil
+	cs := &compiledSchemas{project: projSchema, module: modSchema}
+
+	// A profile declaring no units file composes no units schema.
+	unitsBytes, err := schema.ComposeUnitsSchema(profile)
+	if err != nil {
+		return nil, fmt.Errorf("validator: compose units schema: %w", err)
+	}
+	if unitsBytes != nil {
+		unitsDoc, err := jsonschema.UnmarshalJSON(bytes.NewReader(unitsBytes))
+		if err != nil {
+			return nil, fmt.Errorf("validator: parse units schema: %w", err)
+		}
+		if err := c.AddResource("units.schema.json", unitsDoc); err != nil {
+			return nil, fmt.Errorf("validator: add units schema: %w", err)
+		}
+		if cs.units, err = c.Compile("units.schema.json"); err != nil {
+			return nil, fmt.Errorf("validator: compile units schema: %w", err)
+		}
+		cs.unitsFile = profile.UnitsFileName()
+	}
+
+	return cs, nil
 }
 
-// CheckSchema validates project.json and all module.json files in specDir
+// CheckSchema validates project.json, all module.json files and the units
+// files beside them in specDir
 // against the JSON Schemas composed from the spec directory's resolved
 // profile. It returns all violations found.
 //
@@ -106,10 +133,13 @@ func CheckSchemaFS(fsys fs.FS) []ValidationError {
 	projErrs, projData := validateFile(fsys, "project.json", "project.json", schemas.project)
 	errs = append(errs, projErrs...)
 
-	// If project.json failed to parse, we can't discover modules.
+	// If project.json failed to read or parse, we can't discover modules,
+	// and no units file is opened.
 	if projData == nil {
 		return errs
 	}
+
+	errs = append(errs, validateUnitsFile(fsys, "", schemas)...)
 
 	// Extract module paths from project.json to validate each module.json.
 	modulePaths, extractErr := extractModulePaths(projData)
@@ -128,8 +158,30 @@ func CheckSchemaFS(fsys fs.FS) []ValidationError {
 		displayPath := modPath + "/module.json"
 		modErrs, _ := validateFile(fsys, modFilePath, displayPath, schemas.module)
 		errs = append(errs, modErrs...)
+		errs = append(errs, validateUnitsFile(fsys, modPath, schemas)...)
 	}
 
+	return errs
+}
+
+// validateUnitsFile validates the units file beside project.json (dir "") or
+// beside a module.json (dir the module's path) against the composed units
+// schema. A profile declaring no units file reads none, and a units file
+// that does not exist is no error — only a file that is present is held to
+// the schema.
+func validateUnitsFile(fsys fs.FS, dir string, schemas *compiledSchemas) []ValidationError {
+	if schemas.units == nil {
+		return nil
+	}
+	filePath, displayPath := schemas.unitsFile, schemas.unitsFile
+	if dir != "" {
+		filePath = path.Join(dir, schemas.unitsFile)
+		displayPath = dir + "/" + schemas.unitsFile
+	}
+	if _, err := fs.Stat(fsys, filePath); errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+	errs, _ := validateFile(fsys, filePath, displayPath, schemas.units)
 	return errs
 }
 
