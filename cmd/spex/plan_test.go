@@ -946,6 +946,27 @@ func TestPlanCommand_J1_SchemaViolatingJournalLine_BrokenProject(t *testing.T) {
 	}
 }
 
+// TestPlanCommand_J1_DeclaredEventAccepted is the other half of J1: the same
+// journal shape as the schema-violating case, with the second line carrying a
+// declared event instead, is accepted by plan and produces a changeset.
+func TestPlanCommand_J1_DeclaredEventAccepted(t *testing.T) {
+	f := setupPlanFixture(t)
+	writeTestJournal(t, f.specDir, []string{
+		`{"event":"registered","eid":"cafe0000:` + f.proposal + `","proposal":"` + f.proposal + `","git_head":"cafe0000"}`,
+		`{"event":"refresh","git_head":"cafe0000","absorbed":[]}`,
+	})
+
+	stdout, stderr, err := runPlan(t, "",
+		"--proposal", f.proposal, "--git-head", f.gitHead, "--diff", f.diffPath, "--tasks", f.tasksAllOpen, "--spec-dir", f.specDir,
+	)
+	if err != nil {
+		t.Fatalf("want no error for a schema-valid journal, got %v\n%s", err, stderr)
+	}
+	if stdout == "" {
+		t.Error("want a changeset on stdout for a schema-valid journal, got none")
+	}
+}
+
 func TestPlanCommand_S12_UnresolvableDep_Exit2(t *testing.T) {
 	dir := t.TempDir()
 	specDir := filepath.Join(dir, "spec")
