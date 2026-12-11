@@ -709,7 +709,7 @@ func (c *formatChecker) checkReach(module string, target *fnode, loc, subject, q
 		return
 	}
 	if module == "" {
-		c.add("reach", loc, "%s: %q names unit %s of module %s, which the project level cannot reach; fix: state the fact without the link, or link a project unit",
+		c.add("reach", loc, "%s: %q names unit %s of module %s, which the project level cannot reach; fix: state the fact without the link",
 			subject, clip(quote), target.id, target.module)
 		return
 	}

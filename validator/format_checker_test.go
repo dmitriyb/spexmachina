@@ -387,6 +387,18 @@ func TestFormat_F3_ReachFollowsRequiresModule(t *testing.T) {
 	}
 }
 
+// F3: the project level requires no module, so a project-level description
+// linking a module's unit is a reach refusal with the literal fix.
+func TestFormat_F3_ProjectLevelCannotReachModuleUnit(t *testing.T) {
+	f := newFmtFixture(t)
+	f.replace(t, "project.json", `"description": "A project requirement."`, `"description": "A project requirement, see [[`+uTerm+`|Report]]."`)
+	errs, _ := f.check(t)
+	e := wantOne(t, errs, "reach", uTerm, "module alpha", "project level cannot reach", "fix: state the fact without the link")
+	if strings.Contains(e.Message, "link a project unit") || !strings.HasPrefix(e.Path, "project.json") {
+		t.Fatalf("entry = %+v", e)
+	}
+}
+
 func TestFormat_F3_ProjectUnitInReachEverywhere(t *testing.T) {
 	// gamma's good leaf already lists the project's exit 0; the good tree
 	// accepting it is the assertion.
@@ -681,16 +693,7 @@ func TestFormat_OwnerScope(t *testing.T) {
 			errs, _ := f.check(t)
 			// The owner finding is the only one: a unit held elsewhere is the
 			// owner rule's alone, never an `order` one in its owner's leaf.
-			var owner []ValidationError
-			for _, e := range errs {
-				if strings.HasPrefix(e.Message, "order ") {
-					t.Fatalf("order finding for a unit held elsewhere: %+v", e)
-				}
-				if strings.HasPrefix(e.Message, "owner ") {
-					owner = append(owner, e)
-				}
-			}
-			e := wantOne(t, owner, "owner", tt.fragments...)
+			e := wantOne(t, errs, "owner", tt.fragments...)
 			if !strings.HasPrefix(e.Path, tt.path) {
 				t.Fatalf("path = %q, want it to start with %q", e.Path, tt.path)
 			}
