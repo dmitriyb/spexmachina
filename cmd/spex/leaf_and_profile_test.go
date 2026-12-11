@@ -26,8 +26,9 @@ import (
 
 // runProfileSpex is like runSpex (helpers_test.go) but carries the profile
 // and validate command trees, mirroring runRenderSpex's pattern
-// (render_test.go) — the leaf's Setup says every scenario assembles the
-// command tree in place rather than spawning a process.
+// (render_test.go). Assembling the command tree in place rather than
+// spawning a process is this test's own choice; the leaf's Setup only
+// requires that every command be invoked with --spec-dir naming the fixture.
 func runProfileSpex(t *testing.T, args ...string) (stdout string, execErr error) {
 	t.Helper()
 	rootCmd := cli.NewRootCmd()
