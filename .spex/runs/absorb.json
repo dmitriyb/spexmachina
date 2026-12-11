@@ -1,14 +1,50 @@
 [
   {
-    "node": "65013bcc73e6",
-    "reason": "JournalLineSchema: the version-clock sentence now names profile format version 3 and spec format version 2 as stamping no different v, and the admitted node types add claim from profile version 3 with its absorption role; the shipped schema checks node_type by pattern only, so claim is already admitted and no code changes; pinned by TestJournalLineSchema_S7_NodeTypeShapeCheckedNotEnumerated"
+    "node": "f1a672216ce9",
+    "reason": "ImpactClassifier: the Impact Levels table's structural row adds claim beside meta and requirement, converging on rule 6 and the v3 default profile the shipped classifier already follows; no other section changed; pinned by TestREQ5_Classify_DefaultProfileRules (claim -> structural row)"
   },
   {
-    "node": "a483524c406c",
-    "reason": "Refresh mode tests: only the bootstrap scenario's rationale changed, from refresh absorbing only added requirement and api leaves to refresh absorbing every declared type both ways, which the shipped handler does; the scenario's Given, When and Then are unchanged; pinned by TestREQ_e68653819f38_Refresh_RefusesEmptyJournal and TestREQ_e68653819f38_Refresh_AbsorbsAddedComponent"
+    "node": "45a52ae06265",
+    "reason": "Diff and classification flow: the DiffEngine -> ImpactClassifier node_type vocabulary and the default-assignment table add claim (structural), matching the shipped classifier; no shape or step changed; pinned by TestREQ5_Classify_DefaultProfileRules"
   },
   {
-    "node": "b6758cdfabc4",
-    "reason": "RootCommand: count-only correction in The declared surfaces prose, sixteen to fifteen of the nineteen invocations declared as api nodes (nineteen less the four groupings node, edge, leaf and profile); the constructor list and registration order are unchanged and no code path moves; no Go test can pin a count of spec nodes, the evidence is the arithmetic over the invocation list the same sentence gives"
+    "node": "b4b4eba6b551",
+    "reason": "MarkdownRenderer: the golden-file sentence now states one golden for the migrated baseline fixture, which holds both migrated modules in one spec directory, instead of one per module; rendering rules unchanged; pinned by TestFR1_S12_BaselineMarkdownEqualsGolden against cmd/spex/testdata/render_baseline_golden.md"
+  },
+  {
+    "node": "6aad73fe1bc2",
+    "reason": "Render command tests: S12 heading and Given/When, and S14 Given/When, name the one baseline fixture with one combined golden instead of a fixture and golden per module; Then clauses unchanged; pinned by TestFR1_S12_BaselineMarkdownEqualsGolden and TestFR3_S14_UnitsReachJSONNotDOT"
+  },
+  {
+    "node": "ccfae4f355b3",
+    "reason": "Upgrade Command Tests: Cases reword the --version case (check appended as given, a pinned check compares against that release) and add the rollback case (alone appended; with --version or --check/--dry-run refused before invocation, naming the fix), as the arch leaf already settles; pinned by TestUpgrade_VersionPinTravelsAsEnvCheckAppendedAsGiven, TestUpgrade_RollbackAppendedAsGiven and TestUpgrade_RollbackCombinationsRefusedBeforeInvocation"
+  },
+  {
+    "node": "dad7c5e68169",
+    "reason": "Validation pipeline tests: V19's Then locates the unlisted-unit order error at the unit's node in the units file, its message naming the leaf, where the shipped checker reports it (format_checker.go order finding at u.node.loc); Given/When unchanged; pinned by TestFR7_V19_ValidateCommand_MigratedModuleHeldByFormat"
+  },
+  {
+    "node": "ee88263d6555",
+    "reason": "SchemaLoader: Responsibilities key the units schema on the profile's units file declaration rather than the claim type name, and the intro and hand-back bullets add the units-file schema to what is composed and what the validator compiles; the shipped ComposeUnitsSchema returns none when UnitsFile is nil; pinned by TestFR3_NoUnitsFileDeclaredComposesNone"
+  },
+  {
+    "node": "78883b84c32d",
+    "reason": "ModuleSchema: the units paragraph's owner-rule sentence adds the units-file scope condition, a rule the format check owns (FormatChecker minted in this run); the composed module document itself does not change; pinned by TestFR9_P2_ComposedSchemasEqualShippedGolden"
+  },
+  {
+    "node": "59235a75aa44",
+    "reason": "ValidateCommand: the fixed check-order list's schema entry names units files beside project.json and module.json; the command's own dispatch and order do not change, and the units-file conformance it names is owed by the SchemaChecker component task and the Conformance and content tests S19 task minted in this run; pinned by TestFR7_ValidateCommand_ChecksRunInFixedOrder"
+  },
+  {
+    "node": "832e170fa3c0",
+    "reason": "Validation pipeline flow: the SchemaChecker sentence and the checker-loading constraint name units files; no step or shape changes, and the units-file conformance is owed by the SchemaChecker and S19 tasks minted in this run; pinned by TestFR7_ValidateCommand_ChecksRunInFixedOrder"
+  },
+  {
+    "node": "cd726f8b088b",
+    "reason": "ProfileLoader: Validate adds a non-bare units file name and any_type misuse to the malformed conditions; the version clause names the wire keys any_type, text_list, units_file {type, file} and similarity_threshold, fills the threshold from the default profile for a v3 document omitting it, declares no units file for one omitting units_file, and fills the units file in v1/v2 only where resolution added the unit type; all shipped since spexmachina-ooeu.7 (#555); pinned by TestFR9_P9_DefaultCarriesUnitDeclarations, TestFR9_P9_CustomUnitNamedTypeGetsNoUnitsFile, TestFR9_P9_Version3OmittingUnitDeclarations and TestFR9_P10_Version3KeysAreMalformedOutOfPlace"
+  },
+  {
+    "node": "f72baab0289d",
+    "reason": "Authoring flow: Data Shapes 'Into a worker' and step 3 state that a unit's add carries no name and no module, its owner among the field values and an optional insert-after item beside them; shipped in author/node_units.go (refusals of a name and of --module) and NodeAddInput.After; pinned by TestAuthoringFlow_UnitAddCarriesNoNameAndNoModule (written in this PR, shown red with the refusals removed) and TestN22_AddUnitWritesUnitsFileAndOneLeafLine"
   }
 ]
