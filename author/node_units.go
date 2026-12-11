@@ -125,7 +125,7 @@ func addUnit(specDir string, before validator.MemFS, profile *schema.Profile, in
 		return nil, []RefusalEntry{undeclaredNodeTypeRefusal(input.TypeName, profile)}, nil
 	}
 
-	if place.ownerFound && !place.projectScope {
+	if place.ownerFound {
 		if _, present := before[place.unitsFile]; !present {
 			return nil, []RefusalEntry{unitsFileMissingRefusal(place, input.TypeName)}, nil
 		}
@@ -290,12 +290,21 @@ func removeUnitItem(data []byte, id string) ([]byte, bool) {
 	return []byte(strings.Join(out, "\n")), removed
 }
 
-// unitsFileMissingRefusal is addUnit's own guard for an owner in a module
-// that carries no units file: a module comes under the format check only
-// whole, so the first units file is the module's migration, not a side
-// effect of adding one unit. It guards a module only: the spec licenses no
-// such refusal for a project-level owner (see the drift report).
+// unitsFileMissingRefusal is addUnit's own guard for an owner whose units
+// file does not exist, in a module or beside project.json: a module comes
+// under the format check only whole, and the project's units file binds the
+// description of every project-level node the moment it exists, so the first
+// units file is written deliberately, not as a side effect of adding one unit
+// (arch_node_editor.md, "Adding and removing a unit").
 func unitsFileMissingRefusal(p unitPlacement, typeName string) RefusalEntry {
+	if p.projectScope {
+		return RefusalEntry{
+			Check:   "node",
+			Message: fmt.Sprintf("the project carries no units file (%s); it binds the description of every project-level node the moment it exists", p.unitsFile),
+			Path:    p.unitsFile,
+			Fix:     fmt.Sprintf("write the project's units file first — %s, binding the descriptions of the project-level nodes to units — then run spex node add --type %s", p.unitsFile, typeName),
+		}
+	}
 	where := fmt.Sprintf("module %q", p.moduleName)
 	return RefusalEntry{
 		Check:   "node",
