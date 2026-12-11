@@ -26,8 +26,9 @@ import (
 
 // runProfileSpex is like runSpex (helpers_test.go) but carries the profile
 // and validate command trees, mirroring runRenderSpex's pattern
-// (render_test.go) — the leaf's Setup says every scenario assembles the
-// command tree in place rather than spawning a process.
+// (render_test.go). Assembling the command tree in place rather than
+// spawning a process is this test's own choice; the leaf's Setup only
+// requires that every command be invoked with --spec-dir naming the fixture.
 func runProfileSpex(t *testing.T, args ...string) (stdout string, execErr error) {
 	t.Helper()
 	rootCmd := cli.NewRootCmd()
@@ -659,7 +660,6 @@ func TestREQ_1631cb19fac3_L7_NotContentBearingRefused(t *testing.T) {
 // writes the new node's leaf skeleton itself, and a following
 // `spex leaf scaffold` over the same id is a no-op.
 func TestREQ_1631cb19fac3_L8_NodeAddScaffoldsThroughSamePath(t *testing.T) {
-	t.Skip("TODO(bead:spexmachina-ooeu.45): fix after spexmachina-ooeu.43 changed the content slug — a trailing word repeating the prefix is dropped, so the leaf is flow_demo.md, not flow_demo_flow.md (test_leaf_and_profile.md L8)")
 	dir := t.TempDir()
 	buildAuthorCmdFixture(t, dir)
 
@@ -669,17 +669,17 @@ func TestREQ_1631cb19fac3_L8_NodeAddScaffoldsThroughSamePath(t *testing.T) {
 	}
 
 	flowID := schema.IdentityHash("alpha", "data_flow", "Demo flow")
-	flowPath := filepath.Join(dir, "alpha", "flow_demo_flow.md")
+	flowPath := filepath.Join(dir, "alpha", "flow_demo.md")
 	data, err := os.ReadFile(flowPath)
 	if err != nil {
 		t.Fatalf("read %s: %v", flowPath, err)
 	}
 	content := string(data)
 	if !strings.HasPrefix(content, "# Demo flow\n") {
-		t.Fatalf("flow_demo_flow.md does not open with '# Demo flow': %s", content)
+		t.Fatalf("flow_demo.md does not open with '# Demo flow': %s", content)
 	}
 	if !strings.Contains(content, "## Data Shapes") {
-		t.Fatalf("flow_demo_flow.md does not carry the data_flow heading: %s", content)
+		t.Fatalf("flow_demo.md does not carry the data_flow heading: %s", content)
 	}
 
 	scaffoldOut, err := runLeafSpex(t, "leaf", "scaffold", flowID, "--spec-dir", dir)
@@ -708,7 +708,6 @@ func TestREQ_1631cb19fac3_L8_NodeAddScaffoldsThroughSamePath(t *testing.T) {
 // a units file, the same scaffold of Comp2 writes the placeholder line L1
 // asserts.
 func TestREQ_1631cb19fac3_L9_OrderedLeafBareInModuleWithUnitsFile(t *testing.T) {
-	t.Skip("TODO(bead:spexmachina-ooeu.45): fix after spexmachina-ooeu.43 changed the content slug — the leaf is flow_unit.md, not flow_unit_flow.md (test_leaf_and_profile.md L9)")
 	dir := t.TempDir()
 	f := buildAuthorCmdFixture(t, dir)
 
@@ -758,12 +757,12 @@ func TestREQ_1631cb19fac3_L9_OrderedLeafBareInModuleWithUnitsFile(t *testing.T) 
 	if out, err := runLeafSpex(t, "node", "add", "Unit flow", "--type", "data_flow", "--module", "alpha", "--spec-dir", dir); err != nil {
 		t.Fatalf("node add: unexpected error: %v\n%s", err, out)
 	}
-	flow, err := os.ReadFile(filepath.Join(alpha, "flow_unit_flow.md"))
+	flow, err := os.ReadFile(filepath.Join(alpha, "flow_unit.md"))
 	if err != nil {
-		t.Fatalf("read flow_unit_flow.md: %v", err)
+		t.Fatalf("read flow_unit.md: %v", err)
 	}
 	if want := "# Unit flow\n\n## Data Shapes\n\n## Steps\n"; string(flow) != want {
-		t.Fatalf("flow_unit_flow.md = %q, want exactly %q", flow, want)
+		t.Fatalf("flow_unit.md = %q, want exactly %q", flow, want)
 	}
 
 	if out, err := runLeafSpex(t, "validate", "--spec-dir", dir); err != nil {
