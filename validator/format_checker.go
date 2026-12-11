@@ -418,13 +418,16 @@ func (c *formatChecker) checkModule(m *fmodule) {
 	c.checkDataDup(m)
 }
 
-// ownerExists reports whether owner is a declared node. The owner rule's
-// trigger is "a unit with no owner or one that does not exist"; whether an
-// owner may sit in another module is not decided by the spec (see
-// drifts/drift-spexmachina-ooeu.19.json), so existence is all it refuses on.
-func (c *formatChecker) ownerExists(owner string) bool {
-	_, ok := c.nodes[owner]
-	return ok
+// ownerScope reports whether owner lies within the scope of the units file
+// that holds u: a module's unit is owned by that module or a node declared in
+// it, a project unit by the project or a project-level node. A unit's owner is
+// not a link, so requires_module grants it no reach.
+func (c *formatChecker) ownerScope(u *funit, owner *fnode) bool {
+	if u.module == "" {
+		return owner.id == c.projectID || slices.ContainsFunc(c.projectNodes, func(n *fnode) bool { return n.id == owner.id })
+	}
+	m := c.byName[u.module]
+	return m != nil && (owner.id == m.id || slices.ContainsFunc(m.nodes, func(n *fnode) bool { return n.id == owner.id }))
 }
 
 func (c *formatChecker) checkUnits(units []*funit, module string) {
@@ -453,12 +456,29 @@ func (c *formatChecker) checkUnits(units []*funit, module string) {
 }
 
 func (c *formatChecker) checkOwner(u *funit) {
-	switch {
-	case u.owner == "":
+	if u.owner == "" {
 		c.add("owner", u.node.loc, "unit %s has no owner (text %q); fix: name the owner, or remove the unit", u.id, clip(u.text))
-	case !c.ownerExists(u.owner):
-		c.add("owner", u.node.loc, "unit %s names owner %q, which is no node (text %q); fix: name the owner, or remove the unit", u.id, u.owner, clip(u.text))
+		return
 	}
+	owner, ok := c.nodes[u.owner]
+	if !ok {
+		c.add("owner", u.node.loc, "unit %s names owner %q, which is no node (text %q); fix: name the owner, or remove the unit", u.id, u.owner, clip(u.text))
+		return
+	}
+	if c.ownerScope(u, owner) {
+		return
+	}
+	held, want := "the project's units file", "the project or a project-level node"
+	if u.module != "" {
+		held, want = fmt.Sprintf("module %s's units file", u.module), fmt.Sprintf("module %s or a node declared in it", u.module)
+	}
+	home := "the project's units file"
+	if owner.module != "" {
+		home = fmt.Sprintf("module %s's units file", owner.module)
+	}
+	c.add("owner", u.node.loc,
+		"unit %s names owner %q (%s %q), which lies outside the scope of %s, where a unit is owned by %s (text %q); fix: move the unit to %s",
+		u.id, u.owner, owner.typ, owner.name, held, want, clip(u.text), home)
 }
 
 // fieldKinds is the format's pairing of a unit field to the kinds that carry
@@ -686,6 +706,11 @@ func (c *formatChecker) checkReach(module string, target *fnode, loc, subject, q
 		return
 	}
 	if m := c.byName[module]; m != nil && m.requires[c.byName[target.module].id] {
+		return
+	}
+	if module == "" {
+		c.add("reach", loc, "%s: %q names unit %s of module %s, which the project level cannot reach; fix: state the fact without the link",
+			subject, clip(quote), target.id, target.module)
 		return
 	}
 	c.add("reach", loc, "%s: %q names unit %s of module %s, which module %q does not require; fix: add %s to requires_module of %s, or state the fact without the link",

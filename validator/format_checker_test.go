@@ -387,6 +387,18 @@ func TestFormat_F3_ReachFollowsRequiresModule(t *testing.T) {
 	}
 }
 
+// F3: the project level requires no module, so a project-level description
+// linking a module's unit is a reach refusal with the literal fix.
+func TestFormat_F3_ProjectLevelCannotReachModuleUnit(t *testing.T) {
+	f := newFmtFixture(t)
+	f.replace(t, "project.json", `"description": "A project requirement."`, `"description": "A project requirement, see [[`+uTerm+`|Report]]."`)
+	errs, _ := f.check(t)
+	e := wantOne(t, errs, "reach", uTerm, "module alpha", "project level cannot reach", "fix: state the fact without the link")
+	if strings.Contains(e.Message, "link a project unit") || !strings.HasPrefix(e.Path, "project.json") {
+		t.Fatalf("entry = %+v", e)
+	}
+}
+
 func TestFormat_F3_ProjectUnitInReachEverywhere(t *testing.T) {
 	// gamma's good leaf already lists the project's exit 0; the good tree
 	// accepting it is the assertion.
@@ -642,14 +654,97 @@ func TestFormat_DuplicateNonUnitID(t *testing.T) {
 	}
 }
 
-// owner: refused when it names no node; an owner that exists is accepted
-// wherever it sits (the spec does not decide cross-module ownership).
-func TestFormat_OwnerExistsAnywhere(t *testing.T) {
+// owner: a unit is owned within the scope of the units file that holds it — a
+// module's unit by that module or a node declared in it, a project unit by the
+// project or a project-level node. An owner elsewhere is an `owner` finding
+// whose fix moves the unit to the owner's units file; requires_module grants
+// an owner no reach, and the owner's leaf does not see the unit.
+func TestFormat_OwnerScope(t *testing.T) {
+	projID := schema.IdentityHash("project", "p")
+	tests := []struct {
+		name      string
+		mutate    func(t *testing.T, f *fmtFixture)
+		fragments []string
+		path      string
+	}{
+		{"module unit owned by a component of a required module", func(t *testing.T, f *fmtFixture) {
+			f.add(alphaUnitsFile, map[string]any{"id": "a10000000090", "owner": idStore, "text": "A stray fact."})
+		}, []string{"a10000000090", idStore, "module alpha", "move the unit to module beta's units file"}, alphaUnitsFile},
+		{"module unit owned by an unrelated module's component", func(t *testing.T, f *fmtFixture) {
+			f.unit(t, uB1)["owner"] = idGate
+		}, []string{uB1, idGate, "move the unit to module gamma's units file"}, "beta/claims.json"},
+		{"module unit owned by another module", func(t *testing.T, f *fmtFixture) {
+			f.unit(t, uG1)["owner"] = idBetaMod
+		}, []string{uG1, "move the unit to module beta's units file"}, "gamma/claims.json"},
+		{"module unit owned by the project", func(t *testing.T, f *fmtFixture) {
+			f.unit(t, uC1)["owner"] = projID
+		}, []string{uC1, "move the unit to the project's units file"}, alphaUnitsFile},
+		{"project unit owned by a module", func(t *testing.T, f *fmtFixture) {
+			f.add(projectUnits, map[string]any{"id": "e10000000090", "owner": idAlphaMod, "text": "A project claim."})
+		}, []string{"e10000000090", "move the unit to module alpha's units file"}, projectUnits},
+		{"project unit owned by a module component", func(t *testing.T, f *fmtFixture) {
+			f.add(projectUnits, map[string]any{"id": "e10000000091", "owner": idBuilder, "text": "A project claim."})
+		}, []string{"e10000000091", "move the unit to module alpha's units file"}, projectUnits},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			f := newFmtFixture(t)
+			tt.mutate(t, f)
+			errs, _ := f.check(t)
+			// The owner finding is the only one: a unit held elsewhere is the
+			// owner rule's alone, never an `order` one in its owner's leaf.
+			e := wantOne(t, errs, "owner", tt.fragments...)
+			if !strings.HasPrefix(e.Path, tt.path) {
+				t.Fatalf("path = %q, want it to start with %q", e.Path, tt.path)
+			}
+		})
+	}
+}
+
+// An owner inside the scope is accepted: the module itself, any node declared
+// in the module, the project itself, a project-level node.
+func TestFormat_OwnerInScopeAccepted(t *testing.T) {
+	projID := schema.IdentityHash("project", "p")
 	f := newFmtFixture(t)
-	f.unit(t, uB1)["owner"] = idGate // beta's unit owned by gamma's component
-	for _, e := range func() []ValidationError { errs, _ := f.check(t); return errs }() {
-		if strings.HasPrefix(e.Message, "owner ") {
-			t.Fatalf("owner that exists refused: %+v", e)
+	f.add(alphaUnitsFile, map[string]any{"id": "a10000000091", "owner": idAlphaMod, "text": "A module claim."})
+	f.add(alphaUnitsFile, map[string]any{"id": "a10000000092", "owner": idAlphaReq, "text": "A requirement claim."})
+	f.add(projectUnits, map[string]any{"id": "e10000000092", "owner": projID, "text": "A project claim."})
+	f.add(projectUnits, map[string]any{"id": "e10000000093", "owner": idProjectReq, "text": "A project requirement claim."})
+	errs, _ := f.check(t)
+	if len(errs) != 0 {
+		t.Fatalf("in-scope owners refused: %+v", errs)
+	}
+}
+
+// A bound project's units file binds the project's level: the description of a
+// project-level node is read by the text rules from the moment the file exists.
+func TestFormat_ProjectNodeDescriptionRead(t *testing.T) {
+	projID := schema.IdentityHash("project", "p")
+	const uP = "e10000000094"
+	planted := func(t *testing.T) *fmtFixture {
+		f := newFmtFixture(t)
+		f.add(projectUnits, map[string]any{"id": uP, "owner": projID, "text": "The project keeps one promise."})
+		f.replace(t, "project.json", `"A project requirement."`, `"A project requirement per [[`+uP+`]]."`)
+		return f
+	}
+
+	f := planted(t)
+	errs, _ := f.check(t)
+	e := wantOne(t, errs, "inline", "[["+uP+"]]", "write it in words")
+	if !strings.HasPrefix(e.Path, "project.json") {
+		t.Fatalf("path = %q, want project.json", e.Path)
+	}
+
+	// Without a project units file the project level is not bound: the same
+	// description is left to the checks that ran before.
+	f = planted(t)
+	delete(f.units, projectUnits)
+	f.replace(t, archGate, "- [["+uExit0+"]]\n", "")
+	f.replace(t, testAlpha, "- Run [["+idBuilder+"]] and read [["+uExit0+"]]", "- Run [["+idBuilder+"]]")
+	errs, _ = f.check(t)
+	for _, e := range errs {
+		if strings.HasPrefix(e.Path, "project.json") {
+			t.Fatalf("unbound project description read: %+v", e)
 		}
 	}
 }
