@@ -1151,3 +1151,135 @@ func TestFR7_V19_ValidateCommand_MigratedModuleHeldByFormat(t *testing.T) {
 		}
 	})
 }
+
+// S19 (conformance and content tests): units files are held by the composed
+// units schema, asserted through `spex validate`. The baseline gains a module
+// without a units file; each copy breaks one unit's shape, and restoring the
+// field returns the run to exit 0.
+func TestFR7_S19_ValidateCommand_UnitsFilesHeldByComposedSchema(t *testing.T) {
+	const bare = "bare"
+
+	// readUnits/writeUnits round-trip a units file through generic maps so a
+	// field can be set to a value of the wrong type.
+	readUnits := func(t *testing.T, path string) (map[string]any, []any) {
+		t.Helper()
+		data, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var doc map[string]any
+		if err := json.Unmarshal(data, &doc); err != nil {
+			t.Fatal(err)
+		}
+		units, ok := doc["units"].([]any)
+		if !ok {
+			t.Fatalf("%s: no units array", path)
+		}
+		return doc, units
+	}
+	writeUnits := func(t *testing.T, path string, doc map[string]any) {
+		t.Helper()
+		data, err := json.Marshal(doc)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, data, 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	// newSpec copies the baseline and adds the module that carries no units
+	// file.
+	newSpec := func(t *testing.T) string {
+		t.Helper()
+		dir := copyFormatBaseline(t)
+		pj := filepath.Join(dir, "project.json")
+		data, err := os.ReadFile(pj)
+		if err != nil {
+			t.Fatal(err)
+		}
+		edited := strings.Replace(string(data),
+			`"requires_module": ["f10000000001"]}`,
+			`"requires_module": ["f10000000001"]},
+    {"id": "f10000000009", "name": "`+bare+`", "path": "`+bare+`", "description": "A module with no units file."}`, 1)
+		if edited == string(data) {
+			t.Fatal("fixture edit did not apply")
+		}
+		if err := os.WriteFile(pj, []byte(edited), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.MkdirAll(filepath.Join(dir, bare), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		writeTestFile(t, filepath.Join(dir, bare), "module.json", `{"name": "`+bare+`", "description": "A module with no units file."}`)
+		return dir
+	}
+
+	dir := newSpec(t)
+	if out, err := runSpex(t, "validate", "--spec-dir", dir); err != nil {
+		t.Fatalf("fixture: want exit 0, got %v\noutput: %s", err, out)
+	}
+
+	tests := []struct {
+		name     string
+		file     string // units file, relative to the spec dir
+		id       string
+		field    string
+		broken   any
+		restored any
+		wantPath string
+	}{
+		{"module unit kind remark", "lifecycle/claims.json", "f60000000001", "kind", "remark", nil, "lifecycle/claims.json:/units/0/kind"},
+		{"term retired a string", "lifecycle/claims.json", "f60000000006", "retired", "settled", []any{"settled"}, "lifecycle/claims.json:/units/6/retired"},
+		{"project exit code value a string", "claims.json", "f20000000001", "value", "zero", float64(0), "claims.json:/units/0/value"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			dir := newSpec(t)
+			path := filepath.Join(dir, tt.file)
+			doc, units := readUnits(t, path)
+			var unit map[string]any
+			for _, u := range units {
+				if m := u.(map[string]any); m["id"] == tt.id {
+					unit = m
+				}
+			}
+			if unit == nil {
+				t.Fatalf("unit %s not in %s", tt.id, tt.file)
+			}
+
+			unit[tt.field] = tt.broken
+			writeUnits(t, path, doc)
+			out, err := runSpex(t, "validate", "--spec-dir", dir)
+			if err == nil {
+				t.Fatalf("want exit 1\noutput: %s", out)
+			}
+			report := parseReport(t, out)
+			var schemaErrs []validator.ValidationError
+			for _, e := range report.Errors {
+				if e.Check == "schema" {
+					schemaErrs = append(schemaErrs, e)
+				}
+				if strings.Contains(e.Path, bare) {
+					t.Fatalf("no entry may name %s, got %+v", bare, e)
+				}
+			}
+			if len(schemaErrs) != 1 {
+				t.Fatalf("want exactly one schema entry, got %d: %+v", len(schemaErrs), report.Errors)
+			}
+			if schemaErrs[0].Path != tt.wantPath {
+				t.Fatalf("want path %q, got %q", tt.wantPath, schemaErrs[0].Path)
+			}
+
+			if tt.restored == nil {
+				delete(unit, tt.field)
+			} else {
+				unit[tt.field] = tt.restored
+			}
+			writeUnits(t, path, doc)
+			if out, err := runSpex(t, "validate", "--spec-dir", dir); err != nil {
+				t.Fatalf("restored copy: want exit 0, got %v\noutput: %s", err, out)
+			}
+		})
+	}
+}
