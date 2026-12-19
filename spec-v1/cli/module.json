@@ -1,0 +1,162 @@
+{
+  "name": "cli",
+  "description": "The command-line infrastructure module of spex.",
+  "requirements": [
+    {
+      "id": "0d7b10a39eb0",
+      "preq_id": "c87aa373c2ed",
+      "type": "functional",
+      "name": "Root command and subcommand registration",
+      "description": ""
+    },
+    {
+      "id": "e15f238e9534",
+      "preq_id": "c87aa373c2ed",
+      "type": "functional",
+      "name": "Version command",
+      "description": ""
+    },
+    {
+      "id": "0c395440d59f",
+      "preq_id": "c87aa373c2ed",
+      "type": "functional",
+      "name": "Identity hash computation command",
+      "description": ""
+    },
+    {
+      "id": "293b27f73924",
+      "preq_id": "96c6c15ecc3e",
+      "type": "non_functional",
+      "name": "Bounded third-party CLI surface",
+      "description": ""
+    },
+    {
+      "id": "cb1775f0a576",
+      "type": "functional",
+      "name": "In-place upgrade command",
+      "preq_id": "5b50178bf72e",
+      "description": ""
+    }
+  ],
+  "components": [
+    {
+      "id": "b6758cdfabc4",
+      "name": "RootCommand",
+      "description": "The top-level command of spex.",
+      "content": "arch_root_command.md",
+      "implements": [
+        "0d7b10a39eb0",
+        "293b27f73924"
+      ]
+    },
+    {
+      "id": "bbdb70e6f9f7",
+      "name": "VersionCommand",
+      "description": "The component that provides [[283080bfd0cd]].",
+      "content": "arch_version_command.md",
+      "implements": [
+        "e15f238e9534"
+      ],
+      "uses": [
+        "b6758cdfabc4"
+      ]
+    },
+    {
+      "id": "a338e50fec70",
+      "name": "HashIDCommand",
+      "description": "The component that provides [[6c378662424f]].",
+      "content": "arch_hash_id_command.md",
+      "implements": [
+        "0c395440d59f"
+      ],
+      "uses": [
+        "b6758cdfabc4"
+      ]
+    },
+    {
+      "id": "ab15d9e23c4a",
+      "name": "UpgradeCommand",
+      "description": "The component that provides [[766b86a25cc2]].",
+      "content": "arch_upgrade_command.md",
+      "implements": [
+        "cb1775f0a576"
+      ],
+      "uses": [
+        "b6758cdfabc4"
+      ]
+    }
+  ],
+  "data_flows": [
+    {
+      "id": "8aae44eabf47",
+      "name": "Command Dispatch",
+      "description": "The path an invocation takes from the argument list to the subcommand that runs it.",
+      "content": "flow_command_dispatch.md",
+      "uses": [
+        "b6758cdfabc4",
+        "bbdb70e6f9f7",
+        "a338e50fec70"
+      ]
+    }
+  ],
+  "test_sections": [
+    {
+      "id": "476f594a2f5f",
+      "name": "Root Command Tests",
+      "content": "test_root_command.md",
+      "describes": [
+        "b6758cdfabc4"
+      ]
+    },
+    {
+      "id": "1d4fca99754e",
+      "name": "Version Command Tests",
+      "content": "test_version_command.md",
+      "describes": [
+        "bbdb70e6f9f7"
+      ]
+    },
+    {
+      "id": "379d1bf22453",
+      "name": "Hash ID Command Tests",
+      "content": "test_hash_id_command.md",
+      "describes": [
+        "a338e50fec70"
+      ]
+    },
+    {
+      "id": "ccfae4f355b3",
+      "name": "Upgrade Command Tests",
+      "content": "test_upgrade_command.md",
+      "describes": [
+        "ab15d9e23c4a"
+      ]
+    }
+  ],
+  "apis": [
+    {
+      "id": "6c378662424f",
+      "name": "spex hash-id",
+      "provided_by": [
+        "a338e50fec70"
+      ],
+      "group": "cli"
+    },
+    {
+      "id": "283080bfd0cd",
+      "name": "spex version",
+      "provided_by": [
+        "bbdb70e6f9f7"
+      ],
+      "group": "cli"
+    },
+    {
+      "id": "766b86a25cc2",
+      "name": "spex upgrade",
+      "provided_by": [
+        "ab15d9e23c4a"
+      ],
+      "group": "cli"
+    }
+  ]
+}
