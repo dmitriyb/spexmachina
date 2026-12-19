@@ -1,0 +1,1497 @@
+{
+  "units": [
+    {
+      "id": "cd84ca4edafe",
+      "name": "bd221f87d4d4",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "The first line of the markdown output is the project heading."
+    },
+    {
+      "id": "55b426380b2c",
+      "name": "925ef807f4f0",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "[[b4b4eba6b551]] iterates the node types the resolved profile declares, so a profile-declared type needs no change to [[b4b4eba6b551]]."
+    },
+    {
+      "id": "41c5eed6ad31",
+      "name": "8c737a4fce4d",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "[[b4b4eba6b551]] generates a single collated markdown document from the spec."
+    },
+    {
+      "id": "7c15c79457ed",
+      "name": "45c167476297",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "The markdown document includes all of the spec's content, inlining the content of the spec's markdown files, each component's and data flow's content leaf among them."
+    },
+    {
+      "id": "754bdb81e6f8",
+      "name": "5ca1afff023b",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "Content inlined into the markdown document is copied verbatim from its markdown content file."
+    },
+    {
+      "id": "8d2316af717b",
+      "name": "21d9c6e266f4",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "Inlined content files have their headings shifted to fit the document hierarchy, a file's own `#` heading rendering at `####`."
+    },
+    {
+      "id": "946bc67ec27f",
+      "name": "d7437c9ce3eb",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "Shifted headings stop at `######`, so deeper headings all land on `######`."
+    },
+    {
+      "id": "7987425e0db4",
+      "name": "940798a9d5ab",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "A node with no content file renders as a bare `####` heading of its name."
+    },
+    {
+      "id": "3f5cc1520375",
+      "name": "0d8447161bdf",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "Markdown output gives the project overview first and then one section per module."
+    },
+    {
+      "id": "339ea0c18d56",
+      "name": "6580831e8be8",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "The `FR` and `NFR` prefixes in markdown are positional labels, not identities."
+    },
+    {
+      "id": "ac420849571c",
+      "name": "d9856e2bce44",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "Markdown omits a module's empty subsection headings but always writes its `## Module:` heading."
+    },
+    {
+      "id": "028bdfde75ce",
+      "name": "6ca8fcc78606",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "Markdown output, including that of [[2c08890a5e56]] with `--format markdown` for a migrated module, carries each unit as its text, never its id, where the unit is listed or owned."
+    },
+    {
+      "id": "ab5b68ff5469",
+      "name": "d54e2f2c71f5",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "In an ordered owner's leaf, [[b4b4eba6b551]] replaces each unit item with that unit's text, in leaf order."
+    },
+    {
+      "id": "508e8e73a109",
+      "name": "7dcd578be62e",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "In markdown, a requirement's line is followed by the statements and rationale it owns."
+    },
+    {
+      "id": "a199a06da1b7",
+      "name": "9cff50016307",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "In markdown, a module's own units follow its description."
+    },
+    {
+      "id": "32715442bcf5",
+      "name": "2b2cfb25052e",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "In markdown an api's units are rendered grouped by slot."
+    },
+    {
+      "id": "908ea9fca1bc",
+      "name": "6e74fa268997",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "In markdown a link inside a sentence renders as the label of the term or exit code it names, or as the name of the node it names."
+    },
+    {
+      "id": "9758bcf86562",
+      "name": "e2480f34a0b8",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "In markdown, the list after an em dash that ends a rationale or a step renders apart from the sentence, as a nested list."
+    },
+    {
+      "id": "99ff78d1dc96",
+      "name": "31b25df1290e",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "In markdown a `data` unit is rendered verbatim in a fence carrying its `lang`."
+    },
+    {
+      "id": "42bbd057ee06",
+      "name": "afc60233de5c",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "A module without a units file renders in markdown exactly as before units existed."
+    },
+    {
+      "id": "94e9447ed92c",
+      "name": "d2e84f35981e",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "The migrated baseline fixture, holding both migrated modules in one spec directory, has one golden file holding its markdown rendering."
+    },
+    {
+      "id": "374faad9e20d",
+      "name": "9f4a68dbc838",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "[[3c8a43221ed2]] with `--render` uses [[b4b4eba6b551]] to render one node's bundle."
+    },
+    {
+      "id": "7e457b9d2f9c",
+      "name": "9958214bd283",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "Under `--format markdown`, the renderer [[2c08890a5e56]] hands the parsed graph to is [[b4b4eba6b551]]."
+    },
+    {
+      "id": "f188bb65d58e",
+      "name": "9b3bd5f3f3e6",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "[[b4b4eba6b551]] projects an api's name, group and description and omits its `provided_by`."
+    },
+    {
+      "id": "00cb80365ac6",
+      "name": "9b86f0ff888f",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "The edge kinds of the DOT output are the reference kinds the resolved profile declares, plus the `requires_module` edge and the `coupled` edge."
+    },
+    {
+      "id": "3b3e5a3ac62c",
+      "name": "2d90e1842eac",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] generates a single graphviz `digraph` from the spec and emits nothing else, its output starting with `digraph spec {`."
+    },
+    {
+      "id": "b4e71e3e7097",
+      "name": "524f35bfda49",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "The DOT output of [[2c08890a5e56]] is syntactically valid DOT."
+    },
+    {
+      "id": "01f4d29d86a5",
+      "name": "c405fd23bf3e",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "The DOT graph [[45331bdc0bd0]] generates is laid out left to right, with `rankdir=LR`."
+    },
+    {
+      "id": "e7ddb7eba959",
+      "name": "48cff653a482",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] maps each spec node it draws to a DOT node with a shape."
+    },
+    {
+      "id": "6d6e66adec69",
+      "name": "ad3ea40426d0",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] labels every DOT node with its declared name."
+    },
+    {
+      "id": "24c4b94fa1a4",
+      "name": "dd90a53497e1",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] draws a project requirement as a lightblue box."
+    },
+    {
+      "id": "a2b1388e9e5a",
+      "name": "455328df81bc",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] draws a module as a lightgray folder."
+    },
+    {
+      "id": "25773e13fbad",
+      "name": "5e8520d7912d",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] draws a module requirement with shape `box`."
+    },
+    {
+      "id": "9ccc2b01d829",
+      "name": "51bfbf0601d6",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] draws a component with shape `component`."
+    },
+    {
+      "id": "1d151a32a110",
+      "name": "c759d6c0bbb4",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] draws a data flow with shape `ellipse`."
+    },
+    {
+      "id": "7dda1b2924c6",
+      "name": "56d1393443aa",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] draws an api as a paleturquoise `cds` shape."
+    },
+    {
+      "id": "3def0d664aaf",
+      "name": "29892a34f665",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] does not draw an api's description or group."
+    },
+    {
+      "id": "272e15f5e7e2",
+      "name": "3c39eede4ea3",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] draws a `depends_on` edge as a dashed arrow."
+    },
+    {
+      "id": "af9f924e0868",
+      "name": "19afdddd894b",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] draws a `requires_module` edge as a solid arrow."
+    },
+    {
+      "id": "9c348e42419a",
+      "name": "844cc3e90023",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] draws an `implements` edge as a blue solid arrow."
+    },
+    {
+      "id": "d3de775a16cb",
+      "name": "3f5d1078790b",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] draws a `uses` edge as a dotted arrow."
+    },
+    {
+      "id": "9e5e24ae5d6a",
+      "name": "f2990b4deb8d",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] draws a `provided_by` edge as a purple solid arrow."
+    },
+    {
+      "id": "92c8d1827d0d",
+      "name": "9f6123310193",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] draws a `preq_id` edge as a dashed arrow."
+    },
+    {
+      "id": "80dc47d089db",
+      "name": "682903c63d0c",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] draws each spec edge between two nodes it draws as a DOT edge."
+    },
+    {
+      "id": "3549891f278f",
+      "name": "adba913e7626",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "Every DOT edge [[45331bdc0bd0]] draws carries a label naming its edge kind."
+    },
+    {
+      "id": "fbecc770148c",
+      "name": "dc6869d42d40",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "The node kinds [[45331bdc0bd0]] draws are taken from the node types the resolved profile declares."
+    },
+    {
+      "id": "ea1556146503",
+      "name": "19d980c60d68",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "A profile-declared node type needs no change to [[45331bdc0bd0]] to reach the DOT graph."
+    },
+    {
+      "id": "827c48bf5e92",
+      "name": "0e904dc9a577",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] renders each module as a DOT cluster subgraph."
+    },
+    {
+      "id": "08c36697971c",
+      "name": "6a50fae62036",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "Each module's DOT cluster subgraph holds that module's own nodes."
+    },
+    {
+      "id": "9677cb7eaadd",
+      "name": "37fa6bc54571",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "A module's DOT cluster is named `cluster_` followed by the module name."
+    },
+    {
+      "id": "fb8b9a92b07b",
+      "name": "f082d775fab6",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "The DOT output carries no unit."
+    },
+    {
+      "id": "b15f76ec1156",
+      "name": "f5c0e1d77535",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "The DOT output carries no edge to a unit."
+    },
+    {
+      "id": "73f6d1bb69b3",
+      "name": "3060d0e85e0e",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "[[172d16ca0eac]] generates a machine-readable JSON graph from the spec as a single JSON document."
+    },
+    {
+      "id": "74142f784808",
+      "name": "c45bc8f4b98c",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "The full JSON graph [[172d16ca0eac]] generates includes all of the spec's metadata and content."
+    },
+    {
+      "id": "80b24fbec5f3",
+      "name": "9b2648423aee",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "The full JSON graph has top-level `nodes` and `edges` arrays."
+    },
+    {
+      "id": "ddcc4d058735",
+      "name": "e5eb868318da",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "Every node of the full JSON graph carries `id`, `type` and `name`, and carries `description`, `content`, `module` and `group` only where its declaration has them."
+    },
+    {
+      "id": "b81df5799e49",
+      "name": "502e2aadcf18",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "The nodes of the JSON graph follow the spec's declaration order."
+    },
+    {
+      "id": "e4419d6caee9",
+      "name": "6a53368c72f1",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "The JSON graph carries every node type the resolved profile declares."
+    },
+    {
+      "id": "4048b3a86574",
+      "name": "e35009bd8ae3",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "The JSON graph carries each unit as a node of type `claim` with its kind and text, and one edge to its owner."
+    },
+    {
+      "id": "1d1a9342139c",
+      "name": "b69d8810cf7f",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "The id of a module's own node in the full JSON graph has the form `module:<name>:<type>:<id>`, where `<type>` is the abbreviated node kind (`req`, `comp`, `flow`, `test`, `api`)."
+    },
+    {
+      "id": "353e78d1ad04",
+      "name": "811eb480933d",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "In the full JSON graph a module's id is `module:<name>`, a project requirement's is `project:req:<id>`, and the project's is `project`."
+    },
+    {
+      "id": "7307ef8ca5a3",
+      "name": "aa0d3b803078",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "The `--slim` option of [[2c08890a5e56]] selects a slim JSON output instead of the full graph."
+    },
+    {
+      "id": "9a4e4977d9bb",
+      "name": "dc361bf77c7b",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "Slim JSON output carries nodes only, with no `edges` key."
+    },
+    {
+      "id": "fd864900178d",
+      "name": "74795d85775a",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "Slim JSON reduces every node, of every type, to no keys but `id`, `type`, `name` and `module`."
+    },
+    {
+      "id": "10174815da98",
+      "name": "feb733543256",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "A slim JSON node's `module` names its owning module and is absent on the project's own requirements and sections and on module nodes."
+    },
+    {
+      "id": "a7be9e9b4c8e",
+      "name": "5ebbeb1fde70",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "Slim JSON output is a single compact line."
+    },
+    {
+      "id": "7e2ba46bc3d1",
+      "name": "294dc8071589",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "Slim JSON includes every node type of the full JSON graph, except the project root."
+    },
+    {
+      "id": "d2f744d7f3d1",
+      "name": "bccf21035c26",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "A slim JSON node's id is copied from its declaration, never recomputed from the node's name."
+    },
+    {
+      "id": "6a81887e0585",
+      "name": "f7225ab9187a",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "[[172d16ca0eac]] projects an api's name, description, group and one `provided_by` edge per component."
+    },
+    {
+      "id": "558e35253d16",
+      "name": "f506a1517734",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] writes its rendered output to stdout in every format."
+    },
+    {
+      "id": "ca7325ca8975",
+      "name": "75d5f506eefe",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] writes its error messages, warnings and diagnostics to stderr."
+    },
+    {
+      "id": "7587b09a4fa1",
+      "name": "e116d87c6420",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] rejects an unknown format as an error."
+    },
+    {
+      "id": "86925ca4ccef",
+      "name": "f38bee1bbc68",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] reports an error when the spec directory will not read, including when it does not exist."
+    },
+    {
+      "id": "e5b82604783b",
+      "name": "3ea0a3821021",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "The error [[2c08890a5e56]] reports for a missing content file names the file and what references it."
+    },
+    {
+      "id": "b50c39a96276",
+      "name": "ce17602339b9",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] rejects a positional spec directory argument as an error instead of ignoring it."
+    },
+    {
+      "id": "c0c4c92a0e37",
+      "name": "6ae20f5a5c54",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] exits 1 when it fails."
+    },
+    {
+      "id": "04e9bed13276",
+      "name": "99db70e1bd68",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] exits 1 when it rejects a format."
+    },
+    {
+      "id": "1adbe2123102",
+      "name": "d5124ced7f71",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] exits 0 when it succeeds."
+    },
+    {
+      "id": "abc81ad1060d",
+      "name": "6bffcd98c977",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] leaves stdout empty when it fails."
+    },
+    {
+      "id": "a1cb44e7a1ff",
+      "name": "acf5ed60bb7a",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "The output formats the `--format` flag of [[2c08890a5e56]] selects are markdown, dot and json."
+    },
+    {
+      "id": "f9dd60dbf16c",
+      "name": "fdef1ca2202e",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "Rendering an unchanged spec twice produces byte-identical output, in JSON as in every other format."
+    },
+    {
+      "id": "d8132934f818",
+      "name": "70095f103205",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "The order of the nodes and of the edges in the output of [[2c08890a5e56]] is deterministic."
+    },
+    {
+      "id": "517972f87381",
+      "name": "4b7504489350",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "Every node in the output of [[2c08890a5e56]] carries its identity hash as its id."
+    },
+    {
+      "id": "2eb5e8b20297",
+      "name": "df01906ffa8d",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] runs [[7d1150c19724]] once per invocation."
+    },
+    {
+      "id": "48766642b5a3",
+      "name": "5bd144c5fe2c",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "The parsed graph has no index of the declarations by id."
+    },
+    {
+      "id": "698c46cd24eb",
+      "name": "35692cf41b26",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "The parsed graph indexes units by id."
+    },
+    {
+      "id": "0936f7341419",
+      "name": "e7cdc5d325b9",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "Nothing is read from disk after the parsed graph is built, so a renderer opens no files."
+    },
+    {
+      "id": "2f750f14f5f5",
+      "name": "57e92c4d0103",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "A field renamed, added or removed in the parsed graph requires an update to every renderer."
+    },
+    {
+      "id": "e4a26f49a97b",
+      "name": "5f7965a94675",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "The stdout of [[2c08890a5e56]], its JSON output in particular, is meant to be piped to other programs and tools."
+    },
+    {
+      "id": "ec65dd320f8a",
+      "name": "452caaa45745",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "Test sections get no node in the DOT output."
+    },
+    {
+      "id": "fabb7c9ef12a",
+      "name": "238b6064ff38",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "Test sections are not rendered in the markdown output."
+    },
+    {
+      "id": "6e655328e624",
+      "name": "0a73029f2a45",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "The JSON output includes test sections."
+    },
+    {
+      "id": "4f7eebe876c9",
+      "name": "a97368140ec4",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[7d1150c19724]] reads the spec through the resolved profile, so the nodes of every node type it declares reach the renderers on the same terms as the nodes of the built-in types."
+    },
+    {
+      "id": "552f40a122ac",
+      "name": "68898dace947",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[c56eefd05f42]] is the CLI entry point that provides [[2c08890a5e56]]."
+    },
+    {
+      "id": "97eda41064df",
+      "name": "197fc809d47e",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "The three render formats are one api surface, [[2c08890a5e56]], the only api the render module declares, not separate api nodes or entry points."
+    },
+    {
+      "id": "2be282ba64a7",
+      "name": "99bbf17eeb7a",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "The declared name of the api [[2c08890a5e56]] is the invocation string alone."
+    },
+    {
+      "id": "cefa9b7d02aa",
+      "name": "fdcf120ae789",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "Renaming the render subcommand reads as a removal plus an addition."
+    },
+    {
+      "id": "d1834dc13a2b",
+      "name": "4d7f934bf555",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[c56eefd05f42]] branches on no node type name."
+    },
+    {
+      "id": "1a4aaadc2e5b",
+      "name": "70b5961fc56a",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] hands the graph [[7d1150c19724]] parsed to exactly one renderer, the one the format names."
+    },
+    {
+      "id": "61cf8768d4d5",
+      "name": "0e569f8a77e1",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "All render formats are produced from the same graph."
+    },
+    {
+      "id": "9526c2a4118b",
+      "name": "53a8015e5e9d",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] settles its flags before reading any file of the spec directory."
+    },
+    {
+      "id": "7b7ae81257e3",
+      "name": "a2fe96a46939",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] rejects `--slim` with any format but `json`."
+    },
+    {
+      "id": "004d77c21594",
+      "name": "e981fd9ad817",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] declares no positional argument."
+    },
+    {
+      "id": "b1d23acf652e",
+      "name": "4c3a52cc8c3a",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "The format of [[2c08890a5e56]] defaults to markdown."
+    },
+    {
+      "id": "1d69280b92e9",
+      "name": "24cca600509d",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] exits 1 on an input error."
+    },
+    {
+      "id": "9b1b17e6ab23",
+      "name": "b3f2f2c6d7ac",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] fails on a rejected flag combination."
+    },
+    {
+      "id": "4782aa8a2d45",
+      "name": "bd7e7ef89a13",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] has exactly two outcomes, success or an error."
+    },
+    {
+      "id": "e41b7e8f8ef1",
+      "name": "0d7d1d5f7626",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] runs in a directory where [[063aeb01cdfe]] has never run."
+    },
+    {
+      "id": "4e343b0f5bb2",
+      "name": "dbb622cd5485",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] adds no flag for units."
+    },
+    {
+      "id": "0aa4010c86c3",
+      "name": "5c1bc38bcec6",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[2c08890a5e56]] produces no side effects beyond its output on stdout."
+    },
+    {
+      "id": "658390f54f89",
+      "name": "8417c28894bd",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "A node [[7d1150c19724]] hands on reaches an output only if that format draws it."
+    },
+    {
+      "id": "e925c244d5a4",
+      "name": "aa1a49bea92e",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[7d1150c19724]] must hand on a node that has no content file."
+    },
+    {
+      "id": "04b2100d1c07",
+      "name": "6eefa4df5e3d",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "Each renderer projects a different subset of an api's fields."
+    },
+    {
+      "id": "9afed018cead",
+      "name": "ad63ccdd4188",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "Sections are rendered generically, with no logic for any particular section type."
+    },
+    {
+      "id": "95013e9201d9",
+      "name": "46968c3eb9a5",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "[[7d1150c19724]] handles sections generically, knowing no section type."
+    },
+    {
+      "id": "da88eb64ec0d",
+      "name": "8a01236caa88",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] draws section nodes and places them outside the module clusters."
+    },
+    {
+      "id": "5af56b06fa9c",
+      "name": "4d0244e75834",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] gives section nodes a shape distinct from those of other node types."
+    },
+    {
+      "id": "003728bd4ce8",
+      "name": "8a69fa8ac752",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] draws a section as a mistyrose `tab`."
+    },
+    {
+      "id": "e0bbc01dac01",
+      "name": "07a0f1bdc9cb",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "In the DOT output, a coupled section has a coupling edge to the module node sharing its name."
+    },
+    {
+      "id": "67004a2f83b0",
+      "name": "bccfa1921418",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "In the DOT output, a section of another type than coupled, or one whose name matches no module, is drawn without a coupling edge."
+    },
+    {
+      "id": "6cace4b62cd4",
+      "name": "627794d5ca01",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "[[45331bdc0bd0]] draws a coupling edge as a bold solid arrow."
+    },
+    {
+      "id": "fbc1cbe12933",
+      "name": "129b1a4ec5a4",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "Sections reach the JSON output as ordinary graph nodes."
+    },
+    {
+      "id": "3e30aac23cc7",
+      "name": "2c436b58d152",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "A JSON section node's id has the form `section:<name>`."
+    },
+    {
+      "id": "57a41089fcce",
+      "name": "66e8fbc002eb",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "A JSON section node has type `section`."
+    },
+    {
+      "id": "b03857dab1dd",
+      "name": "df3c11987d3d",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "A JSON section node's `name` is the section name."
+    },
+    {
+      "id": "0c0c2a881a0c",
+      "name": "f48e385944c9",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "A JSON section node's `section_type` is the section's type."
+    },
+    {
+      "id": "90f19f12d31f",
+      "name": "c1774409d3b3",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "A JSON section node includes the section's freeform content fields, the envelope key winning any collision."
+    },
+    {
+      "id": "c7eb8c7da951",
+      "name": "aa8cd83861a0",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "In the JSON output, a coupled section has a `coupled` edge from `section:<name>` to `module:<name>`."
+    },
+    {
+      "id": "2ce1d6baa17b",
+      "name": "1c052c9b3155",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "Markdown places a `## Sections` heading after the project requirements and before the first module."
+    },
+    {
+      "id": "6937a00538d4",
+      "name": "2a51874683eb",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "The renderers iterate the sections and render each one."
+    },
+    {
+      "id": "1eaaae2c9e1c",
+      "name": "96bc34d88f51",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "Markdown renders a section's freeform content by walking its raw JSON."
+    },
+    {
+      "id": "fc49c4b4d86b",
+      "name": "09bd0a706136",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "In section content, objects render as nested lists or subsections."
+    },
+    {
+      "id": "7935f685b4cc",
+      "name": "e6793e6fc1d0",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "In section content, arrays render as ordered lists."
+    },
+    {
+      "id": "1c5d4f9e349b",
+      "name": "d38fa1e6ffa7",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "In section content, scalars render inline."
+    },
+    {
+      "id": "b612ab2179b3",
+      "name": "f33d36b180cb",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "Section freeform content is not heading-adjusted."
+    },
+    {
+      "id": "e466c690c2c5",
+      "name": "dcff5e3ffbf9",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "A coupled section's module components and data flows appear only in the module's section, not under the `## Sections` heading."
+    },
+    {
+      "id": "9f9ce52e07bc",
+      "name": "e72cad369991",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "The parsed project carries each section's envelope: id, name and type."
+    },
+    {
+      "id": "1b026bddcfba",
+      "name": "1a7bfd8d342c",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "[[7d1150c19724]] preserves each section's freeform content as raw JSON."
+    },
+    {
+      "id": "4337f39db6dd",
+      "name": "dc24edb1187a",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "[[7d1150c19724]] only reads and preserves the sections that are there."
+    },
+    {
+      "id": "6e64734c0385",
+      "name": "23660cfcae20",
+      "owner": "d1a61942bc21",
+      "kind": "statement",
+      "text": "[[7d1150c19724]] does not load or validate `section.schema.json`."
+    },
+    {
+      "id": "13a4d3366adf",
+      "name": "a08d4404c792",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[7d1150c19724]] parses the spec directory into an in-memory graph."
+    },
+    {
+      "id": "eeb701f4af48",
+      "name": "e525ce35141a",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "The graph [[7d1150c19724]] parses holds the typed spec nodes the renderers read."
+    },
+    {
+      "id": "53f8d68db949",
+      "name": "727894e77a4a",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[7d1150c19724]] has a single entry point."
+    },
+    {
+      "id": "bfa48f9e1a56",
+      "name": "083e04796ab0",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[7d1150c19724]] reads `project.json` and every `module.json` it declares."
+    },
+    {
+      "id": "4252f5fdbcf1",
+      "name": "650df1d07302",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "Under the default profile [[7d1150c19724]] reads exactly today's arrays."
+    },
+    {
+      "id": "d52b331512a9",
+      "name": "53a3abda783b",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[7d1150c19724]] reads the project's and each module's units file."
+    },
+    {
+      "id": "ca0fe5b1a85f",
+      "name": "4defe6d99e13",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "The parsed graph carries the project envelope."
+    },
+    {
+      "id": "d2a2c18f7eec",
+      "name": "6433d0fdef2e",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "Modules appear in `project.json` declaration order, in the parsed graph and in markdown output."
+    },
+    {
+      "id": "915ba11db4f3",
+      "name": "7ee1da97e5c0",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "Each declared module in the parsed graph carries its own declarations together with the text of every content file it named."
+    },
+    {
+      "id": "976ab355cdf0",
+      "name": "5d0c43cda314",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "Every unit read from the units files reaches the parsed graph attached to the node that owns it."
+    },
+    {
+      "id": "21943865210a",
+      "name": "8996e43ee6a7",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[7d1150c19724]] reads the markdown content file of every content-bearing declaration that names one."
+    },
+    {
+      "id": "ed2aeea5835c",
+      "name": "0c12c2aadd29",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[7d1150c19724]] holds the content files it reads in memory."
+    },
+    {
+      "id": "e6c66be1d618",
+      "name": "81219623b9b9",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[7d1150c19724]] reads test sections' content files."
+    },
+    {
+      "id": "7ffd1446a6bb",
+      "name": "e458f2eaaa40",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "Content is stored under the relative path the declaring node's `content` field holds."
+    },
+    {
+      "id": "e71259b7a97f",
+      "name": "5b2706c00e11",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "Renderers ask for a node's content by the path the node declared."
+    },
+    {
+      "id": "b2470a2cb388",
+      "name": "82a7defa381d",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "Not every node has a content file."
+    },
+    {
+      "id": "9495b450fa6c",
+      "name": "6093b91078e2",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "An api has no content file."
+    },
+    {
+      "id": "80571331460f",
+      "name": "611e1bbc5745",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "[[7d1150c19724]] opens only authored spec files, units files included."
+    },
+    {
+      "id": "b7864fcae64a",
+      "name": "d4cad8475996",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "In [[2c08890a5e56]], a file that will not parse fails the whole read with an error."
+    },
+    {
+      "id": "f29cb8b0ff13",
+      "name": "124e7cf73a37",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "The error of [[2c08890a5e56]] for a units file that will not parse names the units file."
+    },
+    {
+      "id": "55f99ce9c597",
+      "name": "5520cda6b07b",
+      "owner": "a596d8caefb1",
+      "kind": "statement",
+      "text": "The DOT subgraph of each module groups the module's contents together visually."
+    },
+    {
+      "id": "c3cbb74b41b3",
+      "name": "9667142873ed",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "Constructing synthetic IDs from the path makes every identifier in the flat graph representation globally unique."
+    },
+    {
+      "id": "88056076c015",
+      "name": "4412d3fd13ed",
+      "owner": "1078c088e0c6",
+      "kind": "statement",
+      "text": "A node's `content` in the JSON graph holds the markdown text itself rather than the path it was read from, so the document answers questions about the spec without its consumer touching the spec directory."
+    },
+    {
+      "id": "35a9a3839c10",
+      "name": "37d4524117ff",
+      "owner": "8d441659a190",
+      "kind": "statement",
+      "text": "The flag surface of [[2c08890a5e56]] is checked by review, not by the tool."
+    },
+    {
+      "id": "9f42cf31210d",
+      "name": "d0c318251c18",
+      "owner": "8828685278e9",
+      "kind": "statement",
+      "text": "`provided_by` is the only place in the graph where the surface-to-worker pairing is recorded, so a markdown rendering shows a module's external surface without showing which components stand behind it, and a reader of that output alone cannot recover the pairing from anywhere else."
+    },
+    {
+      "id": "8a7ea367d30a",
+      "name": "cbdf8e2f0315",
+      "owner": "8f2beb43e606",
+      "kind": "term",
+      "text": "The exit code a render command test scenario names, 0 or 1, read as whether the command returned no error or an error.",
+      "label": "ScenarioExitCode"
+    },
+    {
+      "id": "f4499c77c3b8",
+      "name": "1e8c2ea5c213",
+      "owner": "a596d8caefb1",
+      "kind": "rationale",
+      "text": "DOT edges are written last because they are the only statements that join two clusters, and an arrow crossing from one module to another is what the picture is for. — [[00cb80365ac6]], [[3b3e5a3ac62c]], [[b4e71e3e7097]], [[01f4d29d86a5]], [[e7ddb7eba959]], [[6d6e66adec69]], [[24c4b94fa1a4]], [[a2b1388e9e5a]], [[25773e13fbad]], [[9ccc2b01d829]], [[1d151a32a110]], [[7dda1b2924c6]], [[3def0d664aaf]], [[272e15f5e7e2]], [[af9f924e0868]], [[9c348e42419a]], [[d3de775a16cb]], [[9e5e24ae5d6a]], [[92c8d1827d0d]], [[80dc47d089db]], [[3549891f278f]], [[fbecc770148c]], [[ea1556146503]], [[827c48bf5e92]], [[08c36697971c]], [[9677cb7eaadd]], [[fb8b9a92b07b]], [[b15f76ec1156]], [[55f99ce9c597]]"
+    },
+    {
+      "id": "7888b597984d",
+      "name": "997e5cd900be",
+      "owner": "1078c088e0c6",
+      "kind": "rationale",
+      "text": "Recomputing slim ids from names would break the identity hashes that predate the current identity string, which [[e99a846810df]] and [[934d627f0e90]] still key on. — [[d2f744d7f3d1]]"
+    },
+    {
+      "id": "ce1a3831ce27",
+      "name": "e534914da873",
+      "owner": "8d441659a190",
+      "kind": "rationale",
+      "text": "Handing an api on is a contract rather than a courtesy because output is composable: a renderer walking only content files would silently drop a module's whole external surface, and an api whose `provided_by` is invisible reads as work belonging to nobody. — [[558e35253d16]], [[ca7325ca8975]], [[7587b09a4fa1]], [[86925ca4ccef]], [[e5b82604783b]], [[b50c39a96276]], [[c0c4c92a0e37]], [[04e9bed13276]], [[1adbe2123102]], [[abc81ad1060d]], [[a1cb44e7a1ff]], [[f9dd60dbf16c]], [[d8132934f818]], [[517972f87381]], [[2eb5e8b20297]], [[48766642b5a3]], [[698c46cd24eb]], [[0936f7341419]], [[2f750f14f5f5]], [[e4a26f49a97b]], [[ec65dd320f8a]], [[fabb7c9ef12a]], [[6e655328e624]], [[4f7eebe876c9]], [[552f40a122ac]], [[97eda41064df]], [[2be282ba64a7]], [[cefa9b7d02aa]], [[d1834dc13a2b]], [[1a4aaadc2e5b]], [[61cf8768d4d5]], [[9526c2a4118b]], [[7b7ae81257e3]], [[004d77c21594]], [[b1d23acf652e]], [[1d69280b92e9]], [[9b1b17e6ab23]], [[4782aa8a2d45]], [[e41b7e8f8ef1]], [[4e343b0f5bb2]], [[0aa4010c86c3]], [[658390f54f89]], [[e925c244d5a4]], [[04b2100d1c07]], [[13a4d3366adf]], [[eeb701f4af48]], [[53f8d68db949]], [[bfa48f9e1a56]], [[4252f5fdbcf1]], [[d52b331512a9]], [[ca0fe5b1a85f]], [[915ba11db4f3]], [[976ab355cdf0]], [[21943865210a]], [[ed2aeea5835c]], [[e6c66be1d618]], [[7ffd1446a6bb]], [[e71259b7a97f]], [[b2470a2cb388]], [[9495b450fa6c]], [[80571331460f]], [[b7864fcae64a]], [[f29cb8b0ff13]], [[35a9a3839c10]]"
+    },
+    {
+      "id": "865f192747ee",
+      "name": "cdf122eecc63",
+      "owner": "2c08890a5e56",
+      "kind": "statement",
+      "text": "The render module's CLI subcommand.",
+      "slot": "usage"
+    },
+    {
+      "id": "3cfb2f023e8e",
+      "name": "ddc51fb1209f",
+      "owner": "b4b4eba6b551",
+      "kind": "data",
+      "text": "# <Project Name>\n\n<Project description>\n\n## Requirements\n\n### Functional\n- FR<n>: <name> — <description>\n...\n\n### Non-functional\n- NFR<n>: <name> — <description>\n...\n\n## Module: <Name>\n\n<Module description>\n\n### Requirements\n- FR<n>: <name> — <description>\n- NFR<n>: <name> — <description>\n\n### APIs\n- `<api name>` (<group>) — <description>\n\n### Architecture\n\n#### <the arch_*.md file's own `#` heading>\n<the rest of that file, inlined>\n\n### Data Flows\n\n#### <the flow_*.md file's own `#` heading>\n<the rest of that file, inlined>",
+      "lang": "markdown"
+    },
+    {
+      "id": "b375b4313308",
+      "name": "254eea857c54",
+      "owner": "b4b4eba6b551",
+      "kind": "data",
+      "text": "## Sections\n\n### <section name> (type)\n\n<Freeform content fields rendered as key-value pairs or structured lists>",
+      "lang": "markdown"
+    },
+    {
+      "id": "5b3a40b86054",
+      "name": "e1d8a4b55c6e",
+      "owner": "172d16ca0eac",
+      "kind": "data",
+      "text": "{\n  \"nodes\": [\n    {\"id\": \"project\", \"type\": \"project\", \"name\": \"spex-machina\", \"description\": \"...\"},\n    {\"id\": \"project:req:<hash>\", \"type\": \"requirement\", \"name\": \"<name>\", \"description\": \"...\"},\n    {\"id\": \"module:schema\", \"type\": \"module\", \"name\": \"schema\", \"description\": \"...\"},\n    {\"id\": \"module:schema:req:<hash>\", \"type\": \"requirement\", \"name\": \"<name>\", \"description\": \"...\", \"module\": \"schema\"},\n    {\"id\": \"module:schema:comp:<hash>\", \"type\": \"component\", \"name\": \"...\", \"description\": \"...\", \"content\": \"<inlined markdown>\", \"module\": \"schema\"},\n    {\"id\": \"module:schema:flow:<hash>\", \"type\": \"data_flow\", \"name\": \"...\", \"description\": \"...\", \"content\": \"<inlined markdown>\", \"module\": \"schema\"},\n    {\"id\": \"module:schema:test:<hash>\", \"type\": \"test_section\", \"name\": \"...\", \"content\": \"<inlined markdown>\", \"module\": \"schema\"},\n    {\"id\": \"module:render:api:<hash>\", \"type\": \"api\", \"name\": \"spex render\", \"description\": \"...\", \"module\": \"render\", \"group\": \"cli\"}\n  ],\n  \"edges\": [\n    {\"from\": \"module:validator\", \"to\": \"module:schema\", \"type\": \"requires_module\"},\n    {\"from\": \"module:schema:comp:<hash>\", \"to\": \"module:schema:req:<hash>\", \"type\": \"implements\"},\n    {\"from\": \"module:schema:test:<hash>\", \"to\": \"module:schema:comp:<hash>\", \"type\": \"describes\"},\n    {\"from\": \"module:render:api:<hash>\", \"to\": \"module:render:comp:<hash>\", \"type\": \"provided_by\"}\n  ]\n}",
+      "lang": "json"
+    },
+    {
+      "id": "7fce986c69c8",
+      "name": "829ba7a92344",
+      "owner": "c56eefd05f42",
+      "kind": "data",
+      "text": "spex render [--format markdown|dot|json] [--slim]",
+      "lang": "text"
+    },
+    {
+      "id": "29c147f317ed",
+      "name": "e00f9106559d",
+      "owner": "8fa7d21ec7f0",
+      "kind": "data",
+      "text": "digraph render_pipeline {\n  rankdir=LR;\n\n  \"spec_directory\" [label=\"spec directory\", style=dashed];\n  \"7d1150c19724\" [label=\"SpecReader\"];\n  \"b4b4eba6b551\" [label=\"MarkdownRenderer\"];\n  \"45331bdc0bd0\" [label=\"DOTRenderer\"];\n  \"172d16ca0eac\" [label=\"JSONRenderer\"];\n  \"stdout\" [style=dashed];\n\n  \"spec_directory\" -> \"7d1150c19724\" [label=\"project.json + module.json + units files + content leaves\"];\n  \"7d1150c19724\" -> \"b4b4eba6b551\" [label=\"--format markdown\"];\n  \"7d1150c19724\" -> \"45331bdc0bd0\" [label=\"--format dot\"];\n  \"7d1150c19724\" -> \"172d16ca0eac\" [label=\"--format json\"];\n  \"b4b4eba6b551\" -> \"stdout\";\n  \"45331bdc0bd0\" -> \"stdout\";\n  \"172d16ca0eac\" -> \"stdout\";\n}",
+      "lang": "dot"
+    },
+    {
+      "id": "e59fe2e0fdd8",
+      "name": "cbf70aed2d9e",
+      "owner": "8fa7d21ec7f0",
+      "kind": "data",
+      "text": "spex render --format markdown    # collated spec document\nspex render --format dot         # graphviz graph\nspex render --format json        # machine-readable graph\nspex render --format json --slim # nodes only, as a name→hash lookup table",
+      "lang": "text"
+    },
+    {
+      "id": "65c4d5be08c7",
+      "name": "1e38feef1ed3",
+      "owner": "8fa7d21ec7f0",
+      "kind": "data",
+      "text": "spex render --format dot | dot -Tpng > spec.png\nspex render --format json | jq '.nodes[] | select(.type == \"component\")'\nspex render --format json --slim | jq -r '.nodes[] | \"\\(.name)\\t\\(.id)\"'\nspex render --format markdown > spec.md",
+      "lang": "bash"
+    },
+    {
+      "id": "fdb31e1df23e",
+      "name": "04980c9675cd",
+      "owner": "5ba9651a675e",
+      "kind": "statement",
+      "text": "**Given** a `spec/profile.json` declaring an `endpoint` type (module-scoped, plural key `endpoints`, content-bearing), and a `module.json` carrying two endpoints with content files."
+    },
+    {
+      "id": "822ecd77961f",
+      "name": "7dc669febeac",
+      "owner": "5ba9651a675e",
+      "kind": "statement",
+      "text": "**Given** a spec at `spec_version` 2 whose module carries a `claims.json` with a statement owned by a requirement, a term owned by the module and a statement owned by a component and listed in its leaf, and a project `claims.json` with one exit code."
+    },
+    {
+      "id": "a47d680ff6d6",
+      "name": "392043963669",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "Each scenario invokes the [[2c08890a5e56]] CLI command against a temporary spec directory: the valid spec fixture below, unless the scenario's Given names another. The fixture is the multi-module spec the render command test builds in place:"
+    },
+    {
+      "id": "861f13016bd8",
+      "name": "ccdb0ceda03a",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "`project.json` with 2 modules (alpha, beta) and project-level requirements"
+    },
+    {
+      "id": "a08bc06e0e35",
+      "name": "b9bf3e459753",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "Module alpha: 2 components with content leaves, 1 test_section, 1 data_flow"
+    },
+    {
+      "id": "af15c17daaa8",
+      "name": "4664882344dc",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "Module beta: 1 component with content leaf, 1 test_section"
+    },
+    {
+      "id": "8c6f89214e4b",
+      "name": "36d2b6be1f8e",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "No `spex` process is spawned. Each scenario assembles the command tree itself, hands it the scenario's arguments and runs it in place, capturing what the command writes to stdout and collecting stderr in a separate buffer. An exit code a scenario names is a [[8a7ea367d30a]]. Where a scenario instead describes a shell pipeline, what it pins is the shape of the output such a pipeline consumes."
+    },
+    {
+      "id": "dce1e8b44c3c",
+      "name": "50d8b3a809f2",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** a valid spec directory."
+    },
+    {
+      "id": "74c344aff7c1",
+      "name": "78b566b99ce7",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** a valid spec directory."
+    },
+    {
+      "id": "8abba17d4763",
+      "name": "d0bddc75d800",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** a valid spec directory."
+    },
+    {
+      "id": "8da77ff04a34",
+      "name": "426933fdf372",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** the leaf's fixture: module `alpha` with two components of which the second `implements` a module requirement and `uses` the first, a data_flow that `uses` both, and module `beta` declaring `requires_module` on alpha."
+    },
+    {
+      "id": "274b4ac34025",
+      "name": "62fd9323e6ca",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** a valid spec directory."
+    },
+    {
+      "id": "e6071526a0d6",
+      "name": "30f5660f1b44",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** a valid spec directory."
+    },
+    {
+      "id": "a8a0b6bd06d9",
+      "name": "e22bb140da82",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** a valid spec directory."
+    },
+    {
+      "id": "26906cc7f120",
+      "name": "4f986b44df40",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** a valid spec directory at `/tmp/test-spec`."
+    },
+    {
+      "id": "97782059f0c2",
+      "name": "2a40a75b3f6e",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** the working directory is a valid spec root (contains `project.json` and module subdirectories)."
+    },
+    {
+      "id": "7293091751c3",
+      "name": "b3c3104c9511",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** a valid spec directory."
+    },
+    {
+      "id": "7d54b08975e8",
+      "name": "2695112af9dd",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** a valid spec directory."
+    },
+    {
+      "id": "674fa9d0393b",
+      "name": "3ae2a9aaa6bd",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** a valid spec directory."
+    },
+    {
+      "id": "3dcd24981b2b",
+      "name": "4b699f3d5fa7",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** the baseline fixture the format conformance tests commit — one spec directory at `spec_version` 2 holding lifecycle and adapters, both written as owned, ordered units — and its golden markdown file."
+    },
+    {
+      "id": "38332533d4ca",
+      "name": "973827280fc7",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** the multi-module fixture of this section, which carries no units file."
+    },
+    {
+      "id": "2112353f0722",
+      "name": "0f64bf0d657a",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** the baseline fixture of S12."
+    },
+    {
+      "id": "69818e327f4f",
+      "name": "aea5588fe163",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** a valid spec directory."
+    },
+    {
+      "id": "78057c7c4f47",
+      "name": "c474d37d86d3",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** the path `/tmp/nonexistent-spec-dir` does not exist."
+    },
+    {
+      "id": "6de6871bf70d",
+      "name": "a59c6cbf2930",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** a directory exists but contains no `project.json`."
+    },
+    {
+      "id": "0a707f4322e6",
+      "name": "315955bf7833",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** a spec where a component references `arch_missing.md` which does not exist on disk."
+    },
+    {
+      "id": "e5eddb449acd",
+      "name": "ffb06becf209",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** a spec with 15 modules, each containing 8 components with content leaves averaging 2KB each."
+    },
+    {
+      "id": "54666634c073",
+      "name": "284476c44a18",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "the command completes within 2 seconds"
+    },
+    {
+      "id": "bcdaccc45fb3",
+      "name": "4d1587e519df",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "memory use stays bounded, with no unbounded buffering"
+    },
+    {
+      "id": "7c717360415a",
+      "name": "1c4b29d65583",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** a spec with a validation warning (e.g., a component with no `implements` edges)."
+    },
+    {
+      "id": "0ef8e18b4a2c",
+      "name": "323c0f582a3b",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** various inputs."
+    },
+    {
+      "id": "16cd396c032e",
+      "name": "3a23df8a8d94",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "Every input ends in one of the two (two outcomes). Which exit status the entry point then gives an error is that step's contract, not this leaf's, per the premise above."
+    },
+    {
+      "id": "c80aef94e0d5",
+      "name": "49d198a69ce4",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** a valid spec directory."
+    },
+    {
+      "id": "a91dfbfda4ef",
+      "name": "008b54183dcf",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** the Setup fixture — a temporary spec directory holding the valid multi-module spec — with the command tree assembled in place rather than a process spawned."
+    },
+    {
+      "id": "9ba2100553de",
+      "name": "d188ec0a830c",
+      "owner": "6aad73fe1bc2",
+      "kind": "statement",
+      "text": "**Given** a valid spec directory."
+    }
+  ]
+}
