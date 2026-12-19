@@ -1,0 +1,237 @@
+{
+  "name": "merkle",
+  "description": "The merkle hash tree over the spec.",
+  "requirements": [
+    {
+      "id": "6c556c0db942",
+      "name": "Compute leaf hashes",
+      "description": "",
+      "type": "functional",
+      "preq_id": "e291989b1599"
+    },
+    {
+      "id": "97cc591528f9",
+      "name": "Compute interior hashes",
+      "description": "",
+      "type": "functional",
+      "preq_id": "e291989b1599",
+      "depends_on": [
+        "6c556c0db942"
+      ]
+    },
+    {
+      "id": "e99a846810df",
+      "name": "Store snapshots",
+      "description": "",
+      "type": "functional",
+      "preq_id": "e291989b1599",
+      "depends_on": [
+        "97cc591528f9"
+      ]
+    },
+    {
+      "id": "f223179a540a",
+      "name": "Diff against snapshot",
+      "description": "",
+      "type": "functional",
+      "preq_id": "e291989b1599",
+      "depends_on": [
+        "e99a846810df"
+      ]
+    },
+    {
+      "id": "425146f32e96",
+      "name": "Classify impact",
+      "description": "",
+      "type": "functional",
+      "preq_id": "e291989b1599",
+      "depends_on": [
+        "f223179a540a"
+      ]
+    },
+    {
+      "id": "26358c05face",
+      "name": "Deterministic hashing",
+      "description": "",
+      "type": "non_functional",
+      "preq_id": "6faeb216618a"
+    },
+    {
+      "id": "3ada6b800cc5",
+      "name": "Identity-hash tree keying",
+      "description": "",
+      "type": "functional",
+      "preq_id": "e291989b1599"
+    },
+    {
+      "id": "6f8284df92a2",
+      "name": "Change completeness validation",
+      "description": "",
+      "type": "functional",
+      "preq_id": "e291989b1599",
+      "depends_on": [
+        "f223179a540a"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "325f48728e04",
+      "name": "Hasher",
+      "description": "The merkle module's hashing component.",
+      "content": "arch_hasher.md",
+      "implements": [
+        "6c556c0db942",
+        "26358c05face"
+      ]
+    },
+    {
+      "id": "dfe1467b7a4b",
+      "name": "TreeBuilder",
+      "description": "The merkle module's tree-building component.",
+      "content": "arch_tree_builder.md",
+      "implements": [
+        "97cc591528f9",
+        "3ada6b800cc5"
+      ],
+      "uses": [
+        "325f48728e04"
+      ]
+    },
+    {
+      "id": "b2fcd9457a28",
+      "name": "SnapshotStore",
+      "description": "The component that reads and writes the snapshot.",
+      "content": "arch_snapshot_store.md",
+      "implements": [
+        "e99a846810df"
+      ]
+    },
+    {
+      "id": "cb262b280963",
+      "name": "DiffEngine",
+      "description": "The component that compares the current tree with the stored snapshot tree.",
+      "content": "arch_diff_engine.md",
+      "implements": [
+        "f223179a540a"
+      ],
+      "uses": [
+        "dfe1467b7a4b",
+        "b2fcd9457a28"
+      ]
+    },
+    {
+      "id": "f1a672216ce9",
+      "name": "ImpactClassifier",
+      "description": "The component that attaches an impact level to each change.",
+      "content": "arch_impact_classifier.md",
+      "implements": [
+        "425146f32e96"
+      ],
+      "uses": [
+        "cb262b280963"
+      ]
+    },
+    {
+      "id": "c8b958ec310d",
+      "name": "DiffCommand",
+      "description": "The command-line entry point of [[d487fc9c4fa5]].",
+      "content": "arch_diff_command.md",
+      "implements": [
+        "f223179a540a",
+        "425146f32e96",
+        "6f8284df92a2"
+      ],
+      "uses": [
+        "b2fcd9457a28",
+        "cb262b280963",
+        "f1a672216ce9",
+        "de3309dfbd3c"
+      ]
+    },
+    {
+      "id": "de3309dfbd3c",
+      "name": "CompletenessChecker",
+      "description": "The component that checks spec edits for completeness.",
+      "content": "arch_completeness_checker.md",
+      "implements": [
+        "6f8284df92a2"
+      ],
+      "uses": [
+        "cb262b280963",
+        "f1a672216ce9"
+      ]
+    }
+  ],
+  "data_flows": [
+    {
+      "id": "35f39388bc76",
+      "name": "Hash computation flow",
+      "description": "The flow from bottom-up hashing to the written snapshot.",
+      "content": "flow_hash_computation.md",
+      "uses": [
+        "325f48728e04",
+        "dfe1467b7a4b",
+        "b2fcd9457a28"
+      ]
+    },
+    {
+      "id": "45a52ae06265",
+      "name": "Diff and classification flow",
+      "description": "The flow from the comparison of the current and stored trees to impact classification.",
+      "content": "flow_diff_classification.md",
+      "uses": [
+        "b2fcd9457a28",
+        "cb262b280963",
+        "f1a672216ce9"
+      ]
+    }
+  ],
+  "test_sections": [
+    {
+      "id": "31b096a76fd4",
+      "name": "Hashing tests",
+      "content": "test_hashing.md",
+      "describes": [
+        "325f48728e04",
+        "dfe1467b7a4b"
+      ]
+    },
+    {
+      "id": "4ff940b743d7",
+      "name": "Snapshot tests",
+      "content": "test_snapshots.md",
+      "describes": [
+        "b2fcd9457a28"
+      ]
+    },
+    {
+      "id": "95a279cbdcbc",
+      "name": "Diff and classification tests",
+      "content": "test_diff_classification.md",
+      "describes": [
+        "cb262b280963",
+        "f1a672216ce9"
+      ]
+    },
+    {
+      "id": "49a61e0d5737",
+      "name": "Merkle command tests",
+      "content": "test_merkle_commands.md",
+      "describes": [
+        "c8b958ec310d",
+        "de3309dfbd3c"
+      ]
+    }
+  ],
+  "apis": [
+    {
+      "id": "d487fc9c4fa5",
+      "name": "spex diff",
+      "provided_by": [
+        "c8b958ec310d"
+      ],
+      "group": "cli"
+    }
+  ]
+}

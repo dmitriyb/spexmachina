@@ -1,0 +1,304 @@
+{
+  "name": "author",
+  "description": "The authoring commands of spex: the write path over `spec/`.",
+  "requirements": [
+    {
+      "id": "fe62312f507b",
+      "name": "Add and remove nodes by profile",
+      "description": "",
+      "type": "functional",
+      "preq_id": "e41a250c1b7a"
+    },
+    {
+      "id": "dfd7be4b1dd0",
+      "name": "Rename a node as one transaction",
+      "description": "",
+      "type": "functional",
+      "preq_id": "e41a250c1b7a"
+    },
+    {
+      "id": "2b6317fa1307",
+      "name": "Edit reference fields with graph checks",
+      "description": "",
+      "type": "functional",
+      "preq_id": "e41a250c1b7a"
+    },
+    {
+      "id": "1631cb19fac3",
+      "name": "Scaffold content leaves",
+      "description": "",
+      "type": "functional",
+      "preq_id": "e41a250c1b7a"
+    },
+    {
+      "id": "7f193910f7ef",
+      "name": "Show the resolved profile",
+      "description": "",
+      "type": "functional",
+      "preq_id": "e41a250c1b7a"
+    },
+    {
+      "id": "fae0f8a6db18",
+      "name": "Migrate a spec to the current format",
+      "description": "",
+      "type": "functional",
+      "preq_id": "e41a250c1b7a"
+    },
+    {
+      "id": "6ce5fdd9e930",
+      "name": "Refusals name the fix",
+      "description": "",
+      "type": "non_functional",
+      "preq_id": "e41a250c1b7a"
+    },
+    {
+      "id": "11f21556b421",
+      "name": "Report obligations before writing",
+      "description": "",
+      "type": "functional",
+      "preq_id": "e41a250c1b7a"
+    },
+    {
+      "id": "6b69d1984dbe",
+      "name": "Set declared field values",
+      "description": "",
+      "type": "functional",
+      "preq_id": "e41a250c1b7a"
+    }
+  ],
+  "components": [
+    {
+      "id": "cb8ef2b70999",
+      "name": "NodeEditor",
+      "description": "The worker behind spex node add, spex node set and spex node remove.",
+      "content": "arch_node_editor.md",
+      "implements": [
+        "fe62312f507b",
+        "6b69d1984dbe"
+      ],
+      "uses": [
+        "b1a81efbd240",
+        "b9e7b96f6aa7"
+      ]
+    },
+    {
+      "id": "14b673e2a502",
+      "name": "NodeRenamer",
+      "description": "The worker behind spex node rename.",
+      "content": "arch_node_renamer.md",
+      "implements": [
+        "dfd7be4b1dd0"
+      ],
+      "uses": [
+        "b9e7b96f6aa7"
+      ]
+    },
+    {
+      "id": "e26d5ac76610",
+      "name": "EdgeEditor",
+      "description": "The worker behind spex edge add and spex edge remove.",
+      "content": "arch_edge_editor.md",
+      "implements": [
+        "2b6317fa1307"
+      ],
+      "uses": [
+        "b9e7b96f6aa7"
+      ]
+    },
+    {
+      "id": "b1a81efbd240",
+      "name": "LeafScaffolder",
+      "description": "The worker behind spex leaf scaffold.",
+      "content": "arch_leaf_scaffolder.md",
+      "implements": [
+        "1631cb19fac3"
+      ],
+      "uses": [
+        "b9e7b96f6aa7"
+      ]
+    },
+    {
+      "id": "62468f3bab3c",
+      "name": "ProfileInspector",
+      "description": "The worker behind [[574e8085f3c9]].",
+      "content": "arch_profile_inspector.md",
+      "implements": [
+        "7f193910f7ef"
+      ]
+    },
+    {
+      "id": "b9b80a158949",
+      "name": "Migrator",
+      "description": "The worker behind [[e205f67eb446]].",
+      "content": "arch_migrator.md",
+      "implements": [
+        "fae0f8a6db18"
+      ],
+      "uses": [
+        "b9e7b96f6aa7"
+      ]
+    },
+    {
+      "id": "b9e7b96f6aa7",
+      "name": "ObligationReporter",
+      "description": "The refusal-and-obligation stage of the writing commands.",
+      "content": "arch_obligation_reporter.md",
+      "implements": [
+        "6ce5fdd9e930",
+        "11f21556b421"
+      ]
+    },
+    {
+      "id": "1f9fec7c42f6",
+      "name": "AuthorCommands",
+      "description": "The command layer of the author module: its CLI entry point.",
+      "content": "arch_author_commands.md",
+      "uses": [
+        "cb8ef2b70999",
+        "14b673e2a502",
+        "e26d5ac76610",
+        "b1a81efbd240",
+        "62468f3bab3c",
+        "b9b80a158949",
+        "b9e7b96f6aa7"
+      ]
+    }
+  ],
+  "data_flows": [
+    {
+      "id": "f72baab0289d",
+      "name": "Authoring flow",
+      "description": "The path of a change proposal through the authoring commands: the authoring loop.",
+      "content": "flow_authoring.md",
+      "uses": [
+        "1f9fec7c42f6",
+        "cb8ef2b70999",
+        "14b673e2a502",
+        "e26d5ac76610",
+        "b1a81efbd240",
+        "62468f3bab3c",
+        "b9b80a158949",
+        "b9e7b96f6aa7"
+      ]
+    }
+  ],
+  "test_sections": [
+    {
+      "id": "aa4656487ccd",
+      "name": "Node editing tests",
+      "content": "test_node_editing.md",
+      "describes": [
+        "cb8ef2b70999",
+        "14b673e2a502",
+        "e26d5ac76610"
+      ]
+    },
+    {
+      "id": "491f9099c1dc",
+      "name": "Leaf and profile tests",
+      "content": "test_leaf_and_profile.md",
+      "describes": [
+        "b1a81efbd240",
+        "62468f3bab3c"
+      ]
+    },
+    {
+      "id": "89c1779ef94c",
+      "name": "Migration tests",
+      "content": "test_migration.md",
+      "describes": [
+        "b9b80a158949"
+      ]
+    },
+    {
+      "id": "31212f1a9d20",
+      "name": "Obligation tests",
+      "content": "test_obligation.md",
+      "describes": [
+        "b9e7b96f6aa7"
+      ]
+    },
+    {
+      "id": "0555a6152590",
+      "name": "Author command tests",
+      "content": "test_author_commands.md",
+      "describes": [
+        "1f9fec7c42f6"
+      ]
+    }
+  ],
+  "apis": [
+    {
+      "id": "e4ce2bde9c43",
+      "name": "spex node add",
+      "provided_by": [
+        "1f9fec7c42f6"
+      ],
+      "group": "cli"
+    },
+    {
+      "id": "d0f7520b4171",
+      "name": "spex node remove",
+      "provided_by": [
+        "1f9fec7c42f6"
+      ],
+      "group": "cli"
+    },
+    {
+      "id": "1035b507e2d9",
+      "name": "spex node rename",
+      "provided_by": [
+        "1f9fec7c42f6"
+      ],
+      "group": "cli"
+    },
+    {
+      "id": "b0aa34fa5593",
+      "name": "spex edge add",
+      "provided_by": [
+        "1f9fec7c42f6"
+      ],
+      "group": "cli"
+    },
+    {
+      "id": "b2f2dd8e0dfc",
+      "name": "spex edge remove",
+      "provided_by": [
+        "1f9fec7c42f6"
+      ],
+      "group": "cli"
+    },
+    {
+      "id": "eecc2fb02918",
+      "name": "spex leaf scaffold",
+      "provided_by": [
+        "1f9fec7c42f6"
+      ],
+      "group": "cli"
+    },
+    {
+      "id": "574e8085f3c9",
+      "name": "spex profile show",
+      "provided_by": [
+        "1f9fec7c42f6"
+      ],
+      "group": "cli"
+    },
+    {
+      "id": "e205f67eb446",
+      "name": "spex migrate",
+      "provided_by": [
+        "1f9fec7c42f6"
+      ],
+      "group": "cli"
+    },
+    {
+      "id": "1aaff8ac0ae3",
+      "name": "spex node set",
+      "provided_by": [
+        "1f9fec7c42f6"
+      ],
+      "group": "cli"
+    }
+  ]
+}

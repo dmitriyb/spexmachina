@@ -1,0 +1,2200 @@
+{
+  "units": [
+    {
+      "id": "182c24844595",
+      "name": "a3d9ff3feb51",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "A unit edit moves only the unit's leaf, the leaves listing it, and its owner's leaf when that owner is a requirement, an api or a module."
+    },
+    {
+      "id": "7f05ed950262",
+      "name": "968e0a05d107",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "[[325f48728e04]] computes the SHA-256 digest of a file or of a byte string handed over directly."
+    },
+    {
+      "id": "91835ec450cd",
+      "name": "82f76d36effd",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "[[325f48728e04]] computes every digest in the merkle tree [[dfe1467b7a4b]] builds, leaf and interior alike."
+    },
+    {
+      "id": "b6a19cdd3302",
+      "name": "dbc7ca42408e",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "[[325f48728e04]] has four operations, none of which knows the spec graph."
+    },
+    {
+      "id": "56995201a749",
+      "name": "e71901bc843a",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "[[325f48728e04]] reads a file as raw bytes, with no line-ending normalisation, no whitespace trimming and no parsing."
+    },
+    {
+      "id": "857e969b9200",
+      "name": "be1d89539161",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "[[325f48728e04]] never substitutes a hash for a file it cannot read."
+    },
+    {
+      "id": "076e8fea6c98",
+      "name": "7ebd45bc3022",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "Each markdown content file in the spec is hashed for its leaf: a component, data_flow or test_section leaf is hashed from the SHA-256 of its content file's bytes, combined with the hashes of its units."
+    },
+    {
+      "id": "adabe2d849bd",
+      "name": "05a10d51deb0",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "A leaf without a content file is hashed from bytes in hand."
+    },
+    {
+      "id": "5e09f73e072d",
+      "name": "c487bd3bcae1",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "A carrier's hash composes only the units it carries directly, to depth one: an ordered leaf composes the units its unit items list, not units linked inside a sentence, and a unit's own links are not followed."
+    },
+    {
+      "id": "f5afe1f26a5c",
+      "name": "282d9ad72b0c",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "Unit hashes are sorted and deduplicated before composition."
+    },
+    {
+      "id": "60615a502dc6",
+      "name": "f8e0949e5d54",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "A carrier with no units composes to the plain hash of its own bytes."
+    },
+    {
+      "id": "caa7d9b96bd3",
+      "name": "bf4751ead34e",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "A spec with no units file hashes exactly as before units existed."
+    },
+    {
+      "id": "988c2208ae02",
+      "name": "7065a6a6276e",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "Every digest in the tree, file and content hashes included, is stored as a string of 64 lowercase hex characters, not as raw bytes."
+    },
+    {
+      "id": "230b50c070a4",
+      "name": "c0f83f0fdb1d",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "[[dfe1467b7a4b]] skips any component, data_flow or test_section whose `content` field is empty."
+    },
+    {
+      "id": "b30b4d3a47a0",
+      "name": "e89b90c24e31",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "A node skipped for empty content gets no leaf, and the skip is silent: nothing is logged and no error is returned."
+    },
+    {
+      "id": "3fb8b5c345a6",
+      "name": "46151d65500d",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "[[528f91e5fb7d]] reports a `content` field naming a file that is not on disk as a validation error."
+    },
+    {
+      "id": "e7bfba5f23eb",
+      "name": "8a05be88a679",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "[[78883b84c32d]] requires `content`, with a minimum length of 1, on all three content-bearing node types: component, data_flow and test_section."
+    },
+    {
+      "id": "7c5d4587ce91",
+      "name": "b516bd4abb28",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "The empty-content branch stays in [[dfe1467b7a4b]] only as a defensive guard against a malformed file reaching it ahead of validation, never as a way to opt a node out of the tree."
+    },
+    {
+      "id": "cba4dbdd2a29",
+      "name": "68f8602dd9e6",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "A requirement has no content file."
+    },
+    {
+      "id": "076da76285b7",
+      "name": "3b6f9a2efa94",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "A JSON-backed leaf's serialized fields are sorted by key, with zero-value fields excluded."
+    },
+    {
+      "id": "499763fe5411",
+      "name": "3f829544aea8",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "A module requirement's `id` field is serialized into its leaf hash."
+    },
+    {
+      "id": "758618df3910",
+      "name": "0175f397a237",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "A project requirement's serialized fields are `depends_on`, `description`, `id`, `name`, `priority` and `type`."
+    },
+    {
+      "id": "5b2fcb516578",
+      "name": "2edbd07acdd5",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "Any change to a requirement's text, type, dependencies or `preq_id` produces a different leaf hash."
+    },
+    {
+      "id": "ba4ebd8ba396",
+      "name": "3ef12d8caff8",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "The move of the `meta/project` envelope leaf on graduating a project requirement is the envelope guard working, not a leak in the derivation exclusion."
+    },
+    {
+      "id": "0660448ade43",
+      "name": "8e79a5cbb6e4",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "A change behind an api's name, such as a new flag, a dropped argument or a reshaped response, moves nothing in its leaf hash."
+    },
+    {
+      "id": "445d7a54eedb",
+      "name": "4998a53f16c8",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "[[dfe1467b7a4b]] hashes only content files named in a `content` field and never lists a directory."
+    },
+    {
+      "id": "ea2932bf1ea0",
+      "name": "8c5311b7bc46",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "Each project-level requirement and each module requirement is its own leaf, hashed from a deterministic serialization of its JSON fields rather than from a content file, together with the hashes of the units it owns."
+    },
+    {
+      "id": "899d8e5d024c",
+      "name": "7b919f3abad4",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "An api has no content file and is hashed the way a requirement is."
+    },
+    {
+      "id": "449dc1d48d25",
+      "name": "9793d859fec4",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "Each `module.json` is hashed from its bytes, composed with the hashes of its units, as the module's meta leaf."
+    },
+    {
+      "id": "7f327e2bea4e",
+      "name": "48289ff4993c",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "The `meta/project` leaf's hash is the hash of the bytes of `project.json` alone."
+    },
+    {
+      "id": "609474849db9",
+      "name": "2b8a31a8afc8",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "Removing a field from `project.json` moves the `meta/project` leaf and, with it, the root hash."
+    },
+    {
+      "id": "b9f843f594f7",
+      "name": "3ca11b68b61a",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "The fields serialized into a JSON-backed leaf's hash are derived from its type's field declarations in the resolved profile."
+    },
+    {
+      "id": "796d812ec21f",
+      "name": "5b7c95832eb8",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "A field declared `hashed: false` is never serialized into a JSON-backed leaf's hash, so editing it leaves the leaf hash unchanged."
+    },
+    {
+      "id": "e13a96f931d4",
+      "name": "f852cd5b0061",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "No compiled-in branch excludes a field from a JSON-backed leaf's hash."
+    },
+    {
+      "id": "02310674a6a7",
+      "name": "06e70944b232",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "A file that cannot be read while building the tree is an error naming its path."
+    },
+    {
+      "id": "2aaeff453d5c",
+      "name": "b739afd1f471",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "Graduating a project requirement from pending to derived moves no requirement leaf."
+    },
+    {
+      "id": "94595f673d0e",
+      "name": "ce959afbbc06",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "The derivation exclusion does not hold the whole tree still."
+    },
+    {
+      "id": "88c95a1440cf",
+      "name": "3f8d17bbec6d",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "[[325f48728e04]] is type-agnostic: it never learns which node it hashes."
+    },
+    {
+      "id": "258acf0a4fe4",
+      "name": "9946afa69004",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "The spec directory must pass [[528f91e5fb7d]] before it is hashed."
+    },
+    {
+      "id": "86e1c3cd4dbf",
+      "name": "4f4a0f29862e",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "[[dfe1467b7a4b]] discovers the spec's modules by reading `spec/project.json`."
+    },
+    {
+      "id": "40225e20d0b1",
+      "name": "9a285a7d054f",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "[[dfe1467b7a4b]] discovers each module's leaves by reading that module's `module.json`."
+    },
+    {
+      "id": "6ead85f8fca4",
+      "name": "208d32aaa72f",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "Tree building reads the units file beside `project.json` and beside each `module.json`, when present."
+    },
+    {
+      "id": "867790c7e2ed",
+      "name": "2519ad47e2eb",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "Tree building reads every content file that a `content` field references."
+    },
+    {
+      "id": "caf6156d8faa",
+      "name": "8de788b4bc01",
+      "owner": "97cc591528f9",
+      "kind": "statement",
+      "text": "[[dfe1467b7a4b]] builds the merkle tree from the parsed spec graph, mapping the spec hierarchy to tree nodes."
+    },
+    {
+      "id": "b9307f38a3a6",
+      "name": "303d3c7be90f",
+      "owner": "97cc591528f9",
+      "kind": "statement",
+      "text": "An interior node's hash, the root's included, is the SHA-256 over nothing but its children's hash strings, sorted ascending and concatenated with nothing between them, so it is independent of the order its children arrive in."
+    },
+    {
+      "id": "e7e7937df5e6",
+      "name": "0192e0a1cfdc",
+      "owner": "97cc591528f9",
+      "kind": "statement",
+      "text": "An interior node's hash moves with the hashes of the leaves beneath it."
+    },
+    {
+      "id": "26e2b537e37c",
+      "name": "ad45cc6b3b79",
+      "owner": "97cc591528f9",
+      "kind": "statement",
+      "text": "[[dfe1467b7a4b]] provides exactly two operations."
+    },
+    {
+      "id": "ef6f03e13dc9",
+      "name": "0b7984ee9b3a",
+      "owner": "97cc591528f9",
+      "kind": "statement",
+      "text": "[[dfe1467b7a4b]] decides what gets hashed and how the results are grouped into the tree."
+    },
+    {
+      "id": "fd84ee9ec484",
+      "name": "59f52c8fca2d",
+      "owner": "97cc591528f9",
+      "kind": "statement",
+      "text": "Each node of the tree carries a level, one of `leaf`, `module` or `project`."
+    },
+    {
+      "id": "28f4672fc4d2",
+      "name": "bfe9ec010468",
+      "owner": "97cc591528f9",
+      "kind": "statement",
+      "text": "Each leaf of the tree carries its node type, which [[dfe1467b7a4b]] stamps on every leaf it creates, and each node carries the identity hash of its owning module, empty for project-level nodes."
+    },
+    {
+      "id": "22588d49fa5e",
+      "name": "65160f8cf6fc",
+      "owner": "97cc591528f9",
+      "kind": "statement",
+      "text": "The root and the module interior nodes carry no node type."
+    },
+    {
+      "id": "202c049c5da9",
+      "name": "6029b2145a4c",
+      "owner": "97cc591528f9",
+      "kind": "statement",
+      "text": "Tree hashes are computed bottom-up: each leaf is created and hashed before any node whose hash includes it, unit leaves before the leaves that carry them, then the module interior nodes, then the root."
+    },
+    {
+      "id": "1cca7e7640c6",
+      "name": "25f0da0f3c59",
+      "owner": "97cc591528f9",
+      "kind": "statement",
+      "text": "[[dfe1467b7a4b]]'s first operation takes a spec directory and returns the finished tree's root, or fails with an error naming a file it could not parse."
+    },
+    {
+      "id": "122e1f019217",
+      "name": "550738741691",
+      "owner": "97cc591528f9",
+      "kind": "statement",
+      "text": "A `content` field naming a file that is not on disk aborts tree building, and [[d487fc9c4fa5]] then fails without a report."
+    },
+    {
+      "id": "5460b4f6c1ae",
+      "name": "ccb77d7267a7",
+      "owner": "97cc591528f9",
+      "kind": "statement",
+      "text": "A module interior node's children are its meta envelope leaf plus one leaf per spec node it declares, with no intermediate grouping level between."
+    },
+    {
+      "id": "af38ae01cab6",
+      "name": "21ea3cfa1914",
+      "owner": "97cc591528f9",
+      "kind": "statement",
+      "text": "The root's children include the project envelope leaf `meta/project`, the project requirement leaves and one node per module holding that module's subtree."
+    },
+    {
+      "id": "6bdbec2dcb9b",
+      "name": "0c7e9131735b",
+      "owner": "97cc591528f9",
+      "kind": "statement",
+      "text": "The merkle tree's shape of project root, module interiors and leaves is fixed and not declarable."
+    },
+    {
+      "id": "4017cbb82903",
+      "name": "b5627df2da8d",
+      "owner": "97cc591528f9",
+      "kind": "statement",
+      "text": "The resolved profile only decides which leaves of the merkle tree exist."
+    },
+    {
+      "id": "858366d72464",
+      "name": "ca5301dd769e",
+      "owner": "97cc591528f9",
+      "kind": "statement",
+      "text": "A module interior node carries the module's name."
+    },
+    {
+      "id": "194b88c6b22c",
+      "name": "73701d0c4e51",
+      "owner": "97cc591528f9",
+      "kind": "statement",
+      "text": "The merkle tree has a hash at every level, leaf and interior."
+    },
+    {
+      "id": "a258dba30bcf",
+      "name": "9fc7bd67c9a4",
+      "owner": "97cc591528f9",
+      "kind": "statement",
+      "text": "Consistent bottom-up hash propagation is the core correctness property of the merkle module."
+    },
+    {
+      "id": "77b41099fe17",
+      "name": "0e5ac003947c",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "[[b2fcd9457a28]]'s `Save` takes the snapshot timestamp as an explicit parameter."
+    },
+    {
+      "id": "dfa58d950da8",
+      "name": "59cc9c983b87",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "The first real snapshot is written by the first [[3589714e50f8]], after the first [[ca0f477fdded]] and adapter cycle."
+    },
+    {
+      "id": "32bbee7c1af8",
+      "name": "b2bf85ea4e33",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "[[b2fcd9457a28]] reads the project's snapshot file back into a tree and writes a tree to a snapshot file."
+    },
+    {
+      "id": "292949e5bdb9",
+      "name": "d8c61c955a08",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "The snapshot location is resolved by the lifecycle pre-flight, [[a9aa93774cc2]], and handed to [[b2fcd9457a28]], which computes no location of its own: the location is resolved, not a constant."
+    },
+    {
+      "id": "111c435c55a7",
+      "name": "6620f32a2079",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "The snapshot file lives inside `.spex/`, the only layout there is."
+    },
+    {
+      "id": "715486dc9f05",
+      "name": "613e01f32d32",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "The project's snapshot file is committed to git."
+    },
+    {
+      "id": "2b1ae32729ee",
+      "name": "84555d8786e4",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "Only one snapshot exists at a time, and it represents the last known state."
+    },
+    {
+      "id": "b0affc668664",
+      "name": "89b1c32b4487",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "One snapshot is sufficient."
+    },
+    {
+      "id": "4b4138b10a7b",
+      "name": "ee6aad52538f",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "Git history gives access to any previous snapshot, as `git show <commit>:<snapshot path>`."
+    },
+    {
+      "id": "39bb772c54c2",
+      "name": "d3c816f9b21d",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "No snapshot archive is kept in the working tree."
+    },
+    {
+      "id": "e7522bf8a6b1",
+      "name": "4eb24902f23e",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "[[b2fcd9457a28]] offers three operations, `Encode`, `Save` and `Load`: one over bytes and two over a file."
+    },
+    {
+      "id": "bf63c1a68236",
+      "name": "3822cc08480a",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "Every writer of the snapshot file, whatever it then does with the bytes, goes through `Encode`, the only place a tree is flattened into the snapshot's canonical JSON bytes, so the format has one implementation and no two writers of it can drift apart."
+    },
+    {
+      "id": "f288c651b3a7",
+      "name": "e1fbaa6fa1ed",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "The snapshot timestamp is a parameter of `Encode`, not a reading of the clock, so the same tree and the same timestamp always produce the same bytes."
+    },
+    {
+      "id": "597bb8077829",
+      "name": "98a89601f7f4",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "The snapshot is diff-friendly in git: `Encode` emits it two-space indented, with a trailing newline, so a snapshot change reviews as a readable git diff instead of one rewritten line."
+    },
+    {
+      "id": "d2593c9f2989",
+      "name": "533ba25dc958",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "When a spec changes, the snapshot's git diff shows exactly the hashes that moved."
+    },
+    {
+      "id": "5ec102ae9bf8",
+      "name": "feb00ec8061c",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "`Save` is `Encode` followed by a plain in-place write: it creates the destination's parent directory when it is missing and replaces the file."
+    },
+    {
+      "id": "a09c4f50319c",
+      "name": "f8cbb4bbe46d",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "`Save` offers no atomicity, so a reader arriving mid-write can see a truncated file; [[3589714e50f8]] therefore does not use `Save`: both of its writers, the normal run's path and the refresh mode, pair `Encode` with one shared temp-file-and-rename write that holds ingest's invariant."
+    },
+    {
+      "id": "c2d7c4aca884",
+      "name": "0d99f5c238fa",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "The seed write of [[063aeb01cdfe]] needs no atomicity: init refuses to run when `.spex/` already exists, so there is no live snapshot file for a reader to observe mid-write and no task records yet to move in step."
+    },
+    {
+      "id": "442abec4f984",
+      "name": "4566e1084e57",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "`Save` also serves callers that want a snapshot on disk without ingest's invariant: the test suites of this module, of [[d487fc9c4fa5]] and of [[ca0f477fdded]] seeding a baseline to diff against, and `ingest/snapshot_format_test.go`, which pins that `Save` and the ingest writer emit the same bytes."
+    },
+    {
+      "id": "0e26137f1adc",
+      "name": "b2491506ac94",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "`Load` returns an error on every failure: an unreadable file, malformed JSON, a snapshot that records no root key, a root key with no entry in the node map, and a child key that a parent lists but no entry defines, which fails loudly instead of loading as a smaller tree."
+    },
+    {
+      "id": "5896dafb62d6",
+      "name": "fa2b9e0b7ab6",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "Loading an absent snapshot returns a typed absence error, distinguishable from a parse failure, never a baseline: there is no fallback for an absent snapshot anywhere in the read path."
+    },
+    {
+      "id": "ec7590d82318",
+      "name": "dc16ab028457",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "A tree written to a snapshot and loaded back is identical, field for field and hash for hash, to the tree that was built."
+    },
+    {
+      "id": "827b8fe4c69a",
+      "name": "395c064acfc3",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "Apart from the seed, [[b2fcd9457a28]] is reached only from [[d487fc9c4fa5]] and [[3589714e50f8]], and a normal run of [[3589714e50f8]] never reads it."
+    },
+    {
+      "id": "23207690774f",
+      "name": "8434ed44d0d8",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "The placement of snapshot reads and of snapshot writes is what holds ingest's atomicity invariant in place."
+    },
+    {
+      "id": "5009d34312d6",
+      "name": "025ee92f29cf",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "The snapshot holds every node of the tree in one flat map rather than a nested structure, so comparing two snapshots is a key intersection instead of a walk."
+    },
+    {
+      "id": "3732fc52fb35",
+      "name": "3f54b3d9a8f5",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "The snapshot is one JSON document with three header fields."
+    },
+    {
+      "id": "4af915ea01be",
+      "name": "1770c605d3cb",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "The snapshot's `root_key` names the entry of the node map the tree hangs from."
+    },
+    {
+      "id": "38b970640ff8",
+      "name": "1411a9fef038",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "Interior nodes carry their children: a snapshot entry lists its child keys in `children` on interior entries only."
+    },
+    {
+      "id": "50665cdf50cd",
+      "name": "f0daaffd8df2",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "The snapshot stores no file content, only the hashes and the handful of header and entry fields of its format."
+    },
+    {
+      "id": "cb701fa2abfd",
+      "name": "5d60b918d9f6",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "Nothing reads the snapshot's `created_at` back: loading ignores it and change detection compares hashes only, so two snapshots taken hours apart over identical spec content diff to nothing."
+    },
+    {
+      "id": "c82263a4f0e1",
+      "name": "81fac3cf13e8",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "The snapshot does not persist module names."
+    },
+    {
+      "id": "dd7c3104f092",
+      "name": "11dc7ed37d0e",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "An absent snapshot means the project is uninitialised or broken: it is a finding of [[a9aa93774cc2]], not of [[d487fc9c4fa5]] or of [[b2fcd9457a28]]."
+    },
+    {
+      "id": "baf80293c3a1",
+      "name": "8084866be2cd",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "[[063aeb01cdfe]] seeds the snapshot of a project being born with the empty tree, inside the directory it creates."
+    },
+    {
+      "id": "04edea14fb5f",
+      "name": "bf89b957f4b5",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "Only [[3589714e50f8]] writes a tree built from the spec to the snapshot."
+    },
+    {
+      "id": "20258e4ce41d",
+      "name": "a2324a2b1b9a",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "[[f85bd2f94aeb]] builds the tree and serializes it to the project's snapshot file, overwriting the snapshot."
+    },
+    {
+      "id": "24da6737def9",
+      "name": "c5a32cd0611c",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "In normal mode [[f85bd2f94aeb]] runs only when the receipts' status is `complete`."
+    },
+    {
+      "id": "c92e83830270",
+      "name": "930b9b06627f",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "The snapshot is written together with the events [[3589714e50f8]] appends to the [[934d627f0e90]], because the snapshot and those records must move together."
+    },
+    {
+      "id": "aa9f91ced4e6",
+      "name": "6a3fb4f2f5e5",
+      "owner": "e99a846810df",
+      "kind": "statement",
+      "text": "No standalone command or step builds the tree: there is no `spex hash` command, no tree-building command and no separate hash step."
+    },
+    {
+      "id": "3333f52a5165",
+      "name": "c8a339bb064d",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "The merkle module provides snapshots, diff and impact classification over the spec's hash tree."
+    },
+    {
+      "id": "e7a520bc687f",
+      "name": "176cd4b78fbb",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "The merkle module exposes a single CLI surface, [[d487fc9c4fa5]]."
+    },
+    {
+      "id": "edc7dba421e9",
+      "name": "08cc28cd8850",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[d487fc9c4fa5]] exercises [[325f48728e04]] together with the components of its tree load, its comparison and its classification."
+    },
+    {
+      "id": "fab08e49e1ca",
+      "name": "b3a448e90511",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "The `--snapshot` flag makes [[d487fc9c4fa5]] compare against a custom snapshot file instead of the resolved default."
+    },
+    {
+      "id": "7780bf337ac7",
+      "name": "5efffd2820d9",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "The snapshot that [[d487fc9c4fa5]] compares against under `--snapshot` can be any previous state, not just the most recent snapshot."
+    },
+    {
+      "id": "cb5cccda6d8f",
+      "name": "573b36d50932",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[d487fc9c4fa5]] exits successfully when it finds no errors."
+    },
+    {
+      "id": "2ae11577bf64",
+      "name": "34c8f7fd0808",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "Finding changes is not an error of [[d487fc9c4fa5]]."
+    },
+    {
+      "id": "94cb48ceed4f",
+      "name": "c7537c679c9d",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "Standard error carries the progress and diagnostic messages of [[d487fc9c4fa5]]."
+    },
+    {
+      "id": "e20809e29f26",
+      "name": "d07e38d85803",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "Every spex subcommand, [[d487fc9c4fa5]] among them, must be composable and pipeable."
+    },
+    {
+      "id": "88892acff9b3",
+      "name": "b106b38aa187",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[d487fc9c4fa5]], a read command, refuses rather than guesses, and writes nothing."
+    },
+    {
+      "id": "10480b07cfa4",
+      "name": "f797bb49d043",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[c8b958ec310d]] is the CLI entry point for [[d487fc9c4fa5]]."
+    },
+    {
+      "id": "fc3010542804",
+      "name": "71905124f552",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[c8b958ec310d]] turns the results of its components into one report and one exit code."
+    },
+    {
+      "id": "70cabf369f77",
+      "name": "c701455f7706",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[d487fc9c4fa5]] emits its changes and its errors together in one report."
+    },
+    {
+      "id": "ff58584b5c48",
+      "name": "6190038ddfb9",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "The report of a clean run of [[d487fc9c4fa5]] carries one key more, `summary`, and no other."
+    },
+    {
+      "id": "3885f1702c27",
+      "name": "5710f791e0f3",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "A report of [[d487fc9c4fa5]] may carry a `notes` array."
+    },
+    {
+      "id": "4df076fa2cd2",
+      "name": "7fc1b877fda9",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "`--json` selects the machine-readable report of [[d487fc9c4fa5]]; without it the report is printed as text."
+    },
+    {
+      "id": "9c691f740ea4",
+      "name": "d69107cdddb6",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "The default text format of [[d487fc9c4fa5]] prints one line per change, with its change type, impact level, module name and identity hash."
+    },
+    {
+      "id": "0938eeee22a3",
+      "name": "66d71fa1b3c4",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[d487fc9c4fa5]] takes its spec directory from the `--spec-dir` flag of [[b6758cdfabc4]]."
+    },
+    {
+      "id": "6499730ddd3e",
+      "name": "b8f61a3ed9b8",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[d487fc9c4fa5]] takes no positional spec directory argument."
+    },
+    {
+      "id": "f14aafd51fa2",
+      "name": "6ce1e9ca9bbc",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[d487fc9c4fa5]] resolves the profile once per invocation, before classification, so a malformed profile fails there with a single early error before any tree is built."
+    },
+    {
+      "id": "01dd945a7ab9",
+      "name": "9bc92cf9077b",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "The lifecycle pre-flight of [[d487fc9c4fa5]], [[a9aa93774cc2]], refuses an uninitialised or broken project outright, before the snapshot is loaded or any tree is built."
+    },
+    {
+      "id": "c6b5c7d3a6d9",
+      "name": "459255cc5974",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "A directory that is not a spex project yields the distinct not-a-spex-project exit code of [[a9aa93774cc2]]."
+    },
+    {
+      "id": "03437942221e",
+      "name": "2abc583dfb56",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "A missing or malformed [[c2674677ac57]] makes the project a broken one."
+    },
+    {
+      "id": "b5a2e45fa6cf",
+      "name": "3bac23223907",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[063aeb01cdfe]] seeds the [[c2674677ac57]] empty."
+    },
+    {
+      "id": "26189911bf88",
+      "name": "849326c70e5d",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[d487fc9c4fa5]] exits with [[ddd39addaec1]] when its `errors` array is non-empty."
+    },
+    {
+      "id": "0779ea3c092c",
+      "name": "cc946c0bbc38",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "A non-zero exit of [[d487fc9c4fa5]] signals that its diff must not be fed to [[ca0f477fdded]]."
+    },
+    {
+      "id": "f233757b68ac",
+      "name": "06fea983bcc7",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[d487fc9c4fa5]] exits with [[813f527ff75e]] on an IO or parse failure."
+    },
+    {
+      "id": "3cd28c146563",
+      "name": "e1ee02a51c5e",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[d487fc9c4fa5]] hands the current tree and the stored snapshot tree to [[cb262b280963]], which compares them node by node to compute the changes."
+    },
+    {
+      "id": "2b9e635b9401",
+      "name": "a99b3a902d92",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[cb262b280963]] returns the list of changed leaves."
+    },
+    {
+      "id": "4bd02322f6b7",
+      "name": "7f23f7269de9",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[cb262b280963]] flattens both trees into maps from identity hash to content hash."
+    },
+    {
+      "id": "0ec9daaeaf68",
+      "name": "1703ced7a4cf",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "Only leaves are keyed and compared by [[cb262b280963]]."
+    },
+    {
+      "id": "fa5be68e7380",
+      "name": "cbee8408fc02",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "Interior nodes are never reported as diff changes."
+    },
+    {
+      "id": "cd929e7ced91",
+      "name": "b97e69fa3e77",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[cb262b280963]] reports a node as `added` when its key is in the current tree but not in the snapshot."
+    },
+    {
+      "id": "e68197dfeacc",
+      "name": "b274fb5dbbec",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "What a change is about comes from the node type on its leaf, not from the level the leaf sits at."
+    },
+    {
+      "id": "e9bb035b5677",
+      "name": "1a231f85adec",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "Diff changes are sorted by key in ascending order."
+    },
+    {
+      "id": "3e9961a8f3d6",
+      "name": "5529f222215b",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "The diff result is reproducible."
+    },
+    {
+      "id": "941dcfd2665c",
+      "name": "0cbdb49641d5",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "Identity hashes sort consistently because of their format."
+    },
+    {
+      "id": "38a2ae227ff3",
+      "name": "7e46553f6090",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "A removed leaf's node type comes verbatim from the stored snapshot, so it may be a type the current resolved profile does not declare."
+    },
+    {
+      "id": "a9745af99fbd",
+      "name": "84eb9828f476",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "Each diff change carries its key, its kind of change, and the node metadata [[cb262b280963]] attaches: its node type and its owning module's identity hash."
+    },
+    {
+      "id": "0edc1d4f24c9",
+      "name": "90f6db9e02eb",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[d487fc9c4fa5]] rebuilds the current tree from the files on disk with [[dfe1467b7a4b]] and always loads the previous snapshot through [[b2fcd9457a28]] before comparing; it has no path that skips the load."
+    },
+    {
+      "id": "eba8bec4f1e0",
+      "name": "5a369dc70fa6",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "The current and the previous snapshot that a diff compares have the same shape."
+    },
+    {
+      "id": "a55790ec5983",
+      "name": "6be532633b80",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[cb262b280963]] reports a node as `modified` when its key is in both trees with different content hashes."
+    },
+    {
+      "id": "e6c6fd7305dd",
+      "name": "180b31c0a049",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "A change's kind is `added`, `removed` or `modified`."
+    },
+    {
+      "id": "3d1eea5bc88e",
+      "name": "dae086791baa",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "A change's `old_hash` is empty on an addition."
+    },
+    {
+      "id": "2d945ea94850",
+      "name": "ba4de417a42e",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "A change's `new_hash` is empty on a removal."
+    },
+    {
+      "id": "e9c612f809f3",
+      "name": "337f1606b626",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "The `--json` output of [[d487fc9c4fa5]] carries seven fields per change and drops the last three from a change's object when they are empty."
+    },
+    {
+      "id": "f1c507955a51",
+      "name": "89244d1cd8ee",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "A change's node type and its two content hashes appear only in the `--json` output of [[d487fc9c4fa5]]."
+    },
+    {
+      "id": "cc82a78416e8",
+      "name": "aa968c43054a",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[cb262b280963]] reports a node as `removed` when its key is in the snapshot but not in the current tree, so all nodes of a module removed entirely appear as `removed` changes."
+    },
+    {
+      "id": "41f62c2c59e2",
+      "name": "195c7c5c9c19",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "The `contract` level sits between `impl_only` and `arch_impl`."
+    },
+    {
+      "id": "83a460a8be6a",
+      "name": "bf0ba72b03c0",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "An architecture change has a higher impact level than a test change."
+    },
+    {
+      "id": "9609ddb5d16c",
+      "name": "923a6118cde3",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "Structural changes are the highest impact level and trigger the most downstream work."
+    },
+    {
+      "id": "dfc5cde2b5e6",
+      "name": "69843bee1e69",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "[[ca0f477fdded]] consumes the impact classification from the JSON output of [[d487fc9c4fa5]] `--json`."
+    },
+    {
+      "id": "af90e8718730",
+      "name": "e66f59c22352",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "The four impact levels are fixed: `impl_only`, `contract`, `arch_impl` and `structural`."
+    },
+    {
+      "id": "cf7a68a67f83",
+      "name": "08c04691f09d",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "Anything asserting impact strings must accept the full enum of impact levels."
+    },
+    {
+      "id": "4cf5d791643c",
+      "name": "7ffdbdee32ca",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "A change at the `contract` level requires all its participants to be updated in lockstep: for a data_flow, every component in its `uses` array."
+    },
+    {
+      "id": "a8fcab260d2c",
+      "name": "2b9bfed9dccd",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "A `claim` change is classified `structural`."
+    },
+    {
+      "id": "9c0513b5313f",
+      "name": "7f829d653e48",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "Structural changes are filtered out of downstream node matching."
+    },
+    {
+      "id": "bbc4814cc001",
+      "name": "20b32ded9ca5",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "Downstream node matching does not skip `contract` changes, so a dedicated data_flow task is created for a data_flow change."
+    },
+    {
+      "id": "60e3f0065b32",
+      "name": "6c106d021eca",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "[[f1a672216ce9]] and [[de3309dfbd3c]] consult no profile file of their own."
+    },
+    {
+      "id": "d2a6416345e0",
+      "name": "01d0e6c3a22b",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "[[f1a672216ce9]] takes three inputs: the diff's changes, a map from module identity hash to module name, and the resolved profile."
+    },
+    {
+      "id": "63f57e2c62c1",
+      "name": "529308fcbecc",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "The mapping from node type to impact level is the resolved profile's type-to-level assignments, joined by the meta rule."
+    },
+    {
+      "id": "be52d53be15a",
+      "name": "27185b5040b5",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "A change's impact level comes from its own node type, through the mapping from node type to impact level, and from nothing else."
+    },
+    {
+      "id": "8fc031d10092",
+      "name": "f4a70f0a09b6",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "[[d487fc9c4fa5]] classifies every change it finds by impact level through [[f1a672216ce9]], and is its only caller."
+    },
+    {
+      "id": "8f7aa56f50e0",
+      "name": "f8da5118f9d4",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "[[f1a672216ce9]] returns one classified change per diff change it is handed, in the order it was handed them, each carrying the diff change's fields plus its impact level."
+    },
+    {
+      "id": "150ebde6f75b",
+      "name": "f36e12f0b055",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "[[f1a672216ce9]] reads each change's node type from the change's metadata and parses no path."
+    },
+    {
+      "id": "6b5ac61105f0",
+      "name": "48a796b23aa6",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "Impact classification is strictly per change: [[f1a672216ce9]] aggregates no level across changes and propagates no level to other nodes or modules, and [[d487fc9c4fa5]] emits no per-module aggregate."
+    },
+    {
+      "id": "08a0629535ed",
+      "name": "6d791f698a4a",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "A change to a meta leaf, the envelope of `module.json` or `project.json`, is always classified `structural`, by a fixed rule that no profile assigns."
+    },
+    {
+      "id": "215b877b9aec",
+      "name": "9b6adacc59f8",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "A `data_flow` or `api` leaf change is classified `contract`."
+    },
+    {
+      "id": "6e2490f5f53a",
+      "name": "2637667cca2d",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "The `contract` level marks a change to a surface shared beyond one component."
+    },
+    {
+      "id": "058878c0beb8",
+      "name": "b2eb28ea3230",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "A `test_section` change is classified `impl_only` and reported with impact `impl_only`."
+    },
+    {
+      "id": "c986698804e3",
+      "name": "5466fcb409c8",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "A `component` leaf change is classified `arch_impl`."
+    },
+    {
+      "id": "2abd12986fa1",
+      "name": "e8df1b8e01ef",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "A change whose node type the resolved profile does not declare, and that is not a meta leaf, is classified and reported as `unknown`."
+    },
+    {
+      "id": "4117b51352cf",
+      "name": "2e2dabf48426",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "A `requirement` change is classified `structural`."
+    },
+    {
+      "id": "3733d6496f2a",
+      "name": "d4c8630410a1",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "A project-level change has an empty module."
+    },
+    {
+      "id": "1d04ad7d6a50",
+      "name": "272478fce556",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "A change whose module identity hash the module name map does not cover keeps the hash as its module."
+    },
+    {
+      "id": "bc977a4a18b5",
+      "name": "c4a1dd6259e9",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "The map from each module's identity hash to its name is read off the module interior nodes of the freshly built tree."
+    },
+    {
+      "id": "5d10a41acc02",
+      "name": "c551056cb61c",
+      "owner": "425146f32e96",
+      "kind": "statement",
+      "text": "[[f1a672216ce9]] replaces each change's module identity hash with the module's name, using the module name map, so the report of [[d487fc9c4fa5]] names each module by name."
+    },
+    {
+      "id": "4710b8f81578",
+      "name": "3ea5b1ac0ada",
+      "owner": "26358c05face",
+      "kind": "statement",
+      "text": "The same content always produces the same hash."
+    },
+    {
+      "id": "0eb2ae9a198c",
+      "name": "884ce247f2d7",
+      "owner": "26358c05face",
+      "kind": "statement",
+      "text": "Identical spec content always produces identical trees."
+    },
+    {
+      "id": "72948b506b9c",
+      "name": "b12ab1bee218",
+      "owner": "3ada6b800cc5",
+      "kind": "statement",
+      "text": "A module-scoped node's identity hash derives from its name, not from a filesystem path."
+    },
+    {
+      "id": "92f00028c2ab",
+      "name": "4f5c6eeeec59",
+      "owner": "3ada6b800cc5",
+      "kind": "statement",
+      "text": "A content edit made alongside a file move is reported as a single modification, not as a removal plus an addition."
+    },
+    {
+      "id": "624fdfe8d94d",
+      "name": "fc0077bb427f",
+      "owner": "3ada6b800cc5",
+      "kind": "statement",
+      "text": "Renaming a node changes its identity hash."
+    },
+    {
+      "id": "d0ef7da9157b",
+      "name": "3e631d077e79",
+      "owner": "3ada6b800cc5",
+      "kind": "statement",
+      "text": "The diff sees a renamed node as one `removed` and one `added` change, with nothing tying them together."
+    },
+    {
+      "id": "7bada0f55a5b",
+      "name": "1534972c916b",
+      "owner": "3ada6b800cc5",
+      "kind": "statement",
+      "text": "Identity keying makes the tree and its snapshot rename-stable: renaming a module directory or moving a content file leaves the keys unchanged and does not invalidate the snapshot."
+    },
+    {
+      "id": "dbe7508297c4",
+      "name": "a130db1d1c53",
+      "owner": "3ada6b800cc5",
+      "kind": "statement",
+      "text": "Each entry of the tree has its key and its hash source fixed by its kind of entry."
+    },
+    {
+      "id": "80bdb8e66264",
+      "name": "4fd9cde45c50",
+      "owner": "3ada6b800cc5",
+      "kind": "statement",
+      "text": "Every spec node in the tree, units, requirements, apis, content leaves and modules included, is keyed by its identity hash, the value of its `id` field, not by file path and with no module or type prefix."
+    },
+    {
+      "id": "b2910cbdd964",
+      "name": "604208dd2974",
+      "owner": "3ada6b800cc5",
+      "kind": "statement",
+      "text": "An identity hash is a 12-character lowercase hex string."
+    },
+    {
+      "id": "93a8245cc0fd",
+      "name": "ae50f7ea07e8",
+      "owner": "3ada6b800cc5",
+      "kind": "statement",
+      "text": "The resolved profile cannot change a leaf's key."
+    },
+    {
+      "id": "dd3d4d04d541",
+      "name": "1c18a25e8b16",
+      "owner": "3ada6b800cc5",
+      "kind": "statement",
+      "text": "A merkle key equals the node key [[205e67ca4aad]] records for that spec node, so correlating merkle changes with existing tasks needs no rekeying and no translation between key formats."
+    },
+    {
+      "id": "20eed80b1109",
+      "name": "21528089c276",
+      "owner": "3ada6b800cc5",
+      "kind": "statement",
+      "text": "A JSON envelope leaf, which has no `id` field of its own, is the exception to identity keying: the envelope leaf of a `module.json` is keyed `meta/<module identity hash>`, and only envelope leaves have such synthetic keys."
+    },
+    {
+      "id": "965264f3b651",
+      "name": "2a1f3619c0c4",
+      "owner": "3ada6b800cc5",
+      "kind": "statement",
+      "text": "The default profile declares the node types `component`, `requirement`, `data_flow`, `test_section` and `api` and the unit type `claim`."
+    },
+    {
+      "id": "40cd2ec4a11a",
+      "name": "96bb833ad091",
+      "owner": "3ada6b800cc5",
+      "kind": "statement",
+      "text": "Making the node shape profile data moves no existing hash."
+    },
+    {
+      "id": "38ef3d55c1d0",
+      "name": "16dedbe9a673",
+      "owner": "3ada6b800cc5",
+      "kind": "statement",
+      "text": "A module's meta leaf does not hash the module's units file whole."
+    },
+    {
+      "id": "84985034bebe",
+      "name": "f806ceec2075",
+      "owner": "3ada6b800cc5",
+      "kind": "statement",
+      "text": "Every unit is a leaf of the tree, of node type `claim`, hashed from its serialized JSON fields: each unit of a module's units file is a leaf under that module's interior node, and each unit of the project's units file is a leaf directly under the root."
+    },
+    {
+      "id": "a73eb1c36b9b",
+      "name": "8cd6f45dd0fa",
+      "owner": "3ada6b800cc5",
+      "kind": "statement",
+      "text": "The key of the project envelope leaf, the leaf for `project.json`, is `meta/project`."
+    },
+    {
+      "id": "9f996cc5c756",
+      "name": "78d6cfe1d3ad",
+      "owner": "3ada6b800cc5",
+      "kind": "statement",
+      "text": "A node's `node_type` is a type name the resolved profile declares, or `meta` for an envelope leaf."
+    },
+    {
+      "id": "80b9474e79d8",
+      "name": "ad665f152f1d",
+      "owner": "3ada6b800cc5",
+      "kind": "statement",
+      "text": "The default profile's field declarations reproduce the retired per-type allowlists exactly."
+    },
+    {
+      "id": "431af236e515",
+      "name": "407e6ae66029",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "[[d487fc9c4fa5]] runs change completeness validation."
+    },
+    {
+      "id": "3aca09cc9693",
+      "name": "281f7ec06b69",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "[[de3309dfbd3c]] findings are errors, never warnings."
+    },
+    {
+      "id": "52058c700062",
+      "name": "838a665fd622",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "The JSON output of [[d487fc9c4fa5]] carries the completeness findings in a top-level `errors` array."
+    },
+    {
+      "id": "3d02e1f880cf",
+      "name": "40e6505d29b7",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "The text output of [[d487fc9c4fa5]] labels each finding line with `error:`."
+    },
+    {
+      "id": "a0a4c40ed100",
+      "name": "318a6cc671be",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "For project-level requirement changes, the completeness chain must propagate through module requirements to component leaves."
+    },
+    {
+      "id": "0a8bac47bc2f",
+      "name": "def15e41aab3",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "The existing change completeness rule reaches units through the leaf hashes alone, so change completeness needs no unit-aware rule."
+    },
+    {
+      "id": "fff4439b70d1",
+      "name": "78cd2f48fb1d",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "[[de3309dfbd3c]] checks spec edits for completeness."
+    },
+    {
+      "id": "bac54b291360",
+      "name": "a74fcc08c56d",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "For each added or modified requirement leaf in the diff of [[d487fc9c4fa5]], [[de3309dfbd3c]] checks that the content leaf of each implementing component also appears as a change in the diff."
+    },
+    {
+      "id": "865d8562ea7e",
+      "name": "f1b4b450130b",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "[[de3309dfbd3c]] reports each requirement failing its implementing-component check as an `incomplete_change` error."
+    },
+    {
+      "id": "4ae71a1e5c73",
+      "name": "7c2eb79640e9",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "[[de3309dfbd3c]] reads which components implement which requirements from the current `project.json` and `module.json` files on disk, never from the snapshot."
+    },
+    {
+      "id": "294b8f90da6c",
+      "name": "eea31bd2cee9",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "The implementing edge [[de3309dfbd3c]] resolves through is not a profile declaration."
+    },
+    {
+      "id": "a89d28e309ee",
+      "name": "cd75b4e4107c",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "For each changed requirement, [[de3309dfbd3c]] finds all its implementing components by scanning every component's `implements` array for the requirement's identity hash."
+    },
+    {
+      "id": "ad9d2d1f6594",
+      "name": "1eafe4d97206",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "All checks of [[de3309dfbd3c]] operate on identity hashes."
+    },
+    {
+      "id": "5ea17ea5fca1",
+      "name": "bbd3412400f0",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "The identity-hash keys of diff changes, the `implements` arrays and the keys of the resolved component map are compared by exact match."
+    },
+    {
+      "id": "59203967343a",
+      "name": "b0e2daa5df86",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "The whole-module meta sweep of [[de3309dfbd3c]] is a fixed rule, not a profile assignment."
+    },
+    {
+      "id": "47bbc035656c",
+      "name": "688e668ffdae",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "The default profile declares exactly the triggers the completeness rules of [[de3309dfbd3c]] describe."
+    },
+    {
+      "id": "8ce51de95a30",
+      "name": "20d5ab3cfd10",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "An added requirement that no component implements is reported as an error."
+    },
+    {
+      "id": "67f1de185afa",
+      "name": "e005c13048f8",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "For a removed requirement, each component in the current `module.json` still referencing it in its `implements` array is reported as an error."
+    },
+    {
+      "id": "4df266d5f81b",
+      "name": "75aebc5f0327",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "For a changed project-level requirement, [[de3309dfbd3c]] finds all module requirements whose `preq_id` equals its identity hash."
+    },
+    {
+      "id": "e27e72b8d15f",
+      "name": "f3f0fc20fccf",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "A changed project-level requirement from which no module requirement derives is reported as an error."
+    },
+    {
+      "id": "d627d748e61a",
+      "name": "beced8e8c946",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "An added project-level requirement is checked the same way as a changed one."
+    },
+    {
+      "id": "17761a53055c",
+      "name": "f456ac4df2b8",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "For a removed project-level requirement, each module requirement still naming it as its `preq_id` is reported as an error."
+    },
+    {
+      "id": "fddd6a9ea264",
+      "name": "cbb9629faa26",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "A change of a module's meta leaf without a requirement leaf change in that module comes from modifications other than requirement ones."
+    },
+    {
+      "id": "ced15729cd49",
+      "name": "f3fb432abf28",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "When a module's meta leaf changes without a requirement leaf change in that module, [[de3309dfbd3c]] obliges every component of the module to change its content leaf."
+    },
+    {
+      "id": "5eef97e73a10",
+      "name": "110c59a65042",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "The whole-module meta sweep runs only when no requirement leaf in the module changed."
+    },
+    {
+      "id": "e232e50b0c81",
+      "name": "cdba19266648",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "Editing the project envelope creates no completeness obligation, not even a sweep of every component in the corpus."
+    },
+    {
+      "id": "804091ba9582",
+      "name": "27e4cc69b3ee",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "Change completeness collects only the meta changes that name a module, and `meta/project` names none."
+    },
+    {
+      "id": "a3e2234aeea9",
+      "name": "3b1af8fbc6ee",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "[[de3309dfbd3c]] runs over the classified change list."
+    },
+    {
+      "id": "81b706d93e5d",
+      "name": "d6160820fe91",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "[[de3309dfbd3c]] never reads the old and new content hashes of a change."
+    },
+    {
+      "id": "018226f5d159",
+      "name": "e327e18c1deb",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "A spec [[de3309dfbd3c]] cannot read yields no errors rather than a failure."
+    },
+    {
+      "id": "384b8b5941c0",
+      "name": "a82505529e02",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "The `path` and `related` fields of the output of [[d487fc9c4fa5]] carry identity hashes."
+    },
+    {
+      "id": "d2f4c8408a5e",
+      "name": "6caff84289ff",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "[[ca0f477fdded]] refuses to consume a diff whose `errors` array is non-empty."
+    },
+    {
+      "id": "324a2bd0d521",
+      "name": "92a2430c8259",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "The removal-name sweep of [[d487fc9c4fa5]] raises a `surviving_name` finding when a node the diff reports as removed is still named in the spec corpus."
+    },
+    {
+      "id": "af5606a0d986",
+      "name": "83e86305a0e6",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "The findings of the removal-name sweep are errors in the `errors` array of [[d487fc9c4fa5]]."
+    },
+    {
+      "id": "7f2741488450",
+      "name": "df09484ea0b1",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "The disclosures of the removal-name sweep go to a separate notes list."
+    },
+    {
+      "id": "e790e5ff497f",
+      "name": "33c47a928ff3",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "The removal-name sweep iterates the node types the resolved profile marks name-declarable."
+    },
+    {
+      "id": "b953565515cd",
+      "name": "ad167491d952",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "The default profile marks exactly components and apis as name-declarable."
+    },
+    {
+      "id": "ce25e4a1a2c2",
+      "name": "768a888548a4",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "The fixed-point name tokenization rule keeps the names of every name-declarable type recoverable for the removal-name sweep."
+    },
+    {
+      "id": "b8895cd8cff2",
+      "name": "400209a0581c",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]] is the second identity-hash-to-name source of the removal checks, after the spec corpus."
+    },
+    {
+      "id": "8dc92c4df4f7",
+      "name": "b92b2040ad72",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "When both name sources come up empty, the removal note degrades to `unverifiable` rather than failing the run."
+    },
+    {
+      "id": "32dcb707dd51",
+      "name": "92dbcacc0b7b",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "The corpus sweep skips dot-prefixed files, so the `removed` events of the [[c2674677ac57]] never count as survivors."
+    },
+    {
+      "id": "ba9d3541c797",
+      "name": "ab2766c2923a",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "The tree-building components, [[dfe1467b7a4b]] among them, are composed inside the spex commands that need a tree."
+    },
+    {
+      "id": "d37f99739eeb",
+      "name": "f91ab912513a",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "[[325f48728e04]] has no direct CLI surface."
+    },
+    {
+      "id": "f9886cfe779d",
+      "name": "b4052719dfc1",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "Trees are built outside the snapshot pipeline as well."
+    },
+    {
+      "id": "a2a4015c5373",
+      "name": "e2b1c097dcda",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "The link check of [[528f91e5fb7d]] builds a tree to collect the leaf keys links resolve against."
+    },
+    {
+      "id": "798d2037f319",
+      "name": "70ed113e9d76",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "The spec graph [[ca0f477fdded]] loads carries a tree built the same way."
+    },
+    {
+      "id": "d9b943bc7efc",
+      "name": "221235a9a95d",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] in `--mode refresh` compares the snapshot with a tree it builds itself, for its gate and for the content hashes it writes."
+    },
+    {
+      "id": "4d710e7368c9",
+      "name": "6ebff38d6251",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "In bootstrap, [[ca0f477fdded]] turns the diff that reports everything added into a changeset."
+    },
+    {
+      "id": "bd6d65d052b8",
+      "name": "acc20b2c0955",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "The adapter applies the changeset and writes receipts."
+    },
+    {
+      "id": "a8e1afe8893d",
+      "name": "c802e6a85855",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] refuses `--mode refresh` while the [[934d627f0e90]] are empty, so a refresh can never complete a bootstrap."
+    },
+    {
+      "id": "f94104e57cd9",
+      "name": "6cd8846f427c",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "A spec edit changes one or more content files or JSON envelopes."
+    },
+    {
+      "id": "409ffe88cee5",
+      "name": "3a3bdb02c671",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "Each change cycle after bootstrap uses the same composition of components as bootstrap."
+    },
+    {
+      "id": "795e018079ca",
+      "name": "5fdeed0ed7f7",
+      "owner": "f223179a540a",
+      "kind": "statement",
+      "text": "In a change cycle, [[d487fc9c4fa5]] is followed by [[ca0f477fdded]] and then the adapter."
+    },
+    {
+      "id": "b0925fbaa534",
+      "name": "355d64c6f749",
+      "owner": "6f8284df92a2",
+      "kind": "statement",
+      "text": "A diff carrying no requirement leaf change and no module envelope change is answered without opening the spec at all."
+    },
+    {
+      "id": "eb64cf611146",
+      "name": "037e8c95ab8c",
+      "owner": "6c556c0db942",
+      "kind": "statement",
+      "text": "Because `content` is required with `minLength: 1`, a schema-valid `module.json` cannot contain an entry the tree builder would drop, so the empty-content skip is unreachable."
+    },
+    {
+      "id": "f3f5b3079b4e",
+      "name": "c802410aa735",
+      "owner": "6c556c0db942",
+      "kind": "rationale",
+      "text": "Hashing a project requirement's `derivation` field would mint a modification on the parent requirement each time a module is decomposed. The derivation exclusion and the envelope guard do not conflict, because the envelope's entry is inert. The empty-content skip is a failure mode because a node it skips still exists to a reader of the spec. — [[182c24844595]], [[7f05ed950262]], [[91835ec450cd]], [[b6a19cdd3302]], [[56995201a749]], [[857e969b9200]], [[076e8fea6c98]], [[adabe2d849bd]], [[5e09f73e072d]], [[f5afe1f26a5c]], [[60615a502dc6]], [[caa7d9b96bd3]], [[988c2208ae02]], [[230b50c070a4]], [[b30b4d3a47a0]], [[3fb8b5c345a6]], [[e7bfba5f23eb]], [[7c5d4587ce91]], [[cba4dbdd2a29]], [[076da76285b7]], [[499763fe5411]], [[758618df3910]], [[5b2fcb516578]], [[ba4ebd8ba396]], [[0660448ade43]], [[445d7a54eedb]], [[ea2932bf1ea0]], [[899d8e5d024c]], [[449dc1d48d25]], [[7f327e2bea4e]], [[609474849db9]], [[b9f843f594f7]], [[796d812ec21f]], [[e13a96f931d4]], [[02310674a6a7]], [[2aaeff453d5c]], [[94595f673d0e]], [[88c95a1440cf]], [[258acf0a4fe4]], [[86e1c3cd4dbf]], [[40225e20d0b1]], [[6ead85f8fca4]], [[867790c7e2ed]], [[ba9d3541c797]], [[d37f99739eeb]], [[f9886cfe779d]], [[a2a4015c5373]], [[798d2037f319]], [[d9b943bc7efc]], [[eb64cf611146]]"
+    },
+    {
+      "id": "cfe04d9bbd4b",
+      "name": "cf6d00000d47",
+      "owner": "e99a846810df",
+      "kind": "rationale",
+      "text": "A separate hash step would either write a snapshot matching the current spec, so the next diff would report no changes and the pipeline would never create the first tasks, or desynchronise the snapshot from the mapping records it must move with. — [[c92e83830270]]"
+    },
+    {
+      "id": "81b179cce91f",
+      "name": "8e14f16bcc16",
+      "owner": "f223179a540a",
+      "kind": "rationale",
+      "text": "Before the lifecycle check, a never-initialised project and a freshly initialised one gave identical everything-added output, and that output minted a full task set. Invoking the command programmatically allows reliable exit code checks without PATH dependencies. An identity hash does not say what kind of node it points at. — [[a9745af99fbd]], [[28f4672fc4d2]], [[5d10a41acc02]]"
+    },
+    {
+      "id": "1a6160a8278f",
+      "name": "756781616bde",
+      "owner": "425146f32e96",
+      "kind": "rationale",
+      "text": "A brand-new module brings both structural changes, its new `module.json`, and architecture changes, its new component files. — [[41f62c2c59e2]], [[83a460a8be6a]], [[9609ddb5d16c]], [[dfc5cde2b5e6]], [[af90e8718730]], [[cf7a68a67f83]], [[4cf5d791643c]], [[a8fcab260d2c]], [[9c0513b5313f]], [[bbc4814cc001]], [[60e3f0065b32]], [[d2a6416345e0]], [[63f57e2c62c1]], [[be52d53be15a]], [[8fc031d10092]], [[8f7aa56f50e0]], [[150ebde6f75b]], [[6b5ac61105f0]], [[08a0629535ed]], [[215b877b9aec]], [[6e2490f5f53a]], [[058878c0beb8]], [[c986698804e3]], [[2abd12986fa1]], [[4117b51352cf]], [[3733d6496f2a]], [[1d04ad7d6a50]], [[bc977a4a18b5]], [[5d10a41acc02]]"
+    },
+    {
+      "id": "c5be00e93cd3",
+      "name": "190404e4ee58",
+      "owner": "3ada6b800cc5",
+      "kind": "rationale",
+      "text": "Synthetic `meta/` keys cannot collide with identity hashes, which contain no `/`. — [[b2910cbdd964]]"
+    },
+    {
+      "id": "9d4d80193ca9",
+      "name": "f8df58a9f1dc",
+      "owner": "6f8284df92a2",
+      "kind": "rationale",
+      "text": "A warning label would make completeness errors look advisory and so mask the halt of the pipeline they signal. — [[d2f4c8408a5e]], [[3aca09cc9693]], [[3d02e1f880cf]], [[52058c700062]]"
+    },
+    {
+      "id": "d9a21ee84e78",
+      "name": "19aed403427a",
+      "owner": "d487fc9c4fa5",
+      "kind": "statement",
+      "text": "The command that computes the changes between the snapshot and the current spec.",
+      "slot": "usage"
+    },
+    {
+      "id": "27f22381e50e",
+      "name": "b198a8b61528",
+      "owner": "325f48728e04",
+      "kind": "data",
+      "text": "interior_hash(child_hashes):\n    sorted = sort_ascending(child_hashes)   # byte order over the hex strings\n    return sha256_hex(join(sorted, \"\"))     # no separator, no length prefix",
+      "lang": "text"
+    },
+    {
+      "id": "2ef0243b1e9d",
+      "name": "b702bb51cfa0",
+      "owner": "325f48728e04",
+      "kind": "data",
+      "text": "composed_leaf_hash(own_bytes, unit_hashes):\n    units = sort_ascending(distinct(unit_hashes))\n    return sha256_hex(own_bytes + join(units, \"\"))",
+      "lang": "text"
+    },
+    {
+      "id": "33bfc9bb224c",
+      "name": "6fd950c36599",
+      "owner": "b2fcd9457a28",
+      "kind": "data",
+      "text": "{\n  \"root_hash\": \"<64-hex digest of the root node>\",\n  \"root_key\": \"project\",\n  \"created_at\": \"2026-07-12T07:53:29.600118502Z\",\n  \"nodes\": {\n    \"project\": {\n      \"hash\": \"<64-hex>\",\n      \"type\": \"project\",\n      \"children\": [\"0011223344aa\", \"meta/project\"]\n    },\n    \"meta/project\": {\n      \"hash\": \"<64-hex>\",\n      \"type\": \"leaf\",\n      \"node_type\": \"meta\"\n    },\n    \"0011223344aa\": {\n      \"hash\": \"<64-hex>\",\n      \"type\": \"module\",\n      \"module\": \"0011223344aa\",\n      \"children\": [\"55667788cc99\", \"meta/0011223344aa\"]\n    },\n    \"meta/0011223344aa\": {\n      \"hash\": \"<64-hex>\",\n      \"type\": \"leaf\",\n      \"node_type\": \"meta\",\n      \"module\": \"0011223344aa\"\n    },\n    \"55667788cc99\": {\n      \"hash\": \"<64-hex>\",\n      \"type\": \"leaf\",\n      \"node_type\": \"component\",\n      \"module\": \"0011223344aa\"\n    }\n  }\n}",
+      "lang": "json"
+    },
+    {
+      "id": "cd982a15ec1e",
+      "name": "c009de95d2fd",
+      "owner": "c8b958ec310d",
+      "kind": "data",
+      "text": "spex diff [--snapshot path] [--json]",
+      "lang": "text"
+    },
+    {
+      "id": "1305121aa070",
+      "name": "202ad5881e89",
+      "owner": "c8b958ec310d",
+      "kind": "data",
+      "text": "{\n  \"changes\": [...],\n  \"errors\": [\n    {\n      \"type\": \"incomplete_change\",\n      \"message\": \"requirement 'Match changed nodes to tasks' description changed but component NodeMatcher content leaf unchanged\",\n      \"path\": \"7c5e2fa1b3d8\",\n      \"related\": [\"a1b2c3d4e5f6\"]\n    }\n  ],\n  \"summary\": { ... }\n}",
+      "lang": "json"
+    },
+    {
+      "id": "d1c49801ad53",
+      "name": "4d85fa142465",
+      "owner": "de3309dfbd3c",
+      "kind": "data",
+      "text": "{\n  \"type\": \"incomplete_change\",\n  \"message\": \"requirement 'Match changed nodes to tasks' (plan) description changed but component NodeMatcher content leaf unchanged\",\n  \"path\": \"7c5e2fa1b3d8\",\n  \"related\": [\"a1b2c3d4e5f6\"]\n}",
+      "lang": "json"
+    },
+    {
+      "id": "a33d79b119a6",
+      "name": "c4f20fac838e",
+      "owner": "35f39388bc76",
+      "kind": "data",
+      "text": "digraph hash_computation {\n    \"spec directory\"      [style=dashed];\n    \"snapshot (.spex/)\"   [style=dashed];\n    \"dfe1467b7a4b\"        [label=\"TreeBuilder\\ndfe1467b\"];\n    \"325f48728e04\"        [label=\"Hasher\\n325f4872\"];\n    \"b2fcd9457a28\"        [label=\"SnapshotStore\\nb2fcd945\"];\n\n    \"spec directory\"      -> \"dfe1467b7a4b\" [label=\"project.json, module.json, content files\"];\n    \"dfe1467b7a4b\"        -> \"325f48728e04\" [label=\"a file path or serialized JSON fields per leaf; child digests per interior node\"];\n    \"325f48728e04\"        -> \"dfe1467b7a4b\" [label=\"leaf and interior digests\"];\n    \"dfe1467b7a4b\"        -> \"snapshot (.spex/)\" [label=\"finished tree, serialized and written under spex ingest\"];\n    \"snapshot (.spex/)\"   -> \"b2fcd9457a28\" [label=\"read under spex diff and under spex ingest --mode refresh\"];\n}",
+      "lang": "dot"
+    },
+    {
+      "id": "b83299831ce9",
+      "name": "cc7b3d0c579d",
+      "owner": "45a52ae06265",
+      "kind": "data",
+      "text": "digraph diff_classification {\n    \"current tree\"        [style=dashed];\n    \"snapshot (.spex/)\"   [style=dashed];\n    \"resolved profile\"    [style=dashed];\n    \"b2fcd9457a28\"        [label=\"SnapshotStore\\nb2fcd945\"];\n    \"cb262b280963\"        [label=\"DiffEngine\\ncb262b28\"];\n    \"f1a672216ce9\"        [label=\"ImpactClassifier\\nf1a67221\"];\n    \"stdout\"              [style=dashed];\n\n    \"snapshot (.spex/)\"   -> \"b2fcd9457a28\" [label=\"read\"];\n    \"b2fcd9457a28\"        -> \"cb262b280963\" [label=\"stored tree\"];\n    \"current tree\"        -> \"cb262b280963\" [label=\"just built from the spec directory\"];\n    \"cb262b280963\"        -> \"f1a672216ce9\" [label=\"changed leaves, sorted by key\"];\n    \"resolved profile\"    -> \"f1a672216ce9\" [label=\"type-to-level graph rules\"];\n    \"f1a672216ce9\"        -> \"stdout\"       [label=\"classified changes\"];\n}",
+      "lang": "dot"
+    },
+    {
+      "id": "60ecbd4b05de",
+      "name": "ae54a01e2d17",
+      "owner": "31b096a76fd4",
+      "kind": "statement",
+      "text": "All scenarios operate against a temporary spec directory created in `t.TempDir()`. The fixture layout mirrors a minimal valid spec:"
+    },
+    {
+      "id": "d7baf7a0466b",
+      "name": "338a2aad0316",
+      "owner": "31b096a76fd4",
+      "kind": "data",
+      "text": "tmpdir/\n  project.json          (two project requirements and two modules, \"Alpha\"\n                         at path alpha and \"Beta\" at path beta, each with a\n                         12-char hex identity id)\n  alpha/\n    module.json          (2 requirements, 2 components, 1 test_section —\n                          each carrying a 12-char hex identity `id`, and the\n                          components and test_section additionally a content\n                          path)\n    arch_comp1.md        (\"# Comp1 architecture\")\n    arch_comp2.md        (\"# Comp2 architecture\")\n    test_comp1.md        (\"# Comp1 tests\")\n  beta/\n    module.json          (1 component)\n    arch_beta.md         (\"# Beta architecture\")",
+      "lang": "text"
+    },
+    {
+      "id": "b1fb7ba8ae6d",
+      "name": "869af6a7be0a",
+      "owner": "31b096a76fd4",
+      "kind": "statement",
+      "text": "**Given** the full fixture directory"
+    },
+    {
+      "id": "6ddb4f6f012b",
+      "name": "df44c19c5ece",
+      "owner": "31b096a76fd4",
+      "kind": "statement",
+      "text": "**Given** a fixture with two modules `alpha` and `beta`, each with distinct content files"
+    },
+    {
+      "id": "6d0959693904",
+      "name": "4ba1c3b87577",
+      "owner": "31b096a76fd4",
+      "kind": "statement",
+      "text": "**Given** the fixture directory, built once under the default profile and once under a `spec/profile.json` byte-identical to the default declaration"
+    },
+    {
+      "id": "83d2c8fbfa4d",
+      "name": "7fe0d35d2b84",
+      "owner": "31b096a76fd4",
+      "kind": "statement",
+      "text": "**Given** a profile declaring an `endpoint` type (content-bearing, module-scoped) and a fixture module carrying one endpoint with a content file"
+    },
+    {
+      "id": "5a4b7a68d330",
+      "name": "3a79943b7bf3",
+      "owner": "31b096a76fd4",
+      "kind": "statement",
+      "text": "**Given** a profile declaring an `endpoint` type (module-scoped, no content leaf) with a required `protocol` text field and an optional `note` text field declared `hashed: false`, and two fixture builds identical except for the `note` value on one endpoint"
+    },
+    {
+      "id": "511a22191bdb",
+      "name": "e1728bb11bd8",
+      "owner": "31b096a76fd4",
+      "kind": "statement",
+      "text": "**Given** the fixture extended at `spec_version` 2 with `alpha/claims.json` holding three units — one owned by an `alpha` requirement, one owned by Comp1 and listed in `arch_comp1.md` as a unit item, one owned by the `alpha` module — where the Comp1-owned unit's text links the requirement-owned one"
+    },
+    {
+      "id": "d49d161f9d12",
+      "name": "38104cc34fdd",
+      "owner": "31b096a76fd4",
+      "kind": "statement",
+      "text": "**Given** the original fixture, with no units file, built under the default profile at profile format version 3"
+    },
+    {
+      "id": "78ee3587190a",
+      "name": "1c5fb2353de9",
+      "owner": "4ff940b743d7",
+      "kind": "statement",
+      "text": "Scenarios use `t.TempDir()` to create an isolated working directory and build their tree with `setupSpecDir(t)` followed by `BuildTree`, so the fixture has exactly the shape [[dfe1467b7a4b]] produces (a module's children, keyed by identity hash)."
+    },
+    {
+      "id": "99d4e72bc664",
+      "name": "43c0f1e3a4c7",
+      "owner": "4ff940b743d7",
+      "kind": "statement",
+      "text": "The snapshot file path is `<tmpdir>/.snapshot.json`, in place of the resolved location. S5 passes a fixed `createdAt` to `Save` (the explicit timestamp)."
+    },
+    {
+      "id": "e874bb72dc97",
+      "name": "0438ba50801d",
+      "owner": "4ff940b743d7",
+      "kind": "statement",
+      "text": "**Given** a full spec directory fixture (`project.json`, `module.json`, content files)"
+    },
+    {
+      "id": "c00645fa7d6a",
+      "name": "234d9f47ae73",
+      "owner": "95a279cbdcbc",
+      "kind": "statement",
+      "text": "The listing below is the abstract leaf shape the scenarios reason about, with placeholder keys standing in for identity hashes — not a transcript of `setupSpecDir`, which declares two project requirements, two alpha requirements, two alpha components, one alpha test_section and one beta component, and no data_flow."
+    },
+    {
+      "id": "eb5387a57d37",
+      "name": "945dab2f774e",
+      "owner": "95a279cbdcbc",
+      "kind": "data",
+      "text": "meta/project             hash=pj1  type=leaf  node_type=meta\nmeta/<ALPHA_HASH>        hash=am1  type=leaf  node_type=meta\nCOMP1_HASH               hash=aw1  type=leaf  node_type=component\nTEST1_HASH               hash=al1  type=leaf  node_type=test_section\nmeta/<BETA_HASH>         hash=bm1  type=leaf  node_type=meta\nCOMP2_HASH               hash=bs1  type=leaf  node_type=component\nTEST2_HASH               hash=bh1  type=leaf  node_type=test_section",
+      "lang": "text"
+    },
+    {
+      "id": "08876d7109af",
+      "name": "2b7507ef24d3",
+      "owner": "95a279cbdcbc",
+      "kind": "statement",
+      "text": "**Current tree** is cloned from the snapshot and then selectively mutated per scenario."
+    },
+    {
+      "id": "57ce620eba13",
+      "name": "0d7d308e90f2",
+      "owner": "95a279cbdcbc",
+      "kind": "statement",
+      "text": "**Given** a snapshot tree and a current tree where:"
+    },
+    {
+      "id": "de42051ba8b9",
+      "name": "b337259b64e7",
+      "owner": "95a279cbdcbc",
+      "kind": "statement",
+      "text": "alpha's test_section leaf (`TEST1_HASH`) hash changed"
+    },
+    {
+      "id": "76feaa78d3c9",
+      "name": "ccba102494ff",
+      "owner": "95a279cbdcbc",
+      "kind": "statement",
+      "text": "beta's component leaf (`COMP2_HASH`) hash changed"
+    },
+    {
+      "id": "61c85c9e496c",
+      "name": "074324f371f4",
+      "owner": "95a279cbdcbc",
+      "kind": "statement",
+      "text": "a new module gamma appears, adding its `meta/<GAMMA_HASH>` envelope leaf"
+    },
+    {
+      "id": "9e83db4253bd",
+      "name": "1033b4e92175",
+      "owner": "95a279cbdcbc",
+      "kind": "statement",
+      "text": "The data path exercised is [[45a52ae06265]]."
+    },
+    {
+      "id": "06a2a9479522",
+      "name": "7ae9ee8ea665",
+      "owner": "95a279cbdcbc",
+      "kind": "statement",
+      "text": "**Given** the snapshot has modules alpha and beta, current tree adds a new module gamma with its `meta/<GAMMA_HASH>` envelope leaf and a component leaf"
+    },
+    {
+      "id": "a7b368f0581c",
+      "name": "84cef7d9c563",
+      "owner": "95a279cbdcbc",
+      "kind": "statement",
+      "text": "**Given** the snapshot has alpha and beta, current tree has only alpha (beta entirely removed)"
+    },
+    {
+      "id": "9f4fc1c60aa6",
+      "name": "d96945c50272",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "All scenarios operate against a temporary spec directory with a complete, valid fixture:"
+    },
+    {
+      "id": "87ebf06c00e0",
+      "name": "cb4f7e6227bb",
+      "owner": "49a61e0d5737",
+      "kind": "data",
+      "text": "tmpdir/\n  project.json\n  alpha/\n    module.json\n    arch_comp1.md        (component Comp1)\n    test_comp1.md        (test_section Test1)\n    flow_flow1.md        (data_flow Flow1, in the variant that exercises\n                          the contract impact level)",
+      "lang": "text"
+    },
+    {
+      "id": "4c9c4667d525",
+      "name": "1422ba117a7c",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "Tests invoke the command programmatically (calling the command's `Run` function with args, capturing stdout and stderr) rather than spawning a subprocess."
+    },
+    {
+      "id": "1e6deb1c1408",
+      "name": "bb44145e7947",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "Helper `runDiff(args ...string) (stdout, stderr string, exitCode int)` wraps the command execution. A directory given as its first argument is passed to the command as `--spec-dir`, never as a positional argument (no positional directory); the remaining arguments are passed through."
+    },
+    {
+      "id": "847e5d578f41",
+      "name": "27713d013e8e",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** the full fixture directory, initialised by [[063aeb01cdfe]], so `.spex/` holds the seed snapshot"
+    },
+    {
+      "id": "9296702e11f0",
+      "name": "00f444fba9bb",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** the full fixture directory, freshly initialised"
+    },
+    {
+      "id": "505647100d64",
+      "name": "268ee2b207b8",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** the fixture directory with a snapshot from a previous complete ingest run"
+    },
+    {
+      "id": "db7835cf6fdd",
+      "name": "d9083e66cb29",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** the fixture directory with a snapshot"
+    },
+    {
+      "id": "57e76d6d8f9c",
+      "name": "863e4302503f",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** the fixture directory with a snapshot"
+    },
+    {
+      "id": "e6676db77b76",
+      "name": "67bad805e4f1",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** the initialised fixture directory and a snapshot file saved at a custom path in a second temporary directory, `customPath`"
+    },
+    {
+      "id": "26850016378e",
+      "name": "cba09c0a6160",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "This run loads through [[b2fcd9457a28]] `Load` from a non-default path."
+    },
+    {
+      "id": "a92fb9e213db",
+      "name": "17cbf737aba8",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** the fixture directory with a snapshot"
+    },
+    {
+      "id": "48c5cd7a1644",
+      "name": "3b6eb8fceb55",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** a freshly initialised fixture directory"
+    },
+    {
+      "id": "a781f73418d9",
+      "name": "b366f9e85571",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** the fixture directory with a snapshot, edited so that one component is removed from `alpha/module.json` while another leaf's prose still names it — and, in a second variant with a `spec/profile.json` declaring an `endpoint` type marked name-declarable, the same shape with a removed endpoint"
+    },
+    {
+      "id": "9c745431dae2",
+      "name": "6bbf58564715",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** the fixture directory at `spec_version` 2 with `alpha/claims.json` holding a statement owned by an `alpha` requirement that Comp1 implements and a statement owned by Comp1 and listed in `arch_comp1.md`, initialised with a snapshot taken after both existed"
+    },
+    {
+      "id": "e72a61e41ead",
+      "name": "02e184731855",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** the S9 fixture and snapshot"
+    },
+    {
+      "id": "f59c5a15d494",
+      "name": "52bd2c7d0e07",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** a directory that does not contain `project.json`"
+    },
+    {
+      "id": "07048a4cae81",
+      "name": "0c34a2dcd432",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** an initialised project whose snapshot file contains invalid JSON"
+    },
+    {
+      "id": "4fa0af7ed5b3",
+      "name": "4e7e0382e8c0",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** an initialised project whose `spec/profile.json` is malformed (unparseable JSON, or a declaration the profile validation rejects)"
+    },
+    {
+      "id": "208a721a41b0",
+      "name": "f0503542320b",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** the working directory is the fixture's project root, with the fixture under `spec/`"
+    },
+    {
+      "id": "9b61f83f76b8",
+      "name": "b565c8a65686",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** the fixture directory with a snapshot"
+    },
+    {
+      "id": "4ab2267a277b",
+      "name": "544f37fe90ad",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** a valid spec directory with a snapshot"
+    },
+    {
+      "id": "cc62a7e8cd6c",
+      "name": "56017d568dc3",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** a valid spec directory and a snapshot, with at least one edit that triggers a [[de3309dfbd3c]] finding (e.g. a requirement leaf was modified without its implementing component's content also changing)"
+    },
+    {
+      "id": "050c9c881927",
+      "name": "764eb4d2c4da",
+      "owner": "49a61e0d5737",
+      "kind": "statement",
+      "text": "**Given** a fixture directory that was never initialised — no `.spex/`"
+    }
+  ]
+}

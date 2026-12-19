@@ -1,0 +1,1862 @@
+{
+  "units": [
+    {
+      "id": "58a0507c7508",
+      "name": "91f647c2ff9c",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "The apply half reads `changeset.json`."
+    },
+    {
+      "id": "ea9d14253536",
+      "name": "40a9a849db3f",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "The apply half runs after [[ca0f477fdded]]."
+    },
+    {
+      "id": "9c7f527d553c",
+      "name": "833b7991992e",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "The adapter's changeset contract is version 4: the apply half parses the changeset as version 4 and refuses a changeset whose version is anything other than exactly 4."
+    },
+    {
+      "id": "904e50b17e74",
+      "name": "c8e7d130a34e",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "The changeset pre-flight inspects only the envelope, not the ops."
+    },
+    {
+      "id": "44335987f7a6",
+      "name": "a3fd74894fe7",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "A changeset that is not valid JSON is refused with `changeset is not valid JSON`."
+    },
+    {
+      "id": "ee04881147a9",
+      "name": "d40de2ba7dbd",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "A changeset parse error is a pre-flight failure."
+    },
+    {
+      "id": "7b5c60d25be4",
+      "name": "5fdd49827b58",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "A changeset with no `version` is refused with `changeset missing required field: version`."
+    },
+    {
+      "id": "1ca57adcb370",
+      "name": "b8b8ecadbb5d",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "The adapter refuses a changeset with no `git_head`."
+    },
+    {
+      "id": "4693cfcf403f",
+      "name": "85f8f769f868",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "The adapter refuses a changeset with no `proposal`."
+    },
+    {
+      "id": "c0c812e88ca9",
+      "name": "0f348bb3dd41",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "The adapter refuses a changeset whose `ops` field is absent or not an array."
+    },
+    {
+      "id": "3ba0cf389a3c",
+      "name": "0354137d5d57",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "A pre-flight failure of the changeset writes no `receipts.json`."
+    },
+    {
+      "id": "0c1237eecf54",
+      "name": "92d8ea789ae9",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "A pre-flight failure of the changeset exits 1."
+    },
+    {
+      "id": "01a5fcdc0ee7",
+      "name": "ced763c4300c",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "The adapter consumes the changeset's `version`, `git_head`, `proposal` and `ops[].{op_id, type, spec_node_kind, spec_node_id, idempotency.label, parent, deps, priority, title, body, target, labels, reason}`."
+    },
+    {
+      "id": "5657a87d00bd",
+      "name": "3214364c7c9c",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "The adapter does not consume the changeset's top-level `absorbed` array and ignores it."
+    },
+    {
+      "id": "f63410328d87",
+      "name": "ec0a86310125",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "The changeset's top-level `absorbed` array is ingest's input."
+    },
+    {
+      "id": "e50a445ee73b",
+      "name": "147f2a8d8637",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "The adapter's apply loop processes the ops one at a time, sequentially, in the order the changeset lists them, never reordering them."
+    },
+    {
+      "id": "df61ce1c912a",
+      "name": "fe2f36c95154",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "An op of any type other than `create`, `close` or `retarget` makes no tracker call."
+    },
+    {
+      "id": "a12d1fda7077",
+      "name": "7570332e45d4",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "An op of any type other than `create`, `close` or `retarget` gets an error receipt reading `unknown op type: <type>`."
+    },
+    {
+      "id": "244d691b02f6",
+      "name": "b9a565f4ecd8",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "Ops of the retired v3 `label` and `tag` kinds are of unknown op type."
+    },
+    {
+      "id": "ee22ad2d0323",
+      "name": "b4ac4e4ac35f",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "An op-level failure the adapter checks for is recorded as that op's error receipt rather than raised."
+    },
+    {
+      "id": "39f8ce7c60b6",
+      "name": "847b2e9b6c5f",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "After an op ends with an error receipt, the adapter goes on to the remaining ops."
+    },
+    {
+      "id": "61315b93b452",
+      "name": "c6f1e18dc2b8",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "The error receipt of an op with no `op_id` or no `type` reads `malformed op: missing op_id or type`."
+    },
+    {
+      "id": "2288d3ba66e3",
+      "name": "2cef1068fd91",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "The error receipt of a failed `br` invocation records the failing command followed by everything that invocation wrote on stdout and stderr."
+    },
+    {
+      "id": "0224553e0c8f",
+      "name": "eef062ef6ed3",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "A `br update` that exits non-zero ends its op with an error receipt."
+    },
+    {
+      "id": "f771926d35aa",
+      "name": "8593e75115d4",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "The adapter maps changeset op fields to `br` subcommand flags."
+    },
+    {
+      "id": "588532b35ce1",
+      "name": "099eac81ef56",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "Four of the adapter's field-to-flag mappings are contract, because the obvious reading of the changeset gets each of them wrong."
+    },
+    {
+      "id": "4d65e6469e44",
+      "name": "07bd8e3ec2f0",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "A `spec_node_kind` of `proposal_epic` maps to `br --type epic`."
+    },
+    {
+      "id": "178521726a03",
+      "name": "fc562981fee5",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "A `spec_node_kind` of `component` maps to `br --type feature`."
+    },
+    {
+      "id": "7f2dfd56ccd9",
+      "name": "868a83f1b85c",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "A `spec_node_kind` of `data_flow` maps to `br --type task`."
+    },
+    {
+      "id": "0472bbf24f82",
+      "name": "3c3f178e7b5c",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "A `spec_node_kind` of `test_section` maps to `br --type task`."
+    },
+    {
+      "id": "0238ad07a3a4",
+      "name": "77804f136d2a",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "Any other or an unset `spec_node_kind` maps to `br --type feature` by default."
+    },
+    {
+      "id": "b715c6ec7149",
+      "name": "52660e008b8a",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "A create whose `spec_node_kind` is `cleanup` is given `br --type task`."
+    },
+    {
+      "id": "72ef7275fa3f",
+      "name": "a8b58831959a",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "Create ops carry no `labels` to apply."
+    },
+    {
+      "id": "ca852620d2b4",
+      "name": "95e6a9312a2c",
+      "owner": "4277dbd90063",
+      "kind": "statement",
+      "text": "A create that fails while applying its labels ends with an error receipt."
+    },
+    {
+      "id": "8e047c9a4235",
+      "name": "994ebefae68c",
+      "owner": "2f0a1f1152a0",
+      "kind": "statement",
+      "text": "The substitution table maps `op_id` to `task_id`: a create op that reaches a task records that task's id in the table under the create op's `op_id`."
+    },
+    {
+      "id": "8ef73d96f558",
+      "name": "f18fdb17e8b1",
+      "owner": "2f0a1f1152a0",
+      "kind": "statement",
+      "text": "The adapter resolves an op ref through the substitution table."
+    },
+    {
+      "id": "5f0c24bd7579",
+      "name": "efc08d72f8b8",
+      "owner": "2f0a1f1152a0",
+      "kind": "statement",
+      "text": "A later op's `parent` or `deps` may hold an op ref."
+    },
+    {
+      "id": "91f0869e009a",
+      "name": "35a2ac93ed45",
+      "owner": "2f0a1f1152a0",
+      "kind": "statement",
+      "text": "The substitution table is process-local and lost on a crash."
+    },
+    {
+      "id": "2dd6b0692e0f",
+      "name": "fd24a7449245",
+      "owner": "2f0a1f1152a0",
+      "kind": "statement",
+      "text": "Nothing reloads the substitution table from disk."
+    },
+    {
+      "id": "fe7f2be46f08",
+      "name": "769f5c95ef78",
+      "owner": "2f0a1f1152a0",
+      "kind": "statement",
+      "text": "When the op a ref names errored before reaching a task, and so has no substitution-table entry, the ref fails with `dependency <op_id> errored; cannot resolve op ref`."
+    },
+    {
+      "id": "177fd20c36ad",
+      "name": "770d0ef84f3a",
+      "owner": "2f0a1f1152a0",
+      "kind": "statement",
+      "text": "When the op a ref names has no substitution-table entry and no error on record, the ref fails with `dependency <op_id> not yet resolved`."
+    },
+    {
+      "id": "52c205d6b957",
+      "name": "f79e9fc7b128",
+      "owner": "a2645b77b8bc",
+      "kind": "statement",
+      "text": "Every changeset ref takes one of exactly two shapes, an op ref or a task ref, and the adapter recognises exactly those two ref discriminators."
+    },
+    {
+      "id": "2d7173cc15fc",
+      "name": "037b95f0c6f9",
+      "owner": "a2645b77b8bc",
+      "kind": "statement",
+      "text": "A changeset ref carries no key beyond `ref` and its `op_id` or `task_id`, and so carries no edge-type field."
+    },
+    {
+      "id": "3b225b0514a4",
+      "name": "8411d52126c6",
+      "owner": "a2645b77b8bc",
+      "kind": "statement",
+      "text": "The adapter counts the v3 task-ref spelling as an unrecognised ref discriminator."
+    },
+    {
+      "id": "233c4ac23100",
+      "name": "9f8de1bbfe8e",
+      "owner": "a2645b77b8bc",
+      "kind": "statement",
+      "text": "A ref with an unrecognised discriminator fails with `unknown ref kind: <kind>`."
+    },
+    {
+      "id": "60fa5d240bcc",
+      "name": "908fc4119cc4",
+      "owner": "a2645b77b8bc",
+      "kind": "statement",
+      "text": "An op with an unresolvable ref, a malformed ref included, ends with an error receipt."
+    },
+    {
+      "id": "55453201d709",
+      "name": "12d0bf293147",
+      "owner": "a2645b77b8bc",
+      "kind": "statement",
+      "text": "An op whose ref fails to resolve makes no tracker-changing `br` call."
+    },
+    {
+      "id": "fa247de40c9e",
+      "name": "03688af04017",
+      "owner": "a2645b77b8bc",
+      "kind": "statement",
+      "text": "The adapter resolves each op's refs to concrete task ids as part of processing that op."
+    },
+    {
+      "id": "6565bbc4f742",
+      "name": "9f5eac0d7956",
+      "owner": "a2645b77b8bc",
+      "kind": "statement",
+      "text": "A retarget op's `target` ref is resolved like any other ref."
+    },
+    {
+      "id": "cf99287ded21",
+      "name": "934b7a6e0aa3",
+      "owner": "a2645b77b8bc",
+      "kind": "statement",
+      "text": "The adapter reads no spex-owned file."
+    },
+    {
+      "id": "3fdec4e2fa02",
+      "name": "fcb416997a14",
+      "owner": "a2645b77b8bc",
+      "kind": "statement",
+      "text": "An op's `parent` becomes a `--parent <task-id>` flag of `br create`."
+    },
+    {
+      "id": "19de279d7e1e",
+      "name": "6a70d58770e2",
+      "owner": "a2645b77b8bc",
+      "kind": "statement",
+      "text": "The create path passes each dep of an op to `br create` as its own `--deps blocked-by:<task-id>` flag."
+    },
+    {
+      "id": "e79544f9db74",
+      "name": "c57a9145cd63",
+      "owner": "a2645b77b8bc",
+      "kind": "statement",
+      "text": "The dep-type names `blocks` and `blocked-by` denote the same dep edge."
+    },
+    {
+      "id": "efbfa418bab6",
+      "name": "f6fdb88bf52b",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "The create-idempotency probe is optional: an adapter for a tracker without labels omits it and stays conformant."
+    },
+    {
+      "id": "363ac0db1c8d",
+      "name": "f8981d7c5b90",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "Before every `br create` for a create op, the adapter runs a create-idempotency check that asks the tracker through `br list` whether the op's task already exists."
+    },
+    {
+      "id": "79ba628ab347",
+      "name": "677a20af943d",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "For a create op the idempotency check runs before any of the op's refs are resolved."
+    },
+    {
+      "id": "d2256eb89c67",
+      "name": "978c31dc0eaa",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "The create-idempotency query is status-unfiltered: it matches tasks in any status, closed and finished ones included."
+    },
+    {
+      "id": "31e6523648b5",
+      "name": "f81b346aeb64",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "A create-idempotency match is a task carrying the op's exact idempotency label, the label looked up as given."
+    },
+    {
+      "id": "3eba7f7fc133",
+      "name": "24d74a3acbcf",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "The adapter treats the op's idempotency label as opaque and does not parse it."
+    },
+    {
+      "id": "5313d9905607",
+      "name": "61fe58cf29fc",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "Tasks wearing legacy-shaped labels can never match the create-idempotency check of a new create."
+    },
+    {
+      "id": "6f75949cace7",
+      "name": "38fc3a3525be",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "A finished predecessor task carries a different eid label from the new op."
+    },
+    {
+      "id": "6a31aee4a7bb",
+      "name": "fa20ed2b5a27",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "On an idempotency match of a create op, the create is skipped and `br create` is not invoked."
+    },
+    {
+      "id": "cbb1d466606c",
+      "name": "37232ef07238",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "On an idempotency match of a create op, the receipt records `was_existing=true` with the existing task's tracker id."
+    },
+    {
+      "id": "d47d91d1d788",
+      "name": "d6b77638aa19",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "The receipt of a create op with an idempotency match has status `ok`."
+    },
+    {
+      "id": "cd86b48e4d76",
+      "name": "f19aa42eb42a",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "On no idempotency match for a create op, the adapter creates a new task by invoking `br create`."
+    },
+    {
+      "id": "077eee9e53e2",
+      "name": "e38e3fb20528",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "A create op with no idempotency match records a receipt with `was_existing=false`, the new task's tracker id and status `ok`."
+    },
+    {
+      "id": "776509e7042b",
+      "name": "6cb916f3c7c8",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "A re-run does not duplicate already-created tasks."
+    },
+    {
+      "id": "41fc3d15abbc",
+      "name": "182284e96b20",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "Re-running the same changeset is idempotent: the tracker state after the second run is identical to the state after the first."
+    },
+    {
+      "id": "e0c372d934a7",
+      "name": "48e3a701c723",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "The adapter's `br create` puts the op's `spex:<eid>` idempotency label on the task it creates, through its `--labels`."
+    },
+    {
+      "id": "2dc674272dcc",
+      "name": "17745a99121c",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "The `--labels` of the adapter's `br create` carries no label other than the idempotency label."
+    },
+    {
+      "id": "5ae6205d8354",
+      "name": "f5fdadaf6921",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "A failed idempotency query before a create records `br list failed during idempotency check` and discards the query's stderr."
+    },
+    {
+      "id": "754a7ec01842",
+      "name": "17906ec5a0ff",
+      "owner": "b8d894dff9b5",
+      "kind": "statement",
+      "text": "A cleanup create's idempotency label is the eid of the removal event it answers."
+    },
+    {
+      "id": "d432e4d3ff3e",
+      "name": "27c802363b87",
+      "owner": "7bad082a34b6",
+      "kind": "statement",
+      "text": "Close idempotency does not key on any label."
+    },
+    {
+      "id": "7364b57e99bd",
+      "name": "7ea6a7f74538",
+      "owner": "7bad082a34b6",
+      "kind": "statement",
+      "text": "Before closing a task for a close op, the adapter runs a close-idempotency check keyed on the tracker's own status for the target, which it reads with `br show <id> --format json`."
+    },
+    {
+      "id": "6abe67b0bc1f",
+      "name": "97f929ee5c44",
+      "owner": "7bad082a34b6",
+      "kind": "statement",
+      "text": "An already-closed close target is skipped without calling `br close`, because `br close` exits 3 on an already-closed target."
+    },
+    {
+      "id": "7e3c46100052",
+      "name": "d14710bb4938",
+      "owner": "7bad082a34b6",
+      "kind": "statement",
+      "text": "A close op against an already-closed task records `status=ok`, whichever run closed it, an earlier run included."
+    },
+    {
+      "id": "474bdb843f41",
+      "name": "bb678a64bf68",
+      "owner": "7bad082a34b6",
+      "kind": "statement",
+      "text": "The adapter closes a close target that is not already closed with `br close`."
+    },
+    {
+      "id": "291d4e87195d",
+      "name": "723fe3e342aa",
+      "owner": "7bad082a34b6",
+      "kind": "statement",
+      "text": "A close of a target that was not already closed records `status=ok`."
+    },
+    {
+      "id": "e125b6cbb5ff",
+      "name": "5e767545c1fa",
+      "owner": "7bad082a34b6",
+      "kind": "statement",
+      "text": "Closing a task carries the op's reason when the op has one."
+    },
+    {
+      "id": "d3db9bee91b3",
+      "name": "4dfa0d8c4c3b",
+      "owner": "7bad082a34b6",
+      "kind": "statement",
+      "text": "A close is issued only for a task plan read as live."
+    },
+    {
+      "id": "1eb3ae67d5d3",
+      "name": "06e3a11b6831",
+      "owner": "7bad082a34b6",
+      "kind": "statement",
+      "text": "An already-closed close target arises only on a re-run."
+    },
+    {
+      "id": "cabc41c2e3c6",
+      "name": "10a88f26443f",
+      "owner": "7bad082a34b6",
+      "kind": "statement",
+      "text": "The skip serves the re-run case."
+    },
+    {
+      "id": "a6150e02569b",
+      "name": "900474e5f7d4",
+      "owner": "7bad082a34b6",
+      "kind": "statement",
+      "text": "Close ops carry no labels, so they apply no labels to the task they close."
+    },
+    {
+      "id": "021469cede60",
+      "name": "61d76395929f",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "The apply half's output is `receipts.json`, which it emits."
+    },
+    {
+      "id": "c21a58b479a1",
+      "name": "b44faaa81da1",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "The apply half's output is ingest's input."
+    },
+    {
+      "id": "24566006a82e",
+      "name": "2c29b2addb75",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "Receipts are written as version 2."
+    },
+    {
+      "id": "afa0d6379fe3",
+      "name": "d81f21663ae7",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "In receipts version 2, the per-op tracker id field is named `task_id`."
+    },
+    {
+      "id": "108c776cb2b4",
+      "name": "d57377f37cd6",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "Every op the changeset lists ends with the adapter recording its receipt entry."
+    },
+    {
+      "id": "6a343d817567",
+      "name": "eeb3a2bc02fb",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "Receipt op order mirrors changeset op order."
+    },
+    {
+      "id": "2d410f27b699",
+      "name": "767ecf66a254",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "`reason` appears only on a `skipped` receipt entry and `error` only on an `error` entry."
+    },
+    {
+      "id": "79e52ac998d8",
+      "name": "86342446f496",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "Receipt entries accumulate in memory during the run."
+    },
+    {
+      "id": "4fc896bc34ab",
+      "name": "6481c02af1d9",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "`receipts.json` is written once, after the last op."
+    },
+    {
+      "id": "275e7fc24e07",
+      "name": "c60d8d2b8db7",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "`receipts.json` is written atomically, so a reader sees either the whole document or the path's previous contents, never a half-written receipts file."
+    },
+    {
+      "id": "5d4e5f09b11a",
+      "name": "0cc435d402f9",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "The apply half determines the top-level receipts status from the entries."
+    },
+    {
+      "id": "5b3588553005",
+      "name": "de773549e68d",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "A run whose ops all end `ok` has top-level receipts status `complete`."
+    },
+    {
+      "id": "74a8fd9c60c0",
+      "name": "f9b5bcec68f2",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "The top-level receipts status is also `complete` when some ops ended as a [[a4aafcabf2c4]] and every other op ended `ok`."
+    },
+    {
+      "id": "c7d419ceeff3",
+      "name": "c148b9571d1f",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "An op that ends in error makes the top-level receipts status `partial`."
+    },
+    {
+      "id": "f8fb256a387b",
+      "name": "f73651736280",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "An empty changeset gives top-level `complete`, an empty `ops` array and exit 0."
+    },
+    {
+      "id": "fe26a5506b2e",
+      "name": "0f7d70eb86c3",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "An empty changeset is a well-formed case."
+    },
+    {
+      "id": "66b64c19e08f",
+      "name": "5ee6d8c747c3",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "An adapter run that dies before writing `receipts.json`, mid-run included, writes no `receipts.json` and so no receipt for any op."
+    },
+    {
+      "id": "eb3f2f6233e0",
+      "name": "3882e5c81339",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "When no `receipts.json` exists, [[3589714e50f8]] fails with `ingest: read receipts: ...`."
+    },
+    {
+      "id": "734887cc52ca",
+      "name": "bc215153530d",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "An aborted adapter run makes [[3589714e50f8]] exit 1, so the run must be re-run rather than ingested."
+    },
+    {
+      "id": "a754007ffd48",
+      "name": "dd22f32a6726",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "Receipt status values align with ingest's expected transition table."
+    },
+    {
+      "id": "fe7bde2bc4e9",
+      "name": "012887eae1dc",
+      "owner": "3486b44f4f64",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] trusts the properties the adapter guarantees of `receipts.json` and exits 1 with pre-flight errors when they are violated."
+    },
+    {
+      "id": "01da2a77c25c",
+      "name": "34166fb4aad3",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The adapter is integration-tested against a real `br` in a throwaway `br` sandbox."
+    },
+    {
+      "id": "5a75891a1b81",
+      "name": "c266bdd83d5f",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The integration test lives at `scripts/apply-br_test.sh`."
+    },
+    {
+      "id": "cb78a8a29854",
+      "name": "2ce27456e932",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The integration test is outside the Go test suite."
+    },
+    {
+      "id": "c95f6c99c802",
+      "name": "545e68c8b05b",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The integration suite is gated on `br` being on PATH."
+    },
+    {
+      "id": "7e2607153974",
+      "name": "d2d016729baa",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "Every suite other than the integration suite, the mock-mode suite included, runs without the `br` PATH gate."
+    },
+    {
+      "id": "00f6a0d6211e",
+      "name": "0eec9602e614",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The tests, the integration test included, run the shipped adapter scripts rather than copies."
+    },
+    {
+      "id": "cba156b7707e",
+      "name": "7ffefb5b452c",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The integration test exercises both the apply half, the adapter under test, and the export half."
+    },
+    {
+      "id": "81e118ac9432",
+      "name": "333495346a94",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "Both ref shapes resolve to the correct deps."
+    },
+    {
+      "id": "f2e0b74e1b78",
+      "name": "92fd2a5bec0d",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "Every integration scenario has a fixture against real `br`."
+    },
+    {
+      "id": "1cfa5bc592ad",
+      "name": "31114b7d9e2d",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The export integration fixture is `scripts/testdata/integration/export/`, holding `seed.sh` and `verify.sh`."
+    },
+    {
+      "id": "5a2a5edf2f9a",
+      "name": "c3fda2351be9",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The export integration fixture has no `expected_tasks.json`, because real `br` ids are unpredictable, so its `verify.sh` checks against the ids the seed recorded."
+    },
+    {
+      "id": "94dde18cf39e",
+      "name": "5ba3827f45a8",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The mock-mode export suite captures the export's stdout."
+    },
+    {
+      "id": "1ba613b29caa",
+      "name": "3f2f3de17ab2",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The `happy_path` integration fixture holds `seed.sh`, `changeset.json`, `expected_receipts.json` and `verify.sh`."
+    },
+    {
+      "id": "24da76acb0ce",
+      "name": "7761bd85d8bd",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "`expected_receipts.json` carries `__ANY__` wherever a br-assigned id lands."
+    },
+    {
+      "id": "b337642172bf",
+      "name": "b5b1e5c8300c",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The `close_removed` integration fixture holds `seed.sh`, `changeset.json`, `expected_receipts.json` and `verify.sh`."
+    },
+    {
+      "id": "66c5fdbfc75b",
+      "name": "933cceb05822",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The `partial_run` integration fixture has no seed, because its bad op needs nothing pre-existing."
+    },
+    {
+      "id": "9d525803200f",
+      "name": "e109415a9937",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The `rerun_idempotency` fixture's seed runs the changeset once and records the tracker's state, and its `verify.sh` diffs that record against the tracker state after the harness's run."
+    },
+    {
+      "id": "9cebd27a427f",
+      "name": "dd0887403097",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The mock-mode tests run the adapter against a stand-in `br`, a mock br."
+    },
+    {
+      "id": "94cbe9754716",
+      "name": "b620da08a01a",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The mock-mode tests set the `BR_BIN` variable to the mock br."
+    },
+    {
+      "id": "7511a27c2d02",
+      "name": "9c6dc7a37bed",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The mock br `scripts/testdata/mock_br.sh` records the invocations it receives."
+    },
+    {
+      "id": "f99cb808a447",
+      "name": "5702a8bec40b",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "Each idempotency fixture is a `changeset.json` in its case's own directory, `scripts/testdata/idempotency/<case>/`."
+    },
+    {
+      "id": "457ba29094d4",
+      "name": "401152424f37",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The idempotency fixture changesets are synthetic."
+    },
+    {
+      "id": "17603f55e15a",
+      "name": "6c355b58c2f7",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "Each idempotency case holds a `state_before.json` that seeds the mock br."
+    },
+    {
+      "id": "38bdafd38095",
+      "name": "8dca00e592f3",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "Each export case holds a `state_before.json` and an `expected_tasks.json` under `scripts/testdata/export/<case>/`."
+    },
+    {
+      "id": "7a8814e2cb3b",
+      "name": "ad98e11c811b",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The substitution fixtures are small changesets with known in-batch dep chains."
+    },
+    {
+      "id": "d835d15dcdf8",
+      "name": "5abbbf2f4769",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "Each substitution fixture case holds `changeset.json`, `state_before.json` and `expected_receipts.json`, plus `expected_log.txt` in all but `errored_dep`."
+    },
+    {
+      "id": "3ac125d2234e",
+      "name": "bcd14f0f1b8f",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "The substitution test inspects the `br` invocations the adapter made."
+    },
+    {
+      "id": "b82ff012c910",
+      "name": "6a705daaf396",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "`scripts/apply-br_test.sh` compares the invocation log only when the case supplies one."
+    },
+    {
+      "id": "d76b5585de96",
+      "name": "fc6f41bf0b17",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "No fixture under `scripts/testdata/substitution/` exercises the not-yet-resolved ref path."
+    },
+    {
+      "id": "583d5d8fbb09",
+      "name": "cc17cebdb65e",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "A substitution fixture case lives at `scripts/testdata/substitution/linear_chain/`."
+    },
+    {
+      "id": "9a07f615c146",
+      "name": "d2edab340981",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "A substitution fixture case lives at `scripts/testdata/substitution/parent_ref/`."
+    },
+    {
+      "id": "1667a94c24cf",
+      "name": "11861c68faa1",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "A substitution fixture case lives at `scripts/testdata/substitution/mixed_refs/`."
+    },
+    {
+      "id": "5cddb1fb8f7d",
+      "name": "3b4d8e9658ad",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "A substitution fixture case lives at `scripts/testdata/substitution/errored_dep/`."
+    },
+    {
+      "id": "5f35e79e570b",
+      "name": "ada1ed9d7060",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "A substitution fixture case lives at `scripts/testdata/substitution/skipped_dep_resolves/`."
+    },
+    {
+      "id": "df806c48e459",
+      "name": "3915ac8cd1f6",
+      "owner": "970260050e3e",
+      "kind": "statement",
+      "text": "A substitution fixture case lives at `scripts/testdata/substitution/legacy_ref/`."
+    },
+    {
+      "id": "afa97d0bb409",
+      "name": "a2989977f59d",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The adapters module also holds a reference adapter."
+    },
+    {
+      "id": "42dcec456713",
+      "name": "aee67d563424",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The requirements of the adapters module are the contract any adapter must satisfy."
+    },
+    {
+      "id": "1a5996c66cd8",
+      "name": "3bbab9b14750",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "[[7f2e76cecab3]] is one implementation of the adapter contract, not its definition."
+    },
+    {
+      "id": "d5dc213989b8",
+      "name": "f548f0c148e5",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "[[7f2e76cecab3]] targets the `br` tracker."
+    },
+    {
+      "id": "458f546ea6eb",
+      "name": "34a6b23c51d9",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "[[7f2e76cecab3]] is implemented in Bash and jq."
+    },
+    {
+      "id": "79f0f0c9433e",
+      "name": "1686e46dd9f9",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "[[7f2e76cecab3]] comes in two halves: an export half, `scripts/export-br.sh`, and an apply half, `scripts/apply-br.sh`."
+    },
+    {
+      "id": "a349518ad40a",
+      "name": "239ee6c87ed8",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "Adapters for other trackers use the same task-state, changeset and receipts contracts as [[7f2e76cecab3]]."
+    },
+    {
+      "id": "9df28012def2",
+      "name": "455add76389f",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "An adapter for a different tracker replaces only the two adapter scripts and needs no change to spex."
+    },
+    {
+      "id": "63e6bea1957f",
+      "name": "100f2c0a1d92",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The scope of [[7f2e76cecab3]] is deliberately bounded: it does not aspire to handle every tracker misconfiguration."
+    },
+    {
+      "id": "f64f110277c2",
+      "name": "6c6b7f3e7bcf",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "Anyone needing a production-grade adapter forks the scripts of [[7f2e76cecab3]]."
+    },
+    {
+      "id": "af3d37291804",
+      "name": "a692296a2c73",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "`scripts/apply-br.sh` is a reference implementation, not a production-ready adapter."
+    },
+    {
+      "id": "77f8a83ce3fb",
+      "name": "5a5d2668bb80",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "Production adapters add checkpointing as an enhancement."
+    },
+    {
+      "id": "3c4000dbfd4f",
+      "name": "6423ac809218",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "Concurrent invocations of [[7f2e76cecab3]] trample each other's receipts."
+    },
+    {
+      "id": "ac0580592195",
+      "name": "e5fcf91dae92",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "[[7f2e76cecab3]] does not retry transient `br` failures; fixing the cause and re-running is the user's responsibility."
+    },
+    {
+      "id": "7d2961fc0f4c",
+      "name": "22daaf84ee78",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "[[7f2e76cecab3]] has no dry-run mode."
+    },
+    {
+      "id": "c29736be1067",
+      "name": "405e46c2ec64",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "[[7f2e76cecab3]] does not check before applying that the tracker state still matches the task-state artifact plan read."
+    },
+    {
+      "id": "0ea6ce650643",
+      "name": "d909929ffd84",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "Production adapters should check before applying that the tracker state still matches the task-state artifact plan read."
+    },
+    {
+      "id": "1e562b38cb46",
+      "name": "a0eb2966e394",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "[[7f2e76cecab3]] needs a `br` that supports `create`, `list --json`, `show <id> --format json`, `update`, `dep add` and `close`."
+    },
+    {
+      "id": "342cd92b7df0",
+      "name": "3bd5c28f01c4",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "[[7f2e76cecab3]] enforces no minimum `br` version: its pre-flight only checks that `$BR_BIN --version` exits 0, discarding the output."
+    },
+    {
+      "id": "6ea23b136699",
+      "name": "2af80edac4f5",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "[[7f2e76cecab3]] requires jq 1.6 or later."
+    },
+    {
+      "id": "acaa50d4af11",
+      "name": "5e50063117f9",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "[[7f2e76cecab3]] requires Bash 4.0 or later, for the associative arrays of the substitution table."
+    },
+    {
+      "id": "3823449d77c1",
+      "name": "a0690b31ab6c",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The export script begins with the same reference-implementation notice as the apply script, for its own usage line `export-br.sh [<tasks.json>]`."
+    },
+    {
+      "id": "e42adf3f7a7b",
+      "name": "a85582dd4932",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "`SPEX_ADAPTER_DEBUG=1` makes [[7f2e76cecab3]] dump the substitution table to stderr after each op, one `op_id → task_id` line per entry."
+    },
+    {
+      "id": "c3bc480366d6",
+      "name": "4a097a7cae32",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "Debug output leaves stdout clean, so a debug run still pipes its receipts."
+    },
+    {
+      "id": "a361f8c2a9f1",
+      "name": "849d8b16a34b",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "By default [[7f2e76cecab3]] runs the `br` found on PATH."
+    },
+    {
+      "id": "53e8797dbe3b",
+      "name": "0152957d2445",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The `BR_BIN` variable overrides the path of the `br` binary [[7f2e76cecab3]] runs, in both halves."
+    },
+    {
+      "id": "e953417a66a7",
+      "name": "426389a537de",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The receipts wire-format constants live in a Go package compiled into spex, while the adapters are scripts outside the binary."
+    },
+    {
+      "id": "2c91606b704e",
+      "name": "3ea70ba8b5cb",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The adapter is the one place the tracker's own format is read or written."
+    },
+    {
+      "id": "e6d4a06a8986",
+      "name": "7db30ded6056",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The adapter is the only pipeline participant that executes tracker commands."
+    },
+    {
+      "id": "0baf9fd47a42",
+      "name": "5639655db805",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The apply half of [[7f2e76cecab3]] maps a changeset's ops to `br list`, `br create`, `br update` and `br close` calls."
+    },
+    {
+      "id": "933fc6fd6bfb",
+      "name": "5bd046c321f4",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The tracker's own name for what it manages never enters the adapter contract."
+    },
+    {
+      "id": "8e005487c9ca",
+      "name": "93f69560917b",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The scripts of [[7f2e76cecab3]] call what `br`'s commands manage tasks."
+    },
+    {
+      "id": "b819c3abd93d",
+      "name": "4533a9127e8c",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "No tracker-specific detail, such as the listing's field names, leaks upward from the adapter into plan."
+    },
+    {
+      "id": "11bd049c1946",
+      "name": "f05251f1f651",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The per-create idempotency listing could be cached once per run, but [[7f2e76cecab3]] does not cache it."
+    },
+    {
+      "id": "f158285303f1",
+      "name": "fb83441cecd4",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "For a changeset of N creates (M fresh), K closes (J open) and R retargets (D missing deps across them), [[7f2e76cecab3]] makes about N + K + M + J + 2R + D `br` invocations."
+    },
+    {
+      "id": "c8924730765e",
+      "name": "9187b616de43",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "A 10-op changeset takes [[7f2e76cecab3]] about 10 to 20 `br` invocations."
+    },
+    {
+      "id": "eb3fef056c7c",
+      "name": "467479d565f3",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "`scripts/apply-br.sh` runs under `set -euo pipefail` with unguarded jq reads of each op at the start of every iteration."
+    },
+    {
+      "id": "0cdeb0057992",
+      "name": "6be789aaf5a1",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "An op whose shape breaks an unguarded jq read escapes the error-receipt handling of [[7f2e76cecab3]] and kills the adapter run."
+    },
+    {
+      "id": "8eddaa6d3af3",
+      "name": "10ec9ee4f052",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The jq-read kill is a gap in [[7f2e76cecab3]], not in the adapter contract."
+    },
+    {
+      "id": "8b6d9d48f61b",
+      "name": "f220bbd67acb",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "A production adapter guards the jq reads an op of the wrong shape breaks and turns each failure into an error receipt."
+    },
+    {
+      "id": "52e76260221b",
+      "name": "59ad7d0eed37",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "Two other unguarded jq reads of `scripts/apply-br.sh`, the create path's later field reads and ref resolution's `.ref` read, do not kill the run."
+    },
+    {
+      "id": "4d99fb3715a5",
+      "name": "a5e1a4590d3f",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The create path's later `title`, `body`, `spec_node_kind` and `priority` reads cannot fail on a shape the iteration's earlier reads survived."
+    },
+    {
+      "id": "d276335a7542",
+      "name": "ee97c1e3cecd",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The export runs before [[ca0f477fdded]] in every cycle."
+    },
+    {
+      "id": "7d7ee13c1727",
+      "name": "1bc3213581d6",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "[[ca0f477fdded]] reads the task-state artifact the export half writes."
+    },
+    {
+      "id": "5fd55a97782b",
+      "name": "34891f43ee33",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The export half derives the task-state artifact from the tracker's listing alone, read through one `br list --json --all --limit 0` call."
+    },
+    {
+      "id": "8d3ba963888b",
+      "name": "6a6134d93579",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The export writes nothing to the tracker."
+    },
+    {
+      "id": "9acc45548639",
+      "name": "88b30143aca0",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The export half's output, `tasks.json`, is a version-1 task-state document of the form `{\"version\": 1, \"tasks\": [...]}` that holds `version` and `tasks[].{task_id, status}`, each status as `br` reports it, and nothing else."
+    },
+    {
+      "id": "48460aec6af4",
+      "name": "65d5e7a3cb97",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The export lists every tracker task whose status is `open` or `in_progress` in the task-state document."
+    },
+    {
+      "id": "ca0e186aac88",
+      "name": "616637dd527f",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The export drops from the task-state document every tracker task whose status is neither `open` nor `in_progress`, `closed` included."
+    },
+    {
+      "id": "6aeecc33180f",
+      "name": "c3112b8b4dc5",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "The exported entries keep the listing's order."
+    },
+    {
+      "id": "b2e01c6e228d",
+      "name": "5197597f2b22",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "A tracker with nothing in flight yields an export with an empty `tasks` array, not an absent file or an error."
+    },
+    {
+      "id": "d2812a2b512a",
+      "name": "2d26a22c8ae6",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "A failure of the export's listing exits 1 and writes no task-state document."
+    },
+    {
+      "id": "c4ec7db0752b",
+      "name": "8c20502da576",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "`tasks.json` validates against the task-state schema."
+    },
+    {
+      "id": "becdbe11663d",
+      "name": "6fdab04e7a2f",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "[[ca0f477fdded]] enforces the task-state schema on `tasks.json` and refuses one that does not validate, exiting 1."
+    },
+    {
+      "id": "d2dd97598642",
+      "name": "489ab58cfad1",
+      "owner": "fcb32354630e",
+      "kind": "statement",
+      "text": "The label half of a retarget op is an optional capability that an adapter for a tracker without label support skips."
+    },
+    {
+      "id": "0391e0078d8d",
+      "name": "a43c7cf643fd",
+      "owner": "fcb32354630e",
+      "kind": "statement",
+      "text": "A retarget op adds each entry of its `labels`, its `spex:<eid>` event label, to its target task through its own `br update --add-label <label>` call."
+    },
+    {
+      "id": "26f649e965fb",
+      "name": "ee74b82e23ac",
+      "owner": "fcb32354630e",
+      "kind": "statement",
+      "text": "A retarget op's dep half cannot share a call with its label half, because `br update` carries no dep flag."
+    },
+    {
+      "id": "f8fb9ef8024d",
+      "name": "937557189958",
+      "owner": "fcb32354630e",
+      "kind": "statement",
+      "text": "The adapter adds a retarget op's deps through `br dep add`, one call per dep."
+    },
+    {
+      "id": "84e087c28b33",
+      "name": "ff4adce78c04",
+      "owner": "fcb32354630e",
+      "kind": "statement",
+      "text": "A retarget op adds to its target task only those of its deps the task does not already carry."
+    },
+    {
+      "id": "83489daf16ff",
+      "name": "8d1e46b407a4",
+      "owner": "fcb32354630e",
+      "kind": "statement",
+      "text": "A retarget reads the target's current deps with one `br show <id> --format json`."
+    },
+    {
+      "id": "0930f7645d50",
+      "name": "5d93ea06fd59",
+      "owner": "fcb32354630e",
+      "kind": "statement",
+      "text": "A retarget op's `br dep add` names the dep edge `blocks`, the tracker's own dep-type vocabulary."
+    },
+    {
+      "id": "85f1418e64c4",
+      "name": "ca2d24f0c0d5",
+      "owner": "fcb32354630e",
+      "kind": "statement",
+      "text": "Deps are add-only; nothing is removed."
+    },
+    {
+      "id": "1fc87effc1ea",
+      "name": "d3c8898739e1",
+      "owner": "fcb32354630e",
+      "kind": "statement",
+      "text": "A retarget op runs no idempotency check, because its update and dep-add calls converge when applied twice."
+    },
+    {
+      "id": "802d74d53e9a",
+      "name": "2f90355084de",
+      "owner": "fcb32354630e",
+      "kind": "statement",
+      "text": "Re-running a retarget op changes nothing."
+    },
+    {
+      "id": "544b5467201a",
+      "name": "31c74feb860c",
+      "owner": "fcb32354630e",
+      "kind": "statement",
+      "text": "Re-running a retarget op errors nothing."
+    },
+    {
+      "id": "087858eb431f",
+      "name": "be90bce83aaa",
+      "owner": "fcb32354630e",
+      "kind": "statement",
+      "text": "A retarget receipt records `op_id`, `status` and the target task's tracker id."
+    },
+    {
+      "id": "a23ab775e7fe",
+      "name": "cfb33a6e6e98",
+      "owner": "fcb32354630e",
+      "kind": "statement",
+      "text": "A retarget receipt carries no `was_existing`."
+    },
+    {
+      "id": "2a62b19d4d22",
+      "name": "420ff3661f46",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "Every tracker-specific decision belongs in the adapter."
+    },
+    {
+      "id": "3873f43bdb20",
+      "name": "0736b536223b",
+      "owner": "7c2fea6b1963",
+      "kind": "statement",
+      "text": "Every non-tracker decision belongs upstream of the adapter."
+    },
+    {
+      "id": "a4aafcabf2c4",
+      "name": "21368bda34bf",
+      "owner": "585284979da9",
+      "kind": "term",
+      "text": "An op the adapter deliberately did nothing for, not a failure; see top-level status.",
+      "label": "Skip"
+    },
+    {
+      "id": "793bc4242575",
+      "name": "c301fd927262",
+      "owner": "4277dbd90063",
+      "kind": "rationale",
+      "text": "Op order matters because a later op may reference the task an earlier op produced. — [[e50a445ee73b]], [[5f0c24bd7579]]"
+    },
+    {
+      "id": "328cee22b316",
+      "name": "f845d065e845",
+      "owner": "2f0a1f1152a0",
+      "kind": "rationale",
+      "text": "The substitution table needs no reload, because a re-run's idempotent re-matches repopulate it with the same op ids and the same task ids. — [[2dd6b0692e0f]]"
+    },
+    {
+      "id": "fe255a259dcf",
+      "name": "1972d870b2c8",
+      "owner": "b8d894dff9b5",
+      "kind": "rationale",
+      "text": "A cleanup task needs no tracker label or edge, because what marks it as cleanup is the mapping record map keeps of it ([[934d627f0e90]]), not the tracker. — [[efbfa418bab6]], [[363ac0db1c8d]], [[79ba628ab347]], [[d2256eb89c67]], [[31e6523648b5]], [[3eba7f7fc133]], [[5313d9905607]], [[6f75949cace7]], [[6a31aee4a7bb]], [[cbb1d466606c]], [[d47d91d1d788]], [[cd86b48e4d76]], [[077eee9e53e2]], [[776509e7042b]], [[41fc3d15abbc]], [[e0c372d934a7]], [[2dc674272dcc]], [[5ae6205d8354]], [[754a7ec01842]]"
+    },
+    {
+      "id": "721b48f743b6",
+      "name": "4137d4011ee7",
+      "owner": "7c2fea6b1963",
+      "kind": "rationale",
+      "text": "An adapter that made structural decisions would make the run non-deterministic, since nothing upstream could reproduce it. — [[afa97d0bb409]], [[42dcec456713]], [[1a5996c66cd8]], [[d5dc213989b8]], [[458f546ea6eb]], [[79f0f0c9433e]], [[a349518ad40a]], [[9df28012def2]], [[63e6bea1957f]], [[f64f110277c2]], [[af3d37291804]], [[77f8a83ce3fb]], [[3c4000dbfd4f]], [[ac0580592195]], [[7d2961fc0f4c]], [[c29736be1067]], [[0ea6ce650643]], [[1e562b38cb46]], [[342cd92b7df0]], [[6ea23b136699]], [[acaa50d4af11]], [[3823449d77c1]], [[e42adf3f7a7b]], [[c3bc480366d6]], [[a361f8c2a9f1]], [[53e8797dbe3b]], [[e953417a66a7]], [[2c91606b704e]], [[e6d4a06a8986]], [[0baf9fd47a42]], [[933fc6fd6bfb]], [[8e005487c9ca]], [[b819c3abd93d]], [[11bd049c1946]], [[f158285303f1]], [[c8924730765e]], [[eb3fef056c7c]], [[0cdeb0057992]], [[8eddaa6d3af3]], [[8b6d9d48f61b]], [[52e76260221b]], [[4d99fb3715a5]], [[d276335a7542]], [[7d7ee13c1727]], [[5fd55a97782b]], [[8d3ba963888b]], [[9acc45548639]], [[48460aec6af4]], [[ca0e186aac88]], [[6aeecc33180f]], [[b2e01c6e228d]], [[d2812a2b512a]], [[c4ec7db0752b]], [[becdbe11663d]], [[2a62b19d4d22]], [[3873f43bdb20]]"
+    },
+    {
+      "id": "314ac950a4af",
+      "name": "4d58ac5e8a9b",
+      "owner": "7f2e76cecab3",
+      "kind": "data",
+      "text": "scripts/export-br.sh [<tasks.json>]\n\n# Default: the task-state document on stdout.\n\nscripts/apply-br.sh [<changeset.json>] [<receipts.json>]\n\n# Defaults: changeset on stdin, receipts on stdout.",
+      "lang": "text"
+    },
+    {
+      "id": "679c5530f749",
+      "name": "8b9c9dc1c856",
+      "owner": "7f2e76cecab3",
+      "kind": "data",
+      "text": "{\n  \"version\": 2,\n  \"status\": \"complete | partial\",\n  \"ops\": [\n    {\n      \"op_id\": \"op-component-a1b2c3d4e5f6\",\n      \"status\": \"ok | skipped | error\",\n      \"task_id\": \"<the task reached, or empty if none was>\",\n      \"was_existing\": true,\n      \"reason\": \"<present on skipped>\",\n      \"error\": \"<present on error>\"\n    }\n  ]\n}",
+      "lang": "json"
+    },
+    {
+      "id": "2273c18032af",
+      "name": "5b6e46dd350a",
+      "owner": "7f2e76cecab3",
+      "kind": "data",
+      "text": "{\n  \"version\": 1,\n  \"tasks\": [\n    {\"task_id\": \"spexmachina-abc\", \"status\": \"open\"},\n    {\"task_id\": \"spexmachina-def\", \"status\": \"in_progress\"}\n  ]\n}",
+      "lang": "json"
+    },
+    {
+      "id": "0faa133b2f1c",
+      "name": "03b04bbb77d4",
+      "owner": "7f2e76cecab3",
+      "kind": "data",
+      "text": "#!/usr/bin/env bash\n#\n# apply-br.sh — Reference adapter consuming spex changeset.json v4 and invoking br.\n#\n# REFERENCE IMPLEMENTATION. Vet before production use. See spec/adapters/ for the\n# adapter contract that any implementation (this one or your own) must satisfy.\n#\n# Usage: apply-br.sh [<changeset.json>] [<receipts.json>]\n#\nset -euo pipefail",
+      "lang": "text"
+    },
+    {
+      "id": "7b87e048855a",
+      "name": "fd5a5f64563c",
+      "owner": "99a021074f54",
+      "kind": "statement",
+      "text": "The mock br, reached through `BR_BIN`; no PATH gate."
+    },
+    {
+      "id": "b4a88a55672e",
+      "name": "b8cc309817f4",
+      "owner": "99a021074f54",
+      "kind": "statement",
+      "text": "The apply scenarios drive `scripts/apply-br.sh`, the export scenarios `scripts/export-br.sh`."
+    },
+    {
+      "id": "a8b3d156865d",
+      "name": "ffa85f19c269",
+      "owner": "99a021074f54",
+      "kind": "statement",
+      "text": "**Given** a changeset with one create op whose `idempotency.label` is `spex:cafe1234:op-component-a1b2c3d4e5f6`, and an empty br sandbox."
+    },
+    {
+      "id": "99a1b7d6a69b",
+      "name": "7389401113b6",
+      "owner": "99a021074f54",
+      "kind": "statement",
+      "text": "**Given** the same changeset with the same label `spex:cafe1234:op-component-a1b2c3d4e5f6`, and a br sandbox holding a task carrying that label from a prior run."
+    },
+    {
+      "id": "ff8e0b7ed3f9",
+      "name": "c690883e6144",
+      "owner": "99a021074f54",
+      "kind": "statement",
+      "text": "**Given** the same changeset and the same label, and a sandbox whose task carrying `spex:cafe1234:op-component-a1b2c3d4e5f6` is closed in the tracker."
+    },
+    {
+      "id": "9572b3d4f1b2",
+      "name": "ee5595349130",
+      "owner": "99a021074f54",
+      "kind": "statement",
+      "text": "**Given** a changeset label `spex:<eid-A>` and a sandbox holding a task with label `spex:<eid-B>`, a finished predecessor of the same node (a different eid)."
+    },
+    {
+      "id": "f087e4ac435d",
+      "name": "4e7bd0a3b250",
+      "owner": "99a021074f54",
+      "kind": "statement",
+      "text": "**Given** a changeset create op with `spec_node_kind: \"cleanup\"`, `idempotency.label: \"spex:E1\"` (the removal event's eid), `title: \"Code cleanup: m/X\"`, no `labels` key, no `deps` and `priority: 3`, and an empty br sandbox."
+    },
+    {
+      "id": "19d8280057af",
+      "name": "25c0f0b6dc58",
+      "owner": "99a021074f54",
+      "kind": "statement",
+      "text": "**Given** the same cleanup changeset, and a sandbox already holding a task with label `spex:E1` from a prior run."
+    },
+    {
+      "id": "b80525a6ed9b",
+      "name": "e4b02b1aafef",
+      "owner": "99a021074f54",
+      "kind": "statement",
+      "text": "**Given** a changeset close op targeting task `br-abc` with no `labels` key, and `br-abc` existing and open."
+    },
+    {
+      "id": "da673764f726",
+      "name": "4edb89f5812c",
+      "owner": "99a021074f54",
+      "kind": "statement",
+      "text": "**Given** a changeset close op targeting task `br-abc`, and `br-abc` closed in the tracker by an earlier run of this changeset (the re-run case)."
+    },
+    {
+      "id": "a59fa2ecb858",
+      "name": "f03b6ea63c3c",
+      "owner": "99a021074f54",
+      "kind": "statement",
+      "text": "**Given** a changeset close op targeting `br-xyz`, and a tracker with no such task."
+    },
+    {
+      "id": "e60b0ecabdcc",
+      "name": "21fc5e091b55",
+      "owner": "99a021074f54",
+      "kind": "statement",
+      "text": "**Given** a changeset retarget op targeting task `br-open` with `labels: [\"spex:cafe1234:op-retarget-a1b2c3d4e5f6\"]` and two deps resolving to `br-dep1` (which `br-open` already carries) and `br-dep2` (which it does not)."
+    },
+    {
+      "id": "212c30c7f8bc",
+      "name": "3076b798bf33",
+      "owner": "99a021074f54",
+      "kind": "statement",
+      "text": "**Given** the same changeset again, with `br-open` now carrying the event label and both deps."
+    },
+    {
+      "id": "a3394b4b5d92",
+      "name": "42f76f1804e1",
+      "owner": "99a021074f54",
+      "kind": "statement",
+      "text": "**Given** a sandbox holding three tasks: one open, one in_progress, one closed."
+    },
+    {
+      "id": "aa9af05e3a90",
+      "name": "ff6c170c8c93",
+      "owner": "99a021074f54",
+      "kind": "statement",
+      "text": "**Given** a sandbox holding only closed tasks, and separately an empty sandbox."
+    },
+    {
+      "id": "d20f8bf9dbc0",
+      "name": "6b75bb572d23",
+      "owner": "99a021074f54",
+      "kind": "statement",
+      "text": "**Given** a changeset with 3 creates (2 new, 1 matching existing) and 2 closes (1 open, 1 already closed)."
+    },
+    {
+      "id": "911d9cb1ea7d",
+      "name": "ccf3ee609277",
+      "owner": "99a021074f54",
+      "kind": "data",
+      "text": "MOCK_BR=scripts/testdata/mock_br.sh\nfor case in scripts/testdata/idempotency/*/; do\n    seed_mock_state \"$case/state_before.json\"\n    actual=$(BR_BIN=\"$MOCK_BR\" scripts/apply-br.sh \"$case/changeset.json\")\n    diff <(jq -S . <<< \"$actual\") <(jq -S . \"$case/expected_receipts.json\")\n    if [[ -f \"$case/expected_receipts_rerun.json\" ]]; then\n        again=$(BR_BIN=\"$MOCK_BR\" scripts/apply-br.sh \"$case/changeset.json\")\n        diff <(jq -S . <<< \"$again\") <(jq -S . \"$case/expected_receipts_rerun.json\")\n    fi\ndone\nfor case in scripts/testdata/export/*/; do\n    seed_mock_state \"$case/state_before.json\"\n    first=$(BR_BIN=\"$MOCK_BR\" scripts/export-br.sh)\n    second=$(BR_BIN=\"$MOCK_BR\" scripts/export-br.sh)\n    [[ \"$first\" == \"$second\" ]]\n    diff <(jq -S . <<< \"$first\") <(jq -S . \"$case/expected_tasks.json\")\ndone",
+      "lang": "bash"
+    },
+    {
+      "id": "2ed8b87a6de0",
+      "name": "248d3ebd60a2",
+      "owner": "6ba400aaeb0f",
+      "kind": "statement",
+      "text": "The fixtures run against the mock br, and the test inspects the invocations the mock logged."
+    },
+    {
+      "id": "8b88c178ab79",
+      "name": "6abefe789cc9",
+      "owner": "6ba400aaeb0f",
+      "kind": "statement",
+      "text": "**Given** the `linear_chain` changeset — three create ops chained A → B → C by ref:op deps — run against the mock br."
+    },
+    {
+      "id": "69add078ddbf",
+      "name": "c4df2c696545",
+      "owner": "6ba400aaeb0f",
+      "kind": "data",
+      "text": "op-component-a1b2c3d4e5f6: create (A, no deps)\nop-component-b2c3d4e5f6a1: create (B, deps=[{ref:op,op_id:op-component-a1b2c3d4e5f6}])\nop-component-c3d4e5f6a1b2: create (C, deps=[{ref:op,op_id:op-component-b2c3d4e5f6a1}])",
+      "lang": "text"
+    },
+    {
+      "id": "0010ee3be917",
+      "name": "425fbf99d746",
+      "owner": "6ba400aaeb0f",
+      "kind": "statement",
+      "text": "Simulated br creates produce task ids: A=br-100, B=br-101, C=br-102."
+    },
+    {
+      "id": "103cb5f249af",
+      "name": "0ebc67f0b0d3",
+      "owner": "6ba400aaeb0f",
+      "kind": "data",
+      "text": "`br create ...` for A, with no `--deps`\n`br create ... --deps blocked-by:br-100` for B\n`br create ... --deps blocked-by:br-101` for C",
+      "lang": "text"
+    },
+    {
+      "id": "7e12cec3fa80",
+      "name": "6bbcd331b2a0",
+      "owner": "6ba400aaeb0f",
+      "kind": "statement",
+      "text": "**Given** the `parent_ref` changeset — a create for a proposal epic and a create for a component whose parent is a ref:op naming that epic op — run against the mock br."
+    },
+    {
+      "id": "cc9dd85977be",
+      "name": "c4cf038699dd",
+      "owner": "6ba400aaeb0f",
+      "kind": "data",
+      "text": "op-proposal_epic-2026-04-18-decouple-spex-from-br: create proposal epic.\nop-component-a1b2c3d4e5f6: create component with parent=`{ref:op,op_id:op-proposal_epic-2026-04-18-decouple-spex-from-br}`.",
+      "lang": "text"
+    },
+    {
+      "id": "3e57b38b63c1",
+      "name": "2c75fa82c086",
+      "owner": "6ba400aaeb0f",
+      "kind": "statement",
+      "text": "Simulated: the epic op produces task br-50."
+    },
+    {
+      "id": "2486eeea48e8",
+      "name": "c61db05ddb17",
+      "owner": "6ba400aaeb0f",
+      "kind": "statement",
+      "text": "**Given** an op whose deps are `[{ref:op,op_id:op-component-c3d4e5f6a1b2}, {ref:task,task_id:br-77}]` (the two shapes, no edge-type key)."
+    },
+    {
+      "id": "6762e95c48a3",
+      "name": "8ed3c2054726",
+      "owner": "6ba400aaeb0f",
+      "kind": "statement",
+      "text": "Simulated: op-component-c3d4e5f6a1b2 → br-200."
+    },
+    {
+      "id": "45eb6af8fe24",
+      "name": "441364ae10a4",
+      "owner": "6ba400aaeb0f",
+      "kind": "statement",
+      "text": "**Given** op-component-e5f6a1b2c3d4 depending on op-component-d4e5f6a1b2c3 by ref:op, with op-component-d4e5f6a1b2c3 errored."
+    },
+    {
+      "id": "56cb78c0068b",
+      "name": "cf6b7cc84446",
+      "owner": "6ba400aaeb0f",
+      "kind": "statement",
+      "text": "**Given** op-component-c3d4e5f6a1b2 receipted `ok` with was_existing=true and task_id=br-10 — a create whose label matched an existing task — and op-component-e5f6a1b2c3d4 depending on it."
+    },
+    {
+      "id": "8f6602fd972f",
+      "name": "638cc7fc4dab",
+      "owner": "6ba400aaeb0f",
+      "kind": "statement",
+      "text": "**Given** a malformed changeset in which op-component-b2c3d4e5f6a1 references op-component-a1b2c3d4e5f6 which hasn't been executed yet (or doesn't exist)."
+    },
+    {
+      "id": "0eacfb35db1c",
+      "name": "0a04d727972c",
+      "owner": "6ba400aaeb0f",
+      "kind": "statement",
+      "text": "**Given** op-component-b2c3d4e5f6a1 carrying a dep written in the v3 task-ref spelling — the retired discriminator and its id key, as `scripts/testdata/substitution/legacy_ref/changeset.json` fixes them."
+    },
+    {
+      "id": "e507d72e5116",
+      "name": "f06daec6467c",
+      "owner": "6ba400aaeb0f",
+      "kind": "statement",
+      "text": "The mock br answers with a canned response."
+    },
+    {
+      "id": "f068aeaa5a65",
+      "name": "c305189c4055",
+      "owner": "6ba400aaeb0f",
+      "kind": "statement",
+      "text": "Each fixture case is compared by the harness, the log only where present."
+    },
+    {
+      "id": "63fdec11a48b",
+      "name": "3a314be4bf72",
+      "owner": "e62fbe481413",
+      "kind": "statement",
+      "text": "A throwaway `br` sandbox seeded per scenario: each scenario states the tasks and dependencies it plants before the run. Export and apply both run against the same sandbox, and nothing outside it is touched."
+    },
+    {
+      "id": "b9e0f68b2416",
+      "name": "6c50e14d98bf",
+      "owner": "e62fbe481413",
+      "kind": "statement",
+      "text": "**Given** a br sandbox seeded with two open tasks, one claimed (`in_progress`) task, and two closed tasks."
+    },
+    {
+      "id": "a72c54ff7e13",
+      "name": "cbe943be2838",
+      "owner": "e62fbe481413",
+      "kind": "statement",
+      "text": "**Given** a br sandbox seeded with a fake proposal epic and a handful of feature tasks."
+    },
+    {
+      "id": "cf640f474a46",
+      "name": "b6c5d66890b6",
+      "owner": "e62fbe481413",
+      "kind": "statement",
+      "text": "**Given** an empty br sandbox, and a changeset of three create ops of which one carries a priority br rejects."
+    },
+    {
+      "id": "f43ced5fdeba",
+      "name": "fc4567e517cb",
+      "owner": "e62fbe481413",
+      "kind": "statement",
+      "text": "**Given** the happy-path changeset and the br sandbox it runs against."
+    },
+    {
+      "id": "ff9976019b85",
+      "name": "aa4b9ac04aca",
+      "owner": "e62fbe481413",
+      "kind": "statement",
+      "text": "**Given** a br sandbox in which one open task is planted, and a changeset mixing ref:op (new-to-new) and ref:task (that planted task, listed as open) (the two shapes, no edge type)."
+    },
+    {
+      "id": "2dec6b7e8c77",
+      "name": "993411f6d611",
+      "owner": "e62fbe481413",
+      "kind": "statement",
+      "text": "**Given** a br sandbox seeded with one open task already carrying one dependency, and a second task the retarget adds as a new dependency."
+    },
+    {
+      "id": "88338951a19f",
+      "name": "881ebe885fc5",
+      "owner": "e62fbe481413",
+      "kind": "data",
+      "text": "SCRIPTS=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nTESTS_DIR=\"$SCRIPTS/testdata/integration\"\nrun_integration() {\n    if ! command -v br >/dev/null; then\n        echo \"br not on PATH — skipping\"\n        return 0\n    fi\n    for case in \"$TESTS_DIR\"/*/; do\n        name=$(basename \"$case\")\n        echo \"--- $name ---\"\n        SANDBOX=$(mktemp -d)\n        trap \"rm -rf $SANDBOX\" EXIT\n        cd \"$SANDBOX\"\n        cp -r \"$case\"/* .\n        br init >/dev/null 2>&1\n\n        if [[ -f seed.sh ]]; then\n            ./seed.sh    # may write the ids it created into changeset.json\n        fi\n\n        if [[ -f changeset.json ]]; then\n            \"$SCRIPTS/apply-br.sh\" changeset.json > receipts.json\n            diff <(jq -S '.ops |= map(.task_id |= (if . == \"\" then . else \"__ANY__\" end))' receipts.json) \\\n                 <(jq -S . expected_receipts.json)\n        else\n            \"$SCRIPTS/export-br.sh\" tasks.json\n        fi\n\n        if [[ -f verify.sh ]]; then\n            ./verify.sh\n        fi\n        cd -\n    done\n}\nrun_integration",
+      "lang": "bash"
+    },
+    {
+      "id": "88ba6a90dbf6",
+      "name": "3e588458145a",
+      "owner": "e62fbe481413",
+      "kind": "statement",
+      "text": "`export/`: no expected document; it runs the `<tasks.json>` argument form, the mock suite capturing stdout."
+    },
+    {
+      "id": "6fcabfd35e18",
+      "name": "5b733f0775e3",
+      "owner": "e62fbe481413",
+      "kind": "statement",
+      "text": "`happy_path/`: the seed writes the close target's id into `changeset.json` and plants the finished predecessor; br-assigned ids masked."
+    },
+    {
+      "id": "258af8bb68e7",
+      "name": "0321ecec863c",
+      "owner": "e62fbe481413",
+      "kind": "statement",
+      "text": "`scripts/testdata/integration/both_ref_shapes/` — a seed script, a changeset, its expected receipts and a verify script; the seed creates the existing task the ref:task shape points at."
+    },
+    {
+      "id": "25d5ec6b794d",
+      "name": "7e284086372b",
+      "owner": "e62fbe481413",
+      "kind": "statement",
+      "text": "`scripts/testdata/integration/retarget/` — a seed script, a changeset, its expected receipts and a verify script; the seed creates the open task and both dependencies."
+    },
+    {
+      "id": "de6950ebd304",
+      "name": "8cfd5a2c34f9",
+      "owner": "e62fbe481413",
+      "kind": "statement",
+      "text": "This test does not validate the adapter's bash style or its jq expressions — that's a separate linting step."
+    },
+    {
+      "id": "0025922fe92a",
+      "name": "534696811001",
+      "owner": "e62fbe481413",
+      "kind": "statement",
+      "text": "It does not stress-test concurrent adapter runs — adapter is assumed single-instance per pipeline run."
+    }
+  ]
+}

@@ -1,0 +1,2086 @@
+{
+  "units": [
+    {
+      "id": "5417dc12743b",
+      "name": "dd156d315b79",
+      "owner": "8599f07272ad",
+      "kind": "statement",
+      "text": "[[528f91e5fb7d]] runs the `schema` check before the structural checks, the `dag` check among them."
+    },
+    {
+      "id": "22b1d4e6246c",
+      "name": "c62bc871294b",
+      "owner": "8599f07272ad",
+      "kind": "statement",
+      "text": "The project JSON Schema, not structural validation, rejects a project with no modules."
+    },
+    {
+      "id": "d9aae697d006",
+      "name": "4f9159c5aa5a",
+      "owner": "8599f07272ad",
+      "kind": "statement",
+      "text": "[[651d5315eebf]] validates `project.json` against the project JSON Schema."
+    },
+    {
+      "id": "3c841328b785",
+      "name": "58e6e6f001cb",
+      "owner": "8599f07272ad",
+      "kind": "statement",
+      "text": "Each `module.json` is validated against the module JSON Schema."
+    },
+    {
+      "id": "d0fb649f7081",
+      "name": "3be314235f01",
+      "owner": "8599f07272ad",
+      "kind": "statement",
+      "text": "Each units file is validated against the units JSON Schema."
+    },
+    {
+      "id": "eab68b3395d6",
+      "name": "ff1743ef8905",
+      "owner": "8599f07272ad",
+      "kind": "statement",
+      "text": "The JSON Schemas that [[651d5315eebf]] validates against are composed from the resolved profile."
+    },
+    {
+      "id": "92321997293d",
+      "name": "e1f9345c1e07",
+      "owner": "8599f07272ad",
+      "kind": "statement",
+      "text": "The schema module's zero-argument schema reads compose from the default profile only and are not the path by which [[651d5315eebf]] obtains its schemas."
+    },
+    {
+      "id": "15cf52a136cd",
+      "name": "76decba8b563",
+      "owner": "8599f07272ad",
+      "kind": "statement",
+      "text": "The format check's `fields` rule presumes units schema conformance, and a profile declaring no units file composes no units schema."
+    },
+    {
+      "id": "4c1348975b03",
+      "name": "dc4e440b4d47",
+      "owner": "8599f07272ad",
+      "kind": "statement",
+      "text": "A malformed profile is a single early failure, naming the profile file, before any conformance check runs."
+    },
+    {
+      "id": "0cf74511f3f5",
+      "name": "42544cd6304d",
+      "owner": "8599f07272ad",
+      "kind": "statement",
+      "text": "[[651d5315eebf]] returns a flat list of entries, empty when every file conforms."
+    },
+    {
+      "id": "d4e5110d6863",
+      "name": "6c283f1abe1e",
+      "owner": "8599f07272ad",
+      "kind": "statement",
+      "text": "[[651d5315eebf]] reads `project.json` before any `module.json`."
+    },
+    {
+      "id": "6b5472931bc9",
+      "name": "7318ad9db37f",
+      "owner": "8599f07272ad",
+      "kind": "statement",
+      "text": "A `project.json` that parses but violates the schema still has the modules it declares checked."
+    },
+    {
+      "id": "108c0a0479b3",
+      "name": "ccd66bcdbbb9",
+      "owner": "8599f07272ad",
+      "kind": "statement",
+      "text": "The schema check reads the units file beside `project.json` and beside each `module.json` when one exists."
+    },
+    {
+      "id": "e68cf7c908cf",
+      "name": "34b2477c1c99",
+      "owner": "8599f07272ad",
+      "kind": "statement",
+      "text": "The absence of a units file is not an error."
+    },
+    {
+      "id": "a36547e72d9a",
+      "name": "fc2cd8cc946c",
+      "owner": "8599f07272ad",
+      "kind": "statement",
+      "text": "A schema entry's `schema_path` points into the composed document, so interpreting it needs the resolved profile."
+    },
+    {
+      "id": "44e2200c671c",
+      "name": "7bd3a4dc937e",
+      "owner": "8599f07272ad",
+      "kind": "statement",
+      "text": "A schema entry's `path` points to the violating field when the violation locates one, as in `project.json:/modules/0/name`."
+    },
+    {
+      "id": "c79c1e35dc81",
+      "name": "351842d0ea28",
+      "owner": "5a1ce39e1c9d",
+      "kind": "statement",
+      "text": "Every declared content path in a `module.json`, test content paths included, resolves to an existing markdown file."
+    },
+    {
+      "id": "fd15a1978a30",
+      "name": "54f573457949",
+      "owner": "5a1ce39e1c9d",
+      "kind": "statement",
+      "text": "[[5dcca0dab9bd]] never opens a content file, so nothing inside a content file can make its check fail."
+    },
+    {
+      "id": "56c8f948feca",
+      "name": "7fedd42cc2c7",
+      "owner": "5a1ce39e1c9d",
+      "kind": "statement",
+      "text": "[[5dcca0dab9bd]] reports each declared content path that fails the content path rule as a validation error."
+    },
+    {
+      "id": "05c1b150e1f9",
+      "name": "e2e7c59bce76",
+      "owner": "5a1ce39e1c9d",
+      "kind": "statement",
+      "text": "[[5dcca0dab9bd]] locates each content error at the declaring node, naming its module and node, as `<module>/module.json:/<type>s/<node name>/content`."
+    },
+    {
+      "id": "05adfb2a24f3",
+      "name": "5eedc694ba16",
+      "owner": "5a1ce39e1c9d",
+      "kind": "statement",
+      "text": "[[5dcca0dab9bd]] walks the `content` field of each node in a `module.json` whose node type the resolved profile declares content-bearing, rather than a fixed set of types."
+    },
+    {
+      "id": "3431f7dd90c2",
+      "name": "113f8d9da1cd",
+      "owner": "5a1ce39e1c9d",
+      "kind": "statement",
+      "text": "Under the default profile, the content-bearing node types are components, data_flows and test_sections."
+    },
+    {
+      "id": "c2b7a7d71ee9",
+      "name": "e3436163fbfa",
+      "owner": "5a1ce39e1c9d",
+      "kind": "statement",
+      "text": "[[5dcca0dab9bd]] forms each full content path from the spec directory, the module's `path` and the `content` value."
+    },
+    {
+      "id": "9c6df6df9a29",
+      "name": "18864efb93a7",
+      "owner": "5a1ce39e1c9d",
+      "kind": "statement",
+      "text": "[[5dcca0dab9bd]] passes over an empty `content` value instead of reporting it."
+    },
+    {
+      "id": "60d68e8a620a",
+      "name": "2dc14598a7ba",
+      "owner": "5a1ce39e1c9d",
+      "kind": "statement",
+      "text": "[[5dcca0dab9bd]] returns no entries when every declared content path resolves and is neither absolute nor contains `..`."
+    },
+    {
+      "id": "81bffcbf6606",
+      "name": "111de9499b82",
+      "owner": "5a1ce39e1c9d",
+      "kind": "statement",
+      "text": "[[5dcca0dab9bd]] visits modules in the order `project.json` lists them and, within a module, the references by node type and then by node name, so the same spec yields the same entries in the same sequence."
+    },
+    {
+      "id": "1a8b23865c47",
+      "name": "d4822df983ce",
+      "owner": "5a1ce39e1c9d",
+      "kind": "statement",
+      "text": "[[5dcca0dab9bd]] reports a content path it cannot examine with a message distinct from the message for a missing file."
+    },
+    {
+      "id": "ddbb74820141",
+      "name": "52bae9fece6d",
+      "owner": "5a1ce39e1c9d",
+      "kind": "statement",
+      "text": "[[5dcca0dab9bd]] rejects a content path containing `..` on its shape before checking its existence."
+    },
+    {
+      "id": "42e2b547e626",
+      "name": "23ca509929dd",
+      "owner": "5a1ce39e1c9d",
+      "kind": "statement",
+      "text": "[[5dcca0dab9bd]] flags an absolute content path as an error."
+    },
+    {
+      "id": "c53bf22f7cf7",
+      "name": "b6fc9cb5bcf9",
+      "owner": "d0451520f7be",
+      "kind": "statement",
+      "text": "The spec's dependency graphs must be acyclic."
+    },
+    {
+      "id": "39cdcffc8304",
+      "name": "d0b47160dc11",
+      "owner": "d0451520f7be",
+      "kind": "statement",
+      "text": "[[c6c770a59d68]] builds one graph per reference kind the resolved profile declares that is not marked `cyclic: true`, and per source occurrence, and checks each graph for cycles."
+    },
+    {
+      "id": "b8b35b149fd2",
+      "name": "6990c5633e38",
+      "owner": "d0451520f7be",
+      "kind": "statement",
+      "text": "An omitted `cyclic` flag on a reference field declaration means the field is not exempt from the cycle check of [[c6c770a59d68]]."
+    },
+    {
+      "id": "cc9c70b6fcd6",
+      "name": "a8f38d13e273",
+      "owner": "d0451520f7be",
+      "kind": "statement",
+      "text": "[[c6c770a59d68]] always checks the module dependency graph of `requires_module` references for cycles beside the profile-declared reference kinds, and no profile can exempt it."
+    },
+    {
+      "id": "d6bebb8c84fd",
+      "name": "17e6df79ab77",
+      "owner": "d0451520f7be",
+      "kind": "statement",
+      "text": "Beyond the frame's fixed `requires_module` edge, [[c6c770a59d68]] holds no edge list of its own."
+    },
+    {
+      "id": "9cde71c55be3",
+      "name": "de75f5f90898",
+      "owner": "d0451520f7be",
+      "kind": "statement",
+      "text": "[[c6c770a59d68]] builds and walks a profile-declared edge with the same machinery as its other graphs."
+    },
+    {
+      "id": "9012d0cc0ab0",
+      "name": "f503eeeb045d",
+      "owner": "d0451520f7be",
+      "kind": "statement",
+      "text": "Under the default profile, [[c6c770a59d68]] builds a requirement dependency graph per module, whose nodes are the module's requirements and whose edges are `depends_on` references, and checks it for cycles."
+    },
+    {
+      "id": "e3d20105777b",
+      "name": "0784bdd4ea25",
+      "owner": "d0451520f7be",
+      "kind": "statement",
+      "text": "Under the default profile, [[c6c770a59d68]] builds a project requirement dependency graph, whose nodes are the own requirements of `project.json` and whose edges are `depends_on` references at project scope, and checks it for cycles."
+    },
+    {
+      "id": "4d5b473e0d50",
+      "name": "cedb9260ec67",
+      "owner": "d0451520f7be",
+      "kind": "statement",
+      "text": "Under the default profile, [[c6c770a59d68]] builds a component dependency graph per module, whose nodes are components and whose edges are `uses` references, and checks it for cycles."
+    },
+    {
+      "id": "37fbd32fc028",
+      "name": "eb2b4dea9d4a",
+      "owner": "d0451520f7be",
+      "kind": "statement",
+      "text": "[[c6c770a59d68]] visits modules in sorted name order and starts its walks in sorted identity-hash order, so the same spec yields the same entries in the same sequence."
+    },
+    {
+      "id": "a2591e06bd6f",
+      "name": "b2a6d86360e8",
+      "owner": "d0451520f7be",
+      "kind": "statement",
+      "text": "Profile format version 3 adds the `owner` reference kind, which the default profile declares `cyclic: true`, so it is not cycle-checked."
+    },
+    {
+      "id": "6407b8f85a94",
+      "name": "0d754fbeba5c",
+      "owner": "d0451520f7be",
+      "kind": "statement",
+      "text": "The default profile marks none of its six graph reference kinds cyclic."
+    },
+    {
+      "id": "1f527709c200",
+      "name": "048ad7f70d74",
+      "owner": "d0451520f7be",
+      "kind": "statement",
+      "text": "Each dependency graph is built and walked on its own, and one cycle produces one entry."
+    },
+    {
+      "id": "74463e10fa42",
+      "name": "fff7544053f6",
+      "owner": "d0451520f7be",
+      "kind": "statement",
+      "text": "The depth-first walk of [[c6c770a59d68]] marks each node unvisited, on the current search stack, or fully explored."
+    },
+    {
+      "id": "bb78e638d530",
+      "name": "20b858a3436d",
+      "owner": "d0451520f7be",
+      "kind": "statement",
+      "text": "In the walk of [[c6c770a59d68]], reaching a node still on the current search stack is a cycle."
+    },
+    {
+      "id": "2cb5b89f11b4",
+      "name": "b7a1f9e071a6",
+      "owner": "d0451520f7be",
+      "kind": "statement",
+      "text": "A cycle entry's message spells out the full cycle path."
+    },
+    {
+      "id": "a8e8ca38dfee",
+      "name": "1f562dda2bc3",
+      "owner": "d0451520f7be",
+      "kind": "statement",
+      "text": "The walk of [[c6c770a59d68]] recovers a cycle's full path by retracing its search stack."
+    },
+    {
+      "id": "c38ceb532347",
+      "name": "88a5cb50c4f6",
+      "owner": "707094f8868b",
+      "kind": "statement",
+      "text": "[[00beeeda5ddd]] reports any identity hash that is not unique within the array that contains it, naming the offending hash."
+    },
+    {
+      "id": "120e0a784c96",
+      "name": "d0c0c71739f3",
+      "owner": "707094f8868b",
+      "kind": "statement",
+      "text": "The arrays checked for identity-hash uniqueness span `project.json` and each `module.json`, the apis array included."
+    },
+    {
+      "id": "fd287e288c07",
+      "name": "45121d8b4cf2",
+      "owner": "707094f8868b",
+      "kind": "statement",
+      "text": "Collisions across distinct logical nodes are improbable in the 48-bit hash space, so the uniqueness check is there to catch hand-edited or hand-merged files."
+    },
+    {
+      "id": "00dfbe7af997",
+      "name": "c5b710396b92",
+      "owner": "707094f8868b",
+      "kind": "statement",
+      "text": "Api name uniqueness is the only uniqueness rule checked across files, over every `module.json` in the project."
+    },
+    {
+      "id": "4f0a1e0d4ca3",
+      "name": "178c0e01f3b2",
+      "owner": "707094f8868b",
+      "kind": "statement",
+      "text": "An api name is the external surface string callers type."
+    },
+    {
+      "id": "530730c6ab2a",
+      "name": "19d36ec01ea5",
+      "owner": "707094f8868b",
+      "kind": "statement",
+      "text": "An api name is never a signature or an argument placeholder."
+    },
+    {
+      "id": "ea8a809cd9e3",
+      "name": "ce23bdf633c9",
+      "owner": "707094f8868b",
+      "kind": "statement",
+      "text": "A declared api or component name must reproduce itself exactly under the corpus scan's tokenization, in at most six words."
+    },
+    {
+      "id": "c02269a8a28f",
+      "name": "3104b2276341",
+      "owner": "707094f8868b",
+      "kind": "statement",
+      "text": "The name [[528f91e5fb7d]] followed by `[--json]` is rejected as an api name, because the tokenizer strips the brackets."
+    },
+    {
+      "id": "4f0edda79f60",
+      "name": "9f84af04cd36",
+      "owner": "707094f8868b",
+      "kind": "statement",
+      "text": "The name [[528f91e5fb7d]] followed by `--json` is a declarable api name, and so is [[38ddf587012f]]."
+    },
+    {
+      "id": "1c627f00905b",
+      "name": "8ecd8d4abe6c",
+      "owner": "707094f8868b",
+      "kind": "statement",
+      "text": "[[00beeeda5ddd]] visits modules in sorted name order, so the same spec yields the same entries in the same sequence."
+    },
+    {
+      "id": "8513de1a4e06",
+      "name": "c7fd82552e27",
+      "owner": "707094f8868b",
+      "kind": "statement",
+      "text": "The `id_derivation` check recomputes each module-scoped id as the identity hash of its module, node type and name."
+    },
+    {
+      "id": "0c6f92d152eb",
+      "name": "5dca7174011a",
+      "owner": "707094f8868b",
+      "kind": "statement",
+      "text": "Under the default profile the `id_derivation` check covers five module-scoped node types."
+    },
+    {
+      "id": "c8a155267108",
+      "name": "50185a196664",
+      "owner": "707094f8868b",
+      "kind": "statement",
+      "text": "Identity hashes are 12 characters long."
+    },
+    {
+      "id": "bb75b00918b9",
+      "name": "d7a6b4e69600",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "A `depends_on` reference points from a requirement to a requirement."
+    },
+    {
+      "id": "0e598a5ba02f",
+      "name": "cf1e056276ef",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "A `depends_on` edge stays within one scope, the project scope included."
+    },
+    {
+      "id": "38ddb11da0b9",
+      "name": "024d1ee5a3fc",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "[[00beeeda5ddd]] checks that every cross-reference target exists as an identity hash in the spec."
+    },
+    {
+      "id": "bf0b95c00234",
+      "name": "ef151f757512",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "`implements` points from a component to a requirement."
+    },
+    {
+      "id": "9babb135171a",
+      "name": "df98106ec26e",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "A component's `uses` points to a component."
+    },
+    {
+      "id": "17a0b5bae88e",
+      "name": "4974c596b49b",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "The `uses` of a `data_flow` points to a component."
+    },
+    {
+      "id": "74d7963c9972",
+      "name": "5c704fc38a9b",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "`requires_module` points from a module to a module."
+    },
+    {
+      "id": "a4f0e248e903",
+      "name": "9f857d50ab54",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "`requires_module` is the frame's own fixed edge, not one the profile declares."
+    },
+    {
+      "id": "059c6460c320",
+      "name": "41f4f1445466",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "`describes` points from a `test_section` to a component."
+    },
+    {
+      "id": "141c77139b93",
+      "name": "c35b732636e4",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "`provided_by` points from an api to a component in the same module and never crosses a module boundary."
+    },
+    {
+      "id": "35315a9c5c51",
+      "name": "5a052ff995ae",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "A unit's `owner` may be a node of any declared type, the unit's module by its identity hash, or the project by its identity hash."
+    },
+    {
+      "id": "f3b59a7b9a93",
+      "name": "33875ef677ff",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "A unit must have exactly one owner, and that owner must exist."
+    },
+    {
+      "id": "0c7552cde9b2",
+      "name": "c2704a3cff21",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "A typed link is accepted without display text, and a label stays allowed until the migration's last module."
+    },
+    {
+      "id": "dd652f4da6b3",
+      "name": "bb43caeeceb2",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "[[00beeeda5ddd]] requires a non-empty `preq_id` on every module requirement."
+    },
+    {
+      "id": "68e0ae4216e8",
+      "name": "296a5cfd5612",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "Every module requirement's `preq_id` must reference an existing project requirement."
+    },
+    {
+      "id": "1f5b7eeebbd5",
+      "name": "3fec11974681",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "[[00beeeda5ddd]]'s checks, uniqueness and reference resolution alike, use string set membership against per-array sets of identity-hash strings, with no integer parsing or path decomposition."
+    },
+    {
+      "id": "60bc7a1508b3",
+      "name": "43ada7ec9ab3",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "[[00beeeda5ddd]] runs its uniqueness and name-shape checks before cross-reference resolution and skips resolution when that first phase reports anything."
+    },
+    {
+      "id": "057eb516889b",
+      "name": "9337e4339f34",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "An error [[00beeeda5ddd]] raises on a reference names the reference field that failed."
+    },
+    {
+      "id": "f459c3323fcd",
+      "name": "2d8541736dcb",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "An error [[00beeeda5ddd]] raises is located at its declaration: the file, the array inside it and, where one node is at fault, that node's identity hash."
+    },
+    {
+      "id": "a23e12b1cdb7",
+      "name": "4bedd59140dc",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "An error [[00beeeda5ddd]] raises on a dangling reference names the dangling target hash."
+    },
+    {
+      "id": "0856376e9b7f",
+      "name": "d5c9e4106f78",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "[[00beeeda5ddd]] reports a missing reference field in the same error shape, the field standing in place of a target hash."
+    },
+    {
+      "id": "80f91ef6fe30",
+      "name": "5a4fb3b07b44",
+      "owner": "4b399b1c568f",
+      "kind": "statement",
+      "text": "The `link` check resolves every typed cross-node link written in a content leaf to a spec node."
+    },
+    {
+      "id": "bef2a2b4a6de",
+      "name": "209c7c0cca73",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "The validator module validates the structure of a spec directory."
+    },
+    {
+      "id": "a26393fc7da6",
+      "name": "8103d821268b",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "[[528f91e5fb7d]] exits with code 0 when its report of the spec is valid."
+    },
+    {
+      "id": "83b4363104e1",
+      "name": "25fc1f4bd7d7",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "[[528f91e5fb7d]] exits with code 1 when the spec is invalid, that is when its report carries one or more entries."
+    },
+    {
+      "id": "936e3c36e968",
+      "name": "dce4a0b852f1",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "A report's `valid` field is true when the report carries no entries."
+    },
+    {
+      "id": "fec89f41f56b",
+      "name": "6867048abbbd",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "A report that carries no entries has an `error_count` of zero."
+    },
+    {
+      "id": "ff0ae6275940",
+      "name": "2f8cb1be9347",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "The validator's test fixture builder can inject specific errors at each checker level."
+    },
+    {
+      "id": "696150e9053f",
+      "name": "1f48df962c16",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "[[0f98ca780873]] receives the validation entries of every checker and aggregates them, so every checker contributes to the output of [[528f91e5fb7d]]."
+    },
+    {
+      "id": "b21e5f0a4521",
+      "name": "33f1991515e8",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "The checkers do not aggregate, sort or format their own entries."
+    },
+    {
+      "id": "9d66fc2fa342",
+      "name": "b6ecf3688ca8",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "[[59235a75aa44]] is the component that wires the checkers to [[0f98ca780873]]."
+    },
+    {
+      "id": "9390a20e8173",
+      "name": "62194f8fab39",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "A spec load failure is located at the file that failed to load, `project.json` or the `module.json` that failed, by the checkers, [[5dcca0dab9bd]] and [[e36112523589]] among them."
+    },
+    {
+      "id": "ecb1202a7343",
+      "name": "339bc4de901d",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "An entry's `schema_path` is the JSON Schema path whose rule was violated."
+    },
+    {
+      "id": "63808a7745eb",
+      "name": "f2f00d6950cf",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "[[0f98ca780873]] receives the disclosure notes the checks accumulated as a second list."
+    },
+    {
+      "id": "695ebf18a2a9",
+      "name": "9a5eaae7f2fb",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "The output of [[528f91e5fb7d]] is one structured, valid JSON report that [[0f98ca780873]] composes from the aggregated entries."
+    },
+    {
+      "id": "6a7114b771b0",
+      "name": "7e7f890d6de3",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "[[0f98ca780873]] writes the report of [[528f91e5fb7d]] to stdout."
+    },
+    {
+      "id": "ccb6926a6f75",
+      "name": "78c541aaa93f",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "[[0f98ca780873]] pretty-prints the report when stdout is a terminal and writes it compact otherwise."
+    },
+    {
+      "id": "d6a53f1362a4",
+      "name": "9aa97d76a916",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "The exit status of [[528f91e5fb7d]] is read off the report [[0f98ca780873]] returns rather than re-derived from the entry list."
+    },
+    {
+      "id": "adef0f467e1c",
+      "name": "8b4bac5bcaae",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "[[0f98ca780873]] returns a serialization failure to the caller alongside the report."
+    },
+    {
+      "id": "51affad90305",
+      "name": "2e5cae41fae3",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "A checker that cannot load the spec, [[e36112523589]] and [[c6c770a59d68]] among them, returns the load failures under its own name."
+    },
+    {
+      "id": "02698d587037",
+      "name": "30755d2b81a8",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "Entries from the `schema` and `coupled_section` checks that report an unreadable or unparsable file carry no `schema_path`."
+    },
+    {
+      "id": "018a99798c5d",
+      "name": "e8750435963f",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "The `message` field of an entry or a disclosure note is a human-readable description."
+    },
+    {
+      "id": "c59969802dcb",
+      "name": "59b3c4aa2487",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "Disclosure notes travel beside the errors in the validation report, never among them."
+    },
+    {
+      "id": "601b7b6b59dd",
+      "name": "e4fb6ce31a9b",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "The `notes` array is omitted when empty, so a clean run emits the same document as before."
+    },
+    {
+      "id": "482eeb3eeba8",
+      "name": "536da83832ac",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "A disclosure note carries `type`, `message` and `related`, the same keys a [[d487fc9c4fa5]] note carries."
+    },
+    {
+      "id": "67f8d0e05481",
+      "name": "2f9bebe565c9",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "The disclosure notes of [[528f91e5fb7d]] use the same disclosure channel [[d487fc9c4fa5]] publishes."
+    },
+    {
+      "id": "641ae8a72c14",
+      "name": "6a00e9c3fc8b",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "A disclosure note's `type` is its disclosure kind."
+    },
+    {
+      "id": "082d84ce2bcd",
+      "name": "be5ec35d51d1",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "A disclosure note's `related` field holds the identity hashes the note concerns."
+    },
+    {
+      "id": "e2392b28cdf8",
+      "name": "7e550f5ad5b7",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "A disclosure note is counted by nothing, `error_count` included."
+    },
+    {
+      "id": "406a1da2f580",
+      "name": "4d3d9e08b648",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "A spec whose only finding is a pending derivation validates."
+    },
+    {
+      "id": "c45a00d33c24",
+      "name": "2afd165ff8b7",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "The report's `warning_count` is always `0`."
+    },
+    {
+      "id": "66387924b93e",
+      "name": "4fef2fcb361e",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "No check produces warnings, and a disclosure note is not a warning."
+    },
+    {
+      "id": "f4be9af0fc15",
+      "name": "4cfdeea5100b",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "[[59235a75aa44]] is the CLI entry point for [[528f91e5fb7d]]."
+    },
+    {
+      "id": "2077cbc4b231",
+      "name": "7aba52d62690",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "[[528f91e5fb7d]] takes the spec directory from the persistent `--spec-dir` flag of [[b6758cdfabc4]] (short `-s`, default `spec/`) and declares no positional argument and no flag of its own."
+    },
+    {
+      "id": "8a6dfe7dde34",
+      "name": "67bfe71cb5e2",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "The spec directory is resolved to an absolute path before it is passed to the checks."
+    },
+    {
+      "id": "59b341eb2a31",
+      "name": "b4624c514eb9",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "Each check, given only the path to the spec directory, loads the spec for itself rather than sharing a parsed graph: it reads `project.json` from that directory and the `module.json` of each module the `modules` array of `project.json` lists."
+    },
+    {
+      "id": "fc1c60178c22",
+      "name": "a7b8da7c405f",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "Each check's entries are appended to one shared list."
+    },
+    {
+      "id": "792db82c89d8",
+      "name": "7fe670c0e506",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "No check of [[528f91e5fb7d]] short-circuits: every check, the format check included, runs whatever earlier checks found."
+    },
+    {
+      "id": "66646c2a0ec5",
+      "name": "b9fc89c97b8b",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "The report of one run of [[528f91e5fb7d]] lists every violation found across all its checks, not just the first and with no truncation, so a spec with 500 errors has all 500 listed."
+    },
+    {
+      "id": "72a17ea7a1c7",
+      "name": "3c76c06f7400",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "[[528f91e5fb7d]] exits with status 0 or 1."
+    },
+    {
+      "id": "68da13bc7aef",
+      "name": "d55d1e9913da",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "[[0f98ca780873]] sorts the validation entries by their `path` field and by nothing else."
+    },
+    {
+      "id": "9b2c1b16cce9",
+      "name": "dcc603edf484",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "The order in which the checks run does not determine where their entries land in the report."
+    },
+    {
+      "id": "89f4f4374061",
+      "name": "bfc7f3ba05f7",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "The entries of the report are told apart by their `check` field, not by their position."
+    },
+    {
+      "id": "1b325eb47c79",
+      "name": "f9156cbcea03",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "A validation entry has no `code`, `node_id` or `details` field."
+    },
+    {
+      "id": "2ef759a0c93b",
+      "name": "4943a322c5c1",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "An entry's identifying information travels in its `path` and `message` fields."
+    },
+    {
+      "id": "b71c7fcc9a94",
+      "name": "c6fc3cd51bbb",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "The report has four fixed fields, plus one field present only when it has content."
+    },
+    {
+      "id": "923713ce4372",
+      "name": "04ff9c6bd958",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "The report has no `warnings` list, no `checked_files` field and no `schema_version` field."
+    },
+    {
+      "id": "a24ce6192d82",
+      "name": "9c501f37d335",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "A change to the report's shape cascades into the report's downstream consumers."
+    },
+    {
+      "id": "499ebf5de102",
+      "name": "86c1b065765d",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "`error_count` is the number of entries in `errors`, with no entry discounted."
+    },
+    {
+      "id": "7158e2af0a01",
+      "name": "47cd65a92a8e",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "A disclosure note carries no severity."
+    },
+    {
+      "id": "a59d4dd72bbe",
+      "name": "8d784f1d9cf5",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "Disclosure notes, the near-duplicate notes of the `format` check among them, never affect validity or the exit code: a run whose only finding is a disclosure exits 0 with `valid` true."
+    },
+    {
+      "id": "935847d107cf",
+      "name": "9c8b0b102476",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "A `module.json` that will not parse yields one entry from each of the ten checks that precede the `format` check, ten entries in all."
+    },
+    {
+      "id": "c70410fa89f2",
+      "name": "9515c50e43ce",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "An entry's `check` field holds the name of the check that produced it, one of `schema`, `content`, `link`, `id`, `id_derivation`, `dag`, `name_consistency`, `test_coverage`, `requirement_coverage`, `coupled_section`, `format`."
+    },
+    {
+      "id": "92be33a52c7b",
+      "name": "6c520d885ff8",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "Every validation entry's `severity` is `error`, and no check can emit any other severity."
+    },
+    {
+      "id": "ee2f7181d46d",
+      "name": "c5156c22815d",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "An entry's `path` locates it in the spec as a file, or as a file followed by a JSON pointer."
+    },
+    {
+      "id": "de8089be4008",
+      "name": "ecbbea1cbb72",
+      "owner": "608f8ca2e1b0",
+      "kind": "statement",
+      "text": "Every check leaves `schema_path` empty except the `schema` check and the `coupled_section` check on a content violation."
+    },
+    {
+      "id": "7d1e3c9738d3",
+      "name": "9a2bb4277c3c",
+      "owner": "b42c5cdf874b",
+      "kind": "statement",
+      "text": "The composed schemas are compiled once per process and each file is validated in a single pass."
+    },
+    {
+      "id": "88a9a267c684",
+      "name": "9abb0e6c81ff",
+      "owner": "b42c5cdf874b",
+      "kind": "statement",
+      "text": "Validating a spec of 100 modules and 1000 nodes finishes in under a second."
+    },
+    {
+      "id": "24674074b718",
+      "name": "b25901b7933b",
+      "owner": "b95862937dd0",
+      "kind": "statement",
+      "text": "Self-validation needs no separate mode: the spec directory of spex-machina is checked by the same call as any other."
+    },
+    {
+      "id": "a4824399d857",
+      "name": "dc8c76dcb2ac",
+      "owner": "7f53c3f63360",
+      "kind": "statement",
+      "text": "A module's name in `project.json` must exactly equal the name in its `module.json`."
+    },
+    {
+      "id": "9cb249b06c95",
+      "name": "bd88b9692468",
+      "owner": "7f53c3f63360",
+      "kind": "statement",
+      "text": "Module names must be lowercase."
+    },
+    {
+      "id": "832b21326813",
+      "name": "27ee2c758824",
+      "owner": "7f53c3f63360",
+      "kind": "statement",
+      "text": "[[88dd4060cb44]] reports a module name mismatch carrying both spellings."
+    },
+    {
+      "id": "d86a2e49d614",
+      "name": "4a6083cc21a2",
+      "owner": "7f53c3f63360",
+      "kind": "statement",
+      "text": "A module name mismatch that differs only by case carries the correction: the `project.json` spelling as the value `module.json` should carry."
+    },
+    {
+      "id": "f046cb308904",
+      "name": "4f9840784dca",
+      "owner": "7f53c3f63360",
+      "kind": "statement",
+      "text": "The lowercase rule is evaluated only for a module whose names in `project.json` and `module.json` agree."
+    },
+    {
+      "id": "cb58cf0aaf6c",
+      "name": "aed6f76f11f7",
+      "owner": "7f53c3f63360",
+      "kind": "statement",
+      "text": "A module contributes at most one name-consistency entry per run."
+    },
+    {
+      "id": "3fadbe950954",
+      "name": "87ab5ae14517",
+      "owner": "7f53c3f63360",
+      "kind": "statement",
+      "text": "[[88dd4060cb44]] walks the modules in the order `project.json` lists them."
+    },
+    {
+      "id": "510caf7afa30",
+      "name": "adefbd7bfddf",
+      "owner": "7f53c3f63360",
+      "kind": "statement",
+      "text": "A module's directory name follows its module path, which is separate from the module name but conventionally matches it."
+    },
+    {
+      "id": "2fe3b7e0d90f",
+      "name": "6e7bc081d467",
+      "owner": "7f53c3f63360",
+      "kind": "statement",
+      "text": "[[88dd4060cb44]] checks the name of a `module.json` even when that file fails the schema."
+    },
+    {
+      "id": "60f8d1e31980",
+      "name": "7eff4654fdff",
+      "owner": "7f53c3f63360",
+      "kind": "statement",
+      "text": "[[88dd4060cb44]] reads the `name` field from any parseable JSON file."
+    },
+    {
+      "id": "f0254b60fcdb",
+      "name": "d09e9f024678",
+      "owner": "530dc49d7135",
+      "kind": "statement",
+      "text": "`project.json` declares no test nodes of its own, so every test content path is reached through some `module.json`."
+    },
+    {
+      "id": "3f5cffeb76c4",
+      "name": "060aa6cdfe39",
+      "owner": "a88e6fb4463d",
+      "kind": "statement",
+      "text": "The coverage rules that [[c7d0282b0e05]] and [[ed7a40b68995]] enforce are declared coverage chains read from the resolved profile, each the triple of covered type, edge kind and covering type."
+    },
+    {
+      "id": "d5a8991770ba",
+      "name": "c4028c35108f",
+      "owner": "a88e6fb4463d",
+      "kind": "statement",
+      "text": "The `test_coverage` check requires every component to be described by at least one `test_section`."
+    },
+    {
+      "id": "55303dd58879",
+      "name": "8bd383bdae3a",
+      "owner": "a88e6fb4463d",
+      "kind": "statement",
+      "text": "The `test_coverage` check reports a component that no `test_section` describes as a validation error."
+    },
+    {
+      "id": "635c00234b72",
+      "name": "a5c98abc83c5",
+      "owner": "a88e6fb4463d",
+      "kind": "statement",
+      "text": "`describes` is a module-local edge, so a `test_section` covers only components in its own module."
+    },
+    {
+      "id": "537f817370bc",
+      "name": "8bf3d01cf144",
+      "owner": "a88e6fb4463d",
+      "kind": "statement",
+      "text": "When a profile drops a test coverage link, [[ed7a40b68995]] no longer checks it."
+    },
+    {
+      "id": "37737ecac9f1",
+      "name": "d871320a609f",
+      "owner": "a88e6fb4463d",
+      "kind": "statement",
+      "text": "The default profile declares the link of a component described by a `test_section` as the test coverage chain."
+    },
+    {
+      "id": "45e9588d79e4",
+      "name": "5ba577caabe0",
+      "owner": "a88e6fb4463d",
+      "kind": "statement",
+      "text": "[[ed7a40b68995]] visits all modules in sorted name order and, within a module, all its components in declaration order, so the same spec yields the same entries in the same sequence."
+    },
+    {
+      "id": "07d8dca605ef",
+      "name": "26808241075c",
+      "owner": "a88e6fb4463d",
+      "kind": "statement",
+      "text": "[[ed7a40b68995]] collects the ids of all components in a module."
+    },
+    {
+      "id": "32f0d60bcd51",
+      "name": "d199bddb005a",
+      "owner": "a88e6fb4463d",
+      "kind": "statement",
+      "text": "[[ed7a40b68995]] collects the component ids referenced by the `describes` of the module's test sections."
+    },
+    {
+      "id": "56f1cfef09c7",
+      "name": "3c86ce0764ef",
+      "owner": "a88e6fb4463d",
+      "kind": "statement",
+      "text": "An uncovered component's `test_coverage` entry is located at the component's declaration, `<module>/module.json:/components/<component id>`."
+    },
+    {
+      "id": "608302ddf449",
+      "name": "e57f5481e457",
+      "owner": "a88e6fb4463d",
+      "kind": "statement",
+      "text": "A `test_coverage` entry identifies the uncovered component by its name and its identity hash."
+    },
+    {
+      "id": "fd6c4717259b",
+      "name": "3917e11b1384",
+      "owner": "a88e6fb4463d",
+      "kind": "statement",
+      "text": "A module with no components produces no `test_coverage` errors."
+    },
+    {
+      "id": "30f5dc952859",
+      "name": "353b1a954717",
+      "owner": "a88e6fb4463d",
+      "kind": "statement",
+      "text": "In a module with no `test_sections` array every component is uncovered."
+    },
+    {
+      "id": "b71637356e42",
+      "name": "da48a276627c",
+      "owner": "a88e6fb4463d",
+      "kind": "statement",
+      "text": "A `test_section` with an empty `describes` is valid but covers no component."
+    },
+    {
+      "id": "80f8bacdc390",
+      "name": "db5bed6a4139",
+      "owner": "a88e6fb4463d",
+      "kind": "statement",
+      "text": "A component covered by several test sections is valid."
+    },
+    {
+      "id": "39e33805c522",
+      "name": "cabeef4cc2b3",
+      "owner": "a88e6fb4463d",
+      "kind": "statement",
+      "text": "The default profile's three declared coverage links reproduce the fixed coverage rules byte-for-byte."
+    },
+    {
+      "id": "1fe2cf015392",
+      "name": "cad3e4aea6d4",
+      "owner": "9445f0fe054d",
+      "kind": "statement",
+      "text": "[[00beeeda5ddd]] checks that every project requirement carries a `priority` field holding an integer from 0 to 4."
+    },
+    {
+      "id": "bbc7feefe2b4",
+      "name": "0eba06befc34",
+      "owner": "9445f0fe054d",
+      "kind": "statement",
+      "text": "A module requirement has no priority of its own."
+    },
+    {
+      "id": "9a0e047e7916",
+      "name": "ff26f863eabb",
+      "owner": "168ae8fde8e2",
+      "kind": "statement",
+      "text": "The requirement coverage link from a module requirement to a component admits no pending state."
+    },
+    {
+      "id": "2f84e21d0ddd",
+      "name": "6d9288886eb7",
+      "owner": "168ae8fde8e2",
+      "kind": "statement",
+      "text": "A project requirement counts as derived for [[c7d0282b0e05]] when at least one module requirement carries its id as `preq_id`."
+    },
+    {
+      "id": "11fc2e9bbd51",
+      "name": "e8a354421043",
+      "owner": "168ae8fde8e2",
+      "kind": "statement",
+      "text": "A module requirement counts as implemented for [[c7d0282b0e05]] when at least one component lists its id in `implements`."
+    },
+    {
+      "id": "43152aefbd14",
+      "name": "4d36eb9ebf5a",
+      "owner": "168ae8fde8e2",
+      "kind": "statement",
+      "text": "[[c7d0282b0e05]] reports a module requirement that no component implements as a validation error."
+    },
+    {
+      "id": "8a1d821fc6f4",
+      "name": "ca41dc46df53",
+      "owner": "168ae8fde8e2",
+      "kind": "statement",
+      "text": "The default profile declares exactly the two requirement coverage chains, the `preq_id` link and the `implements` link."
+    },
+    {
+      "id": "6d4289afa55a",
+      "name": "792eae3e29d2",
+      "owner": "168ae8fde8e2",
+      "kind": "statement",
+      "text": "[[c7d0282b0e05]] walks the project requirements in declaration order, and the modules in sorted name order with each module's requirements in declaration order."
+    },
+    {
+      "id": "dc21f20008e8",
+      "name": "9a124ecb526a",
+      "owner": "168ae8fde8e2",
+      "kind": "statement",
+      "text": "The same spec produces the same `requirement_coverage` entries and notes in the same sequence."
+    },
+    {
+      "id": "834fd6831d6b",
+      "name": "f7438f230151",
+      "owner": "168ae8fde8e2",
+      "kind": "statement",
+      "text": "A module requirement whose `preq_id` is empty covers no project requirement."
+    },
+    {
+      "id": "beb6d73c7292",
+      "name": "1696e18a9f73",
+      "owner": "168ae8fde8e2",
+      "kind": "statement",
+      "text": "The `requirement_coverage` check reports an underived project requirement that declares `derivation: pending` as a disclosure note in place of the error, emitted exactly where the error would have been."
+    },
+    {
+      "id": "d58087cd9f32",
+      "name": "778f62565ca0",
+      "owner": "168ae8fde8e2",
+      "kind": "statement",
+      "text": "An underived project requirement that does not declare `derivation: pending` is reported by the `requirement_coverage` check as an error."
+    },
+    {
+      "id": "e95d9cbcd720",
+      "name": "dfcac34f7fca",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "[[e36112523589]] validates the `sections` array of `project.json` generically, for every section type."
+    },
+    {
+      "id": "928f015aa110",
+      "name": "62ecad3bd1ee",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "[[e36112523589]] requires the envelope fields `id`, `name` and `type` on every entry of the `sections` array and reports a section missing any of them."
+    },
+    {
+      "id": "113f2d1dcc55",
+      "name": "062457586f12",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "[[e36112523589]] enforces no module coupling on sections of types other than `coupled`, validating their envelope only."
+    },
+    {
+      "id": "673c1c04fce3",
+      "name": "cd436938bdb6",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "No two sections may share a name or an id, and a duplicate section name or id is reported."
+    },
+    {
+      "id": "3b650bac03df",
+      "name": "a68f311070c7",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "A duplicate section id or name does not stop that section's coupling checks."
+    },
+    {
+      "id": "841d6251fffc",
+      "name": "e372e58c004e",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "For a coupled section, a module with a matching name must exist in the project, and the `coupled_section` check reports a coupled section whose named module does not exist."
+    },
+    {
+      "id": "30467a80fa2f",
+      "name": "13e1f9b179e6",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "For a coupled section, the coupled module must hold a `section.schema.json` in its own directory, at `spec/<module-path>/section.schema.json`."
+    },
+    {
+      "id": "79832921ec65",
+      "name": "8c7367d17e0d",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "[[e36112523589]] loads the coupled module's section schema at validation time, rather than shipping it inside the binary, and compiles it."
+    },
+    {
+      "id": "cf2c1970efef",
+      "name": "c98b63610b67",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "[[e36112523589]] validates a coupled section's freeform content against the `section.schema.json` its coupled module supplies, and every judgement about that content belongs to that module's schema."
+    },
+    {
+      "id": "5aaf82888422",
+      "name": "a490d8ec7fad",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "[[e36112523589]] strips the envelope fields `id`, `name` and `type` from a section entry before the module's section schema sees it, so only what remains after the envelope is removed is handed to that schema."
+    },
+    {
+      "id": "555102f57c56",
+      "name": "5bef538ee0a5",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "Separating envelope from content keeps [[e36112523589]] generic."
+    },
+    {
+      "id": "fe65106d04dc",
+      "name": "e092d30992c1",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "[[e36112523589]] returns a flat list of entries, empty when the spec loads and every section is well formed."
+    },
+    {
+      "id": "9352b781ba9e",
+      "name": "6c303b84feb9",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "A project with no `sections` array, or an empty one, is clean for [[e36112523589]]."
+    },
+    {
+      "id": "a2e397315aea",
+      "name": "e50634738058",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "[[e36112523589]] visits sections in declaration order and judges each on its own."
+    },
+    {
+      "id": "39294501aed8",
+      "name": "a341508089e4",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "Within one coupled section the coupling chain stops at its first failure."
+    },
+    {
+      "id": "2f6905ac78b4",
+      "name": "df5e7b432f47",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "[[e36112523589]] runs after [[651d5315eebf]] and assumes `project.json` is schema-valid."
+    },
+    {
+      "id": "caed206045e7",
+      "name": "0425de258a15",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "Every `coupled_section` entry raised against a section is located at `project.json:/sections/<index>`."
+    },
+    {
+      "id": "4b48860b67bf",
+      "name": "bedd8c248825",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "The content messages of the `coupled_section` check, its duplicate-name message, and its coupling messages for an absent module, a missing or uncompilable `section.schema.json` or an unparsable section body carry the section name."
+    },
+    {
+      "id": "fcdbee0ac01c",
+      "name": "bf3d827053f0",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "The coupling messages for a `section.schema.json` that cannot be read, parsed or loaded carry that file's path and the underlying error but no section name."
+    },
+    {
+      "id": "610dfb54dcc6",
+      "name": "44db7cb16f08",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "Envelope messages carry the section's index in the `sections` array, and the duplicate-id message carries the id and the index of the earlier section holding it."
+    },
+    {
+      "id": "62f45a393b16",
+      "name": "d8cb37d345fe",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "A `coupled_section` entry says which check failed: envelope, coupling or content schema."
+    },
+    {
+      "id": "d8af7b021cc6",
+      "name": "4611b925f3f2",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "A `coupled_section` entry carries guidance naming the module or the `section.schema.json` to supply."
+    },
+    {
+      "id": "8c621a49be84",
+      "name": "50eb1c007c85",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "When a module's name differs from a section's only by case, the `coupled_section` message names that module as the likely intended match."
+    },
+    {
+      "id": "f76c320ad022",
+      "name": "5c408e797308",
+      "owner": "d99ef6b9b776",
+      "kind": "statement",
+      "text": "A section content violation at a field carries the path to that field, and one at the section root carries none."
+    },
+    {
+      "id": "4ac7d9c37a69",
+      "name": "7366bc143b4c",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "The format check's text and link rules refuse: `dangling`, a link or leaf item whose target is no node; `label`, a label on a link to a term or exit code that is not exactly its label; `retired`, a declared retired form in prose outside a link or a code span, case aside, unless written exactly as a name; `path`, a path outside a code span; `unlinked`, the name of a component, api, term or exit code, or any camel-case word, in a unit's text outside a link; `collision`, a declared name or label equal, case and a leading article aside, to another node's retired form; `exitvalue`, two exit codes with the same value; `duplicate`, an id declared twice anywhere in the spec."
+    },
+    {
+      "id": "68172daae820",
+      "name": "ce9e0c81f753",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "[[6391fca96e9c]] holds every bound module to format v1."
+    },
+    {
+      "id": "b07559470485",
+      "name": "3cdaa66372c9",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "[[6391fca96e9c]] reads the units files, the content leaves of the bound modules' ordered owners, the descriptions of their nodes and the resolved profile's declarations (which types are `ordered`, each type's `leaf_sections` and `step_sections`, the api type's `slots` and the similarity threshold), and never the code."
+    },
+    {
+      "id": "f062452ace3c",
+      "name": "b170244a5242",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "[[6391fca96e9c]] names no node type of its own: what a step section or a slot is comes from the profile."
+    },
+    {
+      "id": "8153b5d5df06",
+      "name": "5ce0744a1b55",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "[[6391fca96e9c]] parses an ordered owner's leaf line by line."
+    },
+    {
+      "id": "873de020b199",
+      "name": "a84b38502fec",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "Under an ordered leaf's `#` title and its type's `##` headings in their declared order, every non-blank line must be one of three things: a unit item, a list line holding nothing but one typed link to a unit, without display text; a step, `- ` followed by text; or a `###`-or-deeper subheading grouping the items under it."
+    },
+    {
+      "id": "0fbb367fd1dd",
+      "name": "38311ee894fe",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "A breach of an ordered leaf's line rule is an `order` finding."
+    },
+    {
+      "id": "882ae0dd2a4d",
+      "name": "cf81722b98b4",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "A step that holds no link, or that sits under a heading its type's `step_sections` does not name, is a `step-ref` finding, not an `order` one."
+    },
+    {
+      "id": "afaeb47a5bca",
+      "name": "42982b6aabcd",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "A unit an ordered owner owns, among the units its own module's units file holds, must appear exactly once in the owner's leaf; a referenced unit may appear in any section, as often as needed."
+    },
+    {
+      "id": "3a9e0aad4318",
+      "name": "a3364a445a10",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "[[6391fca96e9c]] applies its text rules to prose, that is a unit's text, a step, a subheading and a bound node's description, and its unit rules to structure."
+    },
+    {
+      "id": "c60b94cbd32b",
+      "name": "27bab899fcf8",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "A `data` unit's text is verbatim, and none of the text rules reads it."
+    },
+    {
+      "id": "83ab2228f93a",
+      "name": "570838cd1029",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "The unit rules of [[6391fca96e9c]] read owners, kinds, leaf lines and module boundaries."
+    },
+    {
+      "id": "0a05a58b8942",
+      "name": "cb42b40d9464",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "The `fields` rule decides which fields each unit kind requires or forbids: `lang` with `data`, `label` with `term`, `label` and `value` with `exit_code`, `slot` with an api owner and a slot the api type declares, and an `exit_code` with the project as owner; the units file's schema only declares every field any kind may carry."
+    },
+    {
+      "id": "ee9ef226f520",
+      "name": "c2ed2f65c7f3",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "A project unit is in reach from every module."
+    },
+    {
+      "id": "39b29affbe66",
+      "name": "617e9fb5c3dc",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "A unit's owner is not a link and gains nothing from reach: a module's unit must be owned by that module or a node declared in it, a project unit by the project or a project-level node, and an owner elsewhere is an `owner` finding whose fix moves the unit to its owner's units file."
+    },
+    {
+      "id": "c687f2b0bb7b",
+      "name": "099fab63a3eb",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "Given the spec directory, [[6391fca96e9c]] returns a flat list of entries and a list of notes, both empty for a conforming spec, and writes nothing."
+    },
+    {
+      "id": "8b4a8aaed206",
+      "name": "e5668d8ce139",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "A `format` entry has `check` set to `format` and a `path` naming the units file or leaf at fault and, where one node is at fault, that node's identity hash."
+    },
+    {
+      "id": "60163c5f50db",
+      "name": "ea77b2361d15",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "[[6391fca96e9c]] visits bound modules in sorted name order and a leaf's lines in file order, so the same spec yields the same report byte for byte."
+    },
+    {
+      "id": "6e474995b72e",
+      "name": "0b19e28fb109",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "The rule that every requirement owns a unit is absent from [[6391fca96e9c]] until the last module has migrated."
+    },
+    {
+      "id": "6296981043f0",
+      "name": "567d4eaa8bbd",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "For each bound module, [[6391fca96e9c]] reports as disclosure notes, beside its findings, every pair of units whose word-set Jaccard is at or above the profile's similarity threshold."
+    },
+    {
+      "id": "78fe965df9f4",
+      "name": "8c355635fd72",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "The near-duplicate notes of [[6391fca96e9c]] carry each bound module's pair count."
+    },
+    {
+      "id": "3dcddb4790b7",
+      "name": "61be73b3a9c7",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "[[6391fca96e9c]] refuses no near-duplicate units: stated once is not one of its rules, and its near-duplicate report only points a migration at candidates, the decision being made outside spex."
+    },
+    {
+      "id": "a8da83cee407",
+      "name": "c4ef7eee2fec",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "[[6391fca96e9c]] binds only migrated modules, those that carry a units file: a module without a units file is not read by it, its leaves, descriptions and links being left to the checks that ran before, and gets no `format` entry."
+    },
+    {
+      "id": "0ada7420f27c",
+      "name": "428afbf06cd2",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "[[6391fca96e9c]] binds a migrated module only whole: its units file binds every leaf of the module at once."
+    },
+    {
+      "id": "c3a32d9b6ec6",
+      "name": "a9b81f81286b",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "A `format` entry is an ordinary validation entry in the existing five-field shape, with no field added for the rule; a consumer that needs the rule reads the message's first word."
+    },
+    {
+      "id": "7dbd2c973528",
+      "name": "d3ebc8621e3d",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "A `format` entry's message opens with the name of the rule that refused, quotes the offending text and ends with the literal fix the requirement gives for that rule."
+    },
+    {
+      "id": "1d0cd8330b55",
+      "name": "ce4ce9e1be4c",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "When the project has a units file, [[6391fca96e9c]] reads it: the project's units and the description of every project-level node are read by the text rules from the moment the file exists."
+    },
+    {
+      "id": "4e4bdf399150",
+      "name": "a165090c05dd",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "[[6391fca96e9c]] resolves reach through the module graph: a link or leaf item naming another module's unit is in reach only when the linking module's `requires_module` names that module."
+    },
+    {
+      "id": "bfadc1f1850d",
+      "name": "21971c04cc7d",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "The cross-reference check resolves the same `requires_module` edge as reach, read as integrity rather than as permission."
+    },
+    {
+      "id": "765674d74140",
+      "name": "885dc4bab6e1",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "An unmigrated spec, one with no units file, this repository's own included, validates exactly as it did before [[6391fca96e9c]] existed."
+    },
+    {
+      "id": "97c3062ccee8",
+      "name": "9f71393a8231",
+      "owner": "46a3e6b9087d",
+      "kind": "statement",
+      "text": "[[528f91e5fb7d]] runs eleven checks in a fixed order, which ends with the `format` check, run after the `coupled_section` check."
+    },
+    {
+      "id": "f7138c25871e",
+      "name": "1846c6d5738c",
+      "owner": "5a1ce39e1c9d",
+      "kind": "rationale",
+      "text": "An empty `content` value needs no report of its own:[[78883b84c32d]] requires a non-empty `content` on every component, data_flow and test_section, so [[651d5315eebf]] already reports it. — [[9c6df6df9a29]]"
+    },
+    {
+      "id": "3f943e249af6",
+      "name": "f9f5c7ed0d4d",
+      "owner": "707094f8868b",
+      "kind": "rationale",
+      "text": "Two modules declaring the same api name are two claims on one surface. The name-shape rule is the corpus scan's reachability condition applied at declaration: a name that is not its own tokenization can never match any corpus phrase. — [[00dfbe7af997]], [[4f0a1e0d4ca3]], [[ea8a809cd9e3]]"
+    },
+    {
+      "id": "33611812b8c8",
+      "name": "bb4bc77b4971",
+      "owner": "4b399b1c568f",
+      "kind": "rationale",
+      "text": "Naming the failing field is what keeps `implements` and `uses` errors on the same component apart in a single report. — [[057eb516889b]]"
+    },
+    {
+      "id": "8a861bf70029",
+      "name": "3c5316e5808f",
+      "owner": "608f8ca2e1b0",
+      "kind": "rationale",
+      "text": "`warning_count` stays in the report because gates and CI assert on it being `0`. Each checker re-reads the spec for itself because checkers that stay independent and individually testable are worth the cost of the re-reading. — [[66387924b93e]], [[59b341eb2a31]]"
+    },
+    {
+      "id": "135074f7a8da",
+      "name": "b97a8413f064",
+      "owner": "528f91e5fb7d",
+      "kind": "statement",
+      "text": "The spex tool's validation command.",
+      "slot": "usage"
+    },
+    {
+      "id": "cd5253674f26",
+      "name": "589bd2864b77",
+      "owner": "0f98ca780873",
+      "kind": "data",
+      "text": "{\n  \"valid\": false,\n  \"error_count\": 3,\n  \"warning_count\": 0,\n  \"errors\": [\n    {\n      \"check\": \"schema\",\n      \"severity\": \"error\",\n      \"path\": \"project.json:/modules/0/name\",\n      \"message\": \"required field missing\"\n    }\n  ]\n}",
+      "lang": "json"
+    },
+    {
+      "id": "20816b124e76",
+      "name": "5354631f01da",
+      "owner": "0f98ca780873",
+      "kind": "data",
+      "text": "{\n  \"valid\": true,\n  \"error_count\": 0,\n  \"warning_count\": 0,\n  \"errors\": [],\n  \"notes\": [\n    {\n      \"type\": \"pending_derivation\",\n      \"message\": \"project requirement a65bbd37c7ec \\\"Coupled sections\\\" declares derivation pending and is not derived into any module requirement\",\n      \"related\": [\"a65bbd37c7ec\"]\n    }\n  ]\n}",
+      "lang": "json"
+    },
+    {
+      "id": "37c2a06f57d1",
+      "name": "a0392a452adb",
+      "owner": "59235a75aa44",
+      "kind": "data",
+      "text": "spex validate",
+      "lang": "text"
+    },
+    {
+      "id": "64dee9148242",
+      "name": "6f649b77e284",
+      "owner": "c7d0282b0e05",
+      "kind": "data",
+      "text": "project requirement a65bbd37c7ec \"Coupled sections\" is not derived into any module requirement",
+      "lang": "text"
+    },
+    {
+      "id": "64fbfb984054",
+      "name": "703e820feec0",
+      "owner": "c7d0282b0e05",
+      "kind": "data",
+      "text": "project requirement a65bbd37c7ec \"Coupled sections\" declares derivation pending and is not derived into any module requirement",
+      "lang": "text"
+    },
+    {
+      "id": "a79a7b43267c",
+      "name": "743c2292f212",
+      "owner": "c7d0282b0e05",
+      "kind": "data",
+      "text": "validator requirement 168ae8fde8e2 \"Requirement coverage validation\" is not implemented by any component",
+      "lang": "text"
+    },
+    {
+      "id": "c3298bcfc499",
+      "name": "a5b9eb0608f8",
+      "owner": "832e170fa3c0",
+      "kind": "data",
+      "text": "digraph validation_pipeline {\n    \"spec directory\"        [style=dashed];\n    \"651d5315eebf\"          [label=\"SchemaChecker\\n651d5315\"];\n    \"5dcca0dab9bd\"          [label=\"ContentResolver\\n5dcca0da\"];\n    \"link check\"            [style=dashed];\n    \"00beeeda5ddd\"          [label=\"IDValidator\\n00beeeda\"];\n    \"id_derivation check\"   [style=dashed];\n    \"c6c770a59d68\"          [label=\"DAGChecker\\nc6c770a5\"];\n    \"88dd4060cb44\"          [label=\"NameConsistencyChecker\\n88dd4060\"];\n    \"ed7a40b68995\"          [label=\"TestCoverageChecker\\ned7a40b6\"];\n    \"c7d0282b0e05\"          [label=\"RequirementCoverageChecker\\nc7d0282b\"];\n    \"e36112523589\"          [label=\"CoupledSectionChecker\\ne3611252\"];\n    \"6391fca96e9c\"          [label=\"FormatChecker\\n6391fca9\"];\n    \"0f98ca780873\"          [label=\"ErrorReporter\\n0f98ca78\"];\n    \"JSON report on stdout\" [style=dashed];\n\n    \"spec directory\" -> \"651d5315eebf\"        [label=\"1. schema\"];\n    \"spec directory\" -> \"5dcca0dab9bd\"        [label=\"2. content\"];\n    \"spec directory\" -> \"link check\"          [label=\"3. link\"];\n    \"spec directory\" -> \"00beeeda5ddd\"        [label=\"4. id\"];\n    \"spec directory\" -> \"id_derivation check\" [label=\"5. id_derivation\"];\n    \"spec directory\" -> \"c6c770a59d68\"        [label=\"6. dag\"];\n    \"spec directory\" -> \"88dd4060cb44\"        [label=\"7. name_consistency\"];\n    \"spec directory\" -> \"ed7a40b68995\"        [label=\"8. test_coverage\"];\n    \"spec directory\" -> \"c7d0282b0e05\"        [label=\"9. requirement_coverage\"];\n    \"spec directory\" -> \"e36112523589\"        [label=\"10. coupled_section\"];\n    \"spec directory\" -> \"6391fca96e9c\"        [label=\"11. format\"];\n\n    \"651d5315eebf\"        -> \"0f98ca780873\";\n    \"5dcca0dab9bd\"        -> \"0f98ca780873\";\n    \"link check\"          -> \"0f98ca780873\";\n    \"00beeeda5ddd\"        -> \"0f98ca780873\";\n    \"id_derivation check\" -> \"0f98ca780873\";\n    \"c6c770a59d68\"        -> \"0f98ca780873\";\n    \"88dd4060cb44\"        -> \"0f98ca780873\";\n    \"ed7a40b68995\"        -> \"0f98ca780873\";\n    \"c7d0282b0e05\"        -> \"0f98ca780873\";\n    \"e36112523589\"        -> \"0f98ca780873\";\n    \"6391fca96e9c\"        -> \"0f98ca780873\";\n\n    \"0f98ca780873\" -> \"JSON report on stdout\" [label=\"sorted by path\"];\n}",
+      "lang": "dot"
+    },
+    {
+      "id": "04b4b33cd579",
+      "name": "515a622c61d8",
+      "owner": "832e170fa3c0",
+      "kind": "statement",
+      "text": "The edge labels number the checks in the order the command runs them, and each label is the `check` value of its check. The ten solid nodes are the components this flow is made of; dashed are the directory the run is pointed at, the document it produces, and the two checks — `link` and `id_derivation` — that run in the same sequence but that this module declares no component for."
+    },
+    {
+      "id": "9ff8c0b81723",
+      "name": "715d106ee8bb",
+      "owner": "15019980fcea",
+      "kind": "statement",
+      "text": "Each scenario reads one checked-in fixture directory under `validator/testdata/`. A fixture is a complete spec — `project.json`, its module directories, its content files — already carrying the mutation or mutations the scenarios that read it name."
+    },
+    {
+      "id": "fa31618e418d",
+      "name": "38b387cf7d52",
+      "owner": "15019980fcea",
+      "kind": "statement",
+      "text": "Every scenario asserts the `check` field of each entry it expects is `\"schema\"` or `\"content\"` as appropriate; S17's profile failure is asserted by its path and message alone."
+    },
+    {
+      "id": "bcbb1dc85161",
+      "name": "689378c975ca",
+      "owner": "15019980fcea",
+      "kind": "statement",
+      "text": "Scenarios whose fixture has a closed error set assert the exact count; the rest assert that a matching error is present among those returned."
+    },
+    {
+      "id": "0c2380538366",
+      "name": "ef4196234938",
+      "owner": "15019980fcea",
+      "kind": "statement",
+      "text": "`path` is asserted as the declaring node on a content error and as a file or a file and JSON pointer on a schema error. Scenarios that assert it name the expected value."
+    },
+    {
+      "id": "0c5a39b25f61",
+      "name": "49d7ee756f92",
+      "owner": "15019980fcea",
+      "kind": "statement",
+      "text": "**Given** a project with two modules `alpha` and `beta`. `alpha` is fully valid. `beta/module.json` has a schema violation and a missing content file."
+    },
+    {
+      "id": "7751e55c3b4b",
+      "name": "5cb2824611e8",
+      "owner": "15019980fcea",
+      "kind": "statement",
+      "text": "**Given** the baseline fixture plus a `spec/profile.json` declaring an additional module-scoped `endpoint` type, and `alpha/module.json` carrying an `endpoints` array conforming to the envelope; and a checked-in copy of that fixture without `spec/profile.json`."
+    },
+    {
+      "id": "029c28bac3d7",
+      "name": "dd2c102c0600",
+      "owner": "15019980fcea",
+      "kind": "statement",
+      "text": "**Given** the baseline fixture plus a `spec/profile.json` that is not valid JSON."
+    },
+    {
+      "id": "72f85b288ba9",
+      "name": "f4f6aa80605c",
+      "owner": "15019980fcea",
+      "kind": "statement",
+      "text": "**Given** a `spec/profile.json` declaring an `endpoint` type that requires a content leaf, and `alpha/module.json` with an endpoint whose `content` names a missing file."
+    },
+    {
+      "id": "96b24b356698",
+      "name": "193d28b1d671",
+      "owner": "15019980fcea",
+      "kind": "statement",
+      "text": "**Given** a fixture spec at `spec_version` 2, otherwise valid, whose module `alpha` carries a `claims.json` beside its `module.json` and whose module `beta` carries none, with a project `claims.json` holding one `exit_code` unit; and three copies of it, each breaking one unit's shape against the composed units schema — a unit of `alpha` with `kind` `remark`, a `term` of `alpha` with `retired` given as a string instead of a list, the project's exit code with `value` given as a string."
+    },
+    {
+      "id": "8034df762a3f",
+      "name": "14fc187c890a",
+      "owner": "15d919047039",
+      "kind": "statement",
+      "text": "Each scenario reads one checked-in fixture directory under `validator/testdata/` (`name_*` for [[88dd4060cb44]], `coverage_*` for [[ed7a40b68995]], `reqcov_*` for [[c7d0282b0e05]]). The eight pre-existing tests of [[c7d0282b0e05]] live in `validator/requirement_coverage_checker_test.go`. Node ids in these fixtures are identity hashes written as `000000000001`, `000000000002`, … — the scenario text below numbers components 1, 2, 3 as shorthand for those hashes, never as literal JSON values."
+    },
+    {
+      "id": "e3cd06a06ab1",
+      "name": "ff621cd0f3ee",
+      "owner": "15d919047039",
+      "kind": "statement",
+      "text": "**Given** a `spec/profile.json` identical to the default except the component-to-test_section coverage link is absent, over a fixture with an uncovered component."
+    },
+    {
+      "id": "1f34496ceda2",
+      "name": "46bdba65cf65",
+      "owner": "15d919047039",
+      "kind": "statement",
+      "text": "**Given** a fixture spec authored against a deliberately different profile — one type renamed, one coverage link dropped — with the profile file in place."
+    },
+    {
+      "id": "bca8773f8206",
+      "name": "fa3457fb6e34",
+      "owner": "15d919047039",
+      "kind": "statement",
+      "text": "**Given** `alpha/module.json` fails schema validation (e.g., missing required fields) but has a `name` field that mismatches `project.json`."
+    },
+    {
+      "id": "7987439e482e",
+      "name": "4178f0b2671f",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "These tests exercise the aggregation and orchestration layers. Every scenario but V13 uses a temporary spec directory and invokes the full validation pipeline; V13 reads the repository's own spec. The fixture builder injects specific errors at each checker level."
+    },
+    {
+      "id": "c3de47f14634",
+      "name": "a15f9c100200",
+      "owner": "dad7c5e68169",
+      "kind": "data",
+      "text": "tmp/spec/\n  project.json                 # one module: alpha\n  alpha/\n    module.json                # 1 component Comp1, 1 test_section describing it\n    arch_comp1.md\n    test_comp1.md",
+      "lang": "text"
+    },
+    {
+      "id": "fadf3e13387f",
+      "name": "b8312d960d55",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "V4's Given is written against a two-module baseline — modules `alpha` and `beta`, each declaring `requires_module` on the other, which is the cycle. It is scenario shorthand, not a description of any checked-in directory; the command test reads the `dag_module_cycle` fixture under `validator/testdata/`."
+    },
+    {
+      "id": "e4968a12d195",
+      "name": "576b8fdc4d2b",
+      "owner": "dad7c5e68169",
+      "kind": "data",
+      "text": "spex validate --spec-dir tmp/spec/",
+      "lang": "text"
+    },
+    {
+      "id": "fe841b2aecf9",
+      "name": "6c6ff52f3ce8",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "The output is read from stdout as JSON (written to stdout, one JSON report). Exit code is the primary assertion target for CLI-level tests."
+    },
+    {
+      "id": "3c9adba101f4",
+      "name": "051d63d99810",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** a fully valid spec directory with no schema errors, no missing content, no cycles, no ID issues, no name mismatches, and full test coverage."
+    },
+    {
+      "id": "77cc02160b1a",
+      "name": "13fdb91a3aa1",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** `project.json` is missing the `name` field."
+    },
+    {
+      "id": "8d410a0695ad",
+      "name": "fa45ff852fca",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** a component references a content file that does not exist."
+    },
+    {
+      "id": "06668504f339",
+      "name": "04f9c2dcd6c6",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** modules alpha and beta form a circular dependency."
+    },
+    {
+      "id": "45c8626e550b",
+      "name": "f7fc61e08e16",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** alpha has two requirements with the same ID."
+    },
+    {
+      "id": "16f7514b4a14",
+      "name": "557dd50b92f2",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** `project.json` name for alpha is `\"alpha\"` but `alpha/module.json` has `name: \"Alpha\"`."
+    },
+    {
+      "id": "7019a10853de",
+      "name": "4c4c7a708224",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** a spec with a schema error in `project.json`, a missing content file in alpha, AND a cycle in the module dependency graph."
+    },
+    {
+      "id": "991cc7218357",
+      "name": "80757bd270b6",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** a spec with errors in every checker, one of its modules carrying a units file with a unit whose owner does not exist so that `format` has something to refuse."
+    },
+    {
+      "id": "2bc338f5c2db",
+      "name": "0cf8f42f5ab7",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** the current working directory contains a `spec/` subdirectory with a valid spec."
+    },
+    {
+      "id": "0771131a5d28",
+      "name": "752495222280",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** a valid spec at `/tmp/myspec/`."
+    },
+    {
+      "id": "9e4fb01c164a",
+      "name": "2859dab82512",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** the path `/tmp/nonexistent/` does not exist."
+    },
+    {
+      "id": "c67ee731210b",
+      "name": "44592952f139",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** the spex-machina repo's own `spec/` directory."
+    },
+    {
+      "id": "0a6ce1a01656",
+      "name": "6c64b4ae2137",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** a valid spec."
+    },
+    {
+      "id": "d77ac483ed76",
+      "name": "eb319b27cf83",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** alpha has a component with no test_section coverage and no other errors."
+    },
+    {
+      "id": "d7ef7105c89f",
+      "name": "b7431c020a31",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** an otherwise valid spec whose `project.json` carries one requirement declaring `derivation: \"pending\"` that no module requirement derives."
+    },
+    {
+      "id": "1048e4e2c86d",
+      "name": "e142dbc8fac3",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** `project.json` declares a `sections` array with one entry of `type: \"coupled\"` whose `name` matches no module in `modules`, and a second entry whose `name` duplicates the first's."
+    },
+    {
+      "id": "15ca97372a6b",
+      "name": "b238a27b23fa",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** an otherwise valid spec whose module `alpha` declares one requirement that no component's `implements` names."
+    },
+    {
+      "id": "177f97e1a58a",
+      "name": "dac5fa2a6162",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** an otherwise valid spec at `spec_version` 2 whose module `alpha` carries a conforming units file — Comp1's leaf listing each unit Comp1 owns once under its declared headings — and two of whose statements share all but one word, with the profile's similarity threshold below their Jaccard."
+    },
+    {
+      "id": "b07e861efa48",
+      "name": "48d39a32b184",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** an empty directory with no files."
+    },
+    {
+      "id": "cc564b259314",
+      "name": "48b61da6e128",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** `project.json` has `modules: []`."
+    },
+    {
+      "id": "9c7821e7f484",
+      "name": "4f73c94e0bef",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** a spec with 500 validation errors across all checkers."
+    },
+    {
+      "id": "f61e751fb16b",
+      "name": "80ff080cda07",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** `spex validate --spec-dir ./spec/` is called from the repo root."
+    },
+    {
+      "id": "13ba1af1a65f",
+      "name": "20a54544c28f",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** a module name containing a quote character (e.g., `name: \"it's\"`)."
+    },
+    {
+      "id": "b966e7d77c7e",
+      "name": "8fbadf07f971",
+      "owner": "dad7c5e68169",
+      "kind": "statement",
+      "text": "**Given** a spec with 100 modules, 10 requirements per module, 5 components per module and 5 test_sections per module — 2000 module-scoped nodes plus the 100 module declarations themselves."
+    },
+    {
+      "id": "9d87fed9f4ce",
+      "name": "2d4f657efbf8",
+      "owner": "04bb3f3f91b2",
+      "kind": "statement",
+      "text": "Two fixture families, committed under `validator/testdata/`. The baseline pair is the lifecycle and adapters modules written as owned, ordered units, at `spec_version` 2, with a project units file holding the exit codes. The synthetic family is a three-module tree — `alpha` requiring `beta`, `gamma` requiring neither — in a good copy and one bad copy per rule, each bad copy planting exactly one defect into the good one."
+    },
+    {
+      "id": "99333d215ec0",
+      "name": "6e31298125a3",
+      "owner": "04bb3f3f91b2",
+      "kind": "statement",
+      "text": "Every scenario runs `spex validate --spec-dir <fixture>` and reads the report on stdout."
+    },
+    {
+      "id": "3b79fbf625ba",
+      "name": "7cbeb61a052f",
+      "owner": "04bb3f3f91b2",
+      "kind": "statement",
+      "text": "\"Refused\" means exit 1 with a format entry at the file at fault whose `message` has the format message's parts and names the node at fault; \"accepted\" means no `format` entry."
+    },
+    {
+      "id": "5550571550b2",
+      "name": "da48a866293a",
+      "owner": "04bb3f3f91b2",
+      "kind": "statement",
+      "text": "Each scenario is written failing against the binary that predates the check first."
+    },
+    {
+      "id": "017e5d10fc32",
+      "name": "5f99d7f20cc0",
+      "owner": "04bb3f3f91b2",
+      "kind": "statement",
+      "text": "**Given** the baseline pair and the synthetic good copy."
+    },
+    {
+      "id": "302b93c8a41c",
+      "name": "991396cfa7e2",
+      "owner": "04bb3f3f91b2",
+      "kind": "statement",
+      "text": "**Given** the synthetic bad copies for the text and link rules: a leaf item naming no node (`dangling`); a link to a term carrying a label other than the term's (`label`); a term's retired form in a unit's text outside a link or code span (`retired`); `spec/alpha/claims.json` written bare in a unit's text (`path`); a component's name in a unit's text outside a link, and a `CamelCase` word naming nothing (`unlinked`); a component named after another node's retired form (`collision`); two project exit codes sharing one value (`exitvalue`); one unit id declared in two modules' units files (`duplicate`)."
+    },
+    {
+      "id": "c6a632cfdab6",
+      "name": "367c236ca811",
+      "owner": "04bb3f3f91b2",
+      "kind": "statement",
+      "text": "**Given** the synthetic bad copies for the structural rules: a unit with no `owner`, one whose `owner` names no node, and one in `alpha`'s units file owned by a component of `beta` (`owner`); a `data` unit without `lang`, a `term` without `label`, a project `exit_code` without `value`, a statement carrying `lang`, an api-owned unit without `slot`, one with `slot` `examples` the profile does not give the api type, and an `exit_code` owned by a module (`fields`); a component-owned unit its leaf does not list, a second copy listing it twice, a third with a prose line in the leaf, a fourth with a `##` heading outside the type's sections (`order`); a statement unit linked inside the sentence of another unit (`inline`); a step under a test leaf's `Setup` and a step holding no link (`step-ref`); two `data` units of `alpha` with one text (`data-dup`); a leaf item in `gamma` naming a unit of `beta` (`reach`)."
+    },
+    {
+      "id": "b9c79128aac1",
+      "name": "6c4653b00718",
+      "owner": "04bb3f3f91b2",
+      "kind": "statement",
+      "text": "**Given** the synthetic good copy plus a fourth module carrying no units file, whose arch leaf holds a bare path, an unlinked `CamelCase` word and a link with display text."
+    },
+    {
+      "id": "c048ccd08de6",
+      "name": "d4ebdc202f7d",
+      "owner": "04bb3f3f91b2",
+      "kind": "statement",
+      "text": "**Given** the synthetic good copy with two statements in `alpha` sharing all but one word, run once with the profile's similarity threshold below their Jaccard and once above it."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "name": "lifecycle",
+  "description": "Project identity and lifecycle: the [[f60a07953185]], the [[063aeb01cdfe]] and [[c318df455dcc]] commands over it, and the [[a9aa93774cc2]] pre-flight.",
+  "requirements": [
+    {
+      "id": "d1a5d91264e1",
+      "preq_id": "2574f0fdcef2",
+      "type": "functional",
+      "name": "Derived state location",
+      "description": ""
+    },
+    {
+      "id": "ac57844f66a6",
+      "preq_id": "2574f0fdcef2",
+      "type": "functional",
+      "name": "Initialize a project",
+      "description": "",
+      "depends_on": [
+        "d1a5d91264e1"
+      ]
+    },
+    {
+      "id": "1ddbd6e36681",
+      "preq_id": "2574f0fdcef2",
+      "type": "functional",
+      "name": "Diagnose project health",
+      "description": "",
+      "depends_on": [
+        "d1a5d91264e1"
+      ]
+    },
+    {
+      "id": "055444aee4c7",
+      "preq_id": "2574f0fdcef2",
+      "type": "functional",
+      "name": "Uninitialized project is an error",
+      "description": "",
+      "depends_on": [
+        "d1a5d91264e1"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "a9aa93774cc2",
+      "name": "ProjectResolver",
+      "description": "The pre-flight of the lifecycle module.",
+      "content": "arch_project_resolver.md",
+      "implements": [
+        "d1a5d91264e1",
+        "055444aee4c7"
+      ],
+      "retired": [
+        "the resolver"
+      ]
+    },
+    {
+      "id": "f64995aaeb56",
+      "name": "InitCommand",
+      "description": "The CLI entry point of [[063aeb01cdfe]].",
+      "content": "arch_init_command.md",
+      "implements": [
+        "ac57844f66a6"
+      ],
+      "uses": [
+        "a9aa93774cc2"
+      ]
+    },
+    {
+      "id": "3accd139a00d",
+      "name": "DoctorCommand",
+      "description": "The CLI entry point of [[c318df455dcc]].",
+      "content": "arch_doctor_command.md",
+      "implements": [
+        "1ddbd6e36681"
+      ],
+      "uses": [
+        "a9aa93774cc2"
+      ]
+    }
+  ],
+  "test_sections": [
+    {
+      "id": "7fb345b743f3",
+      "name": "Lifecycle command tests",
+      "content": "test_lifecycle_commands.md",
+      "describes": [
+        "f64995aaeb56",
+        "3accd139a00d",
+        "a9aa93774cc2"
+      ]
+    }
+  ],
+  "apis": [
+    {
+      "id": "063aeb01cdfe",
+      "name": "spex init",
+      "provided_by": [
+        "f64995aaeb56"
+      ],
+      "group": "cli"
+    },
+    {
+      "id": "c318df455dcc",
+      "name": "spex doctor",
+      "provided_by": [
+        "3accd139a00d"
+      ],
+      "group": "cli"
+    }
+  ]
+}

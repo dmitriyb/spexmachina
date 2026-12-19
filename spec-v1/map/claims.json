@@ -1,0 +1,1641 @@
+{
+  "units": [
+    {
+      "id": "17a297c1d87b",
+      "name": "2ba9a959e243",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The map module is the spec-to-task correlation layer."
+    },
+    {
+      "id": "966869f66dab",
+      "name": "2160b2b17b36",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The node key of the [[c2674677ac57]] is the same identity hash the merkle tree uses, so every pipeline stage joins on it with no translation."
+    },
+    {
+      "id": "cc249ffb655c",
+      "name": "0de639dd3c58",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "No node metadata is denormalized outside the [[c2674677ac57]]."
+    },
+    {
+      "id": "a8ab17e51c1c",
+      "name": "c82caa4f45cb",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A change event carries an optional `path`, the node's content-leaf path, present when the node has one."
+    },
+    {
+      "id": "ad3888809957",
+      "name": "ffb88401d4f0",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "Whether a task is live is not in the [[c2674677ac57]]; it is read fresh from the task-state artifact."
+    },
+    {
+      "id": "67c976e53d10",
+      "name": "8328c6c59c10",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "Until its next change, a finished task's node keeps answering with that finished task."
+    },
+    {
+      "id": "773e6c78d22b",
+      "name": "55b020ebbde8",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "[[205e67ca4aad]] owns the [[c2674677ac57]] at its resolved location."
+    },
+    {
+      "id": "3e129fb164ae",
+      "name": "5cf8974b7825",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "Every [[c2674677ac57]] write goes through [[205e67ca4aad]]'s single append primitive, whose only callers are [[3589714e50f8]], appending at baselining, and the [[24180f55c0b4]], appending the `registered` event at registration."
+    },
+    {
+      "id": "1187a2123434",
+      "name": "b8326edcb39f",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "Append atomicity and schema validation of the [[c2674677ac57]] are solved once, so no caller of the append primitive repeats them."
+    },
+    {
+      "id": "9b93392997d0",
+      "name": "7a67698989d3",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "[[205e67ca4aad]] parses the [[c2674677ac57]] and answers every read of it."
+    },
+    {
+      "id": "84afb67febbb",
+      "name": "78b29f5aee4c",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "[[205e67ca4aad]] computes the fold of the [[c2674677ac57]]."
+    },
+    {
+      "id": "8c87bf52f309",
+      "name": "1ac1736310b3",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]]'s change events record what a baselining absorbed."
+    },
+    {
+      "id": "c2f7e37b13d8",
+      "name": "9a0fbb5ce4d9",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]]'s `registered` event records the opening of a proposal's lifecycle."
+    },
+    {
+      "id": "819b366ed0c1",
+      "name": "6d9355506135",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]]'s receipt events record what the tracker did."
+    },
+    {
+      "id": "10e87e8b5d5b",
+      "name": "1227e8390c71",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "Each [[c2674677ac57]] event is `added`, `removed`, `modified`, `registered`, `task_created`, `task_closed`, `task_retargeted` or `refresh`."
+    },
+    {
+      "id": "8bdfee57702c",
+      "name": "3165cd19fbb1",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "Parsing the [[c2674677ac57]] yields every event in file order."
+    },
+    {
+      "id": "867e59b3793e",
+      "name": "f62ad0afd59d",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The fold of the [[c2674677ac57]] takes the latest task-bearing event per node, giving one entry per node that has a task-bearing event."
+    },
+    {
+      "id": "b521176e5aaa",
+      "name": "3942de26baf6",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The fold is the [[c2674677ac57]]'s current-state projection: the current node-to-task linkage, derived on demand and never stored."
+    },
+    {
+      "id": "0cd040fe57ee",
+      "name": "7a96d91e1872",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "Folding indexes every [[c2674677ac57]] event by eid before walking them."
+    },
+    {
+      "id": "a1f4c8341a7e",
+      "name": "3b8b6712f0df",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A removed node's fold entry carries the cleanup task's id, not the id of the task it held while live."
+    },
+    {
+      "id": "ffcec5c8fed4",
+      "name": "2d53715c8b09",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A removal that no cleanup task answers carries no task id."
+    },
+    {
+      "id": "1f4651742ff3",
+      "name": "ea9d3f97e883",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "Cleanup idempotency rests on the removed fold entry."
+    },
+    {
+      "id": "810261adc7c2",
+      "name": "715180a9e935",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A superseded pairing stays in the [[c2674677ac57]] as lineage."
+    },
+    {
+      "id": "edc864f92377",
+      "name": "9de28be4e03e",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A removal supersedes the node's pre-removal pairing."
+    },
+    {
+      "id": "c4fa6ebacd79",
+      "name": "1e4a5bb35767",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "[[c2674677ac57]] appends land atomically through a whole-file write-and-rename."
+    },
+    {
+      "id": "22bb1e66ffff",
+      "name": "2bda542c4db6",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "Append-only describes the semantics of the [[c2674677ac57]] format, not an I/O contract."
+    },
+    {
+      "id": "70569a84815c",
+      "name": "f03cf265b65e",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]] holds one JSON object per line."
+    },
+    {
+      "id": "7beaba2b7a4c",
+      "name": "68fa64176f67",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The `registered` event's eid is `<git_head>:<slug>`."
+    },
+    {
+      "id": "56aafc40e084",
+      "name": "10f4200d0d81",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "Absorb-born event ids derive from `node`, `before` and `after`."
+    },
+    {
+      "id": "4c01b35883df",
+      "name": "d82dcc0678ab",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "[[ca0f477fdded]] derives each create op's event id at changeset-build time, with no counter or lookup."
+    },
+    {
+      "id": "52e377c12ee7",
+      "name": "d069676af7c6",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "`git_head` records the commit the changeset carried on a change event, the head at registration on the `registered` event, and on a `refresh` event its own commit when one is given."
+    },
+    {
+      "id": "358df83dc9fd",
+      "name": "b03e416eedb5",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A change event carries `node`, the node's `name`, `node_type` and `module`, the `before` and `after` leaf hashes bracketing the change, `git_head`, and the `proposal` that drove the change."
+    },
+    {
+      "id": "fa80432e3612",
+      "name": "b9f85e170bb1",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "Events of requirements and apis carry no `path`."
+    },
+    {
+      "id": "9d906d071051",
+      "name": "e69842bdfb31",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A removed node's biography (its name, node type, module and removing proposal) survives its removal in the [[c2674677ac57]], which is the only record of it once the node is gone."
+    },
+    {
+      "id": "b7004628708e",
+      "name": "f0f1b12bca35",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A receipt's `for` field is the eid of the event it answers, and the receipt pairs with that event by eid."
+    },
+    {
+      "id": "c0c1120dbf68",
+      "name": "ed92d40fabe0",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A receipt never pairs with its event by file position."
+    },
+    {
+      "id": "6c2b421bbb9b",
+      "name": "2fd888f91f65",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] may write a receipt before the event it references."
+    },
+    {
+      "id": "7ebab2a6caac",
+      "name": "079d8667c8b3",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "`task_id` is the same value the task-state artifact keys its entries by."
+    },
+    {
+      "id": "ec338cc72133",
+      "name": "66ad0d983ce4",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]] records what the pipeline did, never what a task's implementer did."
+    },
+    {
+      "id": "6105b9c2e377",
+      "name": "16883d46a960",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "`task_closed` appears in a node's history only where the pipeline cancelled work."
+    },
+    {
+      "id": "1cfab332a6ee",
+      "name": "389853a3805b",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A finished task gets no `task_closed`: its pairing stays in the [[c2674677ac57]] unclosed."
+    },
+    {
+      "id": "2cc837dfb624",
+      "name": "8d68fbdd1a46",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]] stores identity, names, hashes and commit refs, never leaf content."
+    },
+    {
+      "id": "a99f3ef66859",
+      "name": "aaf1297f72fd",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "[[205e67ca4aad]] answers a node's full event history, oldest first."
+    },
+    {
+      "id": "3667d2335701",
+      "name": "d74cfbffee51",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "Lineage questions are answered without stored back-pointers."
+    },
+    {
+      "id": "9b1441af0d9c",
+      "name": "d0b7dcdc1f55",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]]'s location comes from the lifecycle pre-flight, [[a9aa93774cc2]]."
+    },
+    {
+      "id": "3469f6872862",
+      "name": "8a5ea2de241f",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]] lives in `.spex/`."
+    },
+    {
+      "id": "149fa1609eb3",
+      "name": "600b82909d95",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "[[205e67ca4aad]] takes the [[c2674677ac57]]'s resolved path as input and computes no location."
+    },
+    {
+      "id": "e1ab320cf1db",
+      "name": "6c79044b80f9",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]] is committed to git and not hashed into the merkle tree."
+    },
+    {
+      "id": "8246f7c755e3",
+      "name": "c9af244d407a",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "By its location, the [[c2674677ac57]] is invisible to the removal sweep's corpus scan."
+    },
+    {
+      "id": "20445e4cfbe6",
+      "name": "502a612820df",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "No task-creating command inside `spex` writes [[c2674677ac57]] events."
+    },
+    {
+      "id": "4b0bdc0566f5",
+      "name": "e41b21a9a289",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The tracker's view enters a run only through the task-state artifact."
+    },
+    {
+      "id": "eb92728f403a",
+      "name": "1228990f33c9",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The snapshot is saved only when the receipts are complete, so the [[c2674677ac57]] and the snapshot describe the same point-in-time spec state."
+    },
+    {
+      "id": "2487421b5336",
+      "name": "7bd34e3345df",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A receipt entry's `was_existing` is true when a task already carried the op's idempotency label, in any status."
+    },
+    {
+      "id": "d573ba285f3d",
+      "name": "3e449978fcae",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "When an adapter created a task and died before writing its receipt, the next run's event and receipt are new and pair the event with the task already created."
+    },
+    {
+      "id": "923bd13a33f4",
+      "name": "432b25143254",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "[[ca0f477fdded]] classifies a removed node whose task the task-state artifact lists as open as a close."
+    },
+    {
+      "id": "4c92d70f8c99",
+      "name": "7b2013d1d93d",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A removed node's close op carries the reason `\"Spec node removed: …\"`."
+    },
+    {
+      "id": "1a174a3bfbf8",
+      "name": "e142a4a8be76",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The adapter closes the task of a removed node's close op."
+    },
+    {
+      "id": "d71016da238f",
+      "name": "b67b55c28a95",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A removed node whose task is `in_progress` makes [[ca0f477fdded]] refuse the run, closing nothing."
+    },
+    {
+      "id": "27db48e05d3d",
+      "name": "1c8aad4cafe5",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A removed node whose task is absent from the task-state artifact gets a cleanup create instead of a close."
+    },
+    {
+      "id": "945a4c6c46b2",
+      "name": "ee30bb74ae1f",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A cleanup task's `task_created` receipt references the `removed` event the cleanup answers."
+    },
+    {
+      "id": "84d501db6e42",
+      "name": "6d9ecabeaea4",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The eid in a cleanup task's `spex:<eid>` label is that of the removal event the cleanup answers."
+    },
+    {
+      "id": "22a31e16d102",
+      "name": "3e700074bf7b",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A node the run's absorb list marks produces no op and no tracker mutation."
+    },
+    {
+      "id": "a9f5504d3209",
+      "name": "f9651b26b5d5",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A `refresh` receipt closes absorb-born `modified` events as it closes refresh-born ones."
+    },
+    {
+      "id": "f68d6a8fe601",
+      "name": "d1f591590b41",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A `refresh` receipt names the events it closes in its `absorbed` list of eids."
+    },
+    {
+      "id": "c0121c57f99b",
+      "name": "dd75cea898ee",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A `refresh` receipt is not task-bearing, so an absorb leaves the fold untouched."
+    },
+    {
+      "id": "7dcf095435d9",
+      "name": "ccf0622913e4",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "An epic create is synthesized by [[ca0f477fdded]], not born from a diff entry."
+    },
+    {
+      "id": "574d085ca59c",
+      "name": "98f7ce9a13af",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "An epic's `task_created` receipt references the proposal's `registered` event."
+    },
+    {
+      "id": "7e26848d01c5",
+      "name": "36eef03ba9b7",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The eid in an epic create's `spex:<eid>` label is that of the proposal's `registered` event."
+    },
+    {
+      "id": "6c07e86267fc",
+      "name": "44d563c707b8",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "Once the epic's receipt lands, the fold lists the epic keyed by the slug its `registered` event carries, its entry sourced from that event."
+    },
+    {
+      "id": "0df733b30388",
+      "name": "8032c80a6cdd",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A receipt carrying a `proposal` slug in place of `for` is a legacy pre-migration shape, never appended anew."
+    },
+    {
+      "id": "83b7876e9b25",
+      "name": "2d89115873ef",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "Legacy receipt lines stay readable behind the fold's read-only legacy branch."
+    },
+    {
+      "id": "545899b43a9c",
+      "name": "afda4e65bbf1",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] checks the [[c2674677ac57]]'s pairing invariants before the baselining commit and re-checks them on every later run."
+    },
+    {
+      "id": "3befee1fac02",
+      "name": "a0c3bd96d5a0",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "Every receipt references an existing event; a receipt referencing nothing is refused before it is appended."
+    },
+    {
+      "id": "81bd30fb9759",
+      "name": "54062551fb2c",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] appends each change event together with its receipt from the adapter's report: a successor task's `modified` event with a `task_created` receipt, a `removed` event with the `task_closed` receipt."
+    },
+    {
+      "id": "0ce4f5c87048",
+      "name": "d94bbd2893a4",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "Op-born event ids are deterministic, each derived from the event's own `git_head` and `op_id`."
+    },
+    {
+      "id": "ebd1703d903e",
+      "name": "b194d7749bec",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] derives event ids by the same derivation [[ca0f477fdded]] uses, so its re-runs append nothing new."
+    },
+    {
+      "id": "e8ab6a992598",
+      "name": "e6875d1d08ad",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "Every create op carries the idempotency label `spex:<eid>`."
+    },
+    {
+      "id": "04b1dcdc7205",
+      "name": "707761e0b852",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The adapter applies the `spex:<eid>` label at create time, in its `br create --labels spex:<eid>` call, not by a follow-up update."
+    },
+    {
+      "id": "3a50771e4aab",
+      "name": "07ba11992493",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The adapter runs `br create` with `--type` set to the op's `spec_node_kind` mapped through its fixed table (`component` to `feature`, `proposal_epic` to `epic`, every other kind to `task`), and records the new task id in its receipt."
+    },
+    {
+      "id": "bd00144cb1d0",
+      "name": "4bce0f391a9d",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The task-state artifact's `version` is always `1`."
+    },
+    {
+      "id": "d8a0cad4bebb",
+      "name": "e707911be8b2",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A task's `status` in the task-state artifact is `open` or `in_progress`."
+    },
+    {
+      "id": "2b784f1a7e69",
+      "name": "deee848f4f23",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The task-state artifact admits nothing else, and a task it does not list has no live work."
+    },
+    {
+      "id": "4d63aa5349a2",
+      "name": "d80d1f56fc54",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A `task_id` is the tracker's own id for the task."
+    },
+    {
+      "id": "1a470d69e62f",
+      "name": "0764f00f6a8e",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The idempotency label follows one rule for every create, with no branching on the op's shape."
+    },
+    {
+      "id": "ed5d8daf5540",
+      "name": "f9684bcb6fd9",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The idempotency label is the only channel by which an event's identity reaches the tracker."
+    },
+    {
+      "id": "d2cbdf21aa6a",
+      "name": "032b80906abd",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A create op's `spec_node_kind` is one of `proposal_epic`, `component`, `data_flow`, `test_section` and `cleanup`."
+    },
+    {
+      "id": "3d84353d1854",
+      "name": "8d265e0519b5",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] branches its event construction on a create op's `spec_node_kind`, and on a retarget op's op type."
+    },
+    {
+      "id": "6fb3c5d7cd09",
+      "name": "a5b6faee7aee",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "An op's `spec_node_id` is a 12-char hex identity hash, or the proposal reference on `proposal_epic` ops."
+    },
+    {
+      "id": "dae1672ece2a",
+      "name": "73d4c849a5a5",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A receipt entry's `status` is `ok`, `skipped` or `error`."
+    },
+    {
+      "id": "f5ff2b5f7d34",
+      "name": "2e2ba03fa2ad",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "Only an `ok` receipt entry produces [[c2674677ac57]] receipts; `skipped` and `error` entries are counted and append nothing."
+    },
+    {
+      "id": "1d324676c712",
+      "name": "8013ecd770c8",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A receipt entry's `was_existing` does not apply to retargets."
+    },
+    {
+      "id": "b1ea4c13e475",
+      "name": "2bca8cb38153",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The task-state artifact, changeset op, receipt entry and [[c2674677ac57]] line shapes change only together with every consumer: [[6efd7f8ebdb2]], plan[Resolver], the two scripts of [[7f2e76cecab3]], [[2b5158af774b]] and [[1f1b7fdacbf3]]."
+    },
+    {
+      "id": "23d302e8120d",
+      "name": "b7e872f7a59e",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "The map module provides context resolution and the CLI query interface."
+    },
+    {
+      "id": "43d0dd8646fa",
+      "name": "4456ea604806",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "[[38ddf587012f]], [[394ec2c8d669]] and [[3c8a43221ed2]] exit with code 0 on success."
+    },
+    {
+      "id": "43c57e040742",
+      "name": "437efd27b3bd",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "[[38ddf587012f]] addresses a node by one key."
+    },
+    {
+      "id": "9b812f6d2ae8",
+      "name": "eee3cfe2cb36",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "A key of twelve lowercase hex characters is an identity hash, and any other key, an integer included, is tried as a task id; the two are told apart by shape, never by a flag."
+    },
+    {
+      "id": "536382e4ff4b",
+      "name": "271f851f8d7f",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "[[6b79188dff4c]], [[08909d62930b]] and [[205e67ca4aad]] never contact a tracker."
+    },
+    {
+      "id": "81707cffa975",
+      "name": "7e7c5f24b604",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "[[08909d62930b]] is the CLI entry point for [[1f1b7fdacbf3]]."
+    },
+    {
+      "id": "46e78bececba",
+      "name": "b213b5d58eb5",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "[[08909d62930b]] parses the CLI arguments and flags."
+    },
+    {
+      "id": "af3d688ba5b5",
+      "name": "17ef0f06825c",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "[[205e67ca4aad]] answers [[38ddf587012f]] and [[394ec2c8d669]], and [[6b79188dff4c]] answers [[3c8a43221ed2]]."
+    },
+    {
+      "id": "e782a979f6fd",
+      "name": "b875339e057d",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "[[08909d62930b]] wires [[205e67ca4aad]] and [[6b79188dff4c]]."
+    },
+    {
+      "id": "fc8810626ef5",
+      "name": "1932fe7524b2",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "On an uninitialised or broken project, the lifecycle pre-flight refuses a [[1f1b7fdacbf3]] subcommand before [[205e67ca4aad]] is reached."
+    },
+    {
+      "id": "cf583a70b71e",
+      "name": "21b918403eb3",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "On a broken project, a [[1f1b7fdacbf3]] subcommand exits with the lifecycle pre-flight's not-a-spex-project exit code."
+    },
+    {
+      "id": "af6b80fad262",
+      "name": "c122a6c3775c",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "Under the key-shape rule, a proposal epic, whose fold key is a slug, is reachable only through its task id, and a tracker id of twelve bare hex characters would be unreachable."
+    },
+    {
+      "id": "ffb6c9aca0b7",
+      "name": "d8f86c8d918c",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "[[394ec2c8d669]] returns an empty array when the [[c2674677ac57]] holds no task-bearing events."
+    },
+    {
+      "id": "52128f0dccec",
+      "name": "887711af24ac",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "The empty-array answer for an absent [[c2674677ac57]] survives only at the [[205e67ca4aad]] library layer."
+    },
+    {
+      "id": "b42c4703cdc0",
+      "name": "9d79f9553955",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "[[3c8a43221ed2]] accepts the same key shapes as [[38ddf587012f]]."
+    },
+    {
+      "id": "61adbfe4456e",
+      "name": "379ed548d745",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "[[3c8a43221ed2]] prints its payload indented rather than on one line."
+    },
+    {
+      "id": "ed96da8dbdfe",
+      "name": "130e544413b2",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "[[1f1b7fdacbf3]] with no subcommand only dispatches and prints help."
+    },
+    {
+      "id": "1d15d35e47d5",
+      "name": "117fa7ceab1d",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "[[1f1b7fdacbf3]] with no subcommand opens nothing."
+    },
+    {
+      "id": "8d018de46679",
+      "name": "4359aca4409e",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "Four api nodes cover [[1f1b7fdacbf3]]: the parent and its three children, [[38ddf587012f]], [[394ec2c8d669]] and [[3c8a43221ed2]]."
+    },
+    {
+      "id": "8852837ae85f",
+      "name": "ab1c21f6cb95",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "Declaring the children of [[1f1b7fdacbf3]] as api nodes keeps the bare parent retirable."
+    },
+    {
+      "id": "dc4274bc73ba",
+      "name": "e5f9618dc9e2",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "The `uses` edges of [[08909d62930b]] cannot say which subcommand needs which worker."
+    },
+    {
+      "id": "76acdb8a4deb",
+      "name": "1709cde9b77e",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "`provided_by` is the only place the pairing of a [[1f1b7fdacbf3]] subcommand with its worker is recorded."
+    },
+    {
+      "id": "93ba480f95b6",
+      "name": "5b7271bf295d",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "The removal-time name check discards hits that a longer live name already covers."
+    },
+    {
+      "id": "2b2002cc7b95",
+      "name": "8f340c08a32b",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "With the children declared, retiring the bare [[1f1b7fdacbf3]] counts only its genuinely bare mentions."
+    },
+    {
+      "id": "95b7fbaa61f8",
+      "name": "c028882b3bd9",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "A declared api name is exactly the string a caller types."
+    },
+    {
+      "id": "245ea32e63c5",
+      "name": "92b764e66068",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "A declared api name carries no argument placeholder, which would not survive corpus tokenization."
+    },
+    {
+      "id": "97fb5d40f2fe",
+      "name": "e2627ce52c0f",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "Skills read spec context through [[08909d62930b]]."
+    },
+    {
+      "id": "f2d381e337e7",
+      "name": "d9480652eba4",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "No [[1f1b7fdacbf3]] key names a path or a node kind, so the api names are stable against changes in the spec's layout."
+    },
+    {
+      "id": "3e8ec8055af8",
+      "name": "1ca97a6212cb",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "[[3c8a43221ed2]] shows the spec's vocabulary only in its payload's key set."
+    },
+    {
+      "id": "c9a352d4ac94",
+      "name": "e842c2ef5312",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "Errors and diagnostics of [[1f1b7fdacbf3]] go to stderr as plain text."
+    },
+    {
+      "id": "1f602d6e6291",
+      "name": "96070d58a47c",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "Human-readable formatting of [[1f1b7fdacbf3]] output is left to tools such as `jq`."
+    },
+    {
+      "id": "cc01726a4c8b",
+      "name": "c790c5cbd40d",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "Apart from [[3c8a43221ed2]] with `--render`, a successful [[38ddf587012f]], [[394ec2c8d669]] or [[3c8a43221ed2]] writes structured JSON, and nothing else, to stdout."
+    },
+    {
+      "id": "11418d2285e4",
+      "name": "3b7bce6d7fbc",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "[[38ddf587012f]] returns one node's fold entry, its folded [[c2674677ac57]] linkage."
+    },
+    {
+      "id": "d4388f4135db",
+      "name": "e1e9d225c4f0",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "[[394ec2c8d669]] addresses no node and returns the whole fold."
+    },
+    {
+      "id": "f0c47c7abc68",
+      "name": "3330cde4cd58",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "[[38ddf587012f]] has no integer record id key."
+    },
+    {
+      "id": "46411a2a6fbd",
+      "name": "f4f362324baf",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "Every [[1f1b7fdacbf3]] subcommand is a query over the [[c2674677ac57]]."
+    },
+    {
+      "id": "039ddd78605f",
+      "name": "84489eec14b4",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "[[08909d62930b]], the query face of [[1f1b7fdacbf3]], is read-only: nothing writes through it, and no [[1f1b7fdacbf3]] subcommand appends an event to the [[c2674677ac57]] or creates a file."
+    },
+    {
+      "id": "aa1fa150b14e",
+      "name": "e1c2858dcabd",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "The read-only scope of [[1f1b7fdacbf3]] is not decided subcommand by subcommand: it follows from where the events of the [[c2674677ac57]] come from."
+    },
+    {
+      "id": "30fe380c91ee",
+      "name": "0fc500961480",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "A [[1f1b7fdacbf3]] subcommand exits with code 1 when its key is unknown to both the spec and the [[c2674677ac57]]."
+    },
+    {
+      "id": "4aaa82e0b4de",
+      "name": "5513890bfaa3",
+      "owner": "27c046dde129",
+      "kind": "statement",
+      "text": "Besides an unknown key, a [[1f1b7fdacbf3]] subcommand exits with code 1 on any other error."
+    },
+    {
+      "id": "9e6f20bc1e14",
+      "name": "f99be417e3c7",
+      "owner": "4aee62bd3c15",
+      "kind": "statement",
+      "text": "A [[1f1b7fdacbf3]] query never runs over a [[c2674677ac57]] that holds a malformed line."
+    },
+    {
+      "id": "491e3d7b8f61",
+      "name": "0a043a6efab2",
+      "owner": "4aee62bd3c15",
+      "kind": "statement",
+      "text": "[[205e67ca4aad]] validates each [[c2674677ac57]] line against [[65013bcc73e6]] when it reads the [[c2674677ac57]]."
+    },
+    {
+      "id": "ce6272783160",
+      "name": "bb663b9008dd",
+      "owner": "4aee62bd3c15",
+      "kind": "statement",
+      "text": "[[205e67ca4aad]] validates every appended [[c2674677ac57]] line against [[65013bcc73e6]] before the write commits."
+    },
+    {
+      "id": "7f7f2d225339",
+      "name": "105b3de37f9b",
+      "owner": "4aee62bd3c15",
+      "kind": "statement",
+      "text": "A malformed [[c2674677ac57]] line is an error from the [[1f1b7fdacbf3]] query surface, naming the line."
+    },
+    {
+      "id": "52b83259eb32",
+      "name": "e0fda8462a24",
+      "owner": "4aee62bd3c15",
+      "kind": "statement",
+      "text": "Gating callers treat an unreadable [[c2674677ac57]] as absent and degrade detection rather than fail."
+    },
+    {
+      "id": "5f404d9a261a",
+      "name": "b93ddbcf908a",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "A live node with no task-bearing event has a null event bracket."
+    },
+    {
+      "id": "141d6a8085a8",
+      "name": "80f85ecd45dd",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "[[3c8a43221ed2]] resolves the full spec context of any node, live or removed, a removed node's resolution being a success, not a not-found error."
+    },
+    {
+      "id": "5798f2408053",
+      "name": "27c28259b27c",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "For a removed node, the JSON form of [[3c8a43221ed2]] gives its biography from the [[c2674677ac57]]: name, node type, module, removing proposal and last task, under the keys `name`, `node_type`, `module`, `proposal` and `task_id`."
+    },
+    {
+      "id": "52154e63b9ce",
+      "name": "b40611bad93a",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "Every [[3c8a43221ed2]] result, for a live or a removed node alike, carries the event bracket `eid`, `event`, `before_head` and `after_head`, locating the node's latest change in git."
+    },
+    {
+      "id": "bf6419792c3b",
+      "name": "4958e8db6751",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "With the bracket a consumer shows a node's change as `git diff <before_head> <after_head> -- <leaves>` instead of reconstructing it by hand."
+    },
+    {
+      "id": "58f1c9982312",
+      "name": "7f35d2ba1b58",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "A removed node's bracket is taken off its `removed` event."
+    },
+    {
+      "id": "052d3745c727",
+      "name": "2090e9970f6e",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "For a live node, the [[3c8a43221ed2]] result carries its spec file paths `arch_file`, `test_files`, `flow_files` and `module_file`."
+    },
+    {
+      "id": "b74956e57960",
+      "name": "f72cc867a6d0",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "Both keys reach a removed node: its identity hash and the id of the cleanup task born to answer its removal."
+    },
+    {
+      "id": "5565ffe01b23",
+      "name": "c6cc54115424",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "A key known to neither the spec nor the [[c2674677ac57]] is refused with a not-found error."
+    },
+    {
+      "id": "fba6838c13fb",
+      "name": "1359dd3fc66a",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "The not-found error names the key and says it is unknown to both the spec and the [[c2674677ac57]]."
+    },
+    {
+      "id": "292119b92fde",
+      "name": "a2412de68e35",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "A `module.json` that cannot be read or parsed is an error naming the path that was tried."
+    },
+    {
+      "id": "e23f5af5fd9a",
+      "name": "cbd234cc3537",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "A live hash that no test section describes and no data flow uses yields empty test and flow lists, not an error."
+    },
+    {
+      "id": "94020f12eb0c",
+      "name": "472dee04d4b1",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "[[6b79188dff4c]] is a pure function over the spec directory and the [[c2674677ac57]]."
+    },
+    {
+      "id": "247e1d952795",
+      "name": "e35c54c8fc58",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "[[6b79188dff4c]] accepts no key besides an identity hash or a task id: neither a tracker label nor a mapping record."
+    },
+    {
+      "id": "57260785b396",
+      "name": "157103d52c98",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "[[6b79188dff4c]] uses no mapping records."
+    },
+    {
+      "id": "7ccebbad7f8f",
+      "name": "58c4d54fa2c1",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "A task id key is mapped to its spec node's identity hash through the fold of the [[c2674677ac57]]; an identity-hash key skips that step."
+    },
+    {
+      "id": "0be2749c5f2d",
+      "name": "6482b47bfce9",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "Resolving by a task id gives the same result as resolving by its node's identity hash."
+    },
+    {
+      "id": "3997ea97151d",
+      "name": "898442e3c842",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "[[6b79188dff4c]] takes a spec directory and one key, and returns one result."
+    },
+    {
+      "id": "2385afba209a",
+      "name": "4e0cc07ea2ba",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "A live node's declaring module is discovered by scanning every `module.json` named by `project.json` for a component, data flow or test section declaring the hash, and is never stored."
+    },
+    {
+      "id": "9617751acd7b",
+      "name": "f3cde32d974e",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "A live node's files resolve from the spec alone: every path in its result is a function of the declarations in its module's `module.json`, and none comes from the [[c2674677ac57]]."
+    },
+    {
+      "id": "983d0c908708",
+      "name": "331e6c7ca6ba",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "A live node's arch file is the component's declared `content` under its module directory."
+    },
+    {
+      "id": "9cf52be09db6",
+      "name": "ff73768b2cd7",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "[[6b79188dff4c]] stores no resolved paths, so no path in a live node's result is taken from a stored path."
+    },
+    {
+      "id": "5378826b27ac",
+      "name": "27415b15d9fe",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "Retiring a kind of section changes only what [[3c8a43221ed2]] prints, one arm of the scan and one key of the result, and nothing downstream."
+    },
+    {
+      "id": "06134dfff3a2",
+      "name": "436cdc00df2c",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "The output of [[3c8a43221ed2]] is a superset of its pre-bracket shape, every existing key keeping its meaning."
+    },
+    {
+      "id": "9e0d0e8e1789",
+      "name": "04efaa674635",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "[[3c8a43221ed2]] returns the same files whether a node's task is finished, followed by a successor or cancelled, because the identity hash survives everything but a rename."
+    },
+    {
+      "id": "7c55602f79d1",
+      "name": "f056c8c25786",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "Kept out of [[08909d62930b]], [[6b79188dff4c]] is callable as a library function."
+    },
+    {
+      "id": "86a18e91ae2b",
+      "name": "24f3e95b4265",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "A node's event bracket comes from the recorded events: its eid and event are those of the node's latest task-bearing event, its after_head that event's git_head, and its before_head the git_head of the node's preceding change event."
+    },
+    {
+      "id": "4424a3bb9891",
+      "name": "915da3f537fb",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "A live node's test files are those of the `test_sections` whose `describes` contain its hash, found by scanning the declarations."
+    },
+    {
+      "id": "2ec9f3ae19fa",
+      "name": "1455372fd06c",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "A live node's flow files are those of the `data_flows` whose `uses` contain its hash, found by scanning the declarations."
+    },
+    {
+      "id": "c9ab22a3853d",
+      "name": "a1450f71cc47",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "A removed node's leaf path comes from its removal event's `path`."
+    },
+    {
+      "id": "9d4662ebe393",
+      "name": "4e2038373786",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "A removed node's result carries what is needed to run `git show` on its retired leaf."
+    },
+    {
+      "id": "83de13ceae06",
+      "name": "6a1a2d2f4df4",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "A live node with no task-bearing event resolves its files normally."
+    },
+    {
+      "id": "58624775703f",
+      "name": "4638f8baf02c",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "Context resolution by [[6b79188dff4c]] is deterministic."
+    },
+    {
+      "id": "9ee7b232689f",
+      "name": "066cfc4a6603",
+      "owner": "40a3d3155131",
+      "kind": "statement",
+      "text": "Nothing in a live node's resolution is read from a cache."
+    },
+    {
+      "id": "8b67b3973c5a",
+      "name": "e7ba7900c7be",
+      "owner": "76fe608c3a40",
+      "kind": "statement",
+      "text": "A successor task, a fresh `task_created` after a finished predecessor, starts an event bracket of its own."
+    },
+    {
+      "id": "b1974fa76a7b",
+      "name": "687c2d90ca1f",
+      "owner": "76fe608c3a40",
+      "kind": "statement",
+      "text": "For a retargeted task the context bracket widens to the whole accumulated change: before_head from the task's original `task_created`, after_head from its latest `task_retargeted` event, so consecutive retargets extend one bracket rather than shrinking it to the latest increment."
+    },
+    {
+      "id": "d46dc4d24431",
+      "name": "4c6830b05c37",
+      "owner": "76fe608c3a40",
+      "kind": "statement",
+      "text": "In the fold, `task_retargeted` is task-bearing exactly as `task_created` is."
+    },
+    {
+      "id": "9e5cb047189b",
+      "name": "ac7d8875659f",
+      "owner": "76fe608c3a40",
+      "kind": "statement",
+      "text": "A retarget op's eid is that of the run's `modified` event for the task it moves."
+    },
+    {
+      "id": "508baf5fd28e",
+      "name": "630351198e0a",
+      "owner": "76fe608c3a40",
+      "kind": "statement",
+      "text": "A retarget op's eid comes from the same derivation as a create op's and rides in its `labels` instead of an idempotency label."
+    },
+    {
+      "id": "579d2deb0a48",
+      "name": "b06f9649cd8e",
+      "owner": "76fe608c3a40",
+      "kind": "statement",
+      "text": "[[ca0f477fdded]] classifies a modified node whose task the task-state artifact lists as open and unclaimed as a retarget, which moves the task's target to the node's new state."
+    },
+    {
+      "id": "c1d5343a2bcb",
+      "name": "71670005a6e1",
+      "owner": "76fe608c3a40",
+      "kind": "statement",
+      "text": "For a retarget op, the adapter runs `br update` against the task, adding the new event label and any deps the task does not already carry."
+    },
+    {
+      "id": "aed266135c39",
+      "name": "9d2ced4c126d",
+      "owner": "76fe608c3a40",
+      "kind": "statement",
+      "text": "Updates are idempotent, so no probe precedes a retarget's update."
+    },
+    {
+      "id": "88fa7572df47",
+      "name": "75e23e0185ba",
+      "owner": "76fe608c3a40",
+      "kind": "statement",
+      "text": "For a retarget, [[3589714e50f8]] appends a `modified` event and a `task_retargeted` receipt that references that same `modified` event."
+    },
+    {
+      "id": "6fa5aa5c77c6",
+      "name": "d469d1917e4d",
+      "owner": "76fe608c3a40",
+      "kind": "statement",
+      "text": "A retarget appends no `task_closed` and no `task_created`."
+    },
+    {
+      "id": "8c750acb4c14",
+      "name": "27caf5345577",
+      "owner": "76fe608c3a40",
+      "kind": "statement",
+      "text": "A modified node whose task is `in_progress` makes [[ca0f477fdded]] refuse the run, naming every claimed task whose node changed, so a claimed task's target never moves under it."
+    },
+    {
+      "id": "c22b45eeb4c4",
+      "name": "28d245d10236",
+      "owner": "76fe608c3a40",
+      "kind": "statement",
+      "text": "At its next change, a node whose task is absent from the task-state artifact gets a successor task through a plain create, which the adapter executes exactly as for a new node."
+    },
+    {
+      "id": "8932bbe450f6",
+      "name": "c45fb86eb3a4",
+      "owner": "76fe608c3a40",
+      "kind": "statement",
+      "text": "No close op is issued against a finished task, and its successor's create names it nowhere."
+    },
+    {
+      "id": "541fa044b142",
+      "name": "929d2e132677",
+      "owner": "76fe608c3a40",
+      "kind": "statement",
+      "text": "A successor create's idempotency needs no lookup and no cursor."
+    },
+    {
+      "id": "7c8ed53c5414",
+      "name": "d7787ef97609",
+      "owner": "76fe608c3a40",
+      "kind": "statement",
+      "text": "Every task a node has had remains one read of the node's event history in [[205e67ca4aad]] away, keyed by the node's identity hash."
+    },
+    {
+      "id": "859b049343c3",
+      "name": "b2dda6cd2c8b",
+      "owner": "76fe608c3a40",
+      "kind": "statement",
+      "text": "No tracker edge connects a node's task generations on any path."
+    },
+    {
+      "id": "ea626440fe0a",
+      "name": "fe98d6a8abd4",
+      "owner": "2ffaf8067f95",
+      "kind": "statement",
+      "text": "Without `--render`, [[3c8a43221ed2]] prints byte for byte what it printed before."
+    },
+    {
+      "id": "0b3e7b6b0d28",
+      "name": "ff0033c5efdb",
+      "owner": "2ffaf8067f95",
+      "kind": "statement",
+      "text": "Golden files hold the rendered bundle for each baseline module."
+    },
+    {
+      "id": "0c107a1ae7b0",
+      "name": "7e585b504a89",
+      "owner": "2ffaf8067f95",
+      "kind": "statement",
+      "text": "With `--render`, [[3c8a43221ed2]] prints a live node's context as one markdown bundle instead of JSON, and that bundle is the whole of its stdout."
+    },
+    {
+      "id": "c6ee3dd88c6b",
+      "name": "9cf772207cbf",
+      "owner": "2ffaf8067f95",
+      "kind": "statement",
+      "text": "The rendered form of [[3c8a43221ed2]] is a second output of the same resolution, not a second resolution: where the JSON gives the file paths, it gives the text those paths hold."
+    },
+    {
+      "id": "11a00e637704",
+      "name": "6088650e0c07",
+      "owner": "2ffaf8067f95",
+      "kind": "statement",
+      "text": "The rendered bundle is produced through [[b4b4eba6b551]]."
+    },
+    {
+      "id": "6976de9e6b0f",
+      "name": "3392e12891d9",
+      "owner": "2ffaf8067f95",
+      "kind": "statement",
+      "text": "The rendered bundle holds the key's leaf with each listed unit's text in place, the requirements it implements with the units they own, and the units it references from other modules."
+    },
+    {
+      "id": "109b5753f812",
+      "name": "70dba6277637",
+      "owner": "2ffaf8067f95",
+      "kind": "statement",
+      "text": "For a node in a module with no units file, the bundle is the leaf and its requirements, with nothing expanded."
+    },
+    {
+      "id": "c10a0b788926",
+      "name": "4a5d7561059a",
+      "owner": "2ffaf8067f95",
+      "kind": "statement",
+      "text": "A live requirement renders as its statements and rationale."
+    },
+    {
+      "id": "c422d3c501f1",
+      "name": "a80daad65f9b",
+      "owner": "2ffaf8067f95",
+      "kind": "statement",
+      "text": "A live api renders what it owns, and a unit's key is refused, the error naming the unit's owner as the key to pass."
+    },
+    {
+      "id": "d6768dd740cf",
+      "name": "f93ec2099048",
+      "owner": "2ffaf8067f95",
+      "kind": "statement",
+      "text": "`--render` on a removed node's key is refused, the error naming the id."
+    },
+    {
+      "id": "3f4edcf689f9",
+      "name": "4b9e18a908c7",
+      "owner": "2ffaf8067f95",
+      "kind": "statement",
+      "text": "The bundle [[3c8a43221ed2]] prints with `--render` is what a task runner hands an agent as `CONTEXT.md`."
+    },
+    {
+      "id": "9a83f6b6c34c",
+      "name": "ef63edd26711",
+      "owner": "fb20a21b62f1",
+      "kind": "term",
+      "text": "A receipt whose `for` names an eid that no event anywhere in the [[c2674677ac57]] file carries.",
+      "label": "DanglingReceipt"
+    },
+    {
+      "id": "f97d647bd711",
+      "name": "c3f469d7c3aa",
+      "owner": "934d627f0e90",
+      "kind": "rationale",
+      "text": "An event log fixes the old failures because a task pairs with the change that spawned it. A removed entry is read narrowly because the [[2b5158af774b]] of [[3589714e50f8]] reads a removed entry that carries a task id as a landed cleanup; under the broad reading no genuine cleanup receipt would be recognised as new. [[ca0f477fdded]] reads an epic's referent from the parsed events rather than from the fold because, until the epic's receipt lands, the registration pairs with no task and the fold, a list of task-bearing pairings, carries nothing for it. — [[17a297c1d87b]], [[966869f66dab]], [[cc249ffb655c]], [[a8ab17e51c1c]], [[ad3888809957]], [[67c976e53d10]], [[773e6c78d22b]], [[3e129fb164ae]], [[1187a2123434]], [[9b93392997d0]], [[84afb67febbb]], [[8c87bf52f309]], [[c2f7e37b13d8]], [[819b366ed0c1]], [[10e87e8b5d5b]], [[8bdfee57702c]], [[867e59b3793e]], [[b521176e5aaa]], [[0cd040fe57ee]], [[a1f4c8341a7e]], [[ffcec5c8fed4]], [[1f4651742ff3]], [[810261adc7c2]], [[edc864f92377]], [[c4fa6ebacd79]], [[22bb1e66ffff]], [[70569a84815c]], [[7beaba2b7a4c]], [[56aafc40e084]], [[4c01b35883df]], [[52e377c12ee7]], [[358df83dc9fd]], [[fa80432e3612]], [[9d906d071051]], [[b7004628708e]], [[c0c1120dbf68]], [[6c2b421bbb9b]], [[7ebab2a6caac]], [[ec338cc72133]], [[6105b9c2e377]], [[1cfab332a6ee]], [[2cc837dfb624]], [[a99f3ef66859]], [[3667d2335701]], [[9b1441af0d9c]], [[3469f6872862]], [[149fa1609eb3]], [[e1ab320cf1db]], [[8246f7c755e3]], [[20445e4cfbe6]], [[4b0bdc0566f5]], [[eb92728f403a]], [[2487421b5336]], [[d573ba285f3d]], [[923bd13a33f4]], [[4c92d70f8c99]], [[1a174a3bfbf8]], [[d71016da238f]], [[27db48e05d3d]], [[945a4c6c46b2]], [[84d501db6e42]], [[22a31e16d102]], [[a9f5504d3209]], [[f68d6a8fe601]], [[c0121c57f99b]], [[7dcf095435d9]], [[574d085ca59c]], [[7e26848d01c5]], [[6c07e86267fc]], [[0df733b30388]], [[83b7876e9b25]], [[545899b43a9c]], [[3befee1fac02]], [[81bd30fb9759]], [[0ce4f5c87048]], [[ebd1703d903e]], [[e8ab6a992598]], [[04b1dcdc7205]], [[3a50771e4aab]], [[bd00144cb1d0]], [[d8a0cad4bebb]], [[2b784f1a7e69]], [[4d63aa5349a2]], [[1a470d69e62f]], [[ed5d8daf5540]], [[d2cbdf21aa6a]], [[3d84353d1854]], [[6fb3c5d7cd09]], [[dae1672ece2a]], [[f5ff2b5f7d34]], [[1d324676c712]], [[b1ea4c13e475]]"
+    },
+    {
+      "id": "af97f594175e",
+      "name": "af0bc3050eb6",
+      "owner": "27c046dde129",
+      "kind": "rationale",
+      "text": "Without the children declared, every mention of a child would count against the bare parent. An event written by [[1f1b7fdacbf3]] would be a forged line, with no op, receipt or lifecycle behind it. — [[23d302e8120d]], [[43d0dd8646fa]], [[43c57e040742]], [[9b812f6d2ae8]], [[536382e4ff4b]], [[81707cffa975]], [[46e78bececba]], [[af3d688ba5b5]], [[e782a979f6fd]], [[fc8810626ef5]], [[cf583a70b71e]], [[af6b80fad262]], [[ffb6c9aca0b7]], [[52128f0dccec]], [[b42c4703cdc0]], [[61adbfe4456e]], [[ed96da8dbdfe]], [[1d15d35e47d5]], [[8d018de46679]], [[8852837ae85f]], [[dc4274bc73ba]], [[76acdb8a4deb]], [[93ba480f95b6]], [[2b2002cc7b95]], [[95b7fbaa61f8]], [[245ea32e63c5]], [[97fb5d40f2fe]], [[f2d381e337e7]], [[3e8ec8055af8]], [[c9a352d4ac94]], [[1f602d6e6291]], [[cc01726a4c8b]], [[11418d2285e4]], [[d4388f4135db]], [[f0c47c7abc68]], [[46411a2a6fbd]], [[039ddd78605f]], [[aa1fa150b14e]], [[30fe380c91ee]], [[4aaa82e0b4de]]"
+    },
+    {
+      "id": "13f9b4ec73ca",
+      "name": "807900744f52",
+      "owner": "40a3d3155131",
+      "kind": "rationale",
+      "text": "[[6b79188dff4c]] is a component of its own because skills, review tooling and any future consumer need the same context of a node as the CLI does. It never consults tracker state because an answer that changed with the time of asking would break the determinism the skills that consume it rely on. — [[5f404d9a261a]], [[141d6a8085a8]], [[5798f2408053]], [[52154e63b9ce]], [[bf6419792c3b]], [[58f1c9982312]], [[052d3745c727]], [[b74956e57960]], [[5565ffe01b23]], [[fba6838c13fb]], [[292119b92fde]], [[e23f5af5fd9a]], [[94020f12eb0c]], [[247e1d952795]], [[57260785b396]], [[7ccebbad7f8f]], [[0be2749c5f2d]], [[3997ea97151d]], [[2385afba209a]], [[9617751acd7b]], [[983d0c908708]], [[9cf52be09db6]], [[5378826b27ac]], [[06134dfff3a2]], [[9e0d0e8e1789]], [[7c55602f79d1]], [[86a18e91ae2b]], [[4424a3bb9891]], [[2ec9f3ae19fa]], [[c9ab22a3853d]], [[9d4662ebe393]], [[83de13ceae06]], [[58624775703f]], [[9ee7b232689f]], [[536382e4ff4b]]"
+    },
+    {
+      "id": "857a52178fb6",
+      "name": "7bbb39266b9f",
+      "owner": "1f1b7fdacbf3",
+      "kind": "statement",
+      "text": "The query command over the [[c2674677ac57]].",
+      "slot": "usage"
+    },
+    {
+      "id": "4c8f15eb159f",
+      "name": "8bf71ffce6c4",
+      "owner": "38ddf587012f",
+      "kind": "statement",
+      "text": "The single-node lookup of [[1f1b7fdacbf3]].",
+      "slot": "usage"
+    },
+    {
+      "id": "1508ce164059",
+      "name": "c64af2d87b40",
+      "owner": "394ec2c8d669",
+      "kind": "statement",
+      "text": "The whole-fold listing of [[1f1b7fdacbf3]].",
+      "slot": "usage"
+    },
+    {
+      "id": "3af21dabf07a",
+      "name": "da8b032dee89",
+      "owner": "3c8a43221ed2",
+      "kind": "statement",
+      "text": "The spec-context lookup of [[1f1b7fdacbf3]].",
+      "slot": "usage"
+    },
+    {
+      "id": "c8cb4175aec5",
+      "name": "06c92bab47d4",
+      "owner": "205e67ca4aad",
+      "kind": "data",
+      "text": "{\"event\": \"removed\", \"eid\": \"cafe1234:op-cleanup-a1b2c3d4e5f6\", \"node\": \"a1b2c3d4e5f6\", \"name\": \"ActionClassifier\",\n \"node_type\": \"component\", \"module\": \"impact\", \"before\": \"e3b0c44298fc\", \"after\": null,\n \"path\": \"impact/arch_action_classifier.md\", \"git_head\": \"cafe1234\", \"proposal\": \"2026-08-13-plan-module\"}",
+      "lang": "json"
+    },
+    {
+      "id": "5985a3d54680",
+      "name": "464b000e879e",
+      "owner": "205e67ca4aad",
+      "kind": "data",
+      "text": "{\"event\": \"registered\", \"eid\": \"cafe1234:2026-08-11-event-keyed-linkage\",\n \"proposal\": \"2026-08-11-event-keyed-linkage\", \"git_head\": \"cafe1234\"}",
+      "lang": "json"
+    },
+    {
+      "id": "c9856c60af25",
+      "name": "74d48c5b3e18",
+      "owner": "205e67ca4aad",
+      "kind": "data",
+      "text": "{\"event\": \"task_created\", \"for\": \"cafe1234:op-cleanup-a1b2c3d4e5f6\", \"task_id\": \"spexmachina-abc\"}\n{\"event\": \"task_retargeted\", \"for\": \"cafe1234:op-retarget-a1b2c3d4e5f6\", \"task_id\": \"spexmachina-abc\"}\n{\"event\": \"refresh\", \"git_head\": \"cafe1234\", \"absorbed\": [\"cafe1234:op-cleanup-a1b2c3d4e5f6\"]}",
+      "lang": "json"
+    },
+    {
+      "id": "55f04c1ef7aa",
+      "name": "96f69893dfd0",
+      "owner": "08909d62930b",
+      "kind": "data",
+      "text": "$ spex map get a1b2c3d4e5f6\n{\"node\":\"a1b2c3d4e5f6\",\"task_id\":\"spexmachina-abc\",\"name\":\"ActionClassifier\",\"node_type\":\"component\",\"module\":\"impact\",\"git_head\":\"cafe1234\",\"proposal\":\"2026-08-02-merge-impact-emit\"}",
+      "lang": "text"
+    },
+    {
+      "id": "dc4e32549c81",
+      "name": "f58d1d319537",
+      "owner": "08909d62930b",
+      "kind": "data",
+      "text": "$ spex map list\n[{\"node\":\"a1b2c3d4e5f6\",\"task_id\":\"spexmachina-abc\",...},{\"node\":\"0f1e2d3c4b5a\",\"task_id\":\"spexmachina-def\",...}]",
+      "lang": "text"
+    },
+    {
+      "id": "2f00e14ddfb3",
+      "name": "91057dd31761",
+      "owner": "08909d62930b",
+      "kind": "data",
+      "text": "$ spex map context a1b2c3d4e5f6\n{\n  \"arch_file\": \"spec/plan/arch_action_classifier.md\",\n  \"test_files\": [\"spec/plan/test_classification.md\"],\n  \"flow_files\": [\"spec/plan/flow_plan.md\"],\n  \"module_file\": \"spec/plan/module.json\",\n  \"eid\": \"cafe1234:op-component-a1b2c3d4e5f6\",\n  \"event\": \"modified\",\n  \"before_head\": \"beef5678\",\n  \"after_head\": \"cafe1234\"\n}",
+      "lang": "text"
+    },
+    {
+      "id": "a4852b3afc39",
+      "name": "b7a4f06788de",
+      "owner": "ef335db5e961",
+      "kind": "data",
+      "text": "digraph task_mapping {\n    \"spex diff\"            [style=dashed];\n    \"scripts/export-br.sh\" [style=dashed];\n    \"tasks.json\"           [style=dashed];\n    \"spex plan\"            [style=dashed];\n    \"changeset.json\"       [style=dashed];\n    \"scripts/apply-br.sh\"  [style=dashed];\n    \"receipts.json\"        [style=dashed];\n    \"spex ingest\"          [style=dashed];\n    \"journal (.spex/)\"     [style=dashed];\n    \"205e67ca4aad\"         [label=\"MappingStore\\n205e67ca\"];\n    \"08909d62930b\"         [label=\"MapCommand\\n08909d62\"];\n\n    \"spex register\"        [style=dashed];\n\n    \"spex register\"        -> \"205e67ca4aad\"        [label=\"append registered event\"];\n    \"spex diff\"            -> \"spex plan\"           [label=\"diff document\"];\n    \"scripts/export-br.sh\" -> \"tasks.json\"          [label=\"in-flight tasks only\"];\n    \"tasks.json\"           -> \"spex plan\"           [label=\"--tasks\"];\n    \"205e67ca4aad\"         -> \"spex plan\"           [label=\"fold + registration lookup, read only\"];\n    \"spex plan\"            -> \"changeset.json\"      [label=\"idempotency.label = spex:<eid>\"];\n    \"changeset.json\"       -> \"scripts/apply-br.sh\";\n    \"scripts/apply-br.sh\"  -> \"receipts.json\"       [label=\"br create --labels spex:<eid>\"];\n    \"receipts.json\"        -> \"spex ingest\"         [label=\"paired to its op by op_id\"];\n    \"spex ingest\"          -> \"205e67ca4aad\"        [label=\"append change events + receipts\"];\n    \"205e67ca4aad\"         -> \"journal (.spex/)\"    [label=\"atomic append; parse and fold\"];\n    \"08909d62930b\"         -> \"205e67ca4aad\"        [label=\"spex map get / list\"];\n}",
+      "lang": "dot"
+    },
+    {
+      "id": "12a075ed28ce",
+      "name": "dbd804e5ac33",
+      "owner": "571971ee44d6",
+      "kind": "statement",
+      "text": "Create a temporary spec directory with `project.json`, two modules, and a populated [[c2674677ac57]] at the fixture project's resolved location: change events for several live nodes with `task_created` receipts, one removed node with its full biography, one `registered` event with its epic `task_created` referencing it, and one legacy epic receipt keyed by proposal slug"
+    },
+    {
+      "id": "ef22d0a48c12",
+      "name": "bd4bee239c6c",
+      "owner": "571971ee44d6",
+      "kind": "statement",
+      "text": "Build the `spex` binary with `go build`"
+    },
+    {
+      "id": "3108d1e5a7f8",
+      "name": "f4739a100654",
+      "owner": "571971ee44d6",
+      "kind": "statement",
+      "text": "**Given** the baseline fixtures the format conformance tests commit — lifecycle and adapters written as owned, ordered units — initialised with a [[c2674677ac57]], and for each baseline module one component with a golden markdown bundle beside it."
+    },
+    {
+      "id": "f77eb1b19bd3",
+      "name": "812ff9ada41d",
+      "owner": "571971ee44d6",
+      "kind": "statement",
+      "text": "**Given** Setup's fixture spec and populated [[c2674677ac57]]."
+    },
+    {
+      "id": "2a7d3f0777d3",
+      "name": "f16342072886",
+      "owner": "571971ee44d6",
+      "kind": "statement",
+      "text": "**Given** the baseline fixtures of the rendered-bundle scenario above."
+    },
+    {
+      "id": "2391af32cb78",
+      "name": "74642edb8811",
+      "owner": "ea5d8a24b604",
+      "kind": "statement",
+      "text": "All scenarios use a temporary spec directory with `module.json` files containing components, test_sections, and data_flows, plus a seeded [[c2674677ac57]] for the removed-node cases."
+    },
+    {
+      "id": "b812fcbd2bfb",
+      "name": "7ea967b09bea",
+      "owner": "ea5d8a24b604",
+      "kind": "data",
+      "text": ".spex/\n  <journal>\nspec/\n  alpha/\n    module.json       # 2 components, 1 test_section, 1 data_flow\n    arch_parser.md\n    arch_builder.md\n    test_components.md\n    flow_pipeline.md",
+      "lang": "text"
+    },
+    {
+      "id": "f537d3a69e8a",
+      "name": "167c9bfb253b",
+      "owner": "ea5d8a24b604",
+      "kind": "statement",
+      "text": "Component `aabbccddeeff` (Parser): content \"`arch_parser.md`\""
+    },
+    {
+      "id": "2e43267e1c22",
+      "name": "f322b3ff59d1",
+      "owner": "ea5d8a24b604",
+      "kind": "statement",
+      "text": "Component `ffeeddccbbaa` (Builder): content \"`arch_builder.md`\""
+    },
+    {
+      "id": "b24a661c195e",
+      "name": "70a8b378e37c",
+      "owner": "ea5d8a24b604",
+      "kind": "statement",
+      "text": "test_section `333333333333`: describes [`aabbccddeeff`, `ffeeddccbbaa`], content \"`test_components.md`\""
+    },
+    {
+      "id": "478de3be60af",
+      "name": "5e773911be51",
+      "owner": "ea5d8a24b604",
+      "kind": "statement",
+      "text": "data_flow `444444444444`: uses [`aabbccddeeff`, `ffeeddccbbaa`], content \"`flow_pipeline.md`\""
+    },
+    {
+      "id": "bbc1b0238951",
+      "name": "6aad0ad8899c",
+      "owner": "ea5d8a24b604",
+      "kind": "statement",
+      "text": "**Fixture [[c2674677ac57]]:** an `added` event for each component, with a `task_created` receipt for Parser alone (Parser → task `abc-123`, added at git_head `beef0001`) — Builder's `added` event is named by no receipt, the state S1c reads — and for the removed-node cases a node `999999999999` (Widget, component, module alpha) with `added` (git_head `beef0001`), `task_created` (task `abc-777`), then `removed` (proposal `2026-08-01-task-journal`, git_head `cafe1234`)."
+    },
+    {
+      "id": "3389e80dcc3b",
+      "name": "97f8815d185c",
+      "owner": "ea5d8a24b604",
+      "kind": "statement",
+      "text": "**Given** the fixture spec and [[c2674677ac57]]."
+    },
+    {
+      "id": "acd96c6b6472",
+      "name": "0b116bc72518",
+      "owner": "ea5d8a24b604",
+      "kind": "statement",
+      "text": "**Given** the fixture [[c2674677ac57]] extended with a `modified` event for Parser (git_head `cafe9999`) and its `task_created` receipt."
+    },
+    {
+      "id": "efc2b04a4f45",
+      "name": "3cb3af705690",
+      "owner": "ea5d8a24b604",
+      "kind": "statement",
+      "text": "**Given** the fixture [[c2674677ac57]] extended with a `modified` event for Parser (git_head `cafe9999`) and a `task_retargeted` receipt naming task `abc-123`, then a second `modified` (git_head `feed0002`) with another `task_retargeted` for the same task."
+    },
+    {
+      "id": "17e2e8bcd2d7",
+      "name": "1c05c6fb0025",
+      "owner": "ea5d8a24b604",
+      "kind": "statement",
+      "text": "**Given** the Builder component present in `module.json` and added in the [[c2674677ac57]], but never named by a `task_created` receipt."
+    },
+    {
+      "id": "96ab8aa89111",
+      "name": "6e7bc655783f",
+      "owner": "ea5d8a24b604",
+      "kind": "statement",
+      "text": "**Given** the fixture [[c2674677ac57]] pairing Parser with task `abc-123`."
+    },
+    {
+      "id": "4d2e2b1c8776",
+      "name": "d0763e6d9083",
+      "owner": "ea5d8a24b604",
+      "kind": "statement",
+      "text": "**Given** the fixture's removed node `999999999999`."
+    },
+    {
+      "id": "f184dde7e487",
+      "name": "b1c21dd22404",
+      "owner": "ea5d8a24b604",
+      "kind": "statement",
+      "text": "**Given** a hash that appears in no `module.json` and no [[c2674677ac57]] event."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "units": [
+    {
+      "id": "c2674677ac57",
+      "name": "7dd2e72fa257",
+      "owner": "ab6c4ab22adf",
+      "kind": "term",
+      "label": "TaskJournal",
+      "retired": [
+        "journal",
+        "task journal"
+      ],
+      "text": "The project's append-only log of task events, one JSON object per line, under `.spex/`."
+    },
+    {
+      "id": "f5ad8c13d9d8",
+      "name": "3277bf352dee",
+      "owner": "ab6c4ab22adf",
+      "kind": "exit_code",
+      "label": "Success",
+      "value": 0,
+      "text": "The command succeeded."
+    },
+    {
+      "id": "813f527ff75e",
+      "name": "5f8a4257be60",
+      "owner": "ab6c4ab22adf",
+      "kind": "exit_code",
+      "label": "DiffIoFailure",
+      "value": 1,
+      "text": "[[d487fc9c4fa5]] could not read or parse its input."
+    },
+    {
+      "id": "ddd39addaec1",
+      "name": "cc0a1f271eee",
+      "owner": "ab6c4ab22adf",
+      "kind": "exit_code",
+      "label": "DiffErrorsFound",
+      "value": 2,
+      "text": "[[d487fc9c4fa5]] completed and its errors array is non-empty."
+    },
+    {
+      "id": "836438792f06",
+      "name": "761e69417aa0",
+      "owner": "ab6c4ab22adf",
+      "kind": "exit_code",
+      "label": "NotASpexProject",
+      "value": 3,
+      "text": "The directory holds no initialised spex project, or its state is missing or unreadable."
+    },
+    {
+      "id": "8e3763e6b830",
+      "name": "7d6bedf7ba80",
+      "owner": "ab6c4ab22adf",
+      "kind": "exit_code",
+      "label": "ProfileInvalid",
+      "value": 4,
+      "text": "The spec profile is malformed or out of range."
+    },
+    {
+      "id": "b6f7f6ccf36f",
+      "name": "bdf8244b21ea",
+      "owner": "ab6c4ab22adf",
+      "kind": "exit_code",
+      "label": "InputError",
+      "value": 5,
+      "text": "The command's input was missing or malformed."
+    },
+    {
+      "id": "b69ec2865303",
+      "name": "62a5ed8d4b32",
+      "owner": "ab6c4ab22adf",
+      "kind": "exit_code",
+      "label": "ContractRefusal",
+      "value": 6,
+      "text": "The change was refused and nothing was written."
+    }
+  ]
+}

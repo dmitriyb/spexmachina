@@ -1,0 +1,158 @@
+{
+  "name": "render",
+  "description": "The module that renders the spec.",
+  "requirements": [
+    {
+      "id": "8828685278e9",
+      "name": "Render markdown",
+      "description": "",
+      "type": "functional",
+      "preq_id": "6b00623735ac"
+    },
+    {
+      "id": "a596d8caefb1",
+      "name": "Render DOT",
+      "description": "",
+      "type": "functional",
+      "preq_id": "6b00623735ac"
+    },
+    {
+      "id": "1078c088e0c6",
+      "name": "Render JSON",
+      "description": "",
+      "type": "functional",
+      "preq_id": "6b00623735ac"
+    },
+    {
+      "id": "8d441659a190",
+      "name": "Composable output",
+      "description": "",
+      "type": "non_functional",
+      "preq_id": "91f6f338de19"
+    },
+    {
+      "id": "d1a61942bc21",
+      "name": "Render sections",
+      "description": "",
+      "type": "functional",
+      "preq_id": "a65bbd37c7ec"
+    }
+  ],
+  "components": [
+    {
+      "id": "7d1150c19724",
+      "name": "SpecReader",
+      "description": "The reader of the spec directory.",
+      "content": "arch_spec_reader.md",
+      "implements": [
+        "8828685278e9",
+        "a596d8caefb1",
+        "1078c088e0c6",
+        "8d441659a190",
+        "d1a61942bc21"
+      ]
+    },
+    {
+      "id": "b4b4eba6b551",
+      "name": "MarkdownRenderer",
+      "description": "The markdown renderer.",
+      "content": "arch_markdown_renderer.md",
+      "implements": [
+        "8828685278e9",
+        "d1a61942bc21"
+      ],
+      "uses": [
+        "7d1150c19724"
+      ]
+    },
+    {
+      "id": "45331bdc0bd0",
+      "name": "DOTRenderer",
+      "description": "The DOT renderer.",
+      "content": "arch_dot_renderer.md",
+      "implements": [
+        "a596d8caefb1",
+        "d1a61942bc21"
+      ],
+      "uses": [
+        "7d1150c19724"
+      ]
+    },
+    {
+      "id": "172d16ca0eac",
+      "name": "JSONRenderer",
+      "description": "The JSON renderer.",
+      "content": "arch_json_renderer.md",
+      "implements": [
+        "1078c088e0c6",
+        "d1a61942bc21"
+      ],
+      "uses": [
+        "7d1150c19724"
+      ]
+    },
+    {
+      "id": "c56eefd05f42",
+      "name": "RenderCommand",
+      "description": "The render module's CLI command.",
+      "content": "arch_render_command.md",
+      "implements": [
+        "8828685278e9",
+        "a596d8caefb1",
+        "1078c088e0c6",
+        "8d441659a190"
+      ],
+      "uses": [
+        "7d1150c19724",
+        "b4b4eba6b551",
+        "45331bdc0bd0",
+        "172d16ca0eac"
+      ]
+    }
+  ],
+  "data_flows": [
+    {
+      "id": "8fa7d21ec7f0",
+      "name": "Render pipeline",
+      "description": "The render module's pipeline.",
+      "content": "flow_render_pipeline.md",
+      "uses": [
+        "7d1150c19724",
+        "b4b4eba6b551",
+        "45331bdc0bd0",
+        "172d16ca0eac"
+      ]
+    }
+  ],
+  "test_sections": [
+    {
+      "id": "5ba9651a675e",
+      "name": "Spec reading tests",
+      "content": "test_spec_reading.md",
+      "describes": [
+        "7d1150c19724"
+      ]
+    },
+    {
+      "id": "6aad73fe1bc2",
+      "name": "Render command tests",
+      "content": "test_render_command.md",
+      "describes": [
+        "c56eefd05f42",
+        "b4b4eba6b551",
+        "45331bdc0bd0",
+        "172d16ca0eac"
+      ]
+    }
+  ],
+  "apis": [
+    {
+      "id": "2c08890a5e56",
+      "name": "spex render",
+      "provided_by": [
+        "c56eefd05f42"
+      ],
+      "group": "cli"
+    }
+  ]
+}

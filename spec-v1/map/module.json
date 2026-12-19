@@ -1,0 +1,157 @@
+{
+  "name": "map",
+  "description": "The spec-to-task correlation layer of spex.",
+  "requirements": [
+    {
+      "id": "934d627f0e90",
+      "name": "Store mapping records",
+      "description": "",
+      "type": "functional",
+      "preq_id": "9120788210c9"
+    },
+    {
+      "id": "27c046dde129",
+      "name": "Query mappings via CLI",
+      "description": "",
+      "type": "functional",
+      "preq_id": "9120788210c9"
+    },
+    {
+      "id": "4aee62bd3c15",
+      "name": "Validate mapping file against schema",
+      "description": "",
+      "type": "functional",
+      "preq_id": "9120788210c9"
+    },
+    {
+      "id": "40a3d3155131",
+      "name": "Resolve full spec context from record",
+      "description": "",
+      "type": "functional",
+      "preq_id": "9120788210c9"
+    },
+    {
+      "id": "76fe608c3a40",
+      "name": "Fold and bracket retargeted tasks",
+      "description": "",
+      "type": "functional",
+      "preq_id": "9120788210c9"
+    },
+    {
+      "id": "2ffaf8067f95",
+      "name": "Render spec context",
+      "description": "",
+      "type": "functional",
+      "preq_id": "9120788210c9"
+    }
+  ],
+  "components": [
+    {
+      "id": "205e67ca4aad",
+      "name": "MappingStore",
+      "description": "The store of the [[c2674677ac57]].",
+      "content": "arch_mapping_store.md",
+      "implements": [
+        "934d627f0e90",
+        "4aee62bd3c15",
+        "76fe608c3a40"
+      ]
+    },
+    {
+      "id": "08909d62930b",
+      "name": "MapCommand",
+      "description": "The CLI entry point of [[1f1b7fdacbf3]].",
+      "content": "arch_map_command.md",
+      "implements": [
+        "27c046dde129",
+        "2ffaf8067f95"
+      ],
+      "uses": [
+        "205e67ca4aad",
+        "6b79188dff4c"
+      ]
+    },
+    {
+      "id": "6b79188dff4c",
+      "name": "ContextResolver",
+      "description": "The worker behind [[3c8a43221ed2]].",
+      "content": "arch_context_resolver.md",
+      "implements": [
+        "40a3d3155131",
+        "76fe608c3a40",
+        "2ffaf8067f95"
+      ],
+      "uses": [
+        "205e67ca4aad"
+      ]
+    }
+  ],
+  "data_flows": [
+    {
+      "id": "ef335db5e961",
+      "name": "Task creation mapping flow",
+      "description": "How a task pairs with the event that spawned it.",
+      "content": "flow_task_mapping.md",
+      "uses": [
+        "205e67ca4aad",
+        "08909d62930b"
+      ]
+    }
+  ],
+  "test_sections": [
+    {
+      "id": "571971ee44d6",
+      "name": "Map command tests",
+      "content": "test_map_command.md",
+      "describes": [
+        "08909d62930b",
+        "205e67ca4aad"
+      ]
+    },
+    {
+      "id": "ea5d8a24b604",
+      "name": "Context resolver tests",
+      "content": "test_context_resolver.md",
+      "describes": [
+        "6b79188dff4c"
+      ]
+    }
+  ],
+  "apis": [
+    {
+      "id": "1f1b7fdacbf3",
+      "name": "spex map",
+      "provided_by": [
+        "08909d62930b"
+      ],
+      "group": "cli"
+    },
+    {
+      "id": "38ddf587012f",
+      "name": "spex map get",
+      "provided_by": [
+        "08909d62930b",
+        "205e67ca4aad"
+      ],
+      "group": "cli"
+    },
+    {
+      "id": "394ec2c8d669",
+      "name": "spex map list",
+      "provided_by": [
+        "08909d62930b",
+        "205e67ca4aad"
+      ],
+      "group": "cli"
+    },
+    {
+      "id": "3c8a43221ed2",
+      "name": "spex map context",
+      "provided_by": [
+        "08909d62930b",
+        "6b79188dff4c"
+      ],
+      "group": "cli"
+    }
+  ]
+}

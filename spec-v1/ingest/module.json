@@ -1,0 +1,234 @@
+{
+  "name": "ingest",
+  "description": "The module of [[3589714e50f8]], with its normal and refresh pathways.",
+  "requirements": [
+    {
+      "id": "539030e8c5a4",
+      "name": "Reconcile per-op receipts",
+      "description": "",
+      "type": "functional",
+      "preq_id": "81f8102ae1b5"
+    },
+    {
+      "id": "16dbbee94e88",
+      "name": "Partial receipts tolerance",
+      "description": "",
+      "type": "functional",
+      "preq_id": "6faeb216618a"
+    },
+    {
+      "id": "cf47671793fa",
+      "name": "Snapshot save gated on complete status",
+      "description": "",
+      "type": "functional",
+      "preq_id": "e291989b1599"
+    },
+    {
+      "id": "ee28b5d190ae",
+      "name": "Mapping consistency invariants",
+      "description": "",
+      "type": "functional",
+      "preq_id": "9120788210c9"
+    },
+    {
+      "id": "ffab5d1337ac",
+      "name": "Atomic file replacement",
+      "description": "",
+      "type": "functional",
+      "preq_id": "8efae3d1ad18"
+    },
+    {
+      "id": "20589ccf7072",
+      "name": "No runtime subprocess",
+      "description": "",
+      "type": "non_functional",
+      "preq_id": "58ea35f52b86"
+    },
+    {
+      "id": "fd6f08ef34fa",
+      "name": "Re-run idempotency",
+      "description": "",
+      "type": "functional",
+      "preq_id": "6faeb216618a"
+    },
+    {
+      "id": "e68653819f38",
+      "name": "Refresh mode for impl_only drift",
+      "description": "",
+      "type": "functional",
+      "preq_id": "6faeb216618a"
+    },
+    {
+      "id": "7191a50f7447",
+      "name": "Reconcile retarget receipts",
+      "description": "",
+      "type": "functional",
+      "preq_id": "9120788210c9"
+    },
+    {
+      "id": "7900dcd38c4a",
+      "name": "Absorb entries reach the journal",
+      "description": "",
+      "type": "functional",
+      "preq_id": "81f8102ae1b5"
+    }
+  ],
+  "components": [
+    {
+      "id": "2b5158af774b",
+      "name": "Reconciler",
+      "description": "The normal-mode orchestrator of an ingest run (its run).",
+      "content": "arch_reconciler.md",
+      "implements": [
+        "539030e8c5a4",
+        "16dbbee94e88"
+      ],
+      "uses": [
+        "3c0569749972",
+        "5fd9613616e1",
+        "6ce1df0a456b"
+      ]
+    },
+    {
+      "id": "3c0569749972",
+      "name": "EventBuilder",
+      "description": "The constructor of a batch's [[c2674677ac57]] lines (its construction paths).",
+      "content": "arch_event_builder.md",
+      "implements": [
+        "539030e8c5a4",
+        "7191a50f7447",
+        "7900dcd38c4a",
+        "fd6f08ef34fa"
+      ]
+    },
+    {
+      "id": "5fd9613616e1",
+      "name": "InvariantChecker",
+      "description": "The checker of the [[c2674677ac57]] consistency invariants (its checks).",
+      "content": "arch_invariant_checker.md",
+      "implements": [
+        "ee28b5d190ae"
+      ]
+    },
+    {
+      "id": "6ce1df0a456b",
+      "name": "JournalEncoder",
+      "description": "The encoder of [[c2674677ac57]] lines (its schema gate).",
+      "content": "arch_journal_encoder.md",
+      "implements": [
+        "ee28b5d190ae"
+      ]
+    },
+    {
+      "id": "f85bd2f94aeb",
+      "name": "SnapshotSaver",
+      "description": "The normal-mode snapshot writer (its status gate).",
+      "content": "arch_snapshot_saver.md",
+      "implements": [
+        "cf47671793fa",
+        "ffab5d1337ac"
+      ]
+    },
+    {
+      "id": "db90eb607bcb",
+      "name": "IngestCommand",
+      "description": "The CLI entry point of [[3589714e50f8]] (its dispatch).",
+      "content": "arch_ingest_command.md",
+      "implements": [
+        "20589ccf7072"
+      ],
+      "uses": [
+        "2b5158af774b",
+        "f85bd2f94aeb",
+        "f9033352c13f"
+      ]
+    },
+    {
+      "id": "f9033352c13f",
+      "name": "RefreshHandler",
+      "description": "The refresh-mode ingest pathway (refresh).",
+      "content": "arch_refresh.md",
+      "implements": [
+        "e68653819f38"
+      ],
+      "uses": [
+        "6ce1df0a456b"
+      ]
+    }
+  ],
+  "data_flows": [
+    {
+      "id": "6fd1f0cbb76c",
+      "name": "Ingest flow",
+      "description": "The path of a changeset and receipts pair through [[db90eb607bcb]] in each mode: normal and refresh.",
+      "content": "flow_ingest.md",
+      "uses": [
+        "2b5158af774b",
+        "f85bd2f94aeb",
+        "db90eb607bcb",
+        "f9033352c13f",
+        "3c0569749972",
+        "5fd9613616e1",
+        "6ce1df0a456b"
+      ]
+    }
+  ],
+  "test_sections": [
+    {
+      "id": "425f743382a7",
+      "name": "Reconciliation tests",
+      "content": "test_reconciliation.md",
+      "describes": [
+        "2b5158af774b",
+        "3c0569749972"
+      ]
+    },
+    {
+      "id": "2cd902e10873",
+      "name": "Consistency invariants",
+      "content": "test_consistency_invariants.md",
+      "describes": [
+        "2b5158af774b",
+        "f85bd2f94aeb",
+        "5fd9613616e1",
+        "6ce1df0a456b"
+      ]
+    },
+    {
+      "id": "2515c91337a5",
+      "name": "Partial run recovery tests",
+      "content": "test_partial_run_recovery.md",
+      "describes": [
+        "2b5158af774b",
+        "f85bd2f94aeb",
+        "3c0569749972"
+      ]
+    },
+    {
+      "id": "3e9de336f65f",
+      "name": "Ingest command tests",
+      "content": "test_ingest_command.md",
+      "describes": [
+        "db90eb607bcb"
+      ]
+    },
+    {
+      "id": "a483524c406c",
+      "name": "Refresh mode tests",
+      "content": "test_refresh.md",
+      "describes": [
+        "f9033352c13f"
+      ]
+    }
+  ],
+  "apis": [
+    {
+      "id": "3589714e50f8",
+      "name": "spex ingest",
+      "provided_by": [
+        "db90eb607bcb"
+      ],
+      "group": "cli"
+    }
+  ]
+}

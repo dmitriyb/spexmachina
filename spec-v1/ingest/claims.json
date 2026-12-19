@@ -1,0 +1,2852 @@
+{
+  "units": [
+    {
+      "id": "570f317bb00b",
+      "name": "a3dec70c65b0",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "Ingest records the outcome of an adapter run."
+    },
+    {
+      "id": "5705df1f2ce4",
+      "name": "df35aa7eab72",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "[[3c0569749972]] constructs the batch's [[c2674677ac57]] lines per action class."
+    },
+    {
+      "id": "ed0a35de22fb",
+      "name": "e9592657079f",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "[[3c0569749972]] holds the [[c2674677ac57]] fold."
+    },
+    {
+      "id": "77a90f703ce8",
+      "name": "5821513482a9",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "[[3c0569749972]] holds the registered-by-stem map."
+    },
+    {
+      "id": "cf088165d91c",
+      "name": "f0c6b4470131",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "No op's lines depend on another op in the batch, so no batch-wide pre-pass is needed."
+    },
+    {
+      "id": "27ddb12805eb",
+      "name": "766a5a280046",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A close's lines are built from the close itself, the [[c2674677ac57]] fold and the spec graph."
+    },
+    {
+      "id": "c19e4477f6a5",
+      "name": "81f348a7fa48",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A change event for a node the current spec graph holds takes its name, kind and module from that spec graph."
+    },
+    {
+      "id": "d813ee826a37",
+      "name": "b04499cb2291",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A node-bearing create for a node with no prior change event yields an `added` event with `before` null."
+    },
+    {
+      "id": "cd2de02531dd",
+      "name": "fe75970b962b",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A node-bearing create for a node whose latest change event has a null `after` yields an `added` event."
+    },
+    {
+      "id": "7b48e297f935",
+      "name": "49abb3fae612",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "An ok node-bearing create yields its change event, which its `task_created` receipt pairs to the receipt's task id."
+    },
+    {
+      "id": "4ee057c5bdbd",
+      "name": "f66195095c67",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "Every ok create gets exactly one `task_created` receipt."
+    },
+    {
+      "id": "a5bde142689d",
+      "name": "becfe512c889",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]] fold answers with the latest pairing for a node."
+    },
+    {
+      "id": "3629ce3704ba",
+      "name": "c9f6035e3426",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A close whose reason starts \"Spec node modified\" is the fold-back of a coupled `test_section` edit."
+    },
+    {
+      "id": "d30a5075e663",
+      "name": "025406e5bbe0",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "The `for` of an ok [[31e849ed1202]]'s `task_created` receipt is the proposal's `registered` event, which the registered-by-stem map supplies, and no change event is invented for it."
+    },
+    {
+      "id": "d78e2af4301a",
+      "name": "6f5677a898e7",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "The proposal stem an [[31e849ed1202]] carries as its `spec_node_id` is not a spec-graph node or an identity hash."
+    },
+    {
+      "id": "d94b22e72bf5",
+      "name": "ca50325b13b2",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "[[3c0569749972]] must treat an [[31e849ed1202]] as a distinct case."
+    },
+    {
+      "id": "c980f5771cb1",
+      "name": "0cf9c7ba9b57",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "The spec-graph lookup is skipped for the proposal stem of an [[31e849ed1202]]."
+    },
+    {
+      "id": "cb8719da6caa",
+      "name": "d7484c85375b",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "The `task_created` receipt of an [[31e849ed1202]] dedups by its `registered`-event referent."
+    },
+    {
+      "id": "2baddf282859",
+      "name": "304536eaf797",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]] fold lists epic tasks keyed by their slug, which lets a re-run recognise an existing epic."
+    },
+    {
+      "id": "16590fea3307",
+      "name": "38e187d8eed5",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A cleanup create's `task_created` references the removal event the cleanup answers: its `for` is that removal event's eid."
+    },
+    {
+      "id": "e24931c095b0",
+      "name": "49b85beb1fc4",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A cleanup create op's label is `spex:<eid>` of the removal event it answers."
+    },
+    {
+      "id": "67cd03576285",
+      "name": "8874f1c56bf0",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "[[3c0569749972]] must treat cleanup creates as a distinct case."
+    },
+    {
+      "id": "bb40153c8c23",
+      "name": "db5466b14a3f",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A cleanup create is discriminated on its spec node kind before the spec graph is consulted."
+    },
+    {
+      "id": "6aee889469f7",
+      "name": "c6ca7c7fde20",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A cleanup create's referent is resolved from the node's latest change event."
+    },
+    {
+      "id": "04f438c59f55",
+      "name": "e547e20ceca9",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A cleanup create op for a node the [[c2674677ac57]] has never seen marks a malformed changeset."
+    },
+    {
+      "id": "efc9a16391f2",
+      "name": "f9320d0e4282",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A construction error of [[3c0569749972]] names the offending spec_node_id, op_id or eid."
+    },
+    {
+      "id": "5cdf10559ce8",
+      "name": "5e35e89920bc",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "When the [[c2674677ac57]]'s latest change event for the node of a [[940dc54669a1]] is a removed event, the cleanup builds no new change event."
+    },
+    {
+      "id": "92bd94665416",
+      "name": "b7d318acf07c",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "When the [[c2674677ac57]]'s latest change event for the node of a [[940dc54669a1]] is not a removed event, the cleanup op mints the removed event itself."
+    },
+    {
+      "id": "aec3d90cf6cb",
+      "name": "81b7667daa88",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A [[940dc54669a1]] is never accompanied by a close op for the same node, because the node's task was already finished."
+    },
+    {
+      "id": "3a60af2f0f58",
+      "name": "5c964a818ea2",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "When a successor create gives a node whose task finished a new task, the node's earlier pairing lines stay in the [[c2674677ac57]] untouched, as lineage, beside the new pairing: nothing is ever deleted."
+    },
+    {
+      "id": "7dd8bd2f4716",
+      "name": "5bfcd6f0cbae",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "An ok close whose reason is \"Spec node removed\" yields the removed change event for its node."
+    },
+    {
+      "id": "57d817dc2694",
+      "name": "64bcac4c0bda",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "An ok close whose reason is \"Spec node removed\" yields a `task_closed` receipt for the closed task."
+    },
+    {
+      "id": "74dc0a13f677",
+      "name": "388312a05c79",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "An ok fold-back close yields a modified change event plus a `task_closed` receipt."
+    },
+    {
+      "id": "5d37246db8a9",
+      "name": "6bbe471f7b2a",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A close whose reason starts \"Spec node modified\" builds its lines on its own and constructs no `task_created` receipt."
+    },
+    {
+      "id": "ab56812b200b",
+      "name": "692d248a2b81",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "[[3c0569749972]] derives a create's change type, added or modified, from the node's latest change event in the [[c2674677ac57]] fold."
+    },
+    {
+      "id": "8747360e6348",
+      "name": "afe8d796385d",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A create op carries nothing about the node's past, no change type included, so the change type is not read off the op."
+    },
+    {
+      "id": "ee851b8f2976",
+      "name": "1d5c77f38dfd",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A change event carries the node's identity, its name, kind and module, because it is the only record of that identity once the node is gone."
+    },
+    {
+      "id": "3ec87ff9f943",
+      "name": "73e6ce48b4fc",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A removed node's change event, whether a removal close's or the removal a cleanup mints, takes the node's name, kind and module from the [[c2674677ac57]] fold."
+    },
+    {
+      "id": "f327151fa676",
+      "name": "9f17aec32077",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A node-bearing create for a node whose latest change event carries an after hash yields a modified event with that hash as its before."
+    },
+    {
+      "id": "0222fba457c7",
+      "name": "6b9735fef91c",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "In normal mode, a create's change event takes its git_head from the changeset."
+    },
+    {
+      "id": "68503693049a",
+      "name": "2e61b24bf04b",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "[[2b5158af774b]] assembles the per-run state the construction paths of [[3c0569749972]] share, builds [[3c0569749972]] once per run holding that state, and dispatches every op of the changeset to it."
+    },
+    {
+      "id": "f42157d93c32",
+      "name": "1980867a3943",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "[[2b5158af774b]] opens the [[c2674677ac57]] and folds it."
+    },
+    {
+      "id": "a1a74896d8cb",
+      "name": "4f24c5cbae85",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "The eid predicate is part of the per-run state [[3c0569749972]] holds."
+    },
+    {
+      "id": "9cb5fa0368af",
+      "name": "868db49dd359",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "Within a run, [[2b5158af774b]] processes the ops in the order they appear in `changeset.json`."
+    },
+    {
+      "id": "8382bbd2e0e8",
+      "name": "cea6d47b8efe",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A run's [[c2674677ac57]] lines land in the [[c2674677ac57]] in the changeset's op order."
+    },
+    {
+      "id": "3c35ce401a17",
+      "name": "2d397710e4b4",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "The op ordering is what makes the fold's latest-wins rule meaningful once the lines land."
+    },
+    {
+      "id": "c598e79ed8ba",
+      "name": "045f8d1e13e4",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "[[ca0f477fdded]] orders every changeset with creates before closes."
+    },
+    {
+      "id": "50588cb568e7",
+      "name": "d2da43c8f197",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "The batch is constructed in memory."
+    },
+    {
+      "id": "c49a48f26ab0",
+      "name": "a3491a714c0f",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]] append commits only once the encoding is done."
+    },
+    {
+      "id": "f6224728d653",
+      "name": "f2c60235a324",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "[[2b5158af774b]] encodes the surviving [[c2674677ac57]] lines through [[6ce1df0a456b]]."
+    },
+    {
+      "id": "f68edb74575f",
+      "name": "dababaeca20c",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "[[2b5158af774b]] appends the [[c2674677ac57]] lines of every ok op and nothing for an op whose receipt reports an error or is skipped, whether a create, a close or a retarget, so on a partial run only the ok ops append and every ok op's lines still land."
+    },
+    {
+      "id": "a39075f43cbb",
+      "name": "6214410881db",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "The run's summary reports the ok, skipped and error counts and the counts of appended events and receipts."
+    },
+    {
+      "id": "465ea053400a",
+      "name": "d1ace85cf470",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "[[ca0f477fdded]] folds the [[c2674677ac57]]."
+    },
+    {
+      "id": "e3729ab65bef",
+      "name": "4adc70f9145c",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "[[ca0f477fdded]] never writes the [[c2674677ac57]]."
+    },
+    {
+      "id": "f204eb8b8374",
+      "name": "bb30749c2f16",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]] never records a task's completion, because completion is not something the pipeline did: no `task_closed` is appended for a finished task, so a modified node's earlier `task_created` is left with no `task_closed` after it."
+    },
+    {
+      "id": "0a3e5b9d8314",
+      "name": "eac8fabe45fb",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "No task_created receipt is constructed when there is no successor task."
+    },
+    {
+      "id": "7dcc198e7017",
+      "name": "bebd7968bc3b",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "Because the [[425f743382a7]] assert on what lands in the [[c2674677ac57]], a construction defect in [[3c0569749972]] and a dispatch defect in [[2b5158af774b]] both surface in them."
+    },
+    {
+      "id": "0d3da43d7d08",
+      "name": "b7e7fe1cfc2f",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "An epic op with no registered event in the [[c2674677ac57]] marks a malformed changeset, because plan refuses to build such an op, and its refusal names the slug and the missing referent."
+    },
+    {
+      "id": "305dfc13273c",
+      "name": "cb43b0533b5a",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "[[ca0f477fdded]] issues no close op for a node whose earlier task is finished."
+    },
+    {
+      "id": "e61fae88b5c3",
+      "name": "a5c85e5938f1",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "[[2b5158af774b]] pairs each receipt with its op by `op_id`."
+    },
+    {
+      "id": "a230e9f0bd58",
+      "name": "c9779dc1ae71",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "After a successor create, the fold answers the node with its new task."
+    },
+    {
+      "id": "b4a9f53cea62",
+      "name": "27f354522749",
+      "owner": "539030e8c5a4",
+      "kind": "statement",
+      "text": "A close naming a task the [[c2674677ac57]] has never seen has no identity to build from and is refused as a malformed changeset."
+    },
+    {
+      "id": "2798334bc6b3",
+      "name": "9798a2fb5f9a",
+      "owner": "16dbbee94e88",
+      "kind": "statement",
+      "text": "Ingest tolerates partial receipts."
+    },
+    {
+      "id": "644c1d418de3",
+      "name": "d3d118b8a31c",
+      "owner": "16dbbee94e88",
+      "kind": "statement",
+      "text": "Every receipt's op_id must be present in the changeset: a receipt whose op_id is not in the changeset makes [[3589714e50f8]] exit 1 as an input error."
+    },
+    {
+      "id": "3753f2d25b28",
+      "name": "5aff3c466c46",
+      "owner": "16dbbee94e88",
+      "kind": "statement",
+      "text": "Every changeset op must have a receipt: a changeset op with no receipt, as in a truncated receipts file, makes [[3589714e50f8]] exit 1 as an input error."
+    },
+    {
+      "id": "12587ff59f4b",
+      "name": "5d0e0c79f1e6",
+      "owner": "16dbbee94e88",
+      "kind": "statement",
+      "text": "A missing receipt is not a partial run to reconcile: a genuine partial run still carries one receipt per op, the failed ones `error`."
+    },
+    {
+      "id": "a02cfd2f8942",
+      "name": "835af879fc40",
+      "owner": "16dbbee94e88",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]] append is not gated on completeness, so on a partial run the [[c2674677ac57]] runs ahead of the snapshot until the completing re-run."
+    },
+    {
+      "id": "32cba862c8f3",
+      "name": "d223dfdeee32",
+      "owner": "16dbbee94e88",
+      "kind": "statement",
+      "text": "A partial run leaves the [[c2674677ac57]] internally consistent."
+    },
+    {
+      "id": "c41d52ebde51",
+      "name": "6474ca9c9588",
+      "owner": "16dbbee94e88",
+      "kind": "statement",
+      "text": "After a [[9aa3b7ff1111]], the next [[ca0f477fdded]] run diffs the spec against the original snapshot baseline."
+    },
+    {
+      "id": "5c88d83c1157",
+      "name": "7a02f14caa38",
+      "owner": "16dbbee94e88",
+      "kind": "statement",
+      "text": "After a [[9aa3b7ff1111]], which leaves the snapshot unchanged, the next [[ca0f477fdded]] run re-includes, through the idempotency path, only the ops whose pairings never landed."
+    },
+    {
+      "id": "6de4b1f081f7",
+      "name": "241ea6632f9e",
+      "owner": "16dbbee94e88",
+      "kind": "statement",
+      "text": "A partial run exits 0."
+    },
+    {
+      "id": "67634952ab27",
+      "name": "ba5666fcbced",
+      "owner": "cf47671793fa",
+      "kind": "statement",
+      "text": "A refresh with no drift appends nothing to the [[c2674677ac57]] and does not write the snapshot, leaving both files byte-identical."
+    },
+    {
+      "id": "a8f181463942",
+      "name": "6536f6bc5862",
+      "owner": "cf47671793fa",
+      "kind": "statement",
+      "text": "In normal mode [[f85bd2f94aeb]] is handed the receipts' top-level status."
+    },
+    {
+      "id": "34ada710f7db",
+      "name": "f5b2aaa31cb1",
+      "owner": "cf47671793fa",
+      "kind": "statement",
+      "text": "[[f85bd2f94aeb]] is configured with the path of the spec directory, the root's persistent `--spec-dir`."
+    },
+    {
+      "id": "7c99b74646fc",
+      "name": "dcb0a7855c24",
+      "owner": "cf47671793fa",
+      "kind": "statement",
+      "text": "If [[2b5158af774b]] fails, the snapshot is not written."
+    },
+    {
+      "id": "644effc18be2",
+      "name": "cf4e60dbb213",
+      "owner": "cf47671793fa",
+      "kind": "statement",
+      "text": "If [[f85bd2f94aeb]] fails, the [[c2674677ac57]] has already been appended."
+    },
+    {
+      "id": "ae675040e4f4",
+      "name": "d82820a8053e",
+      "owner": "cf47671793fa",
+      "kind": "statement",
+      "text": "In normal mode [[f85bd2f94aeb]] writes the current merkle tree as the snapshot if and only if the receipts' top-level status is `complete` (invariant 4); on `partial` or any other status it writes nothing and leaves the snapshot byte-for-byte unchanged."
+    },
+    {
+      "id": "08fdc3ce7dba",
+      "name": "21531491cb24",
+      "owner": "cf47671793fa",
+      "kind": "statement",
+      "text": "[[f85bd2f94aeb]]'s status gate governs its own write path, not the snapshot file itself."
+    },
+    {
+      "id": "e0b32acdfd41",
+      "name": "468c76cddb25",
+      "owner": "cf47671793fa",
+      "kind": "statement",
+      "text": "[[f85bd2f94aeb]] builds the current merkle tree, from which the snapshot is computed, behind its status gate, through the merkle module from the spec directory as it stands at the moment of the call."
+    },
+    {
+      "id": "cdedbde73f0d",
+      "name": "914598091f41",
+      "owner": "cf47671793fa",
+      "kind": "statement",
+      "text": "[[f85bd2f94aeb]] writes the bytes the merkle module's encoder returns rather than encoding them itself, so the snapshot format has a single implementation and the snapshot it writes is byte-identical to the one the merkle module's own save writes."
+    },
+    {
+      "id": "39abe154c0b7",
+      "name": "b6cd8e22a96a",
+      "owner": "cf47671793fa",
+      "kind": "statement",
+      "text": "The run's summary reports [[f85bd2f94aeb]]'s answer as `snapshot_saved`, so a caller reading stdout learns it without inspecting the file."
+    },
+    {
+      "id": "c38597e5eaa6",
+      "name": "c6e390676773",
+      "owner": "cf47671793fa",
+      "kind": "statement",
+      "text": "[[f85bd2f94aeb]] has no outcome other than its yes-or-no answer of whether it wrote the snapshot, or a failure."
+    },
+    {
+      "id": "570717696d15",
+      "name": "41e308fb2401",
+      "owner": "cf47671793fa",
+      "kind": "statement",
+      "text": "The write path of [[f85bd2f94aeb]] and the refresh path of [[f9033352c13f]] take their provenance from different sources."
+    },
+    {
+      "id": "7e95dc6e564e",
+      "name": "cf5253897100",
+      "owner": "cf47671793fa",
+      "kind": "statement",
+      "text": "The snapshot file records the root key, the root hash, the time it was written and a flat map holding one entry per node of the tree, leaves, modules and the project root alike."
+    },
+    {
+      "id": "c4d5f677af01",
+      "name": "6fae8deb940a",
+      "owner": "cf47671793fa",
+      "kind": "statement",
+      "text": "Each entry of the snapshot file is keyed by the node's identity hash, except the project root, keyed `project`, and the envelope leaves, keyed `meta/project` and `meta/<module identity hash>`."
+    },
+    {
+      "id": "e6a7ea8fd6cb",
+      "name": "e915f602c22a",
+      "owner": "cf47671793fa",
+      "kind": "statement",
+      "text": "Each entry of the snapshot file carries the node's hash and its kind, plus its owning module and the keys of its children where those apply."
+    },
+    {
+      "id": "d6ba50b0751c",
+      "name": "e4996e7c2605",
+      "owner": "cf47671793fa",
+      "kind": "statement",
+      "text": "[[f85bd2f94aeb]] does not decide which ops to reconcile; [[2b5158af774b]] does."
+    },
+    {
+      "id": "73b29adf20c5",
+      "name": "9ff306b7c4c3",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "Legacy proposal-keyed receipts with no `for` are read as inert history."
+    },
+    {
+      "id": "89e712d0b005",
+      "name": "4e60f6e97a52",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "A `proposal`-keyed epic receipt is never constructed anew: the retired proposal-slug arm survives only in legacy lines already on disk."
+    },
+    {
+      "id": "6e378f291594",
+      "name": "9fbb8d0189e5",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "An invariant failure makes [[3589714e50f8]] exit 2, a non-zero code."
+    },
+    {
+      "id": "862ebe7af350",
+      "name": "a5f4224ee8dc",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "[[2b5158af774b]] runs [[5fd9613616e1]] over the [[c2674677ac57]] plus the in-memory batch after construction and before the atomic commit, and [[5fd9613616e1]] asserts the mapping consistency invariants."
+    },
+    {
+      "id": "62730e6e29fd",
+      "name": "c24e64958945",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "The invariant checks run in numeric order, so the first failure names the most upstream cause."
+    },
+    {
+      "id": "87c5b662c1e6",
+      "name": "cde4feb6e2ca",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "The numbering of the invariant checks stays aligned with the five numbered mapping consistency invariants."
+    },
+    {
+      "id": "aa0f37e1141e",
+      "name": "dbc9dbfe1da3",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "[[5fd9613616e1]] has no check of its own for invariants 3, 4 and 5."
+    },
+    {
+      "id": "705422453fa5",
+      "name": "d560a3181004",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "The doc comments of [[5fd9613616e1]]'s checks explain how invariants 3, 4 and 5 are enforced."
+    },
+    {
+      "id": "6ba82b8b032f",
+      "name": "f493e229a5b3",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "An invariant failure names the invariant that failed."
+    },
+    {
+      "id": "9968becb3916",
+      "name": "675742ef92bb",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "An invariant failure names the offending op."
+    },
+    {
+      "id": "0e431593facf",
+      "name": "7723fa62818b",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "No invariant check requires a `task_closed` between successive task generations of a node: a successor pairing over an unclosed one is the normal shape of a completed task's successor, not a violation."
+    },
+    {
+      "id": "063468a9d541",
+      "name": "bdb20bdee835",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "[[6ce1df0a456b]] owns the [[65013bcc73e6]] gate both ingest pathways inherit: it validates every line it encodes against the [[65013bcc73e6]] before the atomic commit and refuses the batch when a line fails, so every appended line is schema-valid, which is invariant 5."
+    },
+    {
+      "id": "3a7fa0f4a13b",
+      "name": "becb7e79cd7a",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "The input of [[6ce1df0a456b]] is one constructed [[c2674677ac57]] event or task receipt."
+    },
+    {
+      "id": "c2759c136461",
+      "name": "705f680ee846",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "Field order inside a [[c2674677ac57]] line is [[6ce1df0a456b]]'s own business, so tests parse [[c2674677ac57]] lines rather than byte-compare them."
+    },
+    {
+      "id": "2437c35021dc",
+      "name": "1d50d44edb43",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "[[6ce1df0a456b]] refuses a change event whose `node_type` names a kind the resolved profile does not declare, with an error naming the kind."
+    },
+    {
+      "id": "2cd08645b8fb",
+      "name": "9d8220967096",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "[[6ce1df0a456b]] holds the whole [[c2674677ac57]]-line serialization surface in one place."
+    },
+    {
+      "id": "245a6d364753",
+      "name": "b870b99d06e4",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "The map module, not ingest, owns the [[c2674677ac57]] file."
+    },
+    {
+      "id": "5e8f0d30a611",
+      "name": "91419684b3c6",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "Ingest's errors, invariant failures included, are wrapped with the `ingest: reconcile: ...` context whichever carved-out component raised them."
+    },
+    {
+      "id": "fffe56d20667",
+      "name": "fb076e59358a",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "Whenever ingest writes the snapshot, the [[c2674677ac57]] and the snapshot describe the same point-in-time spec state."
+    },
+    {
+      "id": "830223908dde",
+      "name": "8e5703d7b0b0",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "In either mode, a batch's absorbed events are closed by exactly one refresh receipt whose absorbed list names exactly their eids."
+    },
+    {
+      "id": "6a8676257e8a",
+      "name": "d872803187aa",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "Any refusal, whether a failed invariant, a failed validation or encoding, a failed pre-flight or a failed construction, refuses the whole run before anything is written, returns a structured error, and leaves the [[c2674677ac57]] and the snapshot on disk byte-identical to their pre-call state."
+    },
+    {
+      "id": "7d03461a12df",
+      "name": "fd473be423b6",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "Every receipt reference, a `for` field and each entry of a `refresh` receipt's `absorbed` list alike, names an event that the [[c2674677ac57]] or the batch contains."
+    },
+    {
+      "id": "21a47e1b1bba",
+      "name": "b2bd6537e78e",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "A receipt referencing an event that neither the [[c2674677ac57]] nor the batch contains is refused."
+    },
+    {
+      "id": "ec1ed5c49feb",
+      "name": "daae9a95cae9",
+      "owner": "ee28b5d190ae",
+      "kind": "statement",
+      "text": "The error of a dangling-reference refusal names the unknown event's id."
+    },
+    {
+      "id": "e47ab6959cfc",
+      "name": "17959758f840",
+      "owner": "ffab5d1337ac",
+      "kind": "statement",
+      "text": "An atomic-write failure makes [[3589714e50f8]] exit 1."
+    },
+    {
+      "id": "8aa8ca895d21",
+      "name": "24b2227ff837",
+      "owner": "ffab5d1337ac",
+      "kind": "statement",
+      "text": "[[2b5158af774b]] commits the whole batch as one [[c2674677ac57]] append."
+    },
+    {
+      "id": "b3875defdd5e",
+      "name": "5ef0ddcaaadb",
+      "owner": "ffab5d1337ac",
+      "kind": "statement",
+      "text": "[[2b5158af774b]] commits the [[c2674677ac57]] append through the writer-owner primitive of [[205e67ca4aad]]."
+    },
+    {
+      "id": "3201310da390",
+      "name": "59ae0d492cde",
+      "owner": "ffab5d1337ac",
+      "kind": "statement",
+      "text": "Both ingest modes protect the invariant that the snapshot and the [[c2674677ac57]] move together, never one without the other: refresh commits its [[c2674677ac57]] append and its snapshot write under one atomic commit boundary, so both files move to the new state or neither does, and if the snapshot write fails the [[c2674677ac57]] write is rolled back, leaving both at their pre-call state."
+    },
+    {
+      "id": "820e9b5ed38c",
+      "name": "91647e455ef1",
+      "owner": "ffab5d1337ac",
+      "kind": "statement",
+      "text": "Ingest writes its files atomically, through a temp file followed by a rename, and a failed write removes its own temp file and leaves the target file at its pre-write content."
+    },
+    {
+      "id": "36f089142420",
+      "name": "11561d85ad92",
+      "owner": "ffab5d1337ac",
+      "kind": "statement",
+      "text": "Ingest's outputs are the [[c2674677ac57]] and the snapshot, which live inside `.spex/` at the locations the lifecycle pre-flight, [[a9aa93774cc2]], resolves, and ingest writes them there rather than naming either path itself."
+    },
+    {
+      "id": "d9d98706a45d",
+      "name": "91ddb96b1f0e",
+      "owner": "ffab5d1337ac",
+      "kind": "statement",
+      "text": "The snapshot's bytes are flushed to disk before its temp file is renamed into place, so a crash right after the rename cannot leave an empty or half-written snapshot."
+    },
+    {
+      "id": "217b08ba3d04",
+      "name": "60254537800c",
+      "owner": "ffab5d1337ac",
+      "kind": "statement",
+      "text": "The snapshot's temp file is written beside its destination, and rename is atomic on POSIX filesystems for a same-device move, so a reader of the snapshot file sees either the previous snapshot or the new one, never a splice of the two."
+    },
+    {
+      "id": "b5bf6cf0f4a8",
+      "name": "060a93e74f2c",
+      "owner": "ffab5d1337ac",
+      "kind": "statement",
+      "text": "The snapshot's destination is never opened for truncation and rewritten in place."
+    },
+    {
+      "id": "3aea602b0ab3",
+      "name": "d0b78e75a232",
+      "owner": "ffab5d1337ac",
+      "kind": "statement",
+      "text": "A crash can strand a snapshot temp file, which the next save writes to under the same name and renames away."
+    },
+    {
+      "id": "8959be428291",
+      "name": "402453b7cca7",
+      "owner": "ffab5d1337ac",
+      "kind": "statement",
+      "text": "[[f85bd2f94aeb]] does not clean up stale `.tmp` files left by prior crashes."
+    },
+    {
+      "id": "781b84faabd5",
+      "name": "45e3783d219d",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "Ingest is a pure function over `changeset.json`, `receipts.json`, the [[c2674677ac57]] and the spec directory."
+    },
+    {
+      "id": "ec2ad7704e5f",
+      "name": "778b843c8458",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] invokes no external subprocess in either mode."
+    },
+    {
+      "id": "8f0bace7fad6",
+      "name": "4445cf04827d",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] never invokes git, not even to discover a commit for the refresh receipt."
+    },
+    {
+      "id": "6df1e88fc3ea",
+      "name": "d911c5dc35d4",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] makes no tracker calls in either mode."
+    },
+    {
+      "id": "822fa0756de5",
+      "name": "8511aed0288f",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "Both inputs of [[3589714e50f8]] and both its file outputs are local files."
+    },
+    {
+      "id": "226682ee8b74",
+      "name": "6997076b9c89",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "Each [[3589714e50f8]] run, in either mode, writes one JSON summary to stdout besides its file outputs."
+    },
+    {
+      "id": "2b10076b9386",
+      "name": "979a9a2787a5",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "[[db90eb607bcb]] is the CLI entry point for [[3589714e50f8]] and provides that api."
+    },
+    {
+      "id": "85fdab5eeec8",
+      "name": "cba46f43b562",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "The api [[3589714e50f8]] is declared under the bare invocation name."
+    },
+    {
+      "id": "cdf439788c89",
+      "name": "6c1e82e7ea68",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "[[db90eb607bcb]] loads and parses both the changeset and the receipts file, then forks exactly once on the optional `--mode` flag of [[3589714e50f8]], `normal` by default or `refresh`, the only way to select the run's pathway; `--mode refresh` routes the run to [[f9033352c13f]] behind the single [[3589714e50f8]] surface rather than a second surface."
+    },
+    {
+      "id": "f11bf00281e7",
+      "name": "667e4a5a06e0",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "In normal mode [[db90eb607bcb]] hands the changeset and receipts pair together to [[2b5158af774b]] and then to [[f85bd2f94aeb]]."
+    },
+    {
+      "id": "5a2467c42387",
+      "name": "312b25949f40",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "[[db90eb607bcb]] owns none of the three pathway components, [[2b5158af774b]], [[f85bd2f94aeb]] and [[f9033352c13f]]."
+    },
+    {
+      "id": "5359e27e7f64",
+      "name": "6cb13a83ec85",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "Neither file's version envelope is checked until both the changeset and the receipts file are read, so a changeset of the wrong version beside an unreadable receipts path reports the receipts read failure, not the version."
+    },
+    {
+      "id": "87fb9fc05da3",
+      "name": "7c98428e2a7a",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "[[db90eb607bcb]] runs its pre-flight checks over the loaded changeset and receipts pair."
+    },
+    {
+      "id": "5136ebb07b94",
+      "name": "0023e9d2bc1f",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "When a pre-flight check of [[db90eb607bcb]] fails, [[3589714e50f8]] exits 1."
+    },
+    {
+      "id": "11ebf7de15a4",
+      "name": "aa57cd24edd7",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] requires the `--changeset` flag, and without it exits 1 with stderr naming the missing flag."
+    },
+    {
+      "id": "24b7d18177a7",
+      "name": "44621e300ea3",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "The `--changeset` flag of [[3589714e50f8]] is the path to the changeset [[ca0f477fdded]] produced."
+    },
+    {
+      "id": "dc56dc7262bc",
+      "name": "6c0599559bef",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] requires the `--receipts` flag, and without it exits 1 with stderr naming the missing flag."
+    },
+    {
+      "id": "5b5a861884ea",
+      "name": "f2d78fc1bfa9",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "The `--receipts` flag of [[3589714e50f8]] is the path to the receipts the adapter produced."
+    },
+    {
+      "id": "083b884be4c1",
+      "name": "ae57a2322760",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "A `--mode` value other than `normal` or `refresh` is an input error, and [[3589714e50f8]] exits 1."
+    },
+    {
+      "id": "7de923eac117",
+      "name": "8cdfc69ebf1a",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "The exit code of [[3589714e50f8]] reflects the run's outcome."
+    },
+    {
+      "id": "b95c7641f0ed",
+      "name": "1a383ad87fdb",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] exits 0 on success."
+    },
+    {
+      "id": "b001b83365e8",
+      "name": "f8e7cbc471de",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "A malformed changeset makes [[3589714e50f8]] exit 1 as an input error."
+    },
+    {
+      "id": "049dcc271f89",
+      "name": "0de168f75e74",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "A malformed receipts file makes [[3589714e50f8]] exit 1 as an input error."
+    },
+    {
+      "id": "d18d28b2a010",
+      "name": "4479b65911ad",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "On a directory never initialised, [[3589714e50f8]] exits with the not-a-spex-project exit code of [[a9aa93774cc2]]'s pre-flight, its stderr naming [[063aeb01cdfe]], and neither pathway runs."
+    },
+    {
+      "id": "a956704f63a5",
+      "name": "2a594d759ee3",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "A project whose snapshot is missing is refused by [[a9aa93774cc2]]'s pre-flight as a broken project, with the not-a-spex-project exit code and stderr naming [[c318df455dcc]]."
+    },
+    {
+      "id": "efd68a82de47",
+      "name": "6020080c3389",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "A project whose [[c2674677ac57]] is missing is refused by [[a9aa93774cc2]]'s pre-flight as a broken project, with stderr naming [[c318df455dcc]]."
+    },
+    {
+      "id": "9df7fb439ba8",
+      "name": "d9e313f4545d",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "[[a9aa93774cc2]]'s pre-flight schema-checks the whole [[c2674677ac57]] before `--mode` forks, so neither mode's own reader is reached."
+    },
+    {
+      "id": "b55be7976ecf",
+      "name": "3ed5bd8acdde",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "A [[c2674677ac57]] that violates the [[65013bcc73e6]] is refused by [[a9aa93774cc2]]'s pre-flight as a broken project, with the not-a-spex-project exit code and stderr naming [[c318df455dcc]], and the [[c2674677ac57]] is left untouched."
+    },
+    {
+      "id": "6068091c1dc5",
+      "name": "104300d4528e",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "The full local normal-mode pipeline is [[ca0f477fdded]], then the adapter, then [[3589714e50f8]]."
+    },
+    {
+      "id": "1551302fcb74",
+      "name": "c7fe6be47a3a",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] reads no stdin, because it needs two distinct files and stdin is a single stream."
+    },
+    {
+      "id": "a27364883c19",
+      "name": "be589858e336",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] does not run [[ca0f477fdded]] or the adapter."
+    },
+    {
+      "id": "70e72c69bf8e",
+      "name": "93f9bde9487c",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] does not retry failed ops."
+    },
+    {
+      "id": "551442b04c4c",
+      "name": "37cd30cc9f49",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] does not repair a [[c2674677ac57]] it cannot read."
+    },
+    {
+      "id": "2969d385de7a",
+      "name": "02d16a31e1b4",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "Only the adapter ever runs a tracker command."
+    },
+    {
+      "id": "e061ad32d440",
+      "name": "f2516b574f3c",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "The ingest summary's status is `complete` on every successful run."
+    },
+    {
+      "id": "d1fbdfde1b11",
+      "name": "9fb033c5c2d8",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "A failed ingest run prints no summary."
+    },
+    {
+      "id": "649587c04254",
+      "name": "915754c24667",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] has no `--dry-run` flag."
+    },
+    {
+      "id": "60b66f771e54",
+      "name": "2dc76244c23b",
+      "owner": "20589ccf7072",
+      "kind": "statement",
+      "text": "[[db90eb607bcb]] refuses a changeset carrying any version other than `version: 4` or a receipts file carrying any version other than `version: 2` before either mode runs, and never adapts a retired version."
+    },
+    {
+      "id": "ec05b23701ab",
+      "name": "87f47e635f6e",
+      "owner": "fd6f08ef34fa",
+      "kind": "statement",
+      "text": "Absorb-born event ids, those of refresh-born events and of the modified events of absorbed entries, derive purely from (node, before, after), the node and its before and after hashes, rather than from (git_head, op_id)."
+    },
+    {
+      "id": "a6115e6d6c14",
+      "name": "46cc52bee187",
+      "owner": "fd6f08ef34fa",
+      "kind": "statement",
+      "text": "Absorbed entries re-absorbed after a partial run append nothing."
+    },
+    {
+      "id": "6627e3c975c0",
+      "name": "31b40e3d21c0",
+      "owner": "fd6f08ef34fa",
+      "kind": "statement",
+      "text": "The eid predicate of the per-run state of [[3c0569749972]] also covers the batch constructed so far, so a mid-batch eid collision is caught exactly as a [[c2674677ac57]]-side duplicate is."
+    },
+    {
+      "id": "d858a8bd648c",
+      "name": "9a36744f2cd7",
+      "owner": "fd6f08ef34fa",
+      "kind": "statement",
+      "text": "An adapter's label probe reports `was_existing` for a task already carrying the op's label."
+    },
+    {
+      "id": "168523f63fd6",
+      "name": "890182f13c66",
+      "owner": "fd6f08ef34fa",
+      "kind": "statement",
+      "text": "A receipt reporting `was_existing` true with no pairing in the [[c2674677ac57]] is the signature of a run that died before its receipt reached disk."
+    },
+    {
+      "id": "17f6e1d707cc",
+      "name": "4025bef43889",
+      "owner": "fd6f08ef34fa",
+      "kind": "statement",
+      "text": "A re-run of [[3589714e50f8]] over the same inputs succeeds, exiting 0."
+    },
+    {
+      "id": "0a32a262f4ce",
+      "name": "828976e4d613",
+      "owner": "fd6f08ef34fa",
+      "kind": "statement",
+      "text": "Re-running a batch after adapter-side recovery appends only the pairing missing from the [[c2674677ac57]]."
+    },
+    {
+      "id": "3ef8eeadc54d",
+      "name": "5ef5f089f569",
+      "owner": "fd6f08ef34fa",
+      "kind": "statement",
+      "text": "The lines a crashed or partial run did not append, a change event and its `task_created` receipt among them, land on the re-run of the same changeset normally, without error."
+    },
+    {
+      "id": "b1556e3ebcb3",
+      "name": "993f37138db5",
+      "owner": "fd6f08ef34fa",
+      "kind": "statement",
+      "text": "An adapter run that did not finish is re-run."
+    },
+    {
+      "id": "985849b50a83",
+      "name": "ebec4f20aa0e",
+      "owner": "fd6f08ef34fa",
+      "kind": "statement",
+      "text": "The re-run of an aborted adapter run uses the same changeset and is never re-planned."
+    },
+    {
+      "id": "e07bf8a4f7cc",
+      "name": "813102980a5f",
+      "owner": "fd6f08ef34fa",
+      "kind": "statement",
+      "text": "Event ids use no counter, so a re-run spends and recomputes nothing."
+    },
+    {
+      "id": "59ce64658966",
+      "name": "3c2113b03f94",
+      "owner": "fd6f08ef34fa",
+      "kind": "statement",
+      "text": "Re-running ingest over the same inputs appends nothing to the [[c2674677ac57]] and leaves it identical, so ingest is idempotent and replayable; for the same changeset and receipts pair this is invariant 3."
+    },
+    {
+      "id": "1946f405e5be",
+      "name": "e5624d730999",
+      "owner": "fd6f08ef34fa",
+      "kind": "statement",
+      "text": "Every [[c2674677ac57]] line is deduplicated by its derived event id: the eid predicate of [[3c0569749972]], seeded from the [[c2674677ac57]] on each run, drops any constructed line whose derived eid is already present, so invariant 3 holds by construction."
+    },
+    {
+      "id": "52c217d46f26",
+      "name": "926f7c2bb402",
+      "owner": "fd6f08ef34fa",
+      "kind": "statement",
+      "text": "Event ids are derived deterministically from a run's inputs, so a re-run re-derives the same eids and finds every line it constructs already present."
+    },
+    {
+      "id": "df18be29814f",
+      "name": "29b8f8a41e7c",
+      "owner": "fd6f08ef34fa",
+      "kind": "statement",
+      "text": "Op-born event ids, among them those of a retarget's modified event and of the removed event a cleanup op mints, derive from the changeset's `git_head` and the op's own id, `(git_head, op_id)`."
+    },
+    {
+      "id": "e1aa7e97911a",
+      "name": "1de12fe78313",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "When drift is present, a successful refresh rewrites the snapshot to match the current spec state."
+    },
+    {
+      "id": "111a3d9a867b",
+      "name": "9ffb35f6a34d",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "A refresh re-run after a successful refresh leaves both files unchanged, the snapshot as well as the [[c2674677ac57]]."
+    },
+    {
+      "id": "d24cb60f0334",
+      "name": "02edd7080326",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "[[f9033352c13f]] reads its absorbable table from the resolved profile, as profile data rather than compiled into code."
+    },
+    {
+      "id": "9b00a84f8aca",
+      "name": "ec473252c496",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "A refresh run exits 0, whether drift is present or nothing is absorbed."
+    },
+    {
+      "id": "ec2b7739f7de",
+      "name": "d23944086c6a",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh mode requires both the changeset and the receipts file that [[f9033352c13f]] consumes to be empty (`\"ops\": []`), and refuses a non-empty changeset or receipts file as an input error, exiting 1."
+    },
+    {
+      "id": "40bc9841a05c",
+      "name": "6b560bbb30bb",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "An empty [[c2674677ac57]] means no cycle has completed: the first cycle belongs to the normal pipeline."
+    },
+    {
+      "id": "539ddf02220a",
+      "name": "dd073dc1c7e4",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "[[063aeb01cdfe]] writes a snapshot at a project's birth, which makes snapshot presence permanently true."
+    },
+    {
+      "id": "c818efc2d6f2",
+      "name": "3b2df081d957",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh mode has no per-op accounting: its summary reports what it appended."
+    },
+    {
+      "id": "e4313fa9ec14",
+      "name": "887ea29ef961",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "The refresh receipt is stamped with the commit the `--git-head` flag supplies, when the flag is given."
+    },
+    {
+      "id": "06b12f6b6271",
+      "name": "156dd3b54496",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "The `--git-head` flag of [[3589714e50f8]] applies to refresh mode only, and normal mode ignores it."
+    },
+    {
+      "id": "c49694af1a45",
+      "name": "0c90e63c47ac",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh is the [[3589714e50f8]] pathway that absorbs spec drift owing no task work, and it runs no task lifecycle."
+    },
+    {
+      "id": "2931ef8ff292",
+      "name": "0dc3da05a0f3",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh is the authoring loop's deliberate override, taken with a stated reason."
+    },
+    {
+      "id": "066b8525e901",
+      "name": "d855b1ff0594",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "A refresh run is recorded in the [[c2674677ac57]], so it is visible in history."
+    },
+    {
+      "id": "3b96e7d4d296",
+      "name": "a663145d3139",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh reads the current spec directory: `project.json`, the `module.json` files and the content leaves."
+    },
+    {
+      "id": "924a27d67dd0",
+      "name": "186b9ff3e050",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh reads no task-state artifact."
+    },
+    {
+      "id": "fc15a7ea3d5d",
+      "name": "21c5d5a2241f",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh consults no tracker, so it cannot tell a finished task from an open one."
+    },
+    {
+      "id": "592d9c3c481a",
+      "name": "653f72dade04",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh folds a `meta` modification into the snapshot rewrite without a change event, and the refresh receipt of a run whose only drift is `meta` modifications carries an empty `absorbed` list."
+    },
+    {
+      "id": "e3eab439b556",
+      "name": "2b28669c77e4",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh never edits or deletes a line already in the [[c2674677ac57]]; it only appends."
+    },
+    {
+      "id": "69c185533ae0",
+      "name": "0cbcdee9e300",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]]-empty predicate stays available as a gate, so a future adoption-style ingest mode and refresh can be made mutually exclusive by construction."
+    },
+    {
+      "id": "038d6571f1ae",
+      "name": "b620785c5a50",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Whether a refresh removal leaves live tracker work behind is the operator's check, stated with the refresh reason."
+    },
+    {
+      "id": "7166dead3fe9",
+      "name": "b8e49562357c",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "The default profile declares exactly the absorbable rows that make a default-profile refresh absorb and refuse as [[f9033352c13f]] always has."
+    },
+    {
+      "id": "6314638e7b15",
+      "name": "c94843bfb537",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Absorbing an added component in a refresh is the operator's judgement, stated with the refresh reason, that the component owes no task."
+    },
+    {
+      "id": "49d74e7ca43b",
+      "name": "14b2dd7fc0a2",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh takes every hash it writes into an event off the merkle trees, so each is the digest [[d487fc9c4fa5]] would compute for that leaf."
+    },
+    {
+      "id": "31e240783024",
+      "name": "1518aa2256f0",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh introduces no hashing primitive of its own."
+    },
+    {
+      "id": "e8a458af99ad",
+      "name": "0bb321391a37",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "An IO error reading the current files makes [[3589714e50f8]] exit non-zero."
+    },
+    {
+      "id": "763af5a8ee52",
+      "name": "128c00ca8b37",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "A failed diff computation makes refresh exit 1 and leaves the [[c2674677ac57]] and the snapshot unchanged."
+    },
+    {
+      "id": "b881b2f1f047",
+      "name": "5cfe8fd397bd",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Callers compose the refresh call of [[3589714e50f8]] the same way as its normal-mode call."
+    },
+    {
+      "id": "7c72e4734708",
+      "name": "84557a339f98",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh journals an absorbed structural entry as an `added` or `removed` change event, so an absorbed removal is a `removed` change event."
+    },
+    {
+      "id": "3725f932f76a",
+      "name": "7a408c06b621",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Because of the structural-entry events, a node's biography stays complete across a refresh."
+    },
+    {
+      "id": "37eff3d5f6d7",
+      "name": "9bf55e1e09f7",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "[[f9033352c13f]] saves the snapshot itself with the same writer [[f85bd2f94aeb]] uses, without the status gate of [[f85bd2f94aeb]], so both [[f85bd2f94aeb]] and [[f9033352c13f]] move the snapshot."
+    },
+    {
+      "id": "5f07bcccb5aa",
+      "name": "70d9031a5b1f",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "[[f9033352c13f]] absorbs an `added` or `removed` entry only when the resolved profile declares the entry's node type absorbable in the entry's direction, and refuses every other `added` or `removed` entry."
+    },
+    {
+      "id": "1b558614faa9",
+      "name": "b8d493afff7f",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh's absorbable set is written out explicitly rather than derived by negating plan's task-producing types."
+    },
+    {
+      "id": "829d96c3b056",
+      "name": "ec68fa83bf75",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh consults no impact level in deciding whether an `added` or `removed` entry is absorbable."
+    },
+    {
+      "id": "6dafd94f94aa",
+      "name": "1bc469f40c18",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "A refresh over a clean, already-current spec succeeds rather than failing."
+    },
+    {
+      "id": "9a1a5778fcd1",
+      "name": "3d72a2939d60",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh's bootstrap guard refuses a refresh run while the [[c2674677ac57]] is empty, and the refused run exits non-zero."
+    },
+    {
+      "id": "7cf778efd23d",
+      "name": "08584f9b7979",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "The bootstrap guard keys on the [[c2674677ac57]], not on snapshot presence."
+    },
+    {
+      "id": "a015715185b1",
+      "name": "c1f64948e81d",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "[[f9033352c13f]] rebuilds the merkle tree over the spec directory as it stands."
+    },
+    {
+      "id": "1a50aefff6c9",
+      "name": "18ccda6a940e",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh refuses a run whose diff adds or removes a `meta` (envelope) or `module` leaf."
+    },
+    {
+      "id": "febe455ff339",
+      "name": "fab8308fa318",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "The meta and module refusal is the frame's fixed rule, not the profile's to declare, so it holds under every profile, the default included."
+    },
+    {
+      "id": "dd5d93a9cae9",
+      "name": "19cc16c6d036",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "The default profile declares every node type it declares absorbable in both directions, on addition and on removal, so refresh absorbs every declared type both ways under it."
+    },
+    {
+      "id": "147c94ed22af",
+      "name": "df8c797266f4",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "[[f9033352c13f]] diffs the current tree against the pre-refresh snapshot, read at its resolved location, which is refresh's diff baseline."
+    },
+    {
+      "id": "643a9ce8f883",
+      "name": "2690de5744ec",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh absorbs content modifications on any leaf without gating them; only additions and removals reach the structural gate."
+    },
+    {
+      "id": "dc5fc95ab574",
+      "name": "120337fed5dc",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "The content edits refresh absorbs are those where the leaf's work scope has not changed."
+    },
+    {
+      "id": "2b7d86fd3cc5",
+      "name": "e1ded53fcb2e",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "[[f9033352c13f]] is a component separate from [[2b5158af774b]]."
+    },
+    {
+      "id": "99753425fdb3",
+      "name": "ccfebb5fd9aa",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "[[f9033352c13f]] does not extend [[2b5158af774b]]."
+    },
+    {
+      "id": "da433bc854cc",
+      "name": "0e47382ddb41",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh absorbs both additions and removals of requirement and api nodes."
+    },
+    {
+      "id": "c09ced0b7f7f",
+      "name": "2c7c3848a853",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh constructs a diff entry's event only when the node's latest journaled change event does not already record that exact state."
+    },
+    {
+      "id": "940a89311023",
+      "name": "8cf1f97c4985",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh constructs a diff entry's event even when its eid collides with an earlier, non-adjacent one in the [[c2674677ac57]]."
+    },
+    {
+      "id": "2b12433aac0b",
+      "name": "cbb616b325b6",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "A colliding refresh eid is disambiguated with a `#2`, `#3` suffix."
+    },
+    {
+      "id": "3dea4be1c047",
+      "name": "066287ee0f17",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "A colliding refresh eid is not reused, so every eid in the [[c2674677ac57]] stays unique."
+    },
+    {
+      "id": "247ac4369c4b",
+      "name": "0359bb76eba1",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "A refused refresh writes its error to stderr."
+    },
+    {
+      "id": "5782dbd668b8",
+      "name": "c537e81588b4",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "A refused refresh's structured error names the offending entries."
+    },
+    {
+      "id": "bbe3f5ddfabb",
+      "name": "0b3a546ca0ef",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh does not gate on [[c2674677ac57]] pairings."
+    },
+    {
+      "id": "92be788169fe",
+      "name": "e618a408f7f9",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "Refresh journals a drifted content leaf's change event as modified, carrying the leaf's before and after hashes."
+    },
+    {
+      "id": "938ac5721b3d",
+      "name": "ba8e905fc099",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "In refresh mode, refusals are checked after the diff is computed and before anything is constructed."
+    },
+    {
+      "id": "c086d6253f4c",
+      "name": "938a21ed0b65",
+      "owner": "e68653819f38",
+      "kind": "statement",
+      "text": "A refresh with no drift constructs nothing."
+    },
+    {
+      "id": "00a8aedee016",
+      "name": "21cd610a8b37",
+      "owner": "7191a50f7447",
+      "kind": "statement",
+      "text": "An ok [[30e7d57dd635]] yields exactly its own `modified` change event plus one `task_retargeted` receipt naming the existing task, both constructed by [[3c0569749972]] from the op and its ok receipt."
+    },
+    {
+      "id": "57705a092f80",
+      "name": "cbbbf2866a58",
+      "owner": "7191a50f7447",
+      "kind": "statement",
+      "text": "The event id of a [[30e7d57dd635]]'s change event is derived the same way as a create op's."
+    },
+    {
+      "id": "c13516919221",
+      "name": "6f468c2ab36b",
+      "owner": "7191a50f7447",
+      "kind": "statement",
+      "text": "Neither a `task_closed` nor a `task_created` accompanies the pair an ok [[30e7d57dd635]] yields."
+    },
+    {
+      "id": "224e619cd82c",
+      "name": "5a4a11bf32f9",
+      "owner": "7191a50f7447",
+      "kind": "statement",
+      "text": "After a [[30e7d57dd635]] lands, the [[c2674677ac57]] fold answers with the retargeted event."
+    },
+    {
+      "id": "ba2cf485d302",
+      "name": "1f913b1e4b7d",
+      "owner": "7191a50f7447",
+      "kind": "statement",
+      "text": "A retarget's `task_retargeted` receipt names, as its `for`, the eid of the retarget's modified event."
+    },
+    {
+      "id": "cdf9f3022191",
+      "name": "5f100b237313",
+      "owner": "7900dcd38c4a",
+      "kind": "statement",
+      "text": "An empty set of absorbed lines appends no refresh receipt."
+    },
+    {
+      "id": "a0ab097ba606",
+      "name": "ed221549d1fa",
+      "owner": "7900dcd38c4a",
+      "kind": "statement",
+      "text": "In normal mode [[3c0569749972]] constructs an absorbed entry's change event as `modified`, processed alongside the ops in the same batch."
+    },
+    {
+      "id": "f1a9f6f20582",
+      "name": "b29ff2232169",
+      "owner": "7900dcd38c4a",
+      "kind": "statement",
+      "text": "Per-node absorption in a normal run uses the same event and receipt shapes as a whole-run refresh."
+    },
+    {
+      "id": "f4a20f0e9984",
+      "name": "455c1ed46fe1",
+      "owner": "7900dcd38c4a",
+      "kind": "statement",
+      "text": "An absorbed entry gets no task receipt, so the node's pairing keeps its sourcing event."
+    },
+    {
+      "id": "e518aeb9ecf1",
+      "name": "17516670b751",
+      "owner": "7900dcd38c4a",
+      "kind": "statement",
+      "text": "The events of absorbed entries append on partial runs too."
+    },
+    {
+      "id": "ff762c98c906",
+      "name": "73c0915eb638",
+      "owner": "7900dcd38c4a",
+      "kind": "statement",
+      "text": "Each absorbed entry, in either mode, is journaled as its own change event, one event per entry."
+    },
+    {
+      "id": "30e7d57dd635",
+      "name": "910bd733beb3",
+      "owner": "1374b24a3086",
+      "kind": "term",
+      "text": "The changeset op plan emits for a modified node whose open, unclaimed task moves to the new state; its effects: retarget pair.",
+      "label": "RetargetOp"
+    },
+    {
+      "id": "31e849ed1202",
+      "name": "e2faeee8794c",
+      "owner": "1374b24a3086",
+      "kind": "term",
+      "text": "A create op whose `spec_node_kind` is `proposal_epic`, representing a proposal as a tracker task; its effects: epic receipt.",
+      "label": "EpicCreate"
+    },
+    {
+      "id": "940dc54669a1",
+      "name": "c4b5e379c412",
+      "owner": "1374b24a3086",
+      "kind": "term",
+      "text": "A create op whose `spec_node_kind` is `cleanup`: a code-cleanup task for a removed node whose own task was already finished.",
+      "label": "CleanupCreate"
+    },
+    {
+      "id": "9aa3b7ff1111",
+      "name": "76b8f69273ff",
+      "owner": "1374b24a3086",
+      "kind": "term",
+      "text": "A run in which some ops succeeded and some did not.",
+      "label": "PartialRun"
+    },
+    {
+      "id": "8e04a46fe1c8",
+      "name": "2d49d515b8af",
+      "owner": "539030e8c5a4",
+      "kind": "rationale",
+      "text": "A failed plan run that never reaches ingest leaves the [[c2674677ac57]] byte-identical, so the next run re-derives the same view and is retryable. — [[e3729ab65bef]]"
+    },
+    {
+      "id": "b74687acf3ea",
+      "name": "c0cc097f2587",
+      "owner": "cf47671793fa",
+      "kind": "rationale",
+      "text": "Keeping the [[c2674677ac57]]'s append after a snapshot write failure is acceptable: the [[c2674677ac57]] reflects the adapter's actual work, and the snapshot is regenerable from the spec tree alone, so the next run recomputes it. Two writers of one format drifted unnoticed here once: [[f85bd2f94aeb]] carried its own tree walk beside merkle's, nothing compared the two, and either could drift while both kept passing their own tests. The byte-equality check fixes the timestamp because `created_at` is the only field that would otherwise differ between two writes. — [[59ce64658966]], [[52c217d46f26]]"
+    },
+    {
+      "id": "ff86dc12c6d6",
+      "name": "5fc87174f480",
+      "owner": "20589ccf7072",
+      "kind": "rationale",
+      "text": "Refresh stays a flag on the one api surface rather than an api node of its own, so both modes answer to the same identity hash and the two halves of one command cannot drift apart in the graph. — [[cdf439788c89]], [[2b10076b9386]], [[85fdab5eeec8]], [[ec2ad7704e5f]], [[c49694af1a45]]"
+    },
+    {
+      "id": "02375ca99d4a",
+      "name": "29b9e9f47057",
+      "owner": "e68653819f38",
+      "kind": "rationale",
+      "text": "The absorbable policy lives in the profile, so the refresh gate itself does not change when that policy changes. A test exercising only one node kind would pass against an implementation that still refused the other kinds. Refresh must be idempotent, which is why a repeated refresh is tested. Refresh and normal ingest runs are complementary rather than redundant. An initialised project with a snapshot but an empty [[c2674677ac57]] is the exact state the bootstrap guard's re-key exists for. `--git-head` exists because a refresh run's changeset is empty and carries no `git_head` for the refresh receipt to record. Refresh is stricter than normal mode about moving the [[c2674677ac57]] and the snapshot together because the refreshed snapshot is the next run's diff baseline: a half-committed refresh would leave the next normal-mode run computing against a stale baseline while the [[c2674677ac57]] already moved forward. Refresh exists so that drift that owes no task work can be baselined: without it, the normal-mode snapshot rule makes baselining such drift impossible, and it forces either a successor task for already-shipped work through the normal pipeline or a stale snapshot from skipping ingest. Keeping [[f9033352c13f]] apart from [[2b5158af774b]] puts the task-lifecycle rules and the drift-absorption rules in distinct components with distinct test surfaces. Baselining an added or removed meta or module leaf would hide a module appearing or vanishing from every downstream tool, because refresh runs neither [[528f91e5fb7d]] nor the [[de3309dfbd3c]]. — [[e4313fa9ec14]], [[06b12f6b6271]], [[2b7d86fd3cc5]], [[99753425fdb3]], [[1a50aefff6c9]], [[5f07bcccb5aa]], [[febe455ff339]], [[f11bf00281e7]], [[f6224728d653]], [[5705df1f2ce4]], [[68503693049a]], [[0222fba457c7]], [[d24cb60f0334]], [[ec2b7739f7de]], [[c49694af1a45]]"
+    },
+    {
+      "id": "9bfd8f73b7c4",
+      "name": "6a20670fb3bb",
+      "owner": "3589714e50f8",
+      "kind": "statement",
+      "text": "The ingest invocation (its provider).",
+      "slot": "usage"
+    },
+    {
+      "id": "af97210a809b",
+      "name": "7ca27b3bb5e1",
+      "owner": "db90eb607bcb",
+      "kind": "data",
+      "text": "spex ingest --changeset <file> --receipts <file> [--mode normal|refresh] [--git-head <sha>]",
+      "lang": "text"
+    },
+    {
+      "id": "430dae487a4f",
+      "name": "3962f512c01e",
+      "owner": "db90eb607bcb",
+      "kind": "data",
+      "text": "| Flag | Required | Description |",
+      "lang": "text"
+    },
+    {
+      "id": "6afc458bccab",
+      "name": "79209835a1e9",
+      "owner": "db90eb607bcb",
+      "kind": "data",
+      "text": "{\n  \"ok\": 12,\n  \"skipped\": 0,\n  \"errors\": 0,\n  \"events_appended\": 10,\n  \"receipts_appended\": 12,\n  \"snapshot_saved\": true,\n  \"status\": \"complete\"\n}",
+      "lang": "json"
+    },
+    {
+      "id": "6c5a30bfeb87",
+      "name": "20ff1bc305dd",
+      "owner": "db90eb607bcb",
+      "kind": "data",
+      "text": "{\n  \"events_appended\": 2,\n  \"snapshot_saved\": true,\n  \"status\": \"complete\"\n}",
+      "lang": "json"
+    },
+    {
+      "id": "72b4039a9fda",
+      "name": "bfdbd3cac107",
+      "owner": "6fd1f0cbb76c",
+      "kind": "data",
+      "text": "digraph ingest_dispatch {\n    \"changeset.json\"        [style=dashed];\n    \"receipts.json\"         [style=dashed];\n    \"--mode\"                [style=dashed];\n    \"db90eb607bcb\"          [label=\"IngestCommand\\ndb90eb60\"];\n    \"2b5158af774b\"          [label=\"Reconciler\\n2b5158af\"];\n    \"3c0569749972\"          [label=\"EventBuilder\\n3c056974\"];\n    \"5fd9613616e1\"          [label=\"InvariantChecker\\n5fd96136\"];\n    \"6ce1df0a456b\"          [label=\"JournalEncoder\\n6ce1df0a\"];\n    \"f85bd2f94aeb\"          [label=\"SnapshotSaver\\nf85bd2f9\"];\n    \"f9033352c13f\"          [label=\"RefreshHandler\\nf9033352\"];\n    \"journal (.spex/)\"      [style=dashed];\n    \"snapshot (.spex/)\"     [style=dashed];\n    \"JSON summary\"          [style=dashed];\n\n    \"changeset.json\"  -> \"db90eb607bcb\"        [label=\"--changeset\"];\n    \"receipts.json\"   -> \"db90eb607bcb\"        [label=\"--receipts\"];\n    \"--mode\"          -> \"db90eb607bcb\"        [label=\"selects the pathway\"];\n    \"db90eb607bcb\"    -> \"2b5158af774b\"        [label=\"mode: normal\"];\n    \"db90eb607bcb\"    -> \"f85bd2f94aeb\"        [label=\"mode: normal\"];\n    \"db90eb607bcb\"    -> \"f9033352c13f\"        [label=\"mode: refresh\"];\n    \"2b5158af774b\"    -> \"3c0569749972\"        [label=\"dispatches each op\"];\n    \"2b5158af774b\"    -> \"5fd9613616e1\"        [label=\"checks the batch\"];\n    \"2b5158af774b\"    -> \"6ce1df0a456b\"        [label=\"encodes surviving lines\"];\n    \"f9033352c13f\"    -> \"6ce1df0a456b\"        [label=\"schema-gates its lines\"];\n    \"2b5158af774b\"    -> \"journal (.spex/)\"    [label=\"appends events + receipts\"];\n    \"f85bd2f94aeb\"    -> \"snapshot (.spex/)\"   [label=\"iff status == complete\"];\n    \"f9033352c13f\"    -> \"journal (.spex/)\"    [label=\"appends absorbed drift\"];\n    \"f9033352c13f\"    -> \"snapshot (.spex/)\"   [label=\"same commit\"];\n    \"db90eb607bcb\"    -> \"JSON summary\"        [label=\"stdout\"];\n}",
+      "lang": "dot"
+    },
+    {
+      "id": "063cd0660fd0",
+      "name": "c2daecf5d8f0",
+      "owner": "6fd1f0cbb76c",
+      "kind": "statement",
+      "text": "The seven solid nodes are this module's declared components; everything dashed is a flag, a file on disk or a stream."
+    },
+    {
+      "id": "e1c78fd5040a",
+      "name": "8cfb1de4b748",
+      "owner": "6fd1f0cbb76c",
+      "kind": "data",
+      "text": "{\n  \"version\": 2,\n  \"status\": \"complete\",\n  \"ops\": [\n    {\n      \"op_id\": \"op-component-a1b2c3d4e5f6\",\n      \"status\": \"ok\",\n      \"task_id\": \"spexmachina-abc\",\n      \"was_existing\": false\n    },\n    {\n      \"op_id\": \"op-component-b2c3d4e5f6a1\",\n      \"status\": \"ok\",\n      \"task_id\": \"spexmachina-def\",\n      \"was_existing\": true\n    },\n    {\n      \"op_id\": \"op-component-c3d4e5f6a1b2\",\n      \"status\": \"error\",\n      \"task_id\": \"\",\n      \"error\": \"br create exited 1: invalid priority\"\n    }\n  ]\n}",
+      "lang": "json"
+    },
+    {
+      "id": "54a809acd0a9",
+      "name": "02b6ecf015b3",
+      "owner": "6fd1f0cbb76c",
+      "kind": "data",
+      "text": "{\n  \"version\": 2,\n  \"status\": \"complete\",\n  \"ops\": []\n}",
+      "lang": "json"
+    },
+    {
+      "id": "aff0ca5412fa",
+      "name": "2376db0c405b",
+      "owner": "6fd1f0cbb76c",
+      "kind": "data",
+      "text": "{\n  \"ok\": 11,\n  \"skipped\": 0,\n  \"errors\": 0,\n  \"events_appended\": 8,\n  \"receipts_appended\": 11,\n  \"snapshot_saved\": true,\n  \"status\": \"complete\"\n}",
+      "lang": "json"
+    },
+    {
+      "id": "08f03481470a",
+      "name": "0de0f2ae96ab",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Integration tests for `Reconciler.Apply` against fixture changesets and receipts."
+    },
+    {
+      "id": "e6adc0dcba2d",
+      "name": "5a07c4bde887",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "In-code Go fixtures, no on-disk testdata: helpers in `ingest/reconciler_test.go` build each changeset/receipts pair and seed a temporary [[c2674677ac57]]."
+    },
+    {
+      "id": "dc15487bdc6f",
+      "name": "6bdee268ac70",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Tests write an initial [[c2674677ac57]] file, run reconciliation, and parse the appended lines to compare them with the expected ones, never comparing bytes."
+    },
+    {
+      "id": "2c27d88d38d7",
+      "name": "1681ce09f0a8",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Every changeset is v4 and every receipts file v2: refs are `ref:task`/`ref:op`, receipts key the tracker id as `task_id`, and no op carries a lineage dep."
+    },
+    {
+      "id": "8bb598723f33",
+      "name": "deef2c823ef4",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a [[c2674677ac57]] holding no change event for node `abc123def456`, and a changeset+receipts pair whose single ok create op for that node names task `br-new`."
+    },
+    {
+      "id": "c3f96b963497",
+      "name": "ba16e163a62a",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Changeset: one create op, spec_node_id `abc123def456`, idempotency label `spex:cafe1234:<op_id>` (the eid the event below will carry), git_head `cafe1234`."
+    },
+    {
+      "id": "ac83373f82d0",
+      "name": "e2b502e5533c",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]] holds no change event for the node."
+    },
+    {
+      "id": "e2aeb8e5c82f",
+      "name": "2cf794cd5838",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Receipts: corresponding op receipt with `status: \"ok\"`, `task_id: \"br-new\"`, `was_existing: false`."
+    },
+    {
+      "id": "91237bd16518",
+      "name": "6ac745d2ae76",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a [[c2674677ac57]] holding `added` (after `aaa`) and `task_created` (task `br-old`) for node `feedface0002`, and a changeset whose lone create op for that node carries no dep and no accompanying close."
+    },
+    {
+      "id": "b0eb298d9c06",
+      "name": "1b1fed02fc7d",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Initial [[c2674677ac57]]: `added` (after `aaa`) + `task_created` (task `br-old`) for node `feedface0002`."
+    },
+    {
+      "id": "8933cf678f7e",
+      "name": "20b0a2338e91",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Receipts: create ok, `task_id: \"br-new\"`, `was_existing: false`."
+    },
+    {
+      "id": "648955fc2ed4",
+      "name": "73b06ddca8bb",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a [[c2674677ac57]] holding `added` + `task_created` (task `br-1`) then `removed` + `task_closed` for node `feedface0005`, and a changeset re-adding that node under one ok create."
+    },
+    {
+      "id": "f4ce53abcd09",
+      "name": "e6641f8b3bcd",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Initial [[c2674677ac57]]: `added` + `task_created` (task `br-1`), then `removed` (after null) + `task_closed` for node `feedface0005`."
+    },
+    {
+      "id": "1eedfdf36dbf",
+      "name": "7bf5d1f22aa6",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Changeset: one create op for `feedface0005`, the node re-added under the same name."
+    },
+    {
+      "id": "fc9617b21c22",
+      "name": "1aea3058c191",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Receipts: ok, `task_id: \"br-2\"`."
+    },
+    {
+      "id": "3aa41fe3de7d",
+      "name": "ff3b70024bea",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a [[c2674677ac57]] holding `added` + `task_created` (task `br-old`) for node `feedface0001`, and a changeset whose lone close op targets `br-old` for a removal, receipted ok."
+    },
+    {
+      "id": "2db299131f66",
+      "name": "f5c07abf5bc8",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Initial [[c2674677ac57]]: `added` + `task_created` (task `br-old`) for node `feedface0001`."
+    },
+    {
+      "id": "6cd9e1a6c5c7",
+      "name": "cbce13d3e7b0",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Changeset: one close op targeting task `br-old`, `reason` starting with \"Spec node removed\"."
+    },
+    {
+      "id": "0aa9439afffe",
+      "name": "7116ca959fff",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Receipts: op receipt `status: \"ok\"`."
+    },
+    {
+      "id": "511da1ae8a40",
+      "name": "220e4181e725",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a [[c2674677ac57]] already holding the change event and `task_created` for node `A` with task `br-7`, and the same create op re-emitted under an ok, `was_existing: true` receipt."
+    },
+    {
+      "id": "072cfccf0c17",
+      "name": "df152627703d",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Initial [[c2674677ac57]] already holds the change event and `task_created` for node `A`, task `br-7`."
+    },
+    {
+      "id": "0bcd08d4cfb5",
+      "name": "074544cc151c",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Changeset: the same create op re-emitted (same git_head, same op_id)."
+    },
+    {
+      "id": "2d4a005b68b7",
+      "name": "b88ae748c4d3",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Receipts: create op `status: \"ok\"`, `task_id: \"br-7\"`, `was_existing: true`."
+    },
+    {
+      "id": "6aa7a14f4a6c",
+      "name": "a2d51412397e",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a changeset with one create op whose receipt carries `status: \"error\"` and an empty `task_id`."
+    },
+    {
+      "id": "4f0c8b15933b",
+      "name": "f44a645099ae",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Changeset: one create op."
+    },
+    {
+      "id": "4e521035bac3",
+      "name": "b79560b62caa",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Receipts: that op with `status: \"error\"`, `task_id: \"\"`."
+    },
+    {
+      "id": "81cee6b9654d",
+      "name": "a424da967765",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a changeset with one create op whose receipt carries `status: \"skipped\"`."
+    },
+    {
+      "id": "d27ef54034b6",
+      "name": "a455a75d4f06",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Changeset: create op."
+    },
+    {
+      "id": "561724b7b3f8",
+      "name": "2a4a27d0d10b",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Receipts: op with `status: \"skipped\"`."
+    },
+    {
+      "id": "da34425d1db2",
+      "name": "5b2869e14207",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a changeset of three ops in plan's ordering — a create for known node X whose earlier task is finished, a create for new node Y, and a close of `br-B` — with all receipts ok."
+    },
+    {
+      "id": "2e71f8e67028",
+      "name": "468338016bc8",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Receipts: all ok."
+    },
+    {
+      "id": "d88d2eab9caf",
+      "name": "6e8373bc7e27",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a [[c2674677ac57]] holding a `registered` event for the proposal, an empty spec graph, and a changeset whose lone `proposal_epic` create is labelled with that registered eid and receipted ok as `br-epic`."
+    },
+    {
+      "id": "62ef3e13465a",
+      "name": "1bddfd681be0",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Initial [[c2674677ac57]]: a `registered` event for the proposal (`eid: \"beef0001:2026-04-29-decouple-contract-gaps\"`)."
+    },
+    {
+      "id": "922e1b90944a",
+      "name": "07b0ca0d5e24",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Changeset: one create op with `spec_node_kind: \"proposal_epic\"`, `spec_node_id: \"2026-04-29-decouple-contract-gaps\"` (the proposal stem), `idempotency.label: \"spex:beef0001:2026-04-29-decouple-contract-gaps\"` — the registered eid."
+    },
+    {
+      "id": "1e6ae93e676e",
+      "name": "5347c230d64b",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Receipts: `status: \"ok\"`, `task_id: \"br-epic\"`, `was_existing: false`."
+    },
+    {
+      "id": "d5fa348992cc",
+      "name": "cb02021dca30",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** that same proposal-epic changeset over a [[c2674677ac57]] holding no `registered` event for the slug."
+    },
+    {
+      "id": "6bd9fc2c41c4",
+      "name": "2913d508d2d4",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Same changeset as above, but the [[c2674677ac57]] holds no `registered` event for the slug."
+    },
+    {
+      "id": "cc38780b5e78",
+      "name": "6388c15dde12",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a [[c2674677ac57]] whose latest change event for node `abc123def456` is a `removed` event with eid `E1`, and a changeset whose lone `cleanup` create is labelled `spex:E1` and receipted ok as `br-cleanup`."
+    },
+    {
+      "id": "02b42d838e9c",
+      "name": "07768644846b",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Initial [[c2674677ac57]]: the node `abc123def456`'s latest change event is a `removed` event (eid `E1`), from a prior run whose cleanup errored."
+    },
+    {
+      "id": "d65b38a73fba",
+      "name": "ddc2de077864",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Receipts: `status: \"ok\"`, `task_id: \"br-cleanup\"`, `was_existing: false`."
+    },
+    {
+      "id": "79274a77e3e1",
+      "name": "76b8def3247d",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a [[c2674677ac57]] holding `added` (after `aaa`) + `task_created` (task `br-gone`) for the node and no `removed` event for it, and a changeset carrying only a cleanup create for that node's hash, receipted ok as `br-cleanup`."
+    },
+    {
+      "id": "59fe3737b7fb",
+      "name": "e61c4dc310b0",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Initial [[c2674677ac57]]: `added` (after `aaa`) + `task_created` (task `br-gone`) for the node being cleaned up; no `removed` event exists for it."
+    },
+    {
+      "id": "bfbc9a8f497d",
+      "name": "c1a225a5766c",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Receipts: ok, `task_id: \"br-cleanup\"`."
+    },
+    {
+      "id": "7176bcda6da0",
+      "name": "031efb137883",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a [[c2674677ac57]] holding `removed` (eid `E1`) for the node followed by `added` + `task_created` for the same hash, and a changeset carrying a cleanup create labelled `spex:<git_head>:<its op_id>`."
+    },
+    {
+      "id": "f20659b779f1",
+      "name": "8576743bbf77",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Initial [[c2674677ac57]]: `removed` (eid `E1`) for the node, then `added` + `task_created` for the same hash — re-added, then finished."
+    },
+    {
+      "id": "7653cf96442e",
+      "name": "8794a4dc61e9",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Changeset: a cleanup create labeled `spex:<git_head>:<its op_id>`."
+    },
+    {
+      "id": "80d4158f16a8",
+      "name": "e7ca3b68ac9f",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a [[c2674677ac57]] holding `added` + `task_created` (task `br-old`) for a `test_section` node, and a changeset whose lone close op targets `br-old` with a \"Spec node modified\" reason, receipted ok."
+    },
+    {
+      "id": "8e2bbd48fb4b",
+      "name": "5a979fa9567f",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Initial [[c2674677ac57]]: `added` + `task_created` (task `br-old`) for a `test_section` node."
+    },
+    {
+      "id": "68ebb9643888",
+      "name": "d42313cfd0ab",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Receipts: close op `status: \"ok\"`."
+    },
+    {
+      "id": "b67a3e214b2d",
+      "name": "acc5a0558614",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a changeset whose lone close op carries a \"Spec node modified\" reason and targets a task with no fold entry in the [[c2674677ac57]], receipted ok."
+    },
+    {
+      "id": "9de298034db9",
+      "name": "548a93bbf02f",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Changeset: one close op, reason starting \"Spec node modified\", targeting a task that has no fold entry at all."
+    },
+    {
+      "id": "55d5870bcd16",
+      "name": "f3ea063b4308",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Receipts: close op `status: \"ok\"`."
+    },
+    {
+      "id": "05718d0783b0",
+      "name": "e84b629a633c",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a [[c2674677ac57]] holding `added` + `task_created` (task `br-open`) for node `feedface0003`, and a changeset whose lone retarget op targets `br-open` with that node's new content hash, receipted ok."
+    },
+    {
+      "id": "e67a83b15124",
+      "name": "7efe65c4afa2",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Initial [[c2674677ac57]]: `added` + `task_created` (task `br-open`) for node `feedface0003`."
+    },
+    {
+      "id": "8bb360fc2b0a",
+      "name": "c25188755f02",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Changeset: one retarget op targeting `br-open`, `spec_node_id: \"feedface0003\"`, its new content hash, `labels: [\"spex:cafe1234:<op_id>\"]` — the eid of the `modified` event below."
+    },
+    {
+      "id": "78d162c59b4a",
+      "name": "6b18ed212c4b",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Receipts: op receipt `status: \"ok\"`, `task_id: \"br-open\"`."
+    },
+    {
+      "id": "73eaec7151ed",
+      "name": "3c0bdc04c932",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a [[c2674677ac57]] already holding the retarget's `modified` event and its `task_retargeted` line, and the same changeset+receipts pair."
+    },
+    {
+      "id": "5557e0abbaf7",
+      "name": "5c06790e0a1b",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Initial [[c2674677ac57]] already holds the retarget's `modified` event and its `task_retargeted` line."
+    },
+    {
+      "id": "a91d7c94189c",
+      "name": "3695d12a472b",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** that same retarget changeset with its receipt carrying `status: \"error\"`."
+    },
+    {
+      "id": "e5d532374285",
+      "name": "010a36e187ce",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Same retarget changeset; receipt `status: \"error\"`."
+    },
+    {
+      "id": "c95e84e60e11",
+      "name": "e53dffb9f639",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a changeset with empty `ops` and one `absorbed` entry — node `feedface0004`, before `aaa`, after `bbb`, reason \"typo sweep\" — and receipts with empty `ops` and status complete."
+    },
+    {
+      "id": "93da6e26de52",
+      "name": "578a90ee9296",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Changeset: empty `ops`, one `absorbed` entry — node `feedface0004`, before `aaa`, after `bbb`, reason \"typo sweep\"."
+    },
+    {
+      "id": "6da7b539af09",
+      "name": "d543f8330272",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Receipts: empty `ops`, status complete."
+    },
+    {
+      "id": "af7b0b5f56b6",
+      "name": "3bab603e8f63",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a changeset carrying one create op plus one `absorbed` entry, the create receipted `status: \"error\"` and the top-level status partial."
+    },
+    {
+      "id": "45644069c949",
+      "name": "6bfd4f9e91eb",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Changeset: one create op plus one `absorbed` entry; receipts: the create `status: \"error\"`, top-level status partial."
+    },
+    {
+      "id": "b837bfc6ab46",
+      "name": "94ee3808496e",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** the [[c2674677ac57]] the prior scenario left behind, and that same changeset+receipts pair."
+    },
+    {
+      "id": "3762346fc5ad",
+      "name": "abd5bbd81707",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a changeset and receipts constructed so an ok create's op matches no change event and no prior removed event, and carries no proposal stem."
+    },
+    {
+      "id": "8e8d50011f0f",
+      "name": "458c7f5680dd",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Changeset/receipts constructed so an ok create's op matches no change event and no prior removed event, and carries no proposal stem."
+    },
+    {
+      "id": "649a8a4b39bf",
+      "name": "44ed7b0ebc16",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "**Given** a [[c2674677ac57]] holding the change event and `task_created` for node `A`, and a changeset of three ok creates — `A` re-emitted, a create for node `B`, and a second op whose derived eid collides with `B`'s."
+    },
+    {
+      "id": "c01bd32d72ff",
+      "name": "f0def72d0a54",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Initial [[c2674677ac57]]: the change event and `task_created` for node `A` (a [[c2674677ac57]]-side duplicate)."
+    },
+    {
+      "id": "3dd3615c940c",
+      "name": "23b7590c83c8",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Changeset: [the same create op for `A` re-emitted (same git_head, same op_id), a create op for node `B`, then a second create op whose derived eid collides with `B`'s] — receipts all ok."
+    },
+    {
+      "id": "27d10a287580",
+      "name": "f56bb7c090ae",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "Re-running `Reconciler.Apply` with the same changeset+receipts pair over the already-appended [[c2674677ac57]], and asserting that it appends zero lines and reports success, checks re-runs append nothing, deterministic eids, dedup by derived eid, op-born eids, absorbed re-runs, a re-run succeeds and no counter."
+    },
+    {
+      "id": "5ced0e013a02",
+      "name": "093a627c6926",
+      "owner": "425f743382a7",
+      "kind": "statement",
+      "text": "`ingest/reconciler_test.go` builds each scenario's `plan.Changeset` and `adapters.Receipts` as Go values, seeds the [[c2674677ac57]] with a test helper, and supplies spec metadata with a fake spec graph."
+    },
+    {
+      "id": "917e0dcddd3b",
+      "name": "bee95fd75697",
+      "owner": "2cd902e10873",
+      "kind": "statement",
+      "text": "Every scenario but the one-format scenario runs `Reconciler.Apply` over a temporary `.spex/` directory holding a [[c2674677ac57]] and a snapshot, with a changeset and a receipts document constructed by the scenario itself: the scenarios of invariants 1, 2 and 5 violate exactly one invariant; invariant 3's, the snapshot-gate and the Happy Path scenarios run clean. The one-format scenario drives the two writers directly."
+    },
+    {
+      "id": "a3e03d55a5f7",
+      "name": "06d0a4e3c8b7",
+      "owner": "2cd902e10873",
+      "kind": "statement",
+      "text": "Every receipt reference names an existing event."
+    },
+    {
+      "id": "f8cbb5f2afa6",
+      "name": "af3ef99cee8e",
+      "owner": "2cd902e10873",
+      "kind": "statement",
+      "text": "**Given** a receipts batch whose ok create op matches no change event, no prior removed event, and carries no proposal stem."
+    },
+    {
+      "id": "0e9621a2797a",
+      "name": "a10259283d6e",
+      "owner": "2cd902e10873",
+      "kind": "statement",
+      "text": "**Given** a batch where two `task_created` receipts with distinct task ids would pair with the same change event."
+    },
+    {
+      "id": "34cdd2657cba",
+      "name": "66a8d567ed51",
+      "owner": "2cd902e10873",
+      "kind": "statement",
+      "text": "**Given** a receipt whose `for` names an eid absent from both the existing [[c2674677ac57]] and the batch being appended."
+    },
+    {
+      "id": "c1a29ba619be",
+      "name": "40516c769bdb",
+      "owner": "2cd902e10873",
+      "kind": "statement",
+      "text": "**Given** the [[c2674677ac57]] a complete reconcile left behind, captured byte-for-byte, and the identical changeset+receipts pair ready to run again."
+    },
+    {
+      "id": "e3e4e93627be",
+      "name": "3226f52efdcc",
+      "owner": "2cd902e10873",
+      "kind": "statement",
+      "text": "**Given** a receipts document whose top-level status is partial, over the temporary `.spex/`'s [[c2674677ac57]] and its pre-run snapshot baseline."
+    },
+    {
+      "id": "1d880ac7314f",
+      "name": "0bf3b789cb3e",
+      "owner": "2cd902e10873",
+      "kind": "statement",
+      "text": "**Given** a receipts document whose top-level status is complete."
+    },
+    {
+      "id": "3b34d4e125b6",
+      "name": "e3801b6bc793",
+      "owner": "2cd902e10873",
+      "kind": "statement",
+      "text": "**Given** a fixture spec tree, a fixed timestamp, and two destinations."
+    },
+    {
+      "id": "beec93e62bd4",
+      "name": "03e32567982c",
+      "owner": "2cd902e10873",
+      "kind": "statement",
+      "text": "**Given** a batch that would append a change event missing its `node` field."
+    },
+    {
+      "id": "d176ae62aaa6",
+      "name": "7de07f541528",
+      "owner": "2cd902e10873",
+      "kind": "statement",
+      "text": "**Given** a batch that would append a change event whose `node_type` is `endpoint` while the resolved profile is the default, which declares no such type."
+    },
+    {
+      "id": "6ef307cee0a8",
+      "name": "5d486606d5b7",
+      "owner": "2cd902e10873",
+      "kind": "statement",
+      "text": "**Given** a [[c2674677ac57]] holding an earlier `task_created` for a node whose task is finished, and a changeset carrying a plain create for that node with no close beside it."
+    },
+    {
+      "id": "ed37cb06d898",
+      "name": "3add26170d83",
+      "owner": "2cd902e10873",
+      "kind": "statement",
+      "text": "**Given** an ok retarget changeset+receipts pair over the temporary `.spex/`, plus a variant whose `task_retargeted` receipt's `for` names an eid absent from [[c2674677ac57]] and batch alike."
+    },
+    {
+      "id": "ca031d3051ef",
+      "name": "b29d595a36e0",
+      "owner": "2cd902e10873",
+      "kind": "statement",
+      "text": "**Given** a batch carrying two absorbed entries, plus a variant whose `refresh` receipt names an eid no absorbed event carries."
+    },
+    {
+      "id": "a6b95bbbc612",
+      "name": "a7e2ae4f5704",
+      "owner": "2cd902e10873",
+      "kind": "statement",
+      "text": "**Given** a cleanup create op for a node whose [[c2674677ac57]] holds no prior `removed` event."
+    },
+    {
+      "id": "1d4da3270139",
+      "name": "285a5d8d1d5a",
+      "owner": "2cd902e10873",
+      "kind": "statement",
+      "text": "Full complete run with 5 ok creates and 2 ok closes — 2 of the creates for nodes whose earlier tasks are finished, 1 a cleanup, the closes a removal and a fold-back."
+    },
+    {
+      "id": "80127fc3956a",
+      "name": "faaf0a1e6b5a",
+      "owner": "2cd902e10873",
+      "kind": "statement",
+      "text": "Expected: every invariant holds; the [[c2674677ac57]] gains exactly the expected events and receipts, the snapshot is rewritten, and every appended line validates against the [[65013bcc73e6]]."
+    },
+    {
+      "id": "e93a76f47f8d",
+      "name": "04dc6bca6802",
+      "owner": "2cd902e10873",
+      "kind": "statement",
+      "text": "In-memory Go harness, no on-disk testdata. The shipped tests reuse the package's shared helpers — the fake spec graph and [[c2674677ac57]] seeder from `reconciler_test.go`, `setupSpecDir` from `snapshot_saver_test.go` — plus a local runner that drives `Reconciler.Apply` then `Saver.Save` in the order [[db90eb607bcb]] wires them. Per-invariant violation states are built inline from those helpers."
+    },
+    {
+      "id": "6d296e52e3a9",
+      "name": "eac3f54bd17a",
+      "owner": "2515c91337a5",
+      "kind": "statement",
+      "text": "Full pipeline fixture: a spec change that produces 3 new creates (A, B, C) and 1 close."
+    },
+    {
+      "id": "32f846f113bf",
+      "name": "2d44870ebcd6",
+      "owner": "2515c91337a5",
+      "kind": "statement",
+      "text": "Synthetic receipts for Run 1: A, B ok; C error. Top-level status: partial. Close ok."
+    },
+    {
+      "id": "1d9e287e6b02",
+      "name": "efda589a0b60",
+      "owner": "2515c91337a5",
+      "kind": "statement",
+      "text": "Synthetic receipts for Run 2: C ok. Top-level status: complete."
+    },
+    {
+      "id": "fee8df2251df",
+      "name": "8694b283bde9",
+      "owner": "2515c91337a5",
+      "kind": "statement",
+      "text": "`spex ingest --changeset changeset1.json --receipts receipts1.json`."
+    },
+    {
+      "id": "318127935b25",
+      "name": "732b4d93627e",
+      "owner": "2515c91337a5",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]] holds change events and `task_created` receipts for A and B, and the removed node's `removed` event with its `task_closed`."
+    },
+    {
+      "id": "572bb1daf38d",
+      "name": "31986266c1fd",
+      "owner": "2515c91337a5",
+      "kind": "statement",
+      "text": "The snapshot is unchanged."
+    },
+    {
+      "id": "b70f99385eef",
+      "name": "ac7fc8b67f67",
+      "owner": "2515c91337a5",
+      "kind": "statement",
+      "text": "User re-runs the pipeline: diff → plan → adapter → ingest."
+    },
+    {
+      "id": "83adad0bc403",
+      "name": "6cc6bec78e11",
+      "owner": "2515c91337a5",
+      "kind": "statement",
+      "text": "Expected of the plan run: the changeset carries only C's create, its label `spex:<git_head>:<C's op_id in this batch>` a fresh derivation that no assertion compares with Run 1's: C's Run-1 create errored, so no task and no pairing exist for the old label to find."
+    },
+    {
+      "id": "76b7b197bbb4",
+      "name": "ca3d8d890200",
+      "owner": "2515c91337a5",
+      "kind": "statement",
+      "text": "Adapter creates C fresh, receipt ok, was_existing=false."
+    },
+    {
+      "id": "c2092492ff3b",
+      "name": "fc94d2239c59",
+      "owner": "2515c91337a5",
+      "kind": "statement",
+      "text": "Expected of ingest: C's lines appended; the snapshot saved."
+    },
+    {
+      "id": "71dd0cdf551d",
+      "name": "b2af97870169",
+      "owner": "2515c91337a5",
+      "kind": "statement",
+      "text": "**Given** the full pipeline fixture run twice — Run 1 with A and B ok, C error and top-level status partial, and Run 2 with C ok and status complete."
+    },
+    {
+      "id": "27cc735557e9",
+      "name": "25b29f25c214",
+      "owner": "2515c91337a5",
+      "kind": "statement",
+      "text": "After Run 1: the [[c2674677ac57]] pairs A and B with their tasks, records the close, and carries nothing for C; no snapshot write."
+    },
+    {
+      "id": "adae6bb4eff3",
+      "name": "e21a8f7f6969",
+      "owner": "2515c91337a5",
+      "kind": "statement",
+      "text": "After Run 2: the [[c2674677ac57]] additionally pairs C; the snapshot is rewritten; the A and B lines are byte-identical to their Run-1 form."
+    },
+    {
+      "id": "b6bbdba61094",
+      "name": "ab38b3ceffbb",
+      "owner": "2515c91337a5",
+      "kind": "statement",
+      "text": "Edge case: the adapter, mid-run, died after creating C in the tracker but before writing receipts, so no `receipts.json` exists; the adapter is re-run with the same changeset. Its labels are byte-identical to the dead run's, so the adapter's label probe finds the task the dead run made and reports `was_existing: true` for C, and for A and B alike. The receipts land complete; ingest appends every missing pairing, C's carrying the pre-existing task id."
+    },
+    {
+      "id": "439896e52d1f",
+      "name": "4bb9034aaea9",
+      "owner": "2515c91337a5",
+      "kind": "statement",
+      "text": "**Given** the dead adapter run's changeset re-run unchanged, with the adapter mocked to return `was_existing: true` for C's receipt."
+    },
+    {
+      "id": "01f6324f137d",
+      "name": "39f95c6ed8bc",
+      "owner": "2515c91337a5",
+      "kind": "statement",
+      "text": "Expected: the pairing lands normally; no error; no duplicate task in the tracker."
+    },
+    {
+      "id": "f1533a501e86",
+      "name": "1627ea2fda6d",
+      "owner": "2515c91337a5",
+      "kind": "statement",
+      "text": "After Run 2, parse the written snapshot and compare its merkle root hash to an independently-computed value from the spec tree: nothing stale from Run 1."
+    },
+    {
+      "id": "f94a393d610f",
+      "name": "faf994973b70",
+      "owner": "2515c91337a5",
+      "kind": "statement",
+      "text": "Inline Go fixtures, no on-disk testdata. The shipped tests in `ingest/partial_run_recovery_test.go` build the run1/run2 changesets and receipts (including the adapter-duplicate variant) directly from the `plan` and `adapters` types, and reuse the package's shared helpers: the fake spec graph and [[c2674677ac57]] seeder from `reconciler_test.go`, and `setupSpecDir` from `snapshot_saver_test.go`."
+    },
+    {
+      "id": "581d1ff744c4",
+      "name": "8992e8278dd3",
+      "owner": "3e9de336f65f",
+      "kind": "statement",
+      "text": "End-to-end tests for [[3589714e50f8]]."
+    },
+    {
+      "id": "466ab0e3c43a",
+      "name": "14f56b043ea3",
+      "owner": "3e9de336f65f",
+      "kind": "statement",
+      "text": "In-code fixtures, no on-disk testdata: `cmd/spex/ingest_test.go` writes each changeset/receipts pair and the initial [[c2674677ac57]] (at the fixture project's resolved location) into a `t.TempDir()`."
+    },
+    {
+      "id": "4ef2b13aa01e",
+      "name": "cd7026e50a30",
+      "owner": "3e9de336f65f",
+      "kind": "statement",
+      "text": "Tests invoke the binary via the standard harness."
+    },
+    {
+      "id": "e78c53ec2d90",
+      "name": "adc22a050063",
+      "owner": "3e9de336f65f",
+      "kind": "statement",
+      "text": "**Given** a `t.TempDir()` holding a complete changeset/receipts pair and the initial [[c2674677ac57]] at the fixture project's resolved location."
+    },
+    {
+      "id": "fe89fe23feff",
+      "name": "9104ef193f83",
+      "owner": "3e9de336f65f",
+      "kind": "statement",
+      "text": "**Given** a `t.TempDir()` holding the initial [[c2674677ac57]], a snapshot, and the partial-status pair `partial/changeset.json` and `partial/receipts.json`."
+    },
+    {
+      "id": "2805c106a552",
+      "name": "93f71d75f5b7",
+      "owner": "3e9de336f65f",
+      "kind": "statement",
+      "text": "**Given** a `t.TempDir()` project holding the receipts file `x.json` and no `--changeset` value on the command line."
+    },
+    {
+      "id": "bc6d3a80908e",
+      "name": "ad30f47ea9a9",
+      "owner": "3e9de336f65f",
+      "kind": "statement",
+      "text": "**Given** the same `t.TempDir()` project holding a changeset file and no `--receipts` value on the command line."
+    },
+    {
+      "id": "0a0b88cbcc5a",
+      "name": "2e485dea2264",
+      "owner": "3e9de336f65f",
+      "kind": "statement",
+      "text": "**Given** a receipts document referencing an op_id not in the changeset."
+    },
+    {
+      "id": "3dd551af7fc0",
+      "name": "25a2be12b281",
+      "owner": "3e9de336f65f",
+      "kind": "statement",
+      "text": "**Given** a changeset with 5 ops and a receipts document holding only 4 op entries, one missing."
+    },
+    {
+      "id": "6cb0752e1095",
+      "name": "e56c1f832dd7",
+      "owner": "3e9de336f65f",
+      "kind": "statement",
+      "text": "**Given** a `receipts.json` that is malformed JSON or missing a required field."
+    },
+    {
+      "id": "6eadcedcb33a",
+      "name": "4c11d9ff4aa4",
+      "owner": "3e9de336f65f",
+      "kind": "statement",
+      "text": "**Given** a deliberately-crafted changeset/receipts pair whose ok create pairs with no referent — no change event, no prior removed event, no proposal stem."
+    },
+    {
+      "id": "0d333aecbe7c",
+      "name": "baf2ffc19fc6",
+      "owner": "3e9de336f65f",
+      "kind": "statement",
+      "text": "**Given** a `t.TempDir()` project on which ingest has already run once, and the same inputs again."
+    },
+    {
+      "id": "6d81b5382dca",
+      "name": "235ce2c8a923",
+      "owner": "3e9de336f65f",
+      "kind": "statement",
+      "text": "**Given** two starting states — a resolved location holding no `.spex/`, and a project whose [[c2674677ac57]] carries a line violating the [[65013bcc73e6]]."
+    },
+    {
+      "id": "46cbd9e8ed70",
+      "name": "d192823da787",
+      "owner": "3e9de336f65f",
+      "kind": "statement",
+      "text": "**Given** a changeset carrying `\"version\": 3` with a dep in the v3 task-ref spelling and a receipts file carrying `\"version\": 1`."
+    },
+    {
+      "id": "0c9843d053e6",
+      "name": "b036f98f2ec0",
+      "owner": "3e9de336f65f",
+      "kind": "statement",
+      "text": "**Given** a valid changeset and a valid receipts file in the `t.TempDir()` project, invoked with `--mode bogus`."
+    },
+    {
+      "id": "1465fa0feb5a",
+      "name": "bf4ede51d679",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "Module integration tests for the [[f9033352c13f]] component."
+    },
+    {
+      "id": "443153a90fb2",
+      "name": "ee429f1793c7",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "This test_section covers the contract of [[f9033352c13f]] end-to-end through [[3589714e50f8]] `--mode refresh`, exercised against a real fixture spec tree, with a real [[c2674677ac57]] and a real snapshot at the fixture project's resolved locations."
+    },
+    {
+      "id": "ea52585be566",
+      "name": "7183b309cbc2",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "Per-method unit tests for internal helpers belong in `ingest/refresh_test.go` and are bundled with this component's implementation task."
+    },
+    {
+      "id": "144c0afcf094",
+      "name": "52d605e3db0f",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "`tmpdir/` containing a complete fixture spec (`project.json` + `module.json` files + content leaves), a pre-seeded [[c2674677ac57]] with pairings for the fixture's task-producing nodes, and a pre-seeded snapshot matching some earlier state of the fixture spec."
+    },
+    {
+      "id": "7d594491d256",
+      "name": "bad1cdad82c7",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "An empty changeset (`version: 4`, empty `ops`) and an empty receipts file (`version: 2`, empty `ops`, `status: \"complete\"`)."
+    },
+    {
+      "id": "e137a33c3299",
+      "name": "92cc59cbc348",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "Helper `runIngest(args ...string) (stdout, stderr string, exitCode int)` wraps the command's `Run`."
+    },
+    {
+      "id": "d052682b6b64",
+      "name": "7c36e78a1f51",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "**Given** the fixture has been edited so that `beta/arch_handler.md` and `alpha/test_widget_logic.md` are modified relative to the snapshot, and no other content changed"
+    },
+    {
+      "id": "aa21198c689c",
+      "name": "7a8ca72ba49a",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "**Given** the fixture has been edited to introduce a new content leaf of a task-producing kind (a new component referenced from `alpha/module.json`), so the diff contains an `added` entry"
+    },
+    {
+      "id": "986e48e441cd",
+      "name": "8972b639d085",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "**Given** the fixture has been edited to delete a leaf (a data_flow removed from `beta/module.json`) whose [[c2674677ac57]] fold still shows a `task_created` with no `task_closed` (no completion is journaled)"
+    },
+    {
+      "id": "5daa9a3fb913",
+      "name": "b8620be66405",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "**Given** the fixture has been edited to add a requirement, add and remove an api, add a data_flow, and remove a component and a test_section"
+    },
+    {
+      "id": "ddcde4ff3dd5",
+      "name": "9d058737c4de",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "**Given** the fixture has been edited to add a whole module — a new directory with its `module.json`, listed in `project.json` — so the diff carries an `added` `meta` leaf"
+    },
+    {
+      "id": "433efe14157e",
+      "name": "6c51034f9560",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "**Given** the fixture is byte-identical to the snapshot"
+    },
+    {
+      "id": "c24c2e9f6f92",
+      "name": "4a6f591f8597",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "**Given** a previous refresh run completed successfully and appended events"
+    },
+    {
+      "id": "3e8cfe4e17ab",
+      "name": "f3773690d8c2",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "**Given** a fixture where one leaf drifted content-only AND one new component has been added"
+    },
+    {
+      "id": "7c46da0ffee7",
+      "name": "271d3b4fe011",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "**Given** the structural-set fixture above, run once with no profile file and once with a `spec/profile.json` byte-identical to the default declaration"
+    },
+    {
+      "id": "4793013ef297",
+      "name": "fb83c3723150",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "**Given** an initialised project whose snapshot is present — as [[063aeb01cdfe]] seeded it, or any later state — but whose [[c2674677ac57]] contains zero lines"
+    },
+    {
+      "id": "6a1891f985c4",
+      "name": "dd0576403edc",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "**Given** the changeset or receipts file contains any ops"
+    },
+    {
+      "id": "aefb94bf3427",
+      "name": "fa3bd710494e",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "**Given** the snapshot write step fails (FS error simulated by an unwritable target)"
+    },
+    {
+      "id": "6792705ac1f0",
+      "name": "ed38e7a35528",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "In-code Go fixtures, no on-disk testdata (the package convention)."
+    },
+    {
+      "id": "b7b882eeab36",
+      "name": "1e2a5b101e45",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "The handler-level tests in `ingest/refresh_test.go` build a two-module spec tree, seed its snapshot and [[c2674677ac57]] via a fixture helper, then introduce per-scenario drift by editing content files (headline), adding or removing `module.json` entries (refusal gates), or seeding a `task_created` with no `task_closed` for a node about to be removed (the absorbed-removal scenario's precondition)."
+    },
+    {
+      "id": "2904357154b1",
+      "name": "cd89049d8354",
+      "owner": "a483524c406c",
+      "kind": "statement",
+      "text": "The command-level tests in `cmd/spex/ingest_test.go` drive [[3589714e50f8]] `--mode refresh` end-to-end, seeding the baseline by running a complete normal-mode ingest first."
+    }
+  ]
+}

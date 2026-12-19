@@ -1,0 +1,317 @@
+{
+  "name": "validator",
+  "description": "The spex tool's validator of spec directories.",
+  "requirements": [
+    {
+      "id": "8599f07272ad",
+      "name": "JSON schema conformance",
+      "description": "",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
+    },
+    {
+      "id": "5a1ce39e1c9d",
+      "name": "Content path resolution",
+      "description": "",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
+    },
+    {
+      "id": "d0451520f7be",
+      "name": "DAG acyclicity",
+      "description": "",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1",
+      "depends_on": [
+        "8599f07272ad"
+      ]
+    },
+    {
+      "id": "707094f8868b",
+      "name": "ID uniqueness",
+      "description": "",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
+    },
+    {
+      "id": "4b399b1c568f",
+      "name": "Cross-reference integrity",
+      "description": "",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1",
+      "depends_on": [
+        "707094f8868b"
+      ]
+    },
+    {
+      "id": "608f8ca2e1b0",
+      "name": "Structured error output",
+      "description": "",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
+    },
+    {
+      "id": "b42c5cdf874b",
+      "name": "Fast validation",
+      "description": "",
+      "type": "non_functional",
+      "preq_id": "afc25fb6c8e8"
+    },
+    {
+      "id": "b95862937dd0",
+      "name": "Self-validate",
+      "description": "",
+      "type": "non_functional",
+      "preq_id": "54de5bdaa9a5"
+    },
+    {
+      "id": "7f53c3f63360",
+      "name": "Module name consistency",
+      "description": "",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
+    },
+    {
+      "id": "530dc49d7135",
+      "name": "Test content path resolution",
+      "description": "",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1",
+      "depends_on": [
+        "8599f07272ad"
+      ]
+    },
+    {
+      "id": "a88e6fb4463d",
+      "name": "Test coverage checking",
+      "description": "",
+      "type": "functional",
+      "preq_id": "92dfddf840b0"
+    },
+    {
+      "id": "9445f0fe054d",
+      "name": "Validate priority on project requirements",
+      "description": "",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
+    },
+    {
+      "id": "168ae8fde8e2",
+      "name": "Requirement coverage validation",
+      "description": "",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
+    },
+    {
+      "id": "d99ef6b9b776",
+      "name": "Validate sections and coupled modules",
+      "description": "",
+      "type": "functional",
+      "preq_id": "a65bbd37c7ec"
+    },
+    {
+      "id": "46a3e6b9087d",
+      "name": "Format v1 conformance",
+      "description": "",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
+    }
+  ],
+  "components": [
+    {
+      "id": "651d5315eebf",
+      "name": "SchemaChecker",
+      "description": "The validator's schema conformance check.",
+      "content": "arch_schema_checker.md",
+      "implements": [
+        "8599f07272ad",
+        "b42c5cdf874b",
+        "b95862937dd0"
+      ]
+    },
+    {
+      "id": "5dcca0dab9bd",
+      "name": "ContentResolver",
+      "description": "The validator's content path check.",
+      "content": "arch_content_resolver.md",
+      "implements": [
+        "5a1ce39e1c9d",
+        "530dc49d7135"
+      ]
+    },
+    {
+      "id": "c6c770a59d68",
+      "name": "DAGChecker",
+      "description": "The validator's `dag` check.",
+      "content": "arch_dag_checker.md",
+      "implements": [
+        "d0451520f7be"
+      ],
+      "uses": [
+        "651d5315eebf"
+      ]
+    },
+    {
+      "id": "00beeeda5ddd",
+      "name": "IDValidator",
+      "description": "The validator's identity-hash and cross-reference check.",
+      "content": "arch_id_validator.md",
+      "implements": [
+        "707094f8868b",
+        "4b399b1c568f",
+        "9445f0fe054d"
+      ]
+    },
+    {
+      "id": "0f98ca780873",
+      "name": "ErrorReporter",
+      "description": "The validator's report builder.",
+      "content": "arch_error_reporter.md",
+      "implements": [
+        "608f8ca2e1b0"
+      ]
+    },
+    {
+      "id": "59235a75aa44",
+      "name": "ValidateCommand",
+      "description": "The validator's command-line entry point.",
+      "content": "arch_validate_command.md",
+      "implements": [
+        "608f8ca2e1b0",
+        "b42c5cdf874b"
+      ],
+      "uses": [
+        "651d5315eebf",
+        "5dcca0dab9bd",
+        "c6c770a59d68",
+        "00beeeda5ddd",
+        "0f98ca780873",
+        "88dd4060cb44",
+        "ed7a40b68995",
+        "c7d0282b0e05",
+        "e36112523589",
+        "6391fca96e9c"
+      ]
+    },
+    {
+      "id": "88dd4060cb44",
+      "name": "NameConsistencyChecker",
+      "description": "The validator's module name check.",
+      "content": "arch_name_consistency_checker.md",
+      "implements": [
+        "7f53c3f63360"
+      ]
+    },
+    {
+      "id": "ed7a40b68995",
+      "name": "TestCoverageChecker",
+      "description": "The validator's test coverage check.",
+      "content": "arch_test_coverage_checker.md",
+      "implements": [
+        "a88e6fb4463d"
+      ]
+    },
+    {
+      "id": "c7d0282b0e05",
+      "name": "RequirementCoverageChecker",
+      "description": "The validator's requirement coverage check.",
+      "content": "arch_requirement_coverage_checker.md",
+      "implements": [
+        "168ae8fde8e2"
+      ]
+    },
+    {
+      "id": "e36112523589",
+      "name": "CoupledSectionChecker",
+      "description": "The validator's check of the sections array.",
+      "content": "arch_coupled_section_checker.md",
+      "implements": [
+        "d99ef6b9b776"
+      ],
+      "uses": [
+        "651d5315eebf"
+      ]
+    },
+    {
+      "id": "6391fca96e9c",
+      "name": "FormatChecker",
+      "description": "The validator's format v1 check.",
+      "content": "arch_format_checker.md",
+      "implements": [
+        "46a3e6b9087d"
+      ]
+    }
+  ],
+  "data_flows": [
+    {
+      "id": "832e170fa3c0",
+      "name": "Validation pipeline",
+      "description": "The flow of a spec directory through the validator's checks into its report.",
+      "content": "flow_validation_pipeline.md",
+      "uses": [
+        "651d5315eebf",
+        "5dcca0dab9bd",
+        "c6c770a59d68",
+        "00beeeda5ddd",
+        "0f98ca780873",
+        "88dd4060cb44",
+        "ed7a40b68995",
+        "c7d0282b0e05",
+        "e36112523589",
+        "6391fca96e9c"
+      ]
+    }
+  ],
+  "test_sections": [
+    {
+      "id": "15019980fcea",
+      "name": "Conformance and content tests",
+      "content": "test_conformance_and_content.md",
+      "describes": [
+        "651d5315eebf",
+        "5dcca0dab9bd"
+      ]
+    },
+    {
+      "id": "15d919047039",
+      "name": "Name and coverage tests",
+      "content": "test_name_and_coverage.md",
+      "describes": [
+        "88dd4060cb44",
+        "ed7a40b68995"
+      ]
+    },
+    {
+      "id": "dad7c5e68169",
+      "name": "Validation pipeline tests",
+      "content": "test_validation_pipeline.md",
+      "describes": [
+        "0f98ca780873",
+        "59235a75aa44",
+        "c6c770a59d68",
+        "00beeeda5ddd",
+        "e36112523589",
+        "c7d0282b0e05"
+      ]
+    },
+    {
+      "id": "04bb3f3f91b2",
+      "name": "Format conformance tests",
+      "description": "Acceptance scenarios of the format check.",
+      "content": "test_format_conformance.md",
+      "describes": [
+        "6391fca96e9c"
+      ]
+    }
+  ],
+  "apis": [
+    {
+      "id": "528f91e5fb7d",
+      "name": "spex validate",
+      "provided_by": [
+        "59235a75aa44"
+      ],
+      "group": "cli"
+    }
+  ]
+}

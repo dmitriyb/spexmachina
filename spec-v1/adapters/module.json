@@ -1,0 +1,125 @@
+{
+  "name": "adapters",
+  "description": "Adapters between spex and a task tracker.",
+  "requirements": [
+    {
+      "id": "4277dbd90063",
+      "preq_id": "81f8102ae1b5",
+      "type": "functional",
+      "name": "Read changeset v1",
+      "description": ""
+    },
+    {
+      "id": "2f0a1f1152a0",
+      "preq_id": "81f8102ae1b5",
+      "type": "functional",
+      "name": "Op ID substitution table",
+      "description": ""
+    },
+    {
+      "id": "a2645b77b8bc",
+      "preq_id": "81f8102ae1b5",
+      "type": "functional",
+      "name": "Resolve three ref shapes",
+      "description": ""
+    },
+    {
+      "id": "b8d894dff9b5",
+      "preq_id": "6faeb216618a",
+      "type": "functional",
+      "name": "Idempotent create via label",
+      "description": ""
+    },
+    {
+      "id": "7bad082a34b6",
+      "preq_id": "6faeb216618a",
+      "type": "functional",
+      "name": "Idempotent close via label",
+      "description": ""
+    },
+    {
+      "id": "3486b44f4f64",
+      "preq_id": "81f8102ae1b5",
+      "type": "functional",
+      "name": "Write receipts v1",
+      "description": ""
+    },
+    {
+      "id": "970260050e3e",
+      "preq_id": "92dfddf840b0",
+      "type": "functional",
+      "name": "Integration test against real br",
+      "description": ""
+    },
+    {
+      "id": "7c2fea6b1963",
+      "preq_id": "81f8102ae1b5",
+      "type": "non_functional",
+      "name": "Reference implementation scope",
+      "description": ""
+    },
+    {
+      "id": "fcb32354630e",
+      "preq_id": "81f8102ae1b5",
+      "type": "functional",
+      "name": "Apply retarget ops",
+      "description": ""
+    }
+  ],
+  "components": [
+    {
+      "id": "7f2e76cecab3",
+      "name": "BrReferenceAdapter",
+      "description": "The reference adapter: the scripts `scripts/export-br.sh` and `scripts/apply-br.sh`.",
+      "content": "arch_br_reference_adapter.md",
+      "implements": [
+        "4277dbd90063",
+        "2f0a1f1152a0",
+        "a2645b77b8bc",
+        "b8d894dff9b5",
+        "7bad082a34b6",
+        "3486b44f4f64",
+        "970260050e3e",
+        "7c2fea6b1963",
+        "fcb32354630e"
+      ]
+    }
+  ],
+  "data_flows": [
+    {
+      "id": "703128d3ebd6",
+      "name": "Adapter flow",
+      "description": "The two passes of [[7f2e76cecab3]] over one cycle.",
+      "content": "flow_adapter.md",
+      "uses": [
+        "7f2e76cecab3"
+      ]
+    }
+  ],
+  "test_sections": [
+    {
+      "id": "99a021074f54",
+      "name": "Idempotency tests",
+      "content": "test_idempotency.md",
+      "describes": [
+        "7f2e76cecab3"
+      ]
+    },
+    {
+      "id": "6ba400aaeb0f",
+      "name": "Substitution table tests",
+      "content": "test_substitution_table.md",
+      "describes": [
+        "7f2e76cecab3"
+      ]
+    },
+    {
+      "id": "e62fbe481413",
+      "name": "Br integration test",
+      "content": "test_br_integration.md",
+      "describes": [
+        "7f2e76cecab3"
+      ]
+    }
+  ]
+}

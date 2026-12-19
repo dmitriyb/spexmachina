@@ -1,0 +1,1314 @@
+{
+  "units": [
+    {
+      "id": "a9433d269ec9",
+      "name": "b1ad378504bd",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "[[24180f55c0b4]] opens the proposal's lifecycle, before the spec change, with the `registered` event."
+    },
+    {
+      "id": "739d835ae6bb",
+      "name": "55d887d012e4",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "The proposal epic's `task_created` event references the proposal's `registered` event."
+    },
+    {
+      "id": "7e10d986a408",
+      "name": "802fc64e053c",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "A run of [[ac3c6ca0b337]] refused by the git-head pre-flight writes a message to stderr."
+    },
+    {
+      "id": "75b11241c327",
+      "name": "307315681b2d",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "When the `--git-head` flag of [[ac3c6ca0b337]] is missing, the error names the flag."
+    },
+    {
+      "id": "54d272fc903d",
+      "name": "4672a2c4a678",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "The proposal reference is the proposal file's stem, of the form `YYYY-MM-DD-name`."
+    },
+    {
+      "id": "bec8ab353c57",
+      "name": "0b23d6c117e1",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "A change proposal has the H1 heading `# Change Proposal: <title>`."
+    },
+    {
+      "id": "f5cd7c943d9d",
+      "name": "b2da53d16077",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "[[ac3c6ca0b337]] reads the proposal from the file path it takes."
+    },
+    {
+      "id": "833e7ae272f0",
+      "name": "66c14f6128e1",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "[[ac3c6ca0b337]] takes the git head from the caller, through the `--git-head` flag."
+    },
+    {
+      "id": "accafedb7d88",
+      "name": "b9ff92c7bcba",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "spex never calls git to obtain the git head for registration."
+    },
+    {
+      "id": "954d2fd146fd",
+      "name": "b86e27116f80",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "The pre-flight of [[ac3c6ca0b337]] refuses a run whose git head is absent or does not match `^[0-9a-f]{7,40}$`, before the proposal file is read and before [[24180f55c0b4]] is reached."
+    },
+    {
+      "id": "ba4294ad582f",
+      "name": "d8dc0837e948",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "[[ac3c6ca0b337]] does not default an absent git head to empty."
+    },
+    {
+      "id": "656788a3745b",
+      "name": "a850f106d458",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "The registered event's eid is `<git_head>:<slug>`."
+    },
+    {
+      "id": "2181e7acc78e",
+      "name": "a047eb9e84c2",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "The registered event's eid is deterministic."
+    },
+    {
+      "id": "626d6a4c8c1b",
+      "name": "223215ddfd7f",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "[[ac3c6ca0b337]] checks its argument count before any flag."
+    },
+    {
+      "id": "10c551ca3b02",
+      "name": "55849f3f5c1c",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "[[ac3c6ca0b337]] invoked with neither a path nor a head reports the missing proposal path, not the missing flag."
+    },
+    {
+      "id": "4f3de44c9145",
+      "name": "4bc261cad6f5",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "On success [[ac3c6ca0b337]] writes one line to stdout, `registered: <spec-dir>/proposals/<filename>`, where `<filename>` is the basename [[24180f55c0b4]] chose and `<spec-dir>` is the spec directory the run resolved."
+    },
+    {
+      "id": "14480a8e3378",
+      "name": "6145421ccd28",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "A refused registration returns an error to the caller with a non-zero exit, and [[ac3c6ca0b337]] writes nothing to stdout."
+    },
+    {
+      "id": "b4bc322924da",
+      "name": "3e3a035b4a26",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "[[24180f55c0b4]] is the component that creates proposal files: it copies the proposal file into the proposals directory of the spec directory, `spec/proposals/`."
+    },
+    {
+      "id": "0fa41082e01d",
+      "name": "2e63e8128541",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "[[24180f55c0b4]] checks that the sections the proposal's type requires are present."
+    },
+    {
+      "id": "1c2cd70e15b8",
+      "name": "cc600a54ff4d",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "A proposal missing a section its type requires is refused at registration."
+    },
+    {
+      "id": "5d2ec91bc24b",
+      "name": "a1e5eb16bc97",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "A successful registration appends one `registered` event line to the [[c2674677ac57]] of the project it registers into, the one the project's pre-flight resolves."
+    },
+    {
+      "id": "348ddae43b60",
+      "name": "6582cf8a150b",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "Besides the copied proposal file and its `registered` event, a registration leaves no mark."
+    },
+    {
+      "id": "42ea495f06b4",
+      "name": "38840133775a",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "[[24180f55c0b4]] decides what the registered proposal file is called, naming the copy `YYYY-MM-DD-<name>.md`."
+    },
+    {
+      "id": "b1fea24ab391",
+      "name": "4932fa9e22f0",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "When the source file is not named `YYYY-MM-DD-<name>.md`, [[24180f55c0b4]] builds the copy's name from today's date and a slug derived from the source's first heading, the H1."
+    },
+    {
+      "id": "b36a47b19fcb",
+      "name": "9654203188b7",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "A refused registration creates no file in `spec/proposals/` and appends nothing to the [[c2674677ac57]]."
+    },
+    {
+      "id": "5e1c79d50a7b",
+      "name": "4b33c44604d6",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "A proposal whose type cannot be detected is refused at registration with an error saying the type could not be detected from its headings."
+    },
+    {
+      "id": "2fd8d1fa9b1e",
+      "name": "2474d7b2eba2",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "Vision is a required section of a project proposal."
+    },
+    {
+      "id": "e5fc9c75d9ef",
+      "name": "b72cc64c5c1b",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "Modules is a required section of a project proposal."
+    },
+    {
+      "id": "102cd9d7d33b",
+      "name": "7b80286d7e3e",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "Key requirements is a required section of a project proposal."
+    },
+    {
+      "id": "dddf8049ae22",
+      "name": "c1d1ecbd3e19",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "Design decisions is a required section of a project proposal."
+    },
+    {
+      "id": "0296fbed1ca3",
+      "name": "984a8bed67de",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "Context is a required section of a change proposal."
+    },
+    {
+      "id": "de87285f0fac",
+      "name": "2480a6e9e316",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "Proposed change is a required section of a change proposal."
+    },
+    {
+      "id": "b7a2988efb50",
+      "name": "f3404bf27ac0",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "Impact expectation is a required section of a change proposal."
+    },
+    {
+      "id": "aa464af1395e",
+      "name": "c51909bcb474",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "The proposal's type is detected from its section headings."
+    },
+    {
+      "id": "16ae74103f69",
+      "name": "89f703853847",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "A file with a `## Vision` heading is a project proposal."
+    },
+    {
+      "id": "9c979e13b2ab",
+      "name": "de195b31afc8",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "Heading matching is case-insensitive, both in type detection and in the required-section check."
+    },
+    {
+      "id": "19e67ea6d7e5",
+      "name": "51ad946c3be2",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "[[24180f55c0b4]] accepts any optional section."
+    },
+    {
+      "id": "3d4a069bfd9c",
+      "name": "4b8598c62e1c",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "Registration reports every missing section, not only the first."
+    },
+    {
+      "id": "20e3afb9c0de",
+      "name": "501ad52f26d4",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "A proposal already registered under the filename the run would choose is refused as already registered."
+    },
+    {
+      "id": "c9d287dcd1ea",
+      "name": "2125193c7821",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "[[24180f55c0b4]] returns no directory part with what it reports, so a caller that names a directory names its own."
+    },
+    {
+      "id": "80a60296c516",
+      "name": "681e9c25a43d",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "The proposal reference is the value passed to the `--proposal` flag of [[ca0f477fdded]]."
+    },
+    {
+      "id": "c9017946654c",
+      "name": "29c2cbaaab8f",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "The proposal epic is resolvable through the `registered` event, not through tracker state."
+    },
+    {
+      "id": "3e0a390fc5f6",
+      "name": "3ba9b31b1eab",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "The append of the `registered` event is idempotent by eid."
+    },
+    {
+      "id": "ad09c8c955f7",
+      "name": "faed356d48cb",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "No ordering leaves a registered file without its `registered` event."
+    },
+    {
+      "id": "61300e30c290",
+      "name": "16f7763380fd",
+      "owner": "2b62ad5e8ef2",
+      "kind": "statement",
+      "text": "The registered copy is written with mode 0644."
+    },
+    {
+      "id": "0c9a7c4ad07a",
+      "name": "ca390d86ff09",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "The proposal module manages the proposal lifecycle: registration, structure validation, history and templates."
+    },
+    {
+      "id": "6dea601cc177",
+      "name": "1416f0e3898c",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "The proposal module bookends the proposal's lifecycle: history viewing happens after the spec change."
+    },
+    {
+      "id": "91dcf84835f6",
+      "name": "890393202dc1",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "[[97f73ced5a02]] writes the rendered history to a destination its caller provides."
+    },
+    {
+      "id": "f89d4861b14e",
+      "name": "61d207b84469",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "[[97f73ced5a02]] resolves the proposal file of each group at `spec/proposals/<stem>.md` when it renders."
+    },
+    {
+      "id": "696ab3ebfd38",
+      "name": "22be2ae06b71",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "[[97f73ced5a02]] reads a proposal's title from the H1 heading of its proposal file."
+    },
+    {
+      "id": "be8aa5ffff89",
+      "name": "eacea80e7e74",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "[[24180f55c0b4]] and [[97f73ced5a02]] are coupled only by the naming convention on the proposal's stem."
+    },
+    {
+      "id": "7dcae67fb3c5",
+      "name": "ae1caf88ba3b",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "[[97f73ced5a02]] reads nothing [[24180f55c0b4]] wrote beyond the proposal file."
+    },
+    {
+      "id": "29a9c19165c9",
+      "name": "100c429aa70d",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "In the JSON output of [[44a9d44c7eec]], a proposal's `filename` is `<stem>.md`."
+    },
+    {
+      "id": "34fc54143d66",
+      "name": "6bf91ae00328",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "In the JSON output of [[44a9d44c7eec]], a proposal's `tasks` list keeps the order the input supplied."
+    },
+    {
+      "id": "96479773773e",
+      "name": "796669f1f8aa",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "In the JSON output of [[44a9d44c7eec]], a task's `id` is the tracker's task id."
+    },
+    {
+      "id": "1af95613fbba",
+      "name": "af910d2afa9e",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "In the JSON output of [[44a9d44c7eec]], a task's `status` is the status the input reported."
+    },
+    {
+      "id": "b8e34ce2ecb3",
+      "name": "0b3ec01f22f9",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "In the JSON output of [[44a9d44c7eec]], a task's `action` is `created` or `closed`, derived from its status."
+    },
+    {
+      "id": "babac4a7079a",
+      "name": "3e564e5b8e54",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "In the JSON output of [[44a9d44c7eec]], a task's `summary` is the task's title."
+    },
+    {
+      "id": "ac96014fe15c",
+      "name": "8d21e586a0ec",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "[[44a9d44c7eec]] reads and emits no epic task id."
+    },
+    {
+      "id": "b1467447cac5",
+      "name": "d9eb90e406d6",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "The authored proposal, the spec files, the pipeline's artifacts and the tracker's tasks lie outside the proposal module."
+    },
+    {
+      "id": "ed7802b5a69f",
+      "name": "cdd85b0215e1",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "`changeset.json` leads with the proposal-epic create op, and `receipts.json` carries a task id for every executed op."
+    },
+    {
+      "id": "d554c036a806",
+      "name": "ac76a9232c34",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "Two steps of the proposal's lifecycle each leave two marks."
+    },
+    {
+      "id": "5fb965c3b030",
+      "name": "f615aa130d1b",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "[[3589714e50f8]] appends to the [[c2674677ac57]], and rebaselines the merkle[Snapshot] only on a run the adapter reported complete."
+    },
+    {
+      "id": "37169966d06f",
+      "name": "db753512b19c",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "Spec authoring, diff, plan, adapter execution and ingest are handled outside the proposal module."
+    },
+    {
+      "id": "9a527c813bbf",
+      "name": "45994f669c35",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "[[ca0f477fdded]] `--proposal` copies the proposal reference into the changeset."
+    },
+    {
+      "id": "bc4a8ca86853",
+      "name": "8031254ba7ee",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "The proposal-epic create op carries the `spec_node_kind` `proposal_epic`, the proposal reference as its `spec_node_id` and the title `Proposal: <ref>`."
+    },
+    {
+      "id": "2a78572d15c0",
+      "name": "9428bd5721d6",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "Each step of the proposal's lifecycle is derived from the one before it, and the derivation is recorded."
+    },
+    {
+      "id": "a4021bee6285",
+      "name": "a8b430801d41",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "A conversation produces a proposal."
+    },
+    {
+      "id": "30e3119d08d9",
+      "name": "7764ca609192",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "The proposal drives a spec change."
+    },
+    {
+      "id": "bd29dbe810ec",
+      "name": "1d84b82f1cdb",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "The spec change produces a merkle diff."
+    },
+    {
+      "id": "8bbaa6dd95e3",
+      "name": "fa8a617db9e8",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "The diff produces a changeset."
+    },
+    {
+      "id": "380e759cfe3c",
+      "name": "8ca049c53b1d",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "The executed changeset produces receipts."
+    },
+    {
+      "id": "b68e123e6077",
+      "name": "fbe8e0567e34",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "The receipts produce tasks and their events in the [[c2674677ac57]]."
+    },
+    {
+      "id": "af93fb8e83e4",
+      "name": "05483250da31",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "Any point of the proposal's chain can be traced forward or backward."
+    },
+    {
+      "id": "a7bcdbd6e8f4",
+      "name": "4edc3c2fedc9",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "The proposal records why a change was made, and the changeset and receipts record what was executed."
+    },
+    {
+      "id": "fad9073a496c",
+      "name": "e004609013c8",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "[[97f73ced5a02]] groups the tasks it is handed into one group per proposal, keyed by each task's `spec_proposal:<stem>` label and by nothing else."
+    },
+    {
+      "id": "3eccc77aa7a9",
+      "name": "c1dd0c4ac94d",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "[[97f73ced5a02]] traces each task back to the proposal under whose epic it was created."
+    },
+    {
+      "id": "02d8328b7ec9",
+      "name": "1589d1c94baa",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "[[97f73ced5a02]] renders the grouped tasks as the proposal history."
+    },
+    {
+      "id": "5d1926da201e",
+      "name": "5a42371b6a05",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "[[44a9d44c7eec]] does not list proposals from the proposals directory: a proposal that no task's `spec_proposal` label names does not appear in its listing."
+    },
+    {
+      "id": "43af06c0ae20",
+      "name": "aa37f2a0cf24",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "[[44a9d44c7eec]] shows each proposal linked to the task actions it produced."
+    },
+    {
+      "id": "78ec2dc80278",
+      "name": "175ce0da36cd",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "Human-readable text is the default rendering of [[44a9d44c7eec]], not JSON."
+    },
+    {
+      "id": "14e3a56500a8",
+      "name": "839eb432682e",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "The order of the output of [[44a9d44c7eec]] is deliberate."
+    },
+    {
+      "id": "5becfa633b17",
+      "name": "85b5e443bd7f",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "Proposal groups come out in ascending order of proposal stem."
+    },
+    {
+      "id": "84f8e395e07e",
+      "name": "a29afa84d567",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "The ordering is fixed before a rendering is chosen, so the JSON and the text renderings list proposals in the same sequence."
+    },
+    {
+      "id": "09db29fe11e1",
+      "name": "2f2973c87a2e",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "[[97f73ced5a02]] keeps only tasks carrying a `spec_proposal` label."
+    },
+    {
+      "id": "8462370ea263",
+      "name": "88409304fdc4",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "When a task has several `spec_proposal` labels, [[97f73ced5a02]] uses the first."
+    },
+    {
+      "id": "033267b8f99e",
+      "name": "d0e1db115b77",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "A missing proposal file does not make [[44a9d44c7eec]] fail."
+    },
+    {
+      "id": "335c21e22fb4",
+      "name": "84010daaa65d",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "A task whose `spec_proposal` label names a stem with no matching proposal file is still rendered, annotated as `proposal file missing`."
+    },
+    {
+      "id": "df18e76a922a",
+      "name": "3c6617f91219",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "When a proposal file is missing, the task's provenance stays visible, so the user can investigate the missing file."
+    },
+    {
+      "id": "4b5f10906275",
+      "name": "1a21aa0231e7",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "[[44a9d44c7eec]] with `--json` emits the grouped history as valid machine-readable JSON."
+    },
+    {
+      "id": "218da5b0558e",
+      "name": "b221a7c3aaf7",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "The per-proposal task array in the JSON envelope is keyed `tasks`."
+    },
+    {
+      "id": "74c77ee8cf7f",
+      "name": "21258243515c",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "A proposal's date is the `YYYY-MM-DD` prefix of its filename, and nothing but the filename supplies it."
+    },
+    {
+      "id": "532f9e152ddc",
+      "name": "80e316548002",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "The same proposal records over the same directory always render the same envelope."
+    },
+    {
+      "id": "33d613038bfe",
+      "name": "094e8a87494f",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "[[97f73ced5a02]] does not modify tasks or labels."
+    },
+    {
+      "id": "849fbe1f0ac4",
+      "name": "0efa6e456eaa",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "The `--proposal` flag of [[44a9d44c7eec]] keeps only tasks whose `spec_proposal:` label matches the reference given."
+    },
+    {
+      "id": "211371093038",
+      "name": "16581f39aeaf",
+      "owner": "2e38135487be",
+      "kind": "statement",
+      "text": "A trailing `.md` on either side of the `--proposal` comparison of [[44a9d44c7eec]] is tolerated."
+    },
+    {
+      "id": "df72a5ea835a",
+      "name": "420e261c59ed",
+      "owner": "e8c48d1b4cde",
+      "kind": "statement",
+      "text": "[[2fcadf69c5c3]] writes nothing to stdout but the template's bytes."
+    },
+    {
+      "id": "e1fb5bd5e5d9",
+      "name": "350007cd3da2",
+      "owner": "e8c48d1b4cde",
+      "kind": "statement",
+      "text": "An unknown template type is refused by [[cc8adc823719]] with an error naming that type."
+    },
+    {
+      "id": "bd581f1c9ad5",
+      "name": "d425bc542a2d",
+      "owner": "e8c48d1b4cde",
+      "kind": "statement",
+      "text": "[[2fcadf69c5c3]] `project` writes, through [[cc8adc823719]], the full project proposal template to stdout."
+    },
+    {
+      "id": "cd2fb8df7d9b",
+      "name": "896e1b478164",
+      "owner": "e8c48d1b4cde",
+      "kind": "statement",
+      "text": "[[2fcadf69c5c3]] `change` writes, through [[cc8adc823719]], the full change proposal template to stdout."
+    },
+    {
+      "id": "a993b6752dea",
+      "name": "5c9a5eaba2b2",
+      "owner": "e8c48d1b4cde",
+      "kind": "statement",
+      "text": "The templates include every required section with placeholder content."
+    },
+    {
+      "id": "72f69023731a",
+      "name": "255424563d2f",
+      "owner": "e8c48d1b4cde",
+      "kind": "statement",
+      "text": "The project template includes the `## Vision`, `## Modules`, `## Key requirements` and `## Design decisions` headings."
+    },
+    {
+      "id": "d6857ed36348",
+      "name": "f272fd94943c",
+      "owner": "e8c48d1b4cde",
+      "kind": "statement",
+      "text": "The change template carries exactly the Context, Proposed change and Impact expectation sections."
+    },
+    {
+      "id": "7c27e2abbbb0",
+      "name": "fdac96a454c4",
+      "owner": "e8c48d1b4cde",
+      "kind": "statement",
+      "text": "The change template does not offer a `## Retired vocabulary` section; an author adds it by hand."
+    },
+    {
+      "id": "8a0dd6feaad6",
+      "name": "00bfddfe9eae",
+      "owner": "e8c48d1b4cde",
+      "kind": "statement",
+      "text": "The templates are embedded in the binary."
+    },
+    {
+      "id": "163e642e078e",
+      "name": "9978c0bff7f2",
+      "owner": "e8c48d1b4cde",
+      "kind": "statement",
+      "text": "[[2fcadf69c5c3]] requires exactly one type argument."
+    },
+    {
+      "id": "94ab91a3d3c9",
+      "name": "e1f6bc5e6d85",
+      "owner": "e8c48d1b4cde",
+      "kind": "statement",
+      "text": "The templates are static text with no variable substitution."
+    },
+    {
+      "id": "cd59ae5780a2",
+      "name": "61f70cb424b2",
+      "owner": "924cf30cbd58",
+      "kind": "statement",
+      "text": "Everything the proposal module records is committed to git, with no database and no state outside git."
+    },
+    {
+      "id": "6f44de8c3c30",
+      "name": "f771fd115a21",
+      "owner": "924cf30cbd58",
+      "kind": "statement",
+      "text": "Proposals are plain markdown files."
+    },
+    {
+      "id": "877d6ee0a1a5",
+      "name": "c9692c526dc5",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "[[97f73ced5a02]] never reads the [[c2674677ac57]]."
+    },
+    {
+      "id": "68f700d27406",
+      "name": "31966aa7ff68",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "[[44a9d44c7eec]] refuses empty stdin, exiting non-zero."
+    },
+    {
+      "id": "f3ad28bca0d6",
+      "name": "a0239c1a97c9",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "[[97f73ced5a02]] is a pure function over the data it is given; the proposal files it resolves are part of that data."
+    },
+    {
+      "id": "acf6b6517035",
+      "name": "3b1cb56a4342",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "[[97f73ced5a02]] is tested by feeding it fixture task records and checking its output."
+    },
+    {
+      "id": "23162fdab64d",
+      "name": "8b6230f21f59",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "For [[44a9d44c7eec]], [[21bc124a46c0]] reads and parses the task data into task records and hands those records to [[97f73ced5a02]]."
+    },
+    {
+      "id": "f3090aed1518",
+      "name": "1470c67bd606",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "[[97f73ced5a02]] does not fetch tasks or reach into the tracker itself."
+    },
+    {
+      "id": "b3094d86d801",
+      "name": "95c99e4cac7d",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "[[44a9d44c7eec]] reads its task data from stdin rather than from a file."
+    },
+    {
+      "id": "778bac1af65a",
+      "name": "2ed686f23d30",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "The proposal commands invoke no external subprocess and take their input as data from files or stdin, so [[44a9d44c7eec]] never runs the tracker."
+    },
+    {
+      "id": "93d889ed7ff9",
+      "name": "7cbbd7d8de65",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "The proposal surface's lack of subprocesses implements the project requirement No runtime subprocesses, and the surface has no share in that requirement's sole exception."
+    },
+    {
+      "id": "170474de9e53",
+      "name": "6ad4d5a857a7",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "No surface but [[44a9d44c7eec]], which sits outside the pipeline, reads the tracker's listing directly."
+    },
+    {
+      "id": "ade3a4d77a7b",
+      "name": "c8158ff7f652",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "A task record carries the task's id, status, labels and title."
+    },
+    {
+      "id": "e67b0c0e807a",
+      "name": "47cea9573614",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "[[21bc124a46c0]] provides the CLI entry points [[ac3c6ca0b337]], [[44a9d44c7eec]] and [[2fcadf69c5c3]], and wires into them the workers that realise them: [[24180f55c0b4]], [[97f73ced5a02]] and [[cc8adc823719]] respectively."
+    },
+    {
+      "id": "7ddc9860c510",
+      "name": "a055f513842b",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "[[21bc124a46c0]] is the component that runs first for each of [[ac3c6ca0b337]], [[44a9d44c7eec]] and [[2fcadf69c5c3]]."
+    },
+    {
+      "id": "c315cb644a3e",
+      "name": "dca37f254cbd",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "Each of [[ac3c6ca0b337]], [[44a9d44c7eec]] and [[2fcadf69c5c3]] is declared as an api whose `provided_by` names both of its providers."
+    },
+    {
+      "id": "545ef5c19382",
+      "name": "853bc22528fc",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "Declaring both providers of a proposal surface is not redundant."
+    },
+    {
+      "id": "ccdbff6f578f",
+      "name": "0243623b09d7",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "`provided_by` is the only place in the graph that records which worker realises which proposal surface, because the `uses` edges of [[21bc124a46c0]] are the same whichever of the three surfaces is invoked."
+    },
+    {
+      "id": "659ccb64abbe",
+      "name": "ad1946c08c6a",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "Which code [[2fcadf69c5c3]] runs is answered by the spec, without reading the source."
+    },
+    {
+      "id": "bbb70c944eb4",
+      "name": "ace3adee4635",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "The declared names of [[ac3c6ca0b337]], [[44a9d44c7eec]] and [[2fcadf69c5c3]] are the invocation strings alone, without flags."
+    },
+    {
+      "id": "a8f5848f0d6c",
+      "name": "d86186a75b3d",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "A flag change moves no declared api name, while renaming a subcommand changes the api's identity."
+    },
+    {
+      "id": "73997597134a",
+      "name": "c562d2b4531e",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "The input of [[44a9d44c7eec]] is the tracker's own JSON listing of task objects: a JSON array of tasks or the `{\"issues\": [...]}` wrapper that `br list --json` produces."
+    },
+    {
+      "id": "627e9bf85411",
+      "name": "6f7f3dc1a0ed",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "The tracker is whichever tool the user has on `PATH`."
+    },
+    {
+      "id": "fdc29f21fafa",
+      "name": "aec195975548",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "The input of [[44a9d44c7eec]] is deliberately not the task-state artifact [[ca0f477fdded]] reads."
+    },
+    {
+      "id": "b592724ed5f6",
+      "name": "06b4a7c554fd",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "The refusal carries the message `[[44a9d44c7eec]]: no task data on stdin; pipe 'br list --json' or equivalent`."
+    },
+    {
+      "id": "7f6ddc8984d9",
+      "name": "f2fa4953da60",
+      "owner": "76c339aebbcd",
+      "kind": "statement",
+      "text": "Input to [[44a9d44c7eec]] that is not task JSON fails with a non-zero exit and the error `[[44a9d44c7eec]]: parse task JSON: <detail>`."
+    },
+    {
+      "id": "388051f844de",
+      "name": "e60ba03110cc",
+      "owner": "2b62ad5e8ef2",
+      "kind": "rationale",
+      "text": "Without the filename it reports, a caller would have to guess the proposal reference from the same naming rules. — [[a9433d269ec9]], [[739d835ae6bb]], [[7e10d986a408]], [[75b11241c327]], [[54d272fc903d]], [[bec8ab353c57]], [[f5cd7c943d9d]], [[833e7ae272f0]], [[accafedb7d88]], [[954d2fd146fd]], [[ba4294ad582f]], [[656788a3745b]], [[2181e7acc78e]], [[626d6a4c8c1b]], [[10c551ca3b02]], [[4f3de44c9145]], [[14480a8e3378]], [[b4bc322924da]], [[0fa41082e01d]], [[1c2cd70e15b8]], [[5d2ec91bc24b]], [[348ddae43b60]], [[42ea495f06b4]], [[b1fea24ab391]], [[b36a47b19fcb]], [[5e1c79d50a7b]], [[2fd8d1fa9b1e]], [[e5fc9c75d9ef]], [[102cd9d7d33b]], [[dddf8049ae22]], [[0296fbed1ca3]], [[de87285f0fac]], [[b7a2988efb50]], [[aa464af1395e]], [[16ae74103f69]], [[9c979e13b2ab]], [[19e67ea6d7e5]], [[3d4a069bfd9c]], [[20e3afb9c0de]], [[c9d287dcd1ea]], [[80a60296c516]], [[c9017946654c]], [[3e0a390fc5f6]], [[ad09c8c955f7]], [[61300e30c290]]"
+    },
+    {
+      "id": "a4f7386acd3f",
+      "name": "bc239d69962b",
+      "owner": "2e38135487be",
+      "kind": "rationale",
+      "text": "The JSON rendering is there so the history can be piped into other tools. — [[0c9a7c4ad07a]], [[6dea601cc177]], [[91dcf84835f6]], [[f89d4861b14e]], [[696ab3ebfd38]], [[be8aa5ffff89]], [[7dcae67fb3c5]], [[29a9c19165c9]], [[34fc54143d66]], [[96479773773e]], [[1af95613fbba]], [[b8e34ce2ecb3]], [[babac4a7079a]], [[ac96014fe15c]], [[b1467447cac5]], [[ed7802b5a69f]], [[d554c036a806]], [[5fb965c3b030]], [[37169966d06f]], [[9a527c813bbf]], [[bc4a8ca86853]], [[2a78572d15c0]], [[a4021bee6285]], [[30e3119d08d9]], [[bd29dbe810ec]], [[8bbaa6dd95e3]], [[380e759cfe3c]], [[b68e123e6077]], [[af93fb8e83e4]], [[a7bcdbd6e8f4]], [[fad9073a496c]], [[3eccc77aa7a9]], [[02d8328b7ec9]], [[5d1926da201e]], [[43af06c0ae20]], [[78ec2dc80278]], [[14e3a56500a8]], [[5becfa633b17]], [[84f8e395e07e]], [[09db29fe11e1]], [[8462370ea263]], [[033267b8f99e]], [[335c21e22fb4]], [[df18e76a922a]], [[4b5f10906275]], [[218da5b0558e]], [[74c77ee8cf7f]], [[532f9e152ddc]], [[33d613038bfe]], [[849fbe1f0ac4]], [[211371093038]]"
+    },
+    {
+      "id": "449f098cb960",
+      "name": "13ea6b62e1dd",
+      "owner": "e8c48d1b4cde",
+      "kind": "rationale",
+      "text": "A template language would buy a proposal author nothing that placeholder text does not, and would cost the determinism the rest of the pipeline depends on. — [[df72a5ea835a]], [[e1fb5bd5e5d9]], [[bd581f1c9ad5]], [[cd2fb8df7d9b]], [[a993b6752dea]], [[72f69023731a]], [[d6857ed36348]], [[7c27e2abbbb0]], [[8a0dd6feaad6]], [[163e642e078e]], [[94ab91a3d3c9]]"
+    },
+    {
+      "id": "bf0e0443fde2",
+      "name": "d877ee34e950",
+      "owner": "ac3c6ca0b337",
+      "kind": "statement",
+      "text": "The proposal registration command.",
+      "slot": "usage"
+    },
+    {
+      "id": "bb26a56331df",
+      "name": "08ffae1d8111",
+      "owner": "44a9d44c7eec",
+      "kind": "statement",
+      "text": "The proposal history command.",
+      "slot": "usage"
+    },
+    {
+      "id": "ab67303e6271",
+      "name": "8ca38f97c950",
+      "owner": "2fcadf69c5c3",
+      "kind": "statement",
+      "text": "The proposal template command.",
+      "slot": "usage"
+    },
+    {
+      "id": "4fc027542080",
+      "name": "96b7baa2ec39",
+      "owner": "97f73ced5a02",
+      "kind": "data",
+      "text": "2026-02-23-spex-machina.md (project proposal)\n  Created: spexmachina-abc (open)     schema: ProjectSchema\n  Created: spexmachina-def (open)     validator: SchemaChecker\n  ...\n\n2026-04-12-data-flow-contract-layer.md (change proposal)\n  Created: spexmachina-123 (closed)   merkle: DiffCommand\n  Closed:  spexmachina-old (closed)   plan: NodeMatcher\n  ...",
+      "lang": "text"
+    },
+    {
+      "id": "ce9b60bda029",
+      "name": "fe2de881fa45",
+      "owner": "97f73ced5a02",
+      "kind": "data",
+      "text": "<unknown-proposal>.md (proposal file missing)\n  Created: ...",
+      "lang": "text"
+    },
+    {
+      "id": "f23c77ed32cb",
+      "name": "b955320defac",
+      "owner": "97f73ced5a02",
+      "kind": "data",
+      "text": "{\n  \"proposals\": [\n    {\n      \"filename\": \"2026-04-18-decouple-spex-from-br.md\",\n      \"title\": \"Decouple spex binary from br/bd\",\n      \"date\": \"2026-04-18\",\n      \"tasks\": [\n        {\"id\": \"spexmachina-abc\", \"status\": \"open\", \"action\": \"created\", \"summary\": \"emit: ChangesetBuilder\"},\n        ...\n      ]\n    }\n  ]\n}",
+      "lang": "json"
+    },
+    {
+      "id": "5d74613514c2",
+      "name": "ba826f8393b7",
+      "owner": "cc8adc823719",
+      "kind": "data",
+      "text": "# Project Proposal: <Project Name>\n\n## Vision\n\n<Describe the project vision and motivation>\n\n## Modules\n\n### 1. <Module Name>\n\n<Module description>\n\n## Key requirements\n\n### Functional\n\n1. **<Requirement>** — <description>\n\n### Non-functional\n\n1. **<Requirement>** — <description>\n\n## Design decisions\n\n### <Decision title>\n\n<Rationale and alternatives considered>",
+      "lang": "markdown"
+    },
+    {
+      "id": "4ea8446b6a6d",
+      "name": "650be28880f6",
+      "owner": "cc8adc823719",
+      "kind": "data",
+      "text": "# Change Proposal: <Title>\n\n## Context\n\n<What exists today and why it needs to change>\n\n## Proposed change\n\n<What specifically will change in the spec>\n\n## Impact expectation\n\n<Which modules/components are expected to be affected>",
+      "lang": "markdown"
+    },
+    {
+      "id": "d57b1db0d90f",
+      "name": "95b6e32f7f61",
+      "owner": "21bc124a46c0",
+      "kind": "data",
+      "text": "br list --json | spex log --proposal 2026-04-18-decouple-spex-from-br",
+      "lang": "text"
+    },
+    {
+      "id": "1386aef9a2a8",
+      "name": "7c4470fd1950",
+      "owner": "21bc124a46c0",
+      "kind": "data",
+      "text": "br list --json | spex log",
+      "lang": "text"
+    },
+    {
+      "id": "d8f2c9d468c3",
+      "name": "4a5d4eb425bb",
+      "owner": "21bc124a46c0",
+      "kind": "statement",
+      "text": "Register proposal at the command layer."
+    },
+    {
+      "id": "3d43479647eb",
+      "name": "64b0d8f43ae8",
+      "owner": "21bc124a46c0",
+      "kind": "statement",
+      "text": "Provide templates at the command layer."
+    },
+    {
+      "id": "685748eb4c01",
+      "name": "4858e6058eb8",
+      "owner": "21bc124a46c0",
+      "kind": "data",
+      "text": "spex register <proposal-path> --git-head <sha>\nspex log [--proposal <ref>] [--json]   # reads task data on stdin\nspex template <project|change>",
+      "lang": "text"
+    },
+    {
+      "id": "51ad3b5a14be",
+      "name": "6a0b6406a6df",
+      "owner": "1d33b4c6c36e",
+      "kind": "data",
+      "text": "digraph proposal_lifecycle {\n    \"authored proposal\"       [style=dashed];\n    \"24180f55c0b4\"            [label=\"Registrar\\n24180f55\"];\n    \"spec/proposals/<ref>.md\" [style=dashed];\n    \"spec change\"             [style=dashed];\n    \"merkle diff\"             [style=dashed];\n    \"changeset.json\"          [style=dashed];\n    \"receipts.json\"           [style=dashed];\n    \"tracker tasks\"           [style=dashed];\n    \"TaskJournal (.spex/)\"    [style=dashed];\n    \"Snapshot (.spex/)\"       [style=dashed];\n    \"97f73ced5a02\"            [label=\"HistoryViewer\\n97f73ced\"];\n\n    \"authored proposal\"       -> \"24180f55c0b4\"            [label=\"spex register --git-head <sha>\"];\n    \"24180f55c0b4\"            -> \"TaskJournal (.spex/)\"    [label=\"append registered event\"];\n    \"24180f55c0b4\"            -> \"spec/proposals/<ref>.md\" [label=\"validate sections, copy\"];\n    \"spec/proposals/<ref>.md\" -> \"spec change\"             [label=\"/spec\"];\n    \"spec change\"             -> \"merkle diff\"             [label=\"spex validate, diff\"];\n    \"merkle diff\"             -> \"changeset.json\"          [label=\"spex plan --proposal <ref>\"];\n    \"changeset.json\"          -> \"tracker tasks\"           [label=\"scripts/apply-br.sh\"];\n    \"changeset.json\"          -> \"receipts.json\"           [label=\"scripts/apply-br.sh\"];\n    \"receipts.json\"           -> \"TaskJournal (.spex/)\"    [label=\"spex ingest\"];\n    \"receipts.json\"           -> \"Snapshot (.spex/)\"       [label=\"spex ingest\"];\n    \"tracker tasks\"           -> \"97f73ced5a02\"            [label=\"br list --json | spex log\"];\n}",
+      "lang": "dot"
+    },
+    {
+      "id": "e82454b32edf",
+      "name": "19464ae6413c",
+      "owner": "1d33b4c6c36e",
+      "kind": "statement",
+      "text": "The solid nodes are this module's components: [[24180f55c0b4]] opens the lifecycle and [[97f73ced5a02]] closes it. The dashed nodes lie outside this module, and of them two artifacts carry more than their name says."
+    },
+    {
+      "id": "e7fa7c035d1a",
+      "name": "ecd81be92892",
+      "owner": "7885ad439bb9",
+      "kind": "statement",
+      "text": "Checks [[24180f55c0b4]] through direct `Register` calls."
+    },
+    {
+      "id": "8e5093840727",
+      "name": "c3806cd67f3e",
+      "owner": "7885ad439bb9",
+      "kind": "statement",
+      "text": "Temporary directory structure created per test:"
+    },
+    {
+      "id": "a4dbea7f6ad8",
+      "name": "4075a68c018b",
+      "owner": "7885ad439bb9",
+      "kind": "data",
+      "text": "tmpdir/\n  spec/\n    proposals/          # initially empty target directory\n  input/\n    valid-project.md    # project proposal with all required sections\n    partial-project.md  # project proposal missing \"Design decisions\"",
+      "lang": "text"
+    },
+    {
+      "id": "f603d5a681df",
+      "name": "ba7066a28e8c",
+      "owner": "7885ad439bb9",
+      "kind": "statement",
+      "text": "`valid-project.md` contains the four required project sections (Vision, Modules, Key requirements, Design decisions) with placeholder content under each heading."
+    },
+    {
+      "id": "22295c565c6f",
+      "name": "4d7678f2dd0e",
+      "owner": "7885ad439bb9",
+      "kind": "statement",
+      "text": "Every `Register` call carries the fixture git head `cafe1234`, the caller's head; scenario prose omits the argument for brevity. The temp project starts freshly initialised: an empty [[c2674677ac57]], nothing registered."
+    },
+    {
+      "id": "c91906018abb",
+      "name": "90dee6a4c532",
+      "owner": "7885ad439bb9",
+      "kind": "statement",
+      "text": "**Given** `valid-project.md` with all four required H2 sections."
+    },
+    {
+      "id": "5d00f71bcb77",
+      "name": "c7a883bb7de0",
+      "owner": "7885ad439bb9",
+      "kind": "statement",
+      "text": "**Given** `partial-project.md` containing `## Vision`, `## Modules`, `## Key requirements` but missing `## Design decisions`."
+    },
+    {
+      "id": "c011e999d4ac",
+      "name": "d45a53fffc86",
+      "owner": "7885ad439bb9",
+      "kind": "statement",
+      "text": "**Given** a [[c2674677ac57]] already holding the `registered` event a prior interrupted run appended (`eid: \"cafe1234:<stem>\"`), and no file in `spec/proposals/`."
+    },
+    {
+      "id": "985221e2a143",
+      "name": "44dadbeead02",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "Build the `spex` binary from source. Create a temporary directory with a valid spec structure for end-to-end command execution:"
+    },
+    {
+      "id": "1d412e594d6e",
+      "name": "c93843f06c59",
+      "owner": "a20cc3f7f6f1",
+      "kind": "data",
+      "text": "tmpdir/\n  spec/\n    project.json\n    proposals/\n      2026-02-23-spex-machina.md    # existing registered proposal\n  input/\n    new-change.md                   # valid change proposal (Context, Proposed change, Impact expectation)\n    invalid-proposal.md             # missing required sections",
+      "lang": "text"
+    },
+    {
+      "id": "0bca4316b81a",
+      "name": "23452901f666",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "For [[44a9d44c7eec]] scenarios, the test driver writes deterministic task JSON, in the tracker's listing shape, directly into the command's stdin; no tracker runs, so no `br` binary or `$PATH` setup is required."
+    },
+    {
+      "id": "00c7f7333a58",
+      "name": "c19b895cb6e4",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "For exit code tests, run `spex` via `exec.Command` and inspect `cmd.Run()` error / `ExitError.ExitCode()`."
+    },
+    {
+      "id": "fb0e6be1f54a",
+      "name": "380996b4c0f8",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** `new-change.md` is a valid change proposal with all required sections."
+    },
+    {
+      "id": "cd9491bd66f8",
+      "name": "86a3f6fe0759",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** `new-change.md` is valid. Spec directory is at a non-default location `/tmp/myspec/`."
+    },
+    {
+      "id": "1247fd9c0ac8",
+      "name": "0e375fbcfe67",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** `invalid-proposal.md` has headings `## Background` and `## Plan` (neither project nor change type detectable)."
+    },
+    {
+      "id": "88cb19d6f97e",
+      "name": "2e15dd325e35",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** no arguments passed after `register`."
+    },
+    {
+      "id": "134d006d364e",
+      "name": "20d85b42c149",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** the path `input/ghost.md` does not exist."
+    },
+    {
+      "id": "e53181249875",
+      "name": "a4d12bbee233",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** `spec/proposals/` contains `2026-02-23-spex-machina.md` and the task JSON on stdin carries tasks labelled `spec_proposal:2026-02-23-spex-machina`."
+    },
+    {
+      "id": "8115e8c246f8",
+      "name": "28aa4e9bb396",
+      "owner": "a20cc3f7f6f1",
+      "kind": "data",
+      "text": "  2026-02-23-spex-machina.md (project proposal)\n    Created: spexmachina-abc (open)\tProjectSchema",
+      "lang": "text"
+    },
+    {
+      "id": "0009641083ac",
+      "name": "f365184379ee",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** same as S6."
+    },
+    {
+      "id": "5366df6147ee",
+      "name": "ae180cbb6a4a",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** the task JSON on stdin is a non-empty listing in which no task carries a `spec_proposal:` label (whatever `spec/proposals/` holds — the directory is never scanned)."
+    },
+    {
+      "id": "3807e2899977",
+      "name": "64fcec9545e1",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** a proposal file exists at `/tmp/otherspec/proposals/<stem>.md` and the task JSON on stdin carries a task labelled `spec_proposal:<stem>`."
+    },
+    {
+      "id": "a5e8bbafaa3d",
+      "name": "db41e34ac87e",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** the caller pipes nothing in, and [[44a9d44c7eec]] runs no tracker."
+    },
+    {
+      "id": "3874ee7cc6b6",
+      "name": "2d27aa1b609f",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** empty `spec/proposals/` directory."
+    },
+    {
+      "id": "f7a0efc27655",
+      "name": "530d082d992f",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** a valid change proposal file."
+    },
+    {
+      "id": "6bef5bd11d3a",
+      "name": "8a5f0e8f0fc2",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** `spec/proposals` is a symlink to `/tmp/shared-proposals/`."
+    },
+    {
+      "id": "4015bd61a70f",
+      "name": "d120d8f14bb2",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** `spec/proposals/` exists but has permissions 0555 (read + execute only)."
+    },
+    {
+      "id": "c755f7f3347e",
+      "name": "40c58e663a24",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** stdout is not a terminal (piped to another process)."
+    },
+    {
+      "id": "beebc0c8fa90",
+      "name": "7795be680c8d",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** the working directory contains `spec/proposals/` with existing proposals."
+    },
+    {
+      "id": "2fbff44db784",
+      "name": "4a63b62a02e3",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** two valid proposal files `a.md` and `b.md`."
+    },
+    {
+      "id": "a338efcace19",
+      "name": "f3528972fdfb",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** a valid proposal that has already been registered."
+    },
+    {
+      "id": "8227bd639e3f",
+      "name": "9fd390715abe",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** `new-change.md` is a valid change proposal."
+    },
+    {
+      "id": "249df793d779",
+      "name": "c4b259360b93",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** `new-change.md` is a valid change proposal."
+    },
+    {
+      "id": "7581998928f2",
+      "name": "1239db2748e2",
+      "owner": "a20cc3f7f6f1",
+      "kind": "statement",
+      "text": "**Given** stdin carries non-whitespace data that is not task JSON (e.g., a truncated `br list --json` payload)."
+    }
+  ]
+}
