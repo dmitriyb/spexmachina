@@ -1,0 +1,212 @@
+{
+  "name": "schema",
+  "description": "The declared formats of a spec: the spec profile, the JSON Schemas of `project.json`, `module.json` and the `claims.json` units file, the TaskJournal line and task-state schemas, and the identity hash of node ids.",
+  "requirements": [
+    {
+      "id": "f471f2764ab8",
+      "name": "Define project schema",
+      "description": "",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
+    },
+    {
+      "id": "eed2cf85d5c3",
+      "name": "Define module schema",
+      "description": "",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
+    },
+    {
+      "id": "b7c3bccd7c64",
+      "name": "Embed schemas in binary",
+      "description": "",
+      "type": "functional",
+      "preq_id": "6faeb216618a"
+    },
+    {
+      "id": "237fd8ffb610",
+      "name": "Identity hash ID constraints",
+      "description": "",
+      "type": "non_functional",
+      "preq_id": "d5a8407d38e1"
+    },
+    {
+      "id": "80debf6eb776",
+      "name": "Define test_sections in module schema",
+      "description": "",
+      "type": "functional",
+      "preq_id": "92dfddf840b0"
+    },
+    {
+      "id": "43e38a51a7e0",
+      "name": "Define journal-line schema",
+      "description": "",
+      "type": "functional",
+      "preq_id": "9120788210c9"
+    },
+    {
+      "id": "54f935712fd1",
+      "name": "Define task-state schema",
+      "description": "",
+      "type": "functional",
+      "preq_id": "0a0f49f9be9b"
+    },
+    {
+      "id": "581178718888",
+      "name": "Define sections array in project schema",
+      "description": "",
+      "type": "functional",
+      "preq_id": "a65bbd37c7ec"
+    },
+    {
+      "id": "20da31e277e5",
+      "name": "Define section.schema.json convention",
+      "description": "",
+      "type": "functional",
+      "preq_id": "a65bbd37c7ec"
+    },
+    {
+      "id": "5392cca550c4",
+      "name": "Declare the node taxonomy",
+      "description": "",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
+    },
+    {
+      "id": "ef55248cb3ca",
+      "name": "Generate schemas from the profile",
+      "description": "",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
+    },
+    {
+      "id": "91270a8a2b57",
+      "name": "Declare graph rules",
+      "description": "",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
+    },
+    {
+      "id": "cdc9c58ba097",
+      "name": "Identity hash algorithm",
+      "description": "",
+      "type": "functional",
+      "preq_id": "6faeb216618a"
+    },
+    {
+      "id": "b1baa51bd7a9",
+      "name": "Declare the format version",
+      "description": "",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
+    },
+    {
+      "id": "830c26208b27",
+      "name": "Declare units",
+      "description": "",
+      "type": "functional",
+      "preq_id": "d5a8407d38e1"
+    }
+  ],
+  "components": [
+    {
+      "id": "79946d618829",
+      "name": "ProjectSchema",
+      "description": "The JSON Schema of `project.json`.",
+      "content": "arch_project_schema.md",
+      "implements": [
+        "f471f2764ab8",
+        "237fd8ffb610",
+        "581178718888",
+        "20da31e277e5",
+        "b1baa51bd7a9",
+        "830c26208b27"
+      ]
+    },
+    {
+      "id": "78883b84c32d",
+      "name": "ModuleSchema",
+      "description": "The JSON Schema of `module.json`.",
+      "content": "arch_module_schema.md",
+      "implements": [
+        "eed2cf85d5c3",
+        "237fd8ffb610",
+        "80debf6eb776",
+        "830c26208b27"
+      ]
+    },
+    {
+      "id": "ee88263d6555",
+      "name": "SchemaLoader",
+      "description": "The Go package of the schema module.",
+      "content": "arch_schema_loader.md",
+      "implements": [
+        "b7c3bccd7c64",
+        "ef55248cb3ca",
+        "cdc9c58ba097",
+        "b1baa51bd7a9"
+      ],
+      "uses": [
+        "79946d618829",
+        "78883b84c32d",
+        "65013bcc73e6",
+        "b9ef2bb77f63",
+        "cd726f8b088b"
+      ]
+    },
+    {
+      "id": "cd726f8b088b",
+      "name": "ProfileLoader",
+      "description": "The loader of the spec profile in the schema package.",
+      "content": "arch_profile_loader.md",
+      "implements": [
+        "5392cca550c4",
+        "ef55248cb3ca",
+        "91270a8a2b57",
+        "b1baa51bd7a9",
+        "830c26208b27"
+      ]
+    },
+    {
+      "id": "65013bcc73e6",
+      "name": "JournalLineSchema",
+      "description": "The JSON Schema of an event line.",
+      "content": "arch_journal_line_schema.md",
+      "implements": [
+        "43e38a51a7e0",
+        "b1baa51bd7a9"
+      ]
+    },
+    {
+      "id": "b9ef2bb77f63",
+      "name": "TaskStateSchema",
+      "description": "The JSON Schema of the task-state document.",
+      "content": "arch_task_state_schema.md",
+      "implements": [
+        "54f935712fd1"
+      ]
+    }
+  ],
+  "test_sections": [
+    {
+      "id": "96f944302b78",
+      "name": "Schema validation tests",
+      "content": "test_schema_validation.md",
+      "describes": [
+        "79946d618829",
+        "78883b84c32d"
+      ]
+    },
+    {
+      "id": "8719672c7580",
+      "name": "Schema loading tests",
+      "content": "test_schema_loading.md",
+      "describes": [
+        "ee88263d6555",
+        "cd726f8b088b",
+        "65013bcc73e6",
+        "b9ef2bb77f63"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+# ProfileLoader
+
+## Responsibilities
+
+- [[eb343215ba00]]
+- [[46897dc34e61]]
+- [[df3984dee913]]
+- [[f122adb8ce23]]
+- [[b89e1b1bcd7a]]
+- [[997bdd5d9bd8]]
+- [[e7855b0d9d96]]
+- [[090628338297]]
+- [[15d728853c9c]]
+- [[0fd0f1aaa249]]
+- [[ee50821ae8a2]]
+- [[2097d7b1fea7]]
+- [[e3f180ffe2eb]]
+- [[0fe068f49138]]
+- [[ea3dd8bb316b]]
+- [[29ac5230bf6f]]
+- [[ec3d3a4715a9]]
+- [[ee933984de5e]]
+- [[2454ade2da8d]]
+- [[87d0a1a89c5c]]
+- [[e18aeb79f7ed]]
+
+### The default profile is the golden policy record
+
+- [[d5b28002960a]]
+- [[abd406909d25]]
+- [[07b297d3e091]]
+- [[1ba8f2bb5774]]
+- [[029df4612cdb]]
+- [[dc858f7e911f]]
+- [[b13352569dd3]]
+- [[c38cde0dba2c]]
+- [[3656653c42d1]]
+- [[ca463b679fc4]]
+- [[c8e6ec608caf]]
+- [[c6de7b0d43d0]]
+- [[9ade2ee71b67]]
+- [[6962b358137b]]
+- [[12ca217895fc]]
+- [[07d917d55fb5]]
+- [[c87b077281a8]]
+- [[bb39d1ad8b8f]]
+- [[d5d93b160d47]]
+- [[d6c7fdb2982d]]
+- [[0f0beab82ae7]]
+- [[6f3ed5ed3e43]]
+- [[11c505691b38]]
+- [[61b47ddc74f4]]
+- [[7beaf5c66730]]
+
+### Fixed points
+
+- [[320a93a45a28]]
+- [[8b5ba631cf96]]
+- [[76c31e10f03a]]
+- [[fabb6d516f26]]
+- [[63a02bebe2bd]]
+- [[b5d5c7a7264b]]
+- [[8ac2fa0bd87a]]
+- [[49491952cbc1]]
+- [[1d47b3a78238]]
+
+### Observability
+
+- [[a3c991f25750]]
+- [[c4f0db132bd9]]

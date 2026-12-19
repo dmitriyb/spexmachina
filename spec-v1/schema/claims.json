@@ -1,0 +1,1900 @@
+{
+  "units": [
+    {
+      "id": "b8fe7e8c7cf0",
+      "name": "62c51d47cb5d",
+      "owner": "f471f2764ab8",
+      "kind": "statement",
+      "text": "[[79946d618829]] requires only `name` and `modules` at the top level, and `modules` must carry at least one entry."
+    },
+    {
+      "id": "7a164bbed1da",
+      "name": "2adfa8e0b343",
+      "owner": "f471f2764ab8",
+      "kind": "statement",
+      "text": "A project requirement's `priority` is optional and, when present, an integer from 0 to 4."
+    },
+    {
+      "id": "c1965669dfe5",
+      "name": "208dd7db8dca",
+      "owner": "f471f2764ab8",
+      "kind": "statement",
+      "text": "A project requirement's `derivation` field is optional, and `pending` is its only permitted value."
+    },
+    {
+      "id": "1460a65acee6",
+      "name": "bd9071660753",
+      "owner": "f471f2764ab8",
+      "kind": "statement",
+      "text": "A project requirement carrying no `derivation` field is an ordinary requirement that must be derived."
+    },
+    {
+      "id": "ee6570567286",
+      "name": "434d75bc0d77",
+      "owner": "f471f2764ab8",
+      "kind": "statement",
+      "text": "[[79946d618829]] only admits the `derivation` declaration; what declaring it buys is decided by the validator."
+    },
+    {
+      "id": "751edcee265d",
+      "name": "e07f3270e89b",
+      "owner": "f471f2764ab8",
+      "kind": "statement",
+      "text": "The shipped golden document of [[79946d618829]] holds exactly four `$defs` definitions: the identity-hash definition, `requirement`, `module` and `section`."
+    },
+    {
+      "id": "a9d078fe13d8",
+      "name": "f33a2fa4fb2b",
+      "owner": "f471f2764ab8",
+      "kind": "statement",
+      "text": "`depends_on` links a project requirement to another project requirement."
+    },
+    {
+      "id": "362b78d784a4",
+      "name": "cf2aec5daf16",
+      "owner": "f471f2764ab8",
+      "kind": "statement",
+      "text": "`requires_module` links a module to another module it depends on."
+    },
+    {
+      "id": "7df910f2c859",
+      "name": "26cefb405d12",
+      "owner": "f471f2764ab8",
+      "kind": "statement",
+      "text": "The requirement definition is duplicated in [[78883b84c32d]] rather than shared through a cross-file `$ref`, so each schema document stays self-contained."
+    },
+    {
+      "id": "0919d69d847c",
+      "name": "afa39dd25957",
+      "owner": "f471f2764ab8",
+      "kind": "statement",
+      "text": "Under composition the two requirement definitions are the requirement type's two scope declarations, so their duplication is kept in step by construction."
+    },
+    {
+      "id": "256767c9ea46",
+      "name": "fe7d18476cab",
+      "owner": "f471f2764ab8",
+      "kind": "statement",
+      "text": "Collections are JSON arrays rather than objects keyed by id."
+    },
+    {
+      "id": "01c2e2ef20cb",
+      "name": "df89a3955bdb",
+      "owner": "f471f2764ab8",
+      "kind": "statement",
+      "text": "The JSON Schema of `project.json` defines the structure of a spec's project file."
+    },
+    {
+      "id": "eadb04866748",
+      "name": "78592801763d",
+      "owner": "f471f2764ab8",
+      "kind": "statement",
+      "text": "The schema module holds the JSON Schema of `project.json`."
+    },
+    {
+      "id": "7b0d34e425b9",
+      "name": "f8aaab3fdcba",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "The declarations the `module.json` schema admits include requirements, components, data flows and the `apis` array."
+    },
+    {
+      "id": "870925d57074",
+      "name": "30b3dd071005",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "`name` is the only required property at the module level of `module.json`."
+    },
+    {
+      "id": "055aee88d943",
+      "name": "f0a2f00e0a4c",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "The small required set at the module level of `module.json` enables incremental authoring."
+    },
+    {
+      "id": "92c790dd398d",
+      "name": "b40d44612c33",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "A module requirement must carry `preq_id`."
+    },
+    {
+      "id": "537af64a6f4f",
+      "name": "19ad7a88049e",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "A module requirement derives by construction from the project requirement its `preq_id` traces it to."
+    },
+    {
+      "id": "5cdee27d47f5",
+      "name": "f2ac86847401",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "A requirement's `depends_on` references other requirements within the module."
+    },
+    {
+      "id": "65f21190cbf0",
+      "name": "f8d19ccc0737",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "A component's `implements` references the module requirements it fulfils."
+    },
+    {
+      "id": "e7c7b569e988",
+      "name": "0cf25a566a32",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "A component's `uses` references the components it depends on."
+    },
+    {
+      "id": "769a321ef28f",
+      "name": "b63f0abe1cca",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "A data flow's `uses` references the components involved in it."
+    },
+    {
+      "id": "cc51788d15e7",
+      "name": "659ed0beb35f",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "A content-bearing node's `content` field links it to its markdown leaf as a `described_in` edge."
+    },
+    {
+      "id": "56eb839caa12",
+      "name": "20812d5b26c9",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "Content paths in `module.json` are relative to the module directory."
+    },
+    {
+      "id": "c4113b31eb2d",
+      "name": "3d344860f7bd",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "A module's `apis` array names its external surface entry points."
+    },
+    {
+      "id": "9971f8292d31",
+      "name": "a1c3e708794b",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "An api has no content leaf."
+    },
+    {
+      "id": "6468d714cb78",
+      "name": "254d1bad9fc3",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "An api's `name` is the surface string exactly as a caller writes it, never a signature."
+    },
+    {
+      "id": "d8896559f348",
+      "name": "f146595e471b",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "Api names are unique across the whole project, and [[528f91e5fb7d]] names both declarers of a duplicate."
+    },
+    {
+      "id": "02ec305741ec",
+      "name": "96464c84503b",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "An api's `provided_by` lists the components in its own module that realise the entry point."
+    },
+    {
+      "id": "104da1e2e23e",
+      "name": "f0113e888f8b",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "An api's `group` is a freeform label for renderers that spex never branches on."
+    },
+    {
+      "id": "87a6fc2e9f6f",
+      "name": "275c15e875b6",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "The JSON Schema of `module.json` defines the structure of each module file of a spec: what a module may declare."
+    },
+    {
+      "id": "3a63b715f8e5",
+      "name": "bc5069c7e842",
+      "owner": "b7c3bccd7c64",
+      "kind": "statement",
+      "text": "[[ee88263d6555]] is the spex binary's schema authority."
+    },
+    {
+      "id": "d5b28002960a",
+      "name": "5ef676ce9f54",
+      "owner": "b7c3bccd7c64",
+      "kind": "statement",
+      "text": "The built-in default profile is a document in the same format as `spec/profile.json`, not hand-authored code values."
+    },
+    {
+      "id": "b129d5d88b8d",
+      "name": "f9648ab9b0e4",
+      "owner": "b7c3bccd7c64",
+      "kind": "statement",
+      "text": "[[ee88263d6555]] offers five reads, one per schema."
+    },
+    {
+      "id": "96bb40632ec8",
+      "name": "0a62ab6427d7",
+      "owner": "b7c3bccd7c64",
+      "kind": "statement",
+      "text": "[[ee88263d6555]] hands each schema document back unparsed."
+    },
+    {
+      "id": "4932241d6ac2",
+      "name": "b74c6af1c553",
+      "owner": "b7c3bccd7c64",
+      "kind": "statement",
+      "text": "Compiling a schema document is the caller's work, so [[ee88263d6555]] depends on no JSON Schema library."
+    },
+    {
+      "id": "abd406909d25",
+      "name": "2b3e4b2309c7",
+      "owner": "b7c3bccd7c64",
+      "kind": "statement",
+      "text": "[[ee88263d6555]] embeds with `go:embed` the frame documents, the built-in default profile, [[65013bcc73e6]] and [[b9ef2bb77f63]], all present in `schema/` at build time."
+    },
+    {
+      "id": "390d15274b45",
+      "name": "7156964f332f",
+      "owner": "b7c3bccd7c64",
+      "kind": "statement",
+      "text": "The `spex` binary needs no external file at runtime apart from the optional `spec/profile.json`, the only file [[ee88263d6555]] may read."
+    },
+    {
+      "id": "4ee919fe5ffd",
+      "name": "bc5c6e2254ff",
+      "owner": "b7c3bccd7c64",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]] line and task-state reads of [[ee88263d6555]] return the committed files' bytes, not composed documents."
+    },
+    {
+      "id": "27548cc05a37",
+      "name": "418458c33d3e",
+      "owner": "b7c3bccd7c64",
+      "kind": "statement",
+      "text": "Given the same binary version and the same profile, each schema read returns the same bytes on every call, in every process and on every platform, the resolved profile and the composed schemas byte-identical."
+    },
+    {
+      "id": "fabb6d516f26",
+      "name": "a9bb125bd168",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "Every `id`, `preq_id` and cross-reference field in the composed schemas is constrained to the 12-character lowercase hex identity-hash pattern `^[a-f0-9]{12}$`."
+    },
+    {
+      "id": "b370999ed6de",
+      "name": "908ae403442e",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "A node id is computed deterministically from the node's identity string, never assigned by hand."
+    },
+    {
+      "id": "abf0477615ad",
+      "name": "274abc87b4b6",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "A module unit's identity string is `<module>/claim/<token>`."
+    },
+    {
+      "id": "1807e2dbb5d5",
+      "name": "6eb692a89989",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "The schema can enforce only that an id has the shape of an identity hash, not that it is the right hash for its node."
+    },
+    {
+      "id": "7beaf5c66730",
+      "name": "2dbbee6c6ef2",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "The requirement type's title-to-name rename moves no identity hash."
+    },
+    {
+      "id": "1130ac1b8000",
+      "name": "ee24b05df123",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "Id uniqueness within an array is enforced not by the schema but by the per-array check of [[00beeeda5ddd]], so [[528f91e5fb7d]] reports a duplicate id as a validation error."
+    },
+    {
+      "id": "5d856b32f3d7",
+      "name": "295a997a1be5",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "A project unit's identity string is `project/claim/<token>`."
+    },
+    {
+      "id": "305f9ad5d91b",
+      "name": "ad9a660cad90",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "The project is not a declared type."
+    },
+    {
+      "id": "a242cb60bdaf",
+      "name": "351d1e22d3e0",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "The parts of a node's identity string are its position in the spec graph, taken from fields the node already carries, so anyone holding the spec source can recompute any id."
+    },
+    {
+      "id": "6f3ed5ed3e43",
+      "name": "2f590f236cc1",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "A project requirement's identity string is `project/requirement/<name>`, read from the requirement's identity-bearing `name` field."
+    },
+    {
+      "id": "9cabf777c372",
+      "name": "a8e6ed013751",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "A module's identity string is `module/<name>`."
+    },
+    {
+      "id": "44232198dc4b",
+      "name": "3f2b50ad3f0f",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "A module requirement's identity string is `<module>/requirement/<name>`."
+    },
+    {
+      "id": "7ce1ec3dda1c",
+      "name": "7b21b75139b9",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "A component's identity string is `<module>/component/<name>`."
+    },
+    {
+      "id": "f7023ff40812",
+      "name": "41a1cc00f710",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "A data flow's identity string is `<module>/data_flow/<name>`."
+    },
+    {
+      "id": "2feaedf2ae93",
+      "name": "f15d8dea1e03",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "A test section's identity string is `<module>/test_section/<name>`."
+    },
+    {
+      "id": "b47543fa509f",
+      "name": "7d00dd620d6c",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "An api's identity string is `<module>/api/<name>`."
+    },
+    {
+      "id": "ef5f03ae4cc1",
+      "name": "de2d0d72472d",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "A profile-declared type's identity string is `<module>/<type>/<name>`, its declared type name the middle part, computed by the same identity-hash function."
+    },
+    {
+      "id": "393c4f52f6fa",
+      "name": "1b5852b476f7",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "The project's identity string is `project/<project name>`."
+    },
+    {
+      "id": "a7170ef1b639",
+      "name": "003c85a2855c",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "Every identity string has one uniform shape: scope, type and name."
+    },
+    {
+      "id": "cb408b1bbbd0",
+      "name": "818c49c1f370",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "No positional information enters an identity string: no array index, no sibling order and no body text."
+    },
+    {
+      "id": "648c2c591164",
+      "name": "f4269168b434",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "Ids are hashes rather than counters: a counter is order-dependent, so two branches that each append a node take the same next integer and the merge points two different nodes at one key, whereas two branches adding different nodes get different hashes and two branches adding the same node to the same module get the same hash."
+    },
+    {
+      "id": "1b01841c826d",
+      "name": "a23100c45c21",
+      "owner": "237fd8ffb610",
+      "kind": "statement",
+      "text": "Id assignment stays collision-free across branches with nothing coordinated between them."
+    },
+    {
+      "id": "9012c4693857",
+      "name": "3ae62dafd384",
+      "owner": "80debf6eb776",
+      "kind": "statement",
+      "text": "The `module.json` schema has a `test_sections` array."
+    },
+    {
+      "id": "9fc84a16bd83",
+      "name": "4deff34d57a0",
+      "owner": "80debf6eb776",
+      "kind": "statement",
+      "text": "A test_section requires `id`, `name` and `content`."
+    },
+    {
+      "id": "45ab739727a6",
+      "name": "e64ea26c20cc",
+      "owner": "80debf6eb776",
+      "kind": "statement",
+      "text": "A test_section's `content` is a path to a `test_*.md` leaf."
+    },
+    {
+      "id": "e7d4b9a215de",
+      "name": "2c96d04772e3",
+      "owner": "80debf6eb776",
+      "kind": "statement",
+      "text": "A test_section carries a `describes` list of the component ids it covers."
+    },
+    {
+      "id": "b768af3cf0cf",
+      "name": "80951ae8bbbd",
+      "owner": "80debf6eb776",
+      "kind": "statement",
+      "text": "The `test_sections` array adds the coverage chain from component to test_section."
+    },
+    {
+      "id": "2ae1ec26f559",
+      "name": "191b5070d191",
+      "owner": "80debf6eb776",
+      "kind": "statement",
+      "text": "A node type hashing like the others does not make it eligible like them."
+    },
+    {
+      "id": "62e0131db12c",
+      "name": "c70fa2754b4f",
+      "owner": "80debf6eb776",
+      "kind": "statement",
+      "text": "Being admitted for a task pairing is a permission, not a guarantee of one."
+    },
+    {
+      "id": "90ffa98a923e",
+      "name": "27d7b1664896",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "[[65013bcc73e6]] is shipped as `schema/journal-line.schema.json`."
+    },
+    {
+      "id": "d3b876f9afaa",
+      "name": "bc73fac8033a",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "[[65013bcc73e6]] defines the line shapes the [[c2674677ac57]] admits, and no others, independent of where its file lives: change events, the registered event and receipt events, the task receipts among them."
+    },
+    {
+      "id": "4d29b6f690df",
+      "name": "40b203ca089e",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "Each [[c2674677ac57]] line is one self-contained object, and the line format has no envelope, no counter and no integer id."
+    },
+    {
+      "id": "c62019a99609",
+      "name": "0ecd45c3c59d",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "A change event carries `event`, one of `added`, `removed` and `modified`, together with `eid`, `node`, `name`, `node_type`, `module`, `before`, `after`, `git_head` and `proposal`."
+    },
+    {
+      "id": "c68391c2703b",
+      "name": "b8edec60e797",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "A change event's `before` and `after` admit `null`."
+    },
+    {
+      "id": "8ebb8a6a5344",
+      "name": "4fb1a7f0ba55",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "A refresh receipt carries `git_head` and `absorbed`, an array of eids."
+    },
+    {
+      "id": "0303fa4c8682",
+      "name": "fc4ea5d509a6",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "Whole-run refresh batches and the per-node absorptions of a normal run close their `modified` events with the same refresh receipt shape."
+    },
+    {
+      "id": "1c69f8ff749d",
+      "name": "103e8eeb5daa",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "[[65013bcc73e6]] constrains a change event's `node` to the 12-character identity-hash pattern."
+    },
+    {
+      "id": "57c48c52d8f4",
+      "name": "c802b9d77f85",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "Tracker labels carry the event id as `spex:<eid>`, an idempotency key spex never parses back into a node key."
+    },
+    {
+      "id": "26551628f169",
+      "name": "32047e1b4654",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "Change events exist for the `requirement`, `api` and `claim` types as well as for the task-owning kinds."
+    },
+    {
+      "id": "95aac4a9faec",
+      "name": "4886f36acc3c",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "No change event carries a `meta` leaf, because `meta` is never a declared type."
+    },
+    {
+      "id": "75aabe949819",
+      "name": "b20323eef793",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "Spec content that exists only inside a component's contract is not a declared type and has no change event, because it never owns a task of its own."
+    },
+    {
+      "id": "edffabd29805",
+      "name": "46f1b66c11e6",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "A `task_closed` line is a receipt only for a close op the pipeline issued."
+    },
+    {
+      "id": "b68778c5ef73",
+      "name": "efee728714bc",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "A task its implementer finished leaves no line in the [[c2674677ac57]]."
+    },
+    {
+      "id": "a0b8f1ea06d9",
+      "name": "15eb7f21cd8d",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "A node may carry several `task_created` lines with no `task_closed` between them, and the [[c2674677ac57]] admits that sequence."
+    },
+    {
+      "id": "5ffddb980e41",
+      "name": "148d0f943a9c",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "[[65013bcc73e6]] does not enforce that a receipt's `for` references an existing eid, that eids are unique, or that a node's events are ordered sensibly."
+    },
+    {
+      "id": "acb61a1629f5",
+      "name": "4cbe72d864c3",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "Cross-line constraints of the [[c2674677ac57]] are enforced by ingest's [[ee28b5d190ae]] at append time and surfaced by the fold at read time."
+    },
+    {
+      "id": "49491952cbc1",
+      "name": "86753b89ac0e",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]] event format is not per-project."
+    },
+    {
+      "id": "9f272dc65c80",
+      "name": "f86ef8ea2fd7",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "[[65013bcc73e6]] governs what spex remembers, while [[b9ef2bb77f63]] governs what spex is told."
+    },
+    {
+      "id": "ddc8d73af19d",
+      "name": "729d7019720d",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]] and the task-state document are joined only on `task_id`."
+    },
+    {
+      "id": "cc8142e962ea",
+      "name": "47417807d39e",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "The registered event carries an `eid` of the form `<git_head>:<slug>`, the `proposal` slug and `git_head`."
+    },
+    {
+      "id": "d29fa2ae2f79",
+      "name": "1169b1128d48",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "The registered event opens a proposal's lifecycle before any spec change exists, which is why it has no `node` field."
+    },
+    {
+      "id": "66313dabff05",
+      "name": "97b6663d2654",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "[[65013bcc73e6]] validates each line of the [[c2674677ac57]] independently of the others."
+    },
+    {
+      "id": "0ec1b562fe78",
+      "name": "7e8058c31ac7",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "The resolved profile decides which node types a change event may name."
+    },
+    {
+      "id": "5c8ec2eddde7",
+      "name": "c6b93d630646",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "The `node_type` pattern of [[65013bcc73e6]] fixes the shape of a change event's `node_type`."
+    },
+    {
+      "id": "c0f6c61d9044",
+      "name": "a298aad0751c",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "The node types a change event may name are not a compiled-in list."
+    },
+    {
+      "id": "bb50a187ccdd",
+      "name": "6d43ee73894c",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "The [[3ada6b800cc5]] by the same identity hash a change event's `node` holds, so the [[c2674677ac57]] and the merkle tree share one node key format and need no key translation between them."
+    },
+    {
+      "id": "0eb3046ae676",
+      "name": "5a103c2d0d2a",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "A task receipt carries `event`, one of `task_created`, `task_closed` and `task_retargeted`, together with `task_id` and a `for` that references an eid."
+    },
+    {
+      "id": "2e7f6b3b3699",
+      "name": "edd29a682096",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "A `task_retargeted` receipt's `for` references the retarget's own `modified` event."
+    },
+    {
+      "id": "44a3f2db81cb",
+      "name": "8845228b12c9",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "The [[76fe608c3a40]] treats a `task_retargeted` receipt as task-bearing exactly as it treats `task_created`."
+    },
+    {
+      "id": "9005fa9489bc",
+      "name": "4b6f4e3c8579",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "A legacy `task_created` carrying a `proposal` slug instead of `for` validates as inert history."
+    },
+    {
+      "id": "933d52bf235a",
+      "name": "c699c0d4cae2",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "No new append uses the legacy `task_created` shape that carries a `proposal` slug instead of `for`."
+    },
+    {
+      "id": "56aef328a3d4",
+      "name": "3a3d55c27340",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "A current epic receipt references the registered event through `for`."
+    },
+    {
+      "id": "cf2699059614",
+      "name": "9515ecda6e0c",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]] does not record a task's status, whether it is complete or still live."
+    },
+    {
+      "id": "6c3f98b8ac00",
+      "name": "a955a2ab19be",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "A task-state entry's `task_id` is required and is a non-empty string holding the tracker's own id for the task."
+    },
+    {
+      "id": "41f5c6efbd7a",
+      "name": "ebd88fd89bfd",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "[[b9ef2bb77f63]], shipped as `schema/task-state.schema.json` and carried in the binary, is the contract for the one input [[ca0f477fdded]] reads from the tracker through `--tasks`, and [[80afb22dab75]] validates that input against it."
+    },
+    {
+      "id": "bba6a68f1fa4",
+      "name": "d1096bb42060",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "An adapter's export half projects the tracker onto the shape [[b9ef2bb77f63]] declares."
+    },
+    {
+      "id": "f7ddd5075f5d",
+      "name": "f53b0e650028",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "The task-state document is spex's own versioned format, so the tracker's listing format never crosses into the binary."
+    },
+    {
+      "id": "71b6e03dcd87",
+      "name": "fd71a9d9c2c4",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "The task-state envelope requires `version`, an integer that must be `1`."
+    },
+    {
+      "id": "8b945df6ff39",
+      "name": "c310fb20b197",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "The task-state envelope requires `tasks`, an array of task entries."
+    },
+    {
+      "id": "ac29b1bd0669",
+      "name": "033f0597327e",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "A task-state entry's `status` is required and drawn from exactly `open` and `in_progress`, with no `closed`, no `done` and no third status of any kind."
+    },
+    {
+      "id": "de6cfd4f414e",
+      "name": "0675695b0b6d",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "Adding a third status to the task-state document requires a version bump."
+    },
+    {
+      "id": "8a7d66e7d960",
+      "name": "782f3da03421",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "The task-state envelope and each of its entries admit no property beyond their declared fields, each closed to undeclared properties by the schema."
+    },
+    {
+      "id": "4047a247a3df",
+      "name": "8013c478c06d",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "A tracker field an export script leaks into the task-state document fails validation, which keeps the tracker's vocabulary out."
+    },
+    {
+      "id": "35dd7eb191ce",
+      "name": "ea08c17de54a",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "The task-state boundary is enforced by [[b9ef2bb77f63]], not by the export script's discipline."
+    },
+    {
+      "id": "7c32239f2ae4",
+      "name": "fff8131032f8",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "The task-state document lists in-flight work only and is bounded by it."
+    },
+    {
+      "id": "fb2167a38537",
+      "name": "d3d301a402b5",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "The task-state document carries only the fields [[ca0f477fdded]] reads."
+    },
+    {
+      "id": "e7fbe69d5578",
+      "name": "838f0fd71211",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "An empty `tasks` array is a legal, explicit statement that nothing is in flight."
+    },
+    {
+      "id": "b9a8ebad52ca",
+      "name": "32bbbb08c304",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "Open work listed in the task-state document is retargeted or closed, and claimed work listed there refuses the run."
+    },
+    {
+      "id": "cd45f688fde8",
+      "name": "631fac411d60",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "A task absent from the task-state document has no live work, and [[ca0f477fdded]] decides what that means for the task's node from the task's pairing in [[934d627f0e90]], never from a status."
+    },
+    {
+      "id": "16c876c673e2",
+      "name": "02d68d10ed11",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "Absence from the task-state document is the only way to say a task is done, which keeps the two decisions [[ca0f477fdded]] makes decidable from that one input."
+    },
+    {
+      "id": "958557fea962",
+      "name": "8086f044fdad",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "A consumer of the task-state document refuses any `version` but the one it speaks."
+    },
+    {
+      "id": "8b31fcb4d907",
+      "name": "d95b8dc9c4f4",
+      "owner": "54f935712fd1",
+      "kind": "statement",
+      "text": "The task-state version check is the same rule the changeset and the receipts follow."
+    },
+    {
+      "id": "2345548736af",
+      "name": "8660b55d9c28",
+      "owner": "581178718888",
+      "kind": "statement",
+      "text": "The project file's `sections` array is its extension point, where a project-level concern that [[79946d618829]] does not model is declared."
+    },
+    {
+      "id": "a3af0091895c",
+      "name": "a631961f3c04",
+      "owner": "581178718888",
+      "kind": "statement",
+      "text": "Section entries deliberately allow additional properties, for freeform content."
+    },
+    {
+      "id": "083c507a9a49",
+      "name": "48690236396e",
+      "owner": "581178718888",
+      "kind": "statement",
+      "text": "A section's envelope fields are validated by spex core."
+    },
+    {
+      "id": "b5119ef8ac24",
+      "name": "dfc642927c19",
+      "owner": "20da31e277e5",
+      "kind": "statement",
+      "text": "A coupled section references its implementing module by name, and [[e36112523589]] enforces that such a module exists."
+    },
+    {
+      "id": "ead9e2b9a08d",
+      "name": "134b0e6f8e0c",
+      "owner": "20da31e277e5",
+      "kind": "statement",
+      "text": "A coupled module must provide a `section.schema.json` under its declared `path`, and a coupled section whose module ships none fails validation."
+    },
+    {
+      "id": "96cbf738c5be",
+      "name": "3899e5d88775",
+      "owner": "20da31e277e5",
+      "kind": "statement",
+      "text": "A coupled module's `section.schema.json` is an ordinary JSON Schema document, compiled when validation runs."
+    },
+    {
+      "id": "70b6c5dc1da5",
+      "name": "510f8f467a70",
+      "owner": "20da31e277e5",
+      "kind": "statement",
+      "text": "A section's freeform content is validated outside [[79946d618829]], by the coupled module's `section.schema.json`."
+    },
+    {
+      "id": "6b9563a64630",
+      "name": "29afc5095a4b",
+      "owner": "20da31e277e5",
+      "kind": "statement",
+      "text": "A section's envelope fields are stripped off before the content validation."
+    },
+    {
+      "id": "0fdb9f6335b4",
+      "name": "357d886739af",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "A profile field declaration names the field, its kind, whether it is required, whether it is hashed, and the constraints specific to its kind."
+    },
+    {
+      "id": "f4700c5597e9",
+      "name": "3150f6075ed8",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "A reference-kind field is the edge declaration, the separate edges section of the earlier profile format being unified into the source type's field list."
+    },
+    {
+      "id": "01c0a401c90f",
+      "name": "8864d71eac49",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "Coverage-chain triples and [[c6c770a59d68]] name a reference field on its declaring type."
+    },
+    {
+      "id": "19b0a4702a44",
+      "name": "0f4efafeaa01",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "`requires_module` stays in the schema frame, because modules are not profile-declared types."
+    },
+    {
+      "id": "15d728853c9c",
+      "name": "c9f4ff407a3b",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "Profile format version 2 adds a `content_prefix` and a `leaf_sections` declaration per content-bearing type, both read by the binary."
+    },
+    {
+      "id": "0fd0f1aaa249",
+      "name": "19c492cb79d6",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "Profile format version 3 adds the unit declarations, each read by the binary."
+    },
+    {
+      "id": "07b297d3e091",
+      "name": "4080842606a5",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "The default profile declares today's five node types as its built-in types."
+    },
+    {
+      "id": "eb343215ba00",
+      "name": "35a67103a713",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "[[cd726f8b088b]] owns the resolution of the project's spec profile: it reads `spec/profile.json` when present and otherwise falls back to the built-in default profile, a missing `spec/profile.json` never being an error."
+    },
+    {
+      "id": "df3984dee913",
+      "name": "a043cb58a66a",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "[[cd726f8b088b]] validates the profile document before anything consumes it."
+    },
+    {
+      "id": "f122adb8ce23",
+      "name": "7d73b8aacaa9",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "[[cd726f8b088b]] exposes the resolved profile to every consumer of type-level policy as interned declarations of node types, fields, coverage chains, the plan-relevant list, impact levels and absorbable directions."
+    },
+    {
+      "id": "997bdd5d9bd8",
+      "name": "8fa1b5c0672a",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "A profile with a defective declaration, such as a reference field naming an undeclared target type or an invalid units file name, is malformed."
+    },
+    {
+      "id": "e7855b0d9d96",
+      "name": "2ca648071bf2",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "A malformed profile, including one carrying an unknown key under strict decoding, fails once and early, before any conformance check runs, as one distinct failure whose message names the file and the defective declaration, never as a cascade of schema errors."
+    },
+    {
+      "id": "87d0a1a89c5c",
+      "name": "f5ec0d411227",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "Each content-bearing type of the resolved profile exposes its `content_prefix` and its ordered `leaf_sections`, empty when the type declares none."
+    },
+    {
+      "id": "029df4612cdb",
+      "name": "8173d83455b5",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "The default profile declares the `content_prefix` and the `leaf_sections` of each content-bearing type."
+    },
+    {
+      "id": "dc858f7e911f",
+      "name": "e34e2b033c6c",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "The default profile declares the version 3 unit declarations."
+    },
+    {
+      "id": "ca463b679fc4",
+      "name": "3c0e0f318d29",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "Under profile format version 3 the default profile gives the `data_flow` type the leaf sections Data Shapes and Steps."
+    },
+    {
+      "id": "1ba8f2bb5774",
+      "name": "280ea74d30bf",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "The built-in default profile's reference fields carry no `cyclic` flag except `owner`."
+    },
+    {
+      "id": "b5d5c7a7264b",
+      "name": "742f9e5adafa",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "The profile says which merkle leaves exist but never how the tree is built over them."
+    },
+    {
+      "id": "1d47b3a78238",
+      "name": "d5e2902cfc0b",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "A profile document that declares one of the fixed points fails validation."
+    },
+    {
+      "id": "a3c991f25750",
+      "name": "eb1b53518dcc",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "The resolved profile printed by [[574e8085f3c9]] round-trips through resolution unchanged."
+    },
+    {
+      "id": "46897dc34e61",
+      "name": "b02db301b254",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "The spec profile is a declarative document that makes the node-type vocabulary data instead of code."
+    },
+    {
+      "id": "320a93a45a28",
+      "name": "e2e7ca2b34ec",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "The spec profile carries no behaviour."
+    },
+    {
+      "id": "8b5ba631cf96",
+      "name": "220a1358efeb",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "The spec profile cannot reach the fixed points, the identity hash algorithm among them."
+    },
+    {
+      "id": "e961c022d443",
+      "name": "51549be6e942",
+      "owner": "5392cca550c4",
+      "kind": "statement",
+      "text": "[[574e8085f3c9]] prints the `content_prefix` and `leaf_sections` declarations of each content-bearing type."
+    },
+    {
+      "id": "5a2bec444034",
+      "name": "436614fcda66",
+      "owner": "ef55248cb3ca",
+      "kind": "statement",
+      "text": "Schema validation uses the JSON Schema 2020-12 draft vocabulary, the one the `$schema` keyword of both [[79946d618829]] and [[78883b84c32d]] declares."
+    },
+    {
+      "id": "b308d9c9688a",
+      "name": "33116e5ebfea",
+      "owner": "ef55248cb3ca",
+      "kind": "statement",
+      "text": "A reference field declared with cardinality one composes as a single scalar rather than an array, so an array value for it fails on type."
+    },
+    {
+      "id": "cb935b06e44b",
+      "name": "a847b078ccc0",
+      "owner": "ef55248cb3ca",
+      "kind": "statement",
+      "text": "The fixed frame closes every level of the composed schemas to additional properties, which rejects a field that is neither envelope nor declared and an array no profile declares, a misspelled field among them, so declaring a field is the only way to open a property on a declared type."
+    },
+    {
+      "id": "76c31e10f03a",
+      "name": "506ee50579ba",
+      "owner": "ef55248cb3ca",
+      "kind": "statement",
+      "text": "In the composed schemas the profile supplies the array properties and, on each declared type's entry definition, one property per field the type declares, while the shipped frame supplies everything else: the envelope and the identity-hash pattern."
+    },
+    {
+      "id": "82882bedde1a",
+      "name": "768686fa88cd",
+      "owner": "ef55248cb3ca",
+      "kind": "statement",
+      "text": "A required text field is composed into the schema as non-empty."
+    },
+    {
+      "id": "0f0beab82ae7",
+      "name": "6b39605073c9",
+      "owner": "ef55248cb3ca",
+      "kind": "statement",
+      "text": "Every declared type, the requirement included, carries in its entry definition the same fixed envelope: an identity-hash `id`, a non-empty `name`, an optional `description` and, for a content-bearing type, a required `content`."
+    },
+    {
+      "id": "11c505691b38",
+      "name": "455d296fff34",
+      "owner": "ef55248cb3ca",
+      "kind": "statement",
+      "text": "A requirement entry requires `id`, `type` and `name`."
+    },
+    {
+      "id": "b89e1b1bcd7a",
+      "name": "0ec9eb81aa97",
+      "owner": "ef55248cb3ca",
+      "kind": "statement",
+      "text": "Profile resolution and schema composition happen once per run, before any other work of a command and before any check."
+    },
+    {
+      "id": "fcbde30124b4",
+      "name": "bf051087a8cc",
+      "owner": "ef55248cb3ca",
+      "kind": "statement",
+      "text": "The effective project, module and units-file schemas are composed from the resolved profile at load time rather than fixed, the units-file schema from the profile's claim declaration."
+    },
+    {
+      "id": "dd360a02fdfa",
+      "name": "689b179b84a9",
+      "owner": "ef55248cb3ca",
+      "kind": "statement",
+      "text": "The zero-argument composed reads compose from the built-in default profile."
+    },
+    {
+      "id": "381eea512a43",
+      "name": "93783735ccb4",
+      "owner": "ef55248cb3ca",
+      "kind": "statement",
+      "text": "The five built-in types, the requirement among them, compose their non-envelope properties from the default profile's field declarations through the same path as custom types."
+    },
+    {
+      "id": "c35eb3969c39",
+      "name": "dc210a86b0c3",
+      "owner": "ef55248cb3ca",
+      "kind": "statement",
+      "text": "No built-in type definitions remain in the schema frame."
+    },
+    {
+      "id": "bb39d1ad8b8f",
+      "name": "24b05c207e1b",
+      "owner": "ef55248cb3ca",
+      "kind": "statement",
+      "text": "The golden tests compare as JSON values, independent of formatting and key order, not as bytes."
+    },
+    {
+      "id": "c4f0db132bd9",
+      "name": "af0685994ad5",
+      "owner": "ef55248cb3ca",
+      "kind": "statement",
+      "text": "Under the default profile, the composed [[79946d618829]] and [[78883b84c32d]] documents are identical in content to the shipped static ones."
+    },
+    {
+      "id": "c87b077281a8",
+      "name": "d6c0ae0955fc",
+      "owner": "ef55248cb3ca",
+      "kind": "statement",
+      "text": "A composition under the default profile that does not reproduce the content of the shipped static documents fails the golden tests."
+    },
+    {
+      "id": "ce4080d192bd",
+      "name": "210b27cfd495",
+      "owner": "91270a8a2b57",
+      "kind": "statement",
+      "text": "[[c6c770a59d68]] enforces acyclicity over every reference-kind field the profile declares that is not marked `cyclic`."
+    },
+    {
+      "id": "e18aeb79f7ed",
+      "name": "098029b8b126",
+      "owner": "91270a8a2b57",
+      "kind": "statement",
+      "text": "The profile declares the graph policy its consumers used to compile in, such as coverage chains, plan-relevant types and impact levels."
+    },
+    {
+      "id": "07d917d55fb5",
+      "name": "bd50d8959e25",
+      "owner": "91270a8a2b57",
+      "kind": "statement",
+      "text": "The default profile is the single document recording the policy previously spread across the code."
+    },
+    {
+      "id": "b13352569dd3",
+      "name": "f5cc9b7cb6aa",
+      "owner": "91270a8a2b57",
+      "kind": "statement",
+      "text": "No existing hash moves when the node-type vocabulary becomes data, because the identity hash algorithm stays fixed and the default profile's hash participation reproduces the retired per-type allowlists."
+    },
+    {
+      "id": "7a4d474d8685",
+      "name": "4ab996d5bb35",
+      "owner": "cdc9c58ba097",
+      "kind": "statement",
+      "text": "The identity hash joins the identity-string parts with `/` and returns the first 6 bytes of their SHA256 as 12 lowercase hex characters."
+    },
+    {
+      "id": "03dfa02a825c",
+      "name": "86e5ad121097",
+      "owner": "cdc9c58ba097",
+      "kind": "statement",
+      "text": "[[ee88263d6555]] owns id derivation: the identity-hash function, which defines the format of spec node ids and computes identity hashes, the identity string each node type hashes from, and the check that a declared id equals it."
+    },
+    {
+      "id": "7cc79ed5e2ac",
+      "name": "7e966bf54c78",
+      "owner": "cdc9c58ba097",
+      "kind": "statement",
+      "text": "The identity-hash function maps the same parts in the same order to the same string on any platform and in any process, so its result is safe to write into a JSON file and commit."
+    },
+    {
+      "id": "02b027aa1709",
+      "name": "018dd2c34ca2",
+      "owner": "cdc9c58ba097",
+      "kind": "statement",
+      "text": "Callers of the identity-hash function deliberately divide into two kinds: those that derive ids and those that carry them."
+    },
+    {
+      "id": "903606e801c1",
+      "name": "a4ce8805f4f6",
+      "owner": "cdc9c58ba097",
+      "kind": "statement",
+      "text": "Project-level requirement ids are exempt from the id re-derivation: some predate the identity-hash convention, so they are carried as written and never recomputed."
+    },
+    {
+      "id": "2cfe6b4c25c3",
+      "name": "2a9cd8ca6b4d",
+      "owner": "cdc9c58ba097",
+      "kind": "statement",
+      "text": "The id re-derivation does not reach the module ids in `project.json`, so a spec carrying hand-written module ids still passes."
+    },
+    {
+      "id": "0401615fde1d",
+      "name": "10991ba4d459",
+      "owner": "cdc9c58ba097",
+      "kind": "statement",
+      "text": "[[6c378662424f]] computes one identity hash from a type, a name and, where needed, a module, by calling the identity hash function directly."
+    },
+    {
+      "id": "31556cdda014",
+      "name": "14bba1e11d11",
+      "owner": "cdc9c58ba097",
+      "kind": "statement",
+      "text": "[[528f91e5fb7d]] re-derives the id of every module-scoped node by calling the identity hash function directly, and names any node whose declared id is not its own hash."
+    },
+    {
+      "id": "3d3ee2caf6d5",
+      "name": "2f7934ea3b82",
+      "owner": "cdc9c58ba097",
+      "kind": "statement",
+      "text": "Apart from the validator and [[6c378662424f]], every module carries node ids as opaque keys read from the 12-character hex `id` field and never recomputes them, which makes the tree rename-stable."
+    },
+    {
+      "id": "9389fcae0302",
+      "name": "9c5b5a185d2c",
+      "owner": "cdc9c58ba097",
+      "kind": "statement",
+      "text": "The identity-string map deliberately yields the same identity string `\"\"` for joining no parts and for joining one empty part."
+    },
+    {
+      "id": "70ddc891990d",
+      "name": "169683387a37",
+      "owner": "cdc9c58ba097",
+      "kind": "statement",
+      "text": "The identity-string map deliberately lets a part that itself contains `/` make two different part lists read as one identity string."
+    },
+    {
+      "id": "ee933984de5e",
+      "name": "92b1adc1a1cb",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "An absent version field, whether `profile_version`, `spec_version` or the `v` of a line [[65013bcc73e6]] admits, means version 1."
+    },
+    {
+      "id": "cec13c09923a",
+      "name": "5a4f64ca527d",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "`spec_version` is an optional integer that the schema of `project.json` admits in `project.json` only, and module files carry no version field."
+    },
+    {
+      "id": "da8b8daba7b4",
+      "name": "5f10ac802f73",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "Every [[c2674677ac57]] line may carry an optional integer `v`, the [[c2674677ac57]] line format version."
+    },
+    {
+      "id": "8158724b928b",
+      "name": "ca1bfc669e2d",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "A [[c2674677ac57]] writer stamps each line with the current [[c2674677ac57]] line format version."
+    },
+    {
+      "id": "8ac2fa0bd87a",
+      "name": "55e4d5abae79",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "Because the [[c2674677ac57]] is append-only and permanent, its readers accept every [[c2674677ac57]] line version from 1 forward, forever."
+    },
+    {
+      "id": "8b03f425a237",
+      "name": "eec5d19d8f13",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "The [[c2674677ac57]] line format version moves independently of the profile and spec format versions."
+    },
+    {
+      "id": "ea3dd8bb316b",
+      "name": "0fd6515003ea",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "The unversioned earlier profile format is a deliberate breaking change away from the versioned profile format."
+    },
+    {
+      "id": "d6c7fdb2982d",
+      "name": "dc90e7a1baf3",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "The requirement type's title-to-name rename is spec format version 1's one deliberate on-disk change to existing spec files, migrated by one mechanical rename."
+    },
+    {
+      "id": "61b47ddc74f4",
+      "name": "8ce33191028a",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "The requirement type's title-to-name rename moves each requirement leaf's serialization once."
+    },
+    {
+      "id": "e3f180ffe2eb",
+      "name": "01e87931d4e1",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "A profile whose `profile_version` is outside the range the binary supports fails early, before any check runs, with one message naming the file, its version and the supported range."
+    },
+    {
+      "id": "2454ade2da8d",
+      "name": "85db8366ff9d",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "Every command run over a malformed profile or an out-of-range one exits with [[8e3763e6b830]]."
+    },
+    {
+      "id": "090628338297",
+      "name": "bee415ba2d2f",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "The supported range of the profile document's `profile_version` is 1 to 3."
+    },
+    {
+      "id": "29ac5230bf6f",
+      "name": "2a7fdbdcfffc",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "Profile resolution fills in the default conventions, the version 3 declarations included, for a profile document that omits them, as a version 1 or 2 document does."
+    },
+    {
+      "id": "2097d7b1fea7",
+      "name": "e748998271dd",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "Profile format version 1 is the field-declaration format."
+    },
+    {
+      "id": "4c0a530c311a",
+      "name": "7ec931f83850",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "The spec format and the profile format are versioned independently."
+    },
+    {
+      "id": "0fe068f49138",
+      "name": "5482a8e04d0c",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "Every authored format's version, `profile_version` in the profile document, `spec_version` in `project.json` and the [[c2674677ac57]] line's `v`, is metadata outside any hashed payload."
+    },
+    {
+      "id": "9d7f0fb09a22",
+      "name": "f82f656ace37",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "[[ee88263d6555]] carries the binary's supported format versions, among them the supported `profile_version` range."
+    },
+    {
+      "id": "d8dbe073605c",
+      "name": "1027c3f9aaf6",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "A spec holding any units file must declare `spec_version` 2; one declaring less is refused, before any conformance check, with one message naming `project.json`."
+    },
+    {
+      "id": "1cbfb5001c0b",
+      "name": "ced57e537813",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "The binary checks the supported `spec_version` range, so a `project.json` declaring a version outside it, a later spec version included, fails before any conformance check with one message naming `project.json` rather than a cascade of conformance errors."
+    },
+    {
+      "id": "ee50821ae8a2",
+      "name": "aa2a2e27c1b8",
+      "owner": "b1baa51bd7a9",
+      "kind": "statement",
+      "text": "Format versioning starts at 1 with the formats the schema module ships."
+    },
+    {
+      "id": "c8e6ec608caf",
+      "name": "ec2d6dbff32e",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "A unit's `owner` references exactly one node: a node of any declared type at either scope, a module by its id, or the project by its own identity."
+    },
+    {
+      "id": "fbf23f46858a",
+      "name": "8e457b298c43",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "A module's units live in its units file, `claims.json`, beside `module.json`, and the project's beside `project.json`, each as an object holding one `units` array."
+    },
+    {
+      "id": "0aa4ea0bfd6f",
+      "name": "719b2a471b99",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "No link other than `preq_id` connects the module and project levels, so a module unit never owns or orders a project unit."
+    },
+    {
+      "id": "c38cde0dba2c",
+      "name": "b082a83898fb",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "The composition of `module.json` and `project.json` skips the type the profile's units file declaration names, so units add no array and no field to either document."
+    },
+    {
+      "id": "b479d50e5846",
+      "name": "de2f72cae3cf",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "A unit edit moves a module's meta leaf, its `module.json`, only when the module owns that unit."
+    },
+    {
+      "id": "df792d16da2f",
+      "name": "64ca859bd4ef",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "A unit carries `id`, `name`, `owner`, `kind` and `text`."
+    },
+    {
+      "id": "52f0c80957d0",
+      "name": "80f06f2b4dbb",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "A unit's `kind` is `statement` when omitted, or `rationale`, `data`, `term` or `exit_code`."
+    },
+    {
+      "id": "30e89e319b67",
+      "name": "1ca0f7280007",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "A `data` unit adds `lang`, a `term` unit adds `label` and `retired`, and an api-owned unit adds `slot`, one of the api type's declared slots."
+    },
+    {
+      "id": "90c9a6c089fb",
+      "name": "b5ed26710fad",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "An `exit_code` unit is owned by the project, never by a module."
+    },
+    {
+      "id": "a6cfe9af2884",
+      "name": "b55f58273fff",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "The composed units schema declares the unit fields and their shapes without pairing them to kinds, so a `data` unit without `lang` passes it."
+    },
+    {
+      "id": "04c4ce3cfd01",
+      "name": "6789b0a95ee9",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "The `fields` rule of [[6391fca96e9c]] pairs unit fields with kinds, and its `owner` rule checks that a unit's `owner` names an existing node in the units file's scope."
+    },
+    {
+      "id": "c6de7b0d43d0",
+      "name": "cf22279a03d0",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "A unit has no content leaf."
+    },
+    {
+      "id": "a26e140f5751",
+      "name": "0e475edd3726",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "A component may carry an optional `retired` list in `module.json`."
+    },
+    {
+      "id": "c32ca7a7b1c4",
+      "name": "0e1aa2ffd848",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "An api may carry an optional `retired` list."
+    },
+    {
+      "id": "1cf30a52d590",
+      "name": "e33a20275bd3",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "A component's or api's `retired` list holds the forms prose may no longer use for it."
+    },
+    {
+      "id": "3656653c42d1",
+      "name": "69358f273658",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "The default profile declares the `claim` type at both scopes."
+    },
+    {
+      "id": "ec3d3a4715a9",
+      "name": "9feb7b1635ea",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "A profile that declares no units file resolves with no units file."
+    },
+    {
+      "id": "9ade2ee71b67",
+      "name": "67d1f9620098",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "A unit is not plan-relevant."
+    },
+    {
+      "id": "6962b358137b",
+      "name": "18e83a70c62a",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "A unit is absorbable in both directions."
+    },
+    {
+      "id": "12ca217895fc",
+      "name": "170088531142",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "A unit has the structural impact level."
+    },
+    {
+      "id": "b14d03ca2901",
+      "name": "960495a6bbdc",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "A unit's name is a random token of 12 lowercase hex characters, drawn once when the unit is created."
+    },
+    {
+      "id": "5c7681fd9285",
+      "name": "25b4c29fec95",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "A unit's name token is never derived from its text."
+    },
+    {
+      "id": "471b5f6c8f3c",
+      "name": "3af938746c58",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "A unit's id survives every edit of its text."
+    },
+    {
+      "id": "68b2f0451de1",
+      "name": "57a2e8d90cbc",
+      "owner": "830c26208b27",
+      "kind": "statement",
+      "text": "No unit is ever renamed."
+    },
+    {
+      "id": "e0eb9a1f8b6a",
+      "name": "736c2d0d7e0f",
+      "owner": "43e38a51a7e0",
+      "kind": "statement",
+      "text": "Retiring a kind of spec content that never owned an event is not a [[c2674677ac57]] migration: no [[c2674677ac57]] line named one, so no line has to be rewritten."
+    },
+    {
+      "id": "ec5852400627",
+      "name": "692abd0ddedd",
+      "owner": "cdc9c58ba097",
+      "kind": "statement",
+      "text": "Reordering nodes within an array and editing a description leave every ID where it was, while renaming a node changes its ID; the change on rename is deliberate, and it is why a rename reaches `spex diff` as one node removed and another added rather than as an edit."
+    },
+    {
+      "id": "14a9d63ab3c9",
+      "name": "cdd03d682e5e",
+      "owner": "cdc9c58ba097",
+      "kind": "statement",
+      "text": "Only one place in the codebase needs to change if the identity hash's truncation length, hash function or join separator ever changes, and nothing downstream can drift from it because nothing downstream computes it."
+    },
+    {
+      "id": "8be5d7156fb2",
+      "name": "39680df4f7be",
+      "owner": "f03774b40bd5",
+      "kind": "term",
+      "text": "The outcome of a validation that reports zero errors, as against failing validation, which reports one or more structured errors, each with its path.",
+      "label": "PassesValidation"
+    },
+    {
+      "id": "d3877a416f4d",
+      "name": "9de0b6a42a6e",
+      "owner": "f471f2764ab8",
+      "kind": "rationale",
+      "text": "A small required set at the project level supports incremental spec authoring: a spec can gain its requirements later. Collections are arrays because arrays preserve ordering, which rendering and consistent output need, while each item's `id` provides lookup. `derivation` belongs to project requirements alone because a module requirement derives by construction, so a pending derivation has no meaning there. — [[c1965669dfe5]], [[7a164bbed1da]], [[92c790dd398d]], [[537af64a6f4f]], [[b8fe7e8c7cf0]], [[256767c9ea46]]"
+    },
+    {
+      "id": "163909e9bd13",
+      "name": "33b0a508fbc5",
+      "owner": "b7c3bccd7c64",
+      "kind": "rationale",
+      "text": "The embedding is deterministic because the merkle module hashes the schema files, and a non-deterministic embedding would break the reproducibility of [[e99a846810df]]. — [[3a63b715f8e5]], [[d5b28002960a]], [[b129d5d88b8d]], [[96bb40632ec8]], [[4932241d6ac2]], [[abd406909d25]], [[390d15274b45]], [[4ee919fe5ffd]], [[27548cc05a37]]"
+    },
+    {
+      "id": "e3a57e3407ca",
+      "name": "ad22552daa48",
+      "owner": "43e38a51a7e0",
+      "kind": "rationale",
+      "text": "JSON Schema cannot express cross-line constraints over a JSONL stream. Validating each line on its own lets the map query name the exact line that violates the schema, and lets a gating reader treat one bad line as degradation. The [[c2674677ac57]] must admit the receipt of a task of any task-owning kind a profile declares, or that profile is not usable end to end. — [[66313dabff05]]"
+    },
+    {
+      "id": "a799c919f049",
+      "name": "99d3ad6c07bc",
+      "owner": "54f935712fd1",
+      "kind": "rationale",
+      "text": "A reader that tolerated an unknown version would have to guess at the entry shape, and a wrong guess re-creates in-flight work or leaves finished work uncancelled. Completion is not carried because carrying it would let a consumer branch on it, and the lifecycle this contract serves has no such branch. — [[ac29b1bd0669]]"
+    },
+    {
+      "id": "9c5de77c3856",
+      "name": "4ed5ad7f125b",
+      "owner": "581178718888",
+      "kind": "rationale",
+      "text": "Two-layer validation lets each module define its own section content without any change to [[79946d618829]]. — [[2345548736af]], [[a3af0091895c]], [[083c507a9a49]], [[70b6c5dc1da5]]"
+    },
+    {
+      "id": "63a02bebe2bd",
+      "name": "0311960e76f0",
+      "owner": "5392cca550c4",
+      "kind": "rationale",
+      "text": "The name tokenization rule is fixed because relaxing it per project would make removals unsweepable. — [[0fdb9f6335b4]], [[f4700c5597e9]], [[01c0a401c90f]], [[19b0a4702a44]], [[15d728853c9c]], [[0fd0f1aaa249]], [[07b297d3e091]], [[eb343215ba00]], [[df3984dee913]], [[f122adb8ce23]], [[997bdd5d9bd8]], [[e7855b0d9d96]], [[87d0a1a89c5c]], [[029df4612cdb]], [[dc858f7e911f]], [[ca463b679fc4]], [[1ba8f2bb5774]], [[b5d5c7a7264b]], [[1d47b3a78238]], [[a3c991f25750]], [[46897dc34e61]], [[320a93a45a28]], [[8b5ba631cf96]], [[e961c022d443]]"
+    },
+    {
+      "id": "d5d93b160d47",
+      "name": "ca7473ffc8d6",
+      "owner": "ef55248cb3ca",
+      "kind": "rationale",
+      "text": "The golden comparison of the composed schemas is not by bytes because the shipped schemas are hand-formatted, the composer emits compact key-sorted JSON, and nothing consumes them as bytes. — [[bb39d1ad8b8f]], [[c87b077281a8]], [[c4f0db132bd9]], [[381eea512a43]]"
+    },
+    {
+      "id": "91264c6b4cd9",
+      "name": "5d914148fdfb",
+      "owner": "cdc9c58ba097",
+      "kind": "rationale",
+      "text": "The schema is what defines an id: the hex pattern and the algorithm producing strings that match it are two halves of one contract, and keeping them in one package keeps that contract honest. A module that recomputed an id from a name or a path would silently re-key a node the moment either changed; a module that carries the stored value cannot. The join not being injective costs nothing: every part is a fixed type literal or a name the schemas require to be non-empty, and uniqueness among live ids is not entrusted to the join. — [[fabb6d516f26]], [[03dfa02a825c]], [[7a4d474d8685]], [[3d3ee2caf6d5]]"
+    },
+    {
+      "id": "aea6d42abc0c",
+      "name": "110f5c61d191",
+      "owner": "b1baa51bd7a9",
+      "kind": "rationale",
+      "text": "New profile keys are not added as optional extensions of an earlier version because a reader of that version would then fail on the unknown keys with a decode error instead of the range message. — [[ee933984de5e]], [[cec13c09923a]], [[da8b8daba7b4]], [[8158724b928b]], [[8ac2fa0bd87a]], [[8b03f425a237]], [[ea3dd8bb316b]], [[d6c7fdb2982d]], [[61b47ddc74f4]], [[e3f180ffe2eb]], [[2454ade2da8d]], [[090628338297]], [[29ac5230bf6f]], [[2097d7b1fea7]], [[4c0a530c311a]], [[0fe068f49138]], [[9d7f0fb09a22]], [[d8dbe073605c]], [[1cbfb5001c0b]], [[ee50821ae8a2]]"
+    },
+    {
+      "id": "9d2466e0aa03",
+      "name": "50667c4069b0",
+      "owner": "79946d618829",
+      "kind": "data",
+      "text": "{\n  \"name\": \"spexmachina\",\n  \"description\": \"...\",\n  \"version\": \"0.1.0\",\n  \"spec_version\": 1,\n  \"requirements\": [\n    {\n      \"id\": \"<identity hash>\",\n      \"type\": \"functional | non_functional\",\n      \"name\": \"Validate spec structure\",\n      \"description\": \"...\",\n      \"priority\": 2,\n      \"derivation\": \"pending\",\n      \"depends_on\": [\"<identity hash>\"]\n    }\n  ],\n  \"modules\": [\n    {\n      \"id\": \"<identity hash>\",\n      \"name\": \"validator\",\n      \"path\": \"validator\",\n      \"description\": \"...\",\n      \"requires_module\": [\"<identity hash>\"]\n    }\n  ],\n  \"sections\": [\n    {\n      \"id\": \"<identity hash>\",\n      \"name\": \"delivery\",\n      \"type\": \"coupled\",\n      \"...\": \"freeform content, validated elsewhere\"\n    }\n  ]\n}",
+      "lang": "json"
+    },
+    {
+      "id": "09adbb9703c6",
+      "name": "3f147e98b116",
+      "owner": "78883b84c32d",
+      "kind": "data",
+      "text": "{\n  \"name\": \"validator\",\n  \"description\": \"...\",\n  \"requirements\": [\n    {\n      \"id\": \"<identity hash>\",\n      \"preq_id\": \"<identity hash>\",\n      \"type\": \"functional | non_functional\",\n      \"name\": \"Detect broken references\",\n      \"description\": \"...\",\n      \"depends_on\": [\"<identity hash>\"]\n    }\n  ],\n  \"components\": [\n    {\n      \"id\": \"<identity hash>\",\n      \"name\": \"RefChecker\",\n      \"description\": \"...\",\n      \"content\": \"arch_ref_checker.md\",\n      \"implements\": [\"<identity hash>\"],\n      \"uses\": [\"<identity hash>\"]\n    }\n  ],\n  \"data_flows\": [\n    { \"id\": \"<identity hash>\", \"name\": \"...\", \"description\": \"...\", \"content\": \"flow_*.md\", \"uses\": [\"<identity hash>\"] }\n  ],\n  \"test_sections\": [\n    { \"id\": \"<identity hash>\", \"name\": \"...\", \"content\": \"test_*.md\", \"describes\": [\"<identity hash>\"] }\n  ],\n  \"apis\": [\n    {\n      \"id\": \"<identity hash>\",\n      \"name\": \"spex validate\",\n      \"description\": \"...\",\n      \"provided_by\": [\"<identity hash>\"],\n      \"group\": \"cli\"\n    }\n  ]\n}",
+      "lang": "json"
+    },
+    {
+      "id": "5ae69880e9f1",
+      "name": "b8e4bcee6423",
+      "owner": "ee88263d6555",
+      "kind": "data",
+      "text": "identity_hash(parts):\n    identity = join(parts, \"/\")\n    digest   = SHA-256(identity)\n    return lowercase_hex(first 6 bytes of digest)",
+      "lang": "text"
+    },
+    {
+      "id": "f9b033c672a5",
+      "name": "e8df12de53b1",
+      "owner": "b9ef2bb77f63",
+      "kind": "data",
+      "text": "{\n  \"version\": 1,\n  \"tasks\": [\n    {\"task_id\": \"spexmachina-abc\", \"status\": \"open\"},\n    {\"task_id\": \"spexmachina-def\", \"status\": \"in_progress\"}\n  ]\n}",
+      "lang": "json"
+    },
+    {
+      "id": "3bf67e849b7e",
+      "name": "8c9b3ca23cae",
+      "owner": "96f944302b78",
+      "kind": "statement",
+      "text": "Tests of [[79946d618829]] and [[78883b84c32d]]. Each scenario runs against the schemas composed from the profile it names, the built-in default profile where it names none."
+    },
+    {
+      "id": "fb00b5a37de0",
+      "name": "969fbdc28f80",
+      "owner": "96f944302b78",
+      "kind": "statement",
+      "text": "A JSON Schema validator is available (e.g., `santhosh-tekuri/jsonschema` or equivalent), validating against the declared draft vocabulary."
+    },
+    {
+      "id": "d520c7f885df",
+      "name": "791ed072b486",
+      "owner": "96f944302b78",
+      "kind": "statement",
+      "text": "For a scenario that names no profile, the validator is initialized with the schema loaded from `ProjectSchema()` or `ModuleSchema()` respectively; for one that names a profile, with the schema composed from that profile."
+    },
+    {
+      "id": "12d371911cc9",
+      "name": "b8d9542afa0f",
+      "owner": "96f944302b78",
+      "kind": "statement",
+      "text": "The validator is then asked to validate JSON documents, and each result is read as passes validation or as its failing opposite."
+    },
+    {
+      "id": "9c16f81845e2",
+      "name": "6a3294731019",
+      "owner": "96f944302b78",
+      "kind": "statement",
+      "text": "No module-level scenarios remain in this section; the case-level checks live in Go `_test.go` files beside the component."
+    },
+    {
+      "id": "ffa3748d0b3b",
+      "name": "170aa65d0522",
+      "owner": "96f944302b78",
+      "kind": "statement",
+      "text": "**Given** a profile declaring an additional module-scoped `endpoint` type with plural key `endpoints` and a required content leaf, and the module schema composed from it."
+    },
+    {
+      "id": "5f5d46d1afd4",
+      "name": "3d641f293c97",
+      "owner": "96f944302b78",
+      "kind": "data",
+      "text": "{\n  \"name\": \"m\",\n  \"endpoints\": [\n    { \"id\": \"000000000001\", \"name\": \"GET /things\", \"content\": \"endpoint_things.md\" }\n  ]\n}",
+      "lang": "json"
+    },
+    {
+      "id": "31083d2f52aa",
+      "name": "42ec701f9696",
+      "owner": "96f944302b78",
+      "kind": "statement",
+      "text": "**Given** a fixture spec at `spec_version` 2, valid, whose module `m` carries a `claims.json` beside its `module.json` with one unit of each kind — a statement owned by a component, a rationale owned by a module requirement, a `data` unit with `lang`, a `term` with `label` and `retired`, and an api-owned statement with `slot` `usage` — and a project `claims.json` holding one `exit_code` unit with `label` and `value`, owned by the project identity."
+    },
+    {
+      "id": "1d56877b192f",
+      "name": "7fff1f5cc6a8",
+      "owner": "8719672c7580",
+      "kind": "statement",
+      "text": "Integration and acceptance tests for [[ee88263d6555]], [[cd726f8b088b]], [[65013bcc73e6]] and [[b9ef2bb77f63]]; the two document schemas are exercised through the commands that read the documents they govern (J1, T1)."
+    },
+    {
+      "id": "8b36261bf852",
+      "name": "3e6145ece018",
+      "owner": "8719672c7580",
+      "kind": "statement",
+      "text": "`go build ./schema/...` succeeds."
+    },
+    {
+      "id": "f84e2325014c",
+      "name": "77bdd2776b11",
+      "owner": "8719672c7580",
+      "kind": "statement",
+      "text": "No module-level scenarios remain in this section; the case-level checks that were here live in Go `_test.go` files beside the component."
+    },
+    {
+      "id": "70a31e395649",
+      "name": "5686150d9b9b",
+      "owner": "8719672c7580",
+      "kind": "statement",
+      "text": "**Given** the same `schema` package source built twice, with no runtime file system access."
+    },
+    {
+      "id": "189a4da11768",
+      "name": "aeedf9fa420b",
+      "owner": "8719672c7580",
+      "kind": "statement",
+      "text": "No module-level scenarios remain in this section; the case-level checks that were here live in Go `_test.go` files beside the component."
+    },
+    {
+      "id": "c056e851ecf4",
+      "name": "e88860a3bcc0",
+      "owner": "8719672c7580",
+      "kind": "statement",
+      "text": "The spec directory used is a fixture; \"the default profile\" is the built-in default profile."
+    },
+    {
+      "id": "56dbc8de8118",
+      "name": "5b1bbeee72c5",
+      "owner": "8719672c7580",
+      "kind": "statement",
+      "text": "**Given** the built-in default profile and the shipped static project and module schema documents standing as the golden records."
+    },
+    {
+      "id": "ff804a915293",
+      "name": "e4e0be91f4b2",
+      "owner": "8719672c7580",
+      "kind": "statement",
+      "text": "**Given** a valid `spec/profile.json` declaring a module-scoped `endpoint` type with plural key `endpoints`, a required content leaf, a text field carrying an enumeration and a reference field targeting `component`."
+    },
+    {
+      "id": "a7d7da12ceb9",
+      "name": "8d43b01d3704",
+      "owner": "8719672c7580",
+      "kind": "statement",
+      "text": "**Given** one profile in both forms — the built-in default and a file-backed `spec/profile.json`."
+    },
+    {
+      "id": "a7b189369870",
+      "name": "eca1deb6a948",
+      "owner": "8719672c7580",
+      "kind": "statement",
+      "text": "**Given** a `spec/profile.json` declaring the default ontology plus an `audits` reference field on the built-in `component` type, targeting `component`."
+    },
+    {
+      "id": "9e5ab75fac4c",
+      "name": "ed5f1ad784ac",
+      "owner": "8719672c7580",
+      "kind": "statement",
+      "text": "**Given** two fixture specs, each valid: one with a `spec/profile.json` at `profile_version` 2 declaring the default types plus `content_prefix` `ep_` and `leaf_sections` `Contract`, `Errors` on a module-scoped content-bearing `endpoint` type; one with a `spec/profile.json` at `profile_version` 1 declaring the default types and neither key."
+    },
+    {
+      "id": "7564776b13e3",
+      "name": "678c4008768c",
+      "owner": "8719672c7580",
+      "kind": "statement",
+      "text": "**Given** two fixture specs, each otherwise valid: one whose `spec/profile.json` declares `profile_version` 4; one at version 2 carrying a `leaf_sections` on the built-in `api` type, which has no content leaf, and a top-level key the format does not declare."
+    },
+    {
+      "id": "3ca24710bec9",
+      "name": "86fd0c45516b",
+      "owner": "8719672c7580",
+      "kind": "statement",
+      "text": "**Given** five fixture specs, each valid and holding no units file: one with no `spec/profile.json`; one whose `spec/profile.json` is the default profile written at `profile_version` 2; one whose `spec/profile.json` is at `profile_version` 3 and declares the default types with `ordered` on `component`, `step_sections` `Steps` on `data_flow`, `slots` `usage` and `output` on `api`, the units file name `units.json` and a similarity threshold of 0.6; one at `profile_version` 3 declaring the default types and neither `units_file` nor `similarity_threshold`; one at `profile_version` 2 declaring a type of its own named `claim`."
+    },
+    {
+      "id": "e57c88250ac5",
+      "name": "9362633ade87",
+      "owner": "8719672c7580",
+      "kind": "statement",
+      "text": "**Given** five fixture specs, each otherwise valid: one at `profile_version` 2 whose `component` carries `ordered`; one at version 3 whose `api` carries `ordered`; one at version 3 whose `data_flow` names a step section absent from its `leaf_sections`; one at version 3 whose `component` carries `slots`; one at version 3 whose `units_file` names the file `sub/claims.json`."
+    },
+    {
+      "id": "96e7e19e90e1",
+      "name": "a3c125f997ac",
+      "owner": "8719672c7580",
+      "kind": "statement",
+      "text": "**Given** three fixture specs, each otherwise valid: one whose `project.json` declares `spec_version` 3; one declaring `spec_version` 1 with a `claims.json` beside one module's `module.json`; the same spec declaring `spec_version` 2."
+    },
+    {
+      "id": "d05c145d9221",
+      "name": "33736eb608fc",
+      "owner": "8719672c7580",
+      "kind": "statement",
+      "text": "**Given** an initialised project whose `.spex/history.jsonl` carries, as its third line, a well-formed JSON object that [[65013bcc73e6]] refuses — an `event` outside the declared set."
+    },
+    {
+      "id": "1aa8e0e25ccd",
+      "name": "9638b6eeb915",
+      "owner": "8719672c7580",
+      "kind": "statement",
+      "text": "**Given** a `--tasks` file that is valid JSON but violates [[b9ef2bb77f63]] in one of three ways: an entry with `status: \"closed\"`, an envelope with `version: 2`, or the tracker's raw listing shape instead of `{version, tasks}`."
+    }
+  ]
+}
