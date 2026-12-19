@@ -1,0 +1,146 @@
+{
+  "name": "delivery",
+  "description": "The delivery of spex: its CI workflows, its release pipeline, its release manifest and its self-update mechanism.",
+  "requirements": [
+    {
+      "id": "68f38bb4cc74",
+      "type": "functional",
+      "name": "Tiered CI by trigger",
+      "preq_id": "de4dd3cbb4dd",
+      "description": ""
+    },
+    {
+      "id": "07bbd73df14f",
+      "type": "functional",
+      "name": "Spec gate on every PR",
+      "preq_id": "54de5bdaa9a5",
+      "description": ""
+    },
+    {
+      "id": "1a614dd66ebb",
+      "type": "functional",
+      "name": "Cross-architecture binary release",
+      "preq_id": "de4dd3cbb4dd",
+      "description": ""
+    },
+    {
+      "id": "1cbfffdeb281",
+      "type": "functional",
+      "name": "Signed and attested artifacts",
+      "preq_id": "de4dd3cbb4dd",
+      "description": ""
+    },
+    {
+      "id": "99127d3a1b95",
+      "type": "functional",
+      "name": "Machine-readable release manifest",
+      "preq_id": "de4dd3cbb4dd",
+      "description": ""
+    },
+    {
+      "id": "6956c1a875ae",
+      "type": "non_functional",
+      "name": "Deterministic ldflags-stamped builds",
+      "preq_id": "de4dd3cbb4dd",
+      "description": ""
+    },
+    {
+      "id": "d051819c3224",
+      "type": "functional",
+      "name": "In-place self-update via the embedded installer",
+      "preq_id": "5b50178bf72e",
+      "description": ""
+    },
+    {
+      "id": "5b33ea62c4e3",
+      "type": "non_functional",
+      "name": "Embedded installer byte-identical to the released one",
+      "preq_id": "5b50178bf72e",
+      "description": ""
+    }
+  ],
+  "components": [
+    {
+      "id": "1c2de3dbfe1c",
+      "name": "CIPipeline",
+      "description": "The CI workflows of the spex repository.",
+      "content": "arch_ci.md",
+      "implements": [
+        "68f38bb4cc74"
+      ],
+      "uses": [
+        "4153dbd38133"
+      ]
+    },
+    {
+      "id": "4153dbd38133",
+      "name": "SpecGate",
+      "description": "The CI job that checks the spec of the spex repository.",
+      "content": "arch_spec_gate.md",
+      "implements": [
+        "07bbd73df14f"
+      ]
+    },
+    {
+      "id": "649f5268a2b2",
+      "name": "ReleasePipeline",
+      "description": "The build and publication of a spex release.",
+      "content": "arch_release.md",
+      "implements": [
+        "1a614dd66ebb",
+        "1cbfffdeb281",
+        "6956c1a875ae"
+      ]
+    },
+    {
+      "id": "5f9a7e641c09",
+      "name": "ReleaseManifest",
+      "description": "The machine-readable description of a spex release, `manifest.json`.",
+      "content": "arch_manifest.md",
+      "implements": [
+        "99127d3a1b95"
+      ],
+      "uses": [
+        "649f5268a2b2"
+      ]
+    },
+    {
+      "id": "a1e437df5c01",
+      "name": "SelfUpdate",
+      "description": "The install script's upgrade mode.",
+      "content": "arch_self_update.md",
+      "implements": [
+        "d051819c3224",
+        "5b33ea62c4e3"
+      ]
+    }
+  ],
+  "test_sections": [
+    {
+      "id": "191f87d4981b",
+      "name": "CI and Spec Gate Tests",
+      "content": "test_ci.md",
+      "describes": [
+        "1c2de3dbfe1c",
+        "4153dbd38133"
+      ]
+    },
+    {
+      "id": "4270d42b13af",
+      "name": "Release Pipeline Tests",
+      "content": "test_release.md",
+      "describes": [
+        "649f5268a2b2",
+        "5f9a7e641c09"
+      ]
+    },
+    {
+      "id": "24a49bd622f7",
+      "name": "Self-Update Tests",
+      "content": "test_self_update.md",
+      "describes": [
+        "a1e437df5c01"
+      ]
+    }
+  ]
+}
