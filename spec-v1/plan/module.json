@@ -1,0 +1,357 @@
+{
+  "name": "plan",
+  "description": "The spex module that plans the task-action changeset of a run.",
+  "requirements": [
+    {
+      "id": "6ffc29a566ce",
+      "preq_id": "9120788210c9",
+      "type": "functional",
+      "name": "Read task state",
+      "description": ""
+    },
+    {
+      "id": "a771b3c60d9d",
+      "preq_id": "0a0f49f9be9b",
+      "type": "functional",
+      "name": "Match changed nodes to tasks",
+      "description": "",
+      "depends_on": [
+        "6ffc29a566ce"
+      ]
+    },
+    {
+      "id": "de42d9efa750",
+      "preq_id": "0a0f49f9be9b",
+      "type": "functional",
+      "name": "Classify actions",
+      "description": "",
+      "depends_on": [
+        "a771b3c60d9d"
+      ]
+    },
+    {
+      "id": "5369b5ae363c",
+      "preq_id": "6faeb216618a",
+      "type": "non_functional",
+      "name": "Deterministic matching",
+      "description": ""
+    },
+    {
+      "id": "8987ef169e48",
+      "preq_id": "81f8102ae1b5",
+      "type": "functional",
+      "name": "Classify cleanup actions for removed nodes",
+      "description": "",
+      "depends_on": [
+        "de42d9efa750"
+      ]
+    },
+    {
+      "id": "dbe693b25c8d",
+      "preq_id": "0a0f49f9be9b",
+      "type": "functional",
+      "name": "Validate diff input",
+      "description": "",
+      "depends_on": [
+        "a771b3c60d9d"
+      ]
+    },
+    {
+      "id": "c215b0738f13",
+      "preq_id": "13c15bc3c865",
+      "type": "functional",
+      "name": "Data flow contract task gating",
+      "description": "",
+      "depends_on": [
+        "de42d9efa750",
+        "e4234a9928e6"
+      ]
+    },
+    {
+      "id": "e4234a9928e6",
+      "preq_id": "0a0f49f9be9b",
+      "type": "functional",
+      "name": "Emit DepSpecNodeIDs per create and retarget action",
+      "description": "",
+      "depends_on": [
+        "de42d9efa750"
+      ]
+    },
+    {
+      "id": "ac02e911999d",
+      "preq_id": "0a0f49f9be9b",
+      "type": "functional",
+      "name": "Accept task state via --tasks file input",
+      "description": ""
+    },
+    {
+      "id": "cf4f1ab8264a",
+      "preq_id": "58ea35f52b86",
+      "type": "functional",
+      "name": "Pure function over inputs",
+      "description": ""
+    },
+    {
+      "id": "483fdc961d3e",
+      "preq_id": "81f8102ae1b5",
+      "type": "functional",
+      "name": "Topological ordering within type levels",
+      "description": ""
+    },
+    {
+      "id": "abfb10394fdd",
+      "preq_id": "81f8102ae1b5",
+      "type": "functional",
+      "name": "Layer order as blocking edges",
+      "description": ""
+    },
+    {
+      "id": "ab7176690bfb",
+      "preq_id": "81f8102ae1b5",
+      "type": "functional",
+      "name": "Priority propagation through project requirements",
+      "description": ""
+    },
+    {
+      "id": "13296c25e250",
+      "preq_id": "9120788210c9",
+      "type": "functional",
+      "name": "Parent resolution from mapping store",
+      "description": ""
+    },
+    {
+      "id": "f68bda93df12",
+      "preq_id": "81f8102ae1b5",
+      "type": "functional",
+      "name": "Forward-reference encoding for in-batch creates",
+      "description": ""
+    },
+    {
+      "id": "885096d4941c",
+      "preq_id": "6faeb216618a",
+      "type": "functional",
+      "name": "Idempotency label construction",
+      "description": ""
+    },
+    {
+      "id": "26b2fdc6e7ea",
+      "preq_id": "58ea35f52b86",
+      "type": "functional",
+      "name": "Git HEAD threaded from caller",
+      "description": ""
+    },
+    {
+      "id": "7f275787df34",
+      "preq_id": "6faeb216618a",
+      "type": "functional",
+      "name": "Deterministic changeset schema",
+      "description": "",
+      "depends_on": [
+        "7d45c20bd0f7",
+        "049e8ae9cc51"
+      ]
+    },
+    {
+      "id": "77f5182ac5f7",
+      "preq_id": "91f6f338de19",
+      "type": "functional",
+      "name": "Tool-agnostic operation vocabulary",
+      "description": ""
+    },
+    {
+      "id": "7d45c20bd0f7",
+      "preq_id": "0a0f49f9be9b",
+      "type": "functional",
+      "name": "Retarget open tasks instead of recreating",
+      "description": "",
+      "depends_on": [
+        "de42d9efa750"
+      ]
+    },
+    {
+      "id": "049e8ae9cc51",
+      "preq_id": "81f8102ae1b5",
+      "type": "functional",
+      "name": "Absorb marked cosmetic modifications",
+      "description": ""
+    }
+  ],
+  "components": [
+    {
+      "id": "80afb22dab75",
+      "name": "TaskReader",
+      "description": "The reader of the task-state artifact.",
+      "content": "arch_task_reader.md",
+      "implements": [
+        "6ffc29a566ce",
+        "8987ef169e48",
+        "ac02e911999d"
+      ]
+    },
+    {
+      "id": "972faea162a6",
+      "name": "NodeMatcher",
+      "description": "The matcher of changed spec nodes to their tasks.",
+      "content": "arch_node_matcher.md",
+      "implements": [
+        "a771b3c60d9d",
+        "5369b5ae363c"
+      ],
+      "uses": [
+        "80afb22dab75"
+      ]
+    },
+    {
+      "id": "8aa1ab5ac102",
+      "name": "ActionClassifier",
+      "description": "The classifier of changed spec nodes into actions.",
+      "content": "arch_action_classifier.md",
+      "implements": [
+        "de42d9efa750",
+        "8987ef169e48",
+        "e4234a9928e6",
+        "c215b0738f13",
+        "7d45c20bd0f7"
+      ],
+      "uses": [
+        "80afb22dab75",
+        "972faea162a6"
+      ]
+    },
+    {
+      "id": "b5bbdc05f7ef",
+      "name": "RefResolver",
+      "description": "The component that resolves an op's refs, parent and priority.",
+      "content": "arch_resolver.md",
+      "implements": [
+        "f68bda93df12",
+        "13296c25e250",
+        "ab7176690bfb",
+        "7d45c20bd0f7"
+      ]
+    },
+    {
+      "id": "659abe167891",
+      "name": "TopologicalSorter",
+      "description": "The orderer of a batch's create ops.",
+      "content": "arch_topological_sorter.md",
+      "implements": [
+        "483fdc961d3e"
+      ]
+    },
+    {
+      "id": "6efd7f8ebdb2",
+      "name": "IdempotencyLabeler",
+      "description": "The assigner of a create op's idempotency label.",
+      "content": "arch_idempotency_labeler.md",
+      "implements": [
+        "885096d4941c"
+      ]
+    },
+    {
+      "id": "4c1146bb7287",
+      "name": "ChangesetBuilder",
+      "description": "The composer of `changeset.json`.",
+      "content": "arch_changeset_builder.md",
+      "implements": [
+        "cf4f1ab8264a",
+        "26b2fdc6e7ea",
+        "7f275787df34",
+        "77f5182ac5f7",
+        "049e8ae9cc51",
+        "abfb10394fdd"
+      ],
+      "uses": [
+        "8aa1ab5ac102",
+        "b5bbdc05f7ef",
+        "659abe167891",
+        "6efd7f8ebdb2"
+      ]
+    },
+    {
+      "id": "92ae9dab6d6d",
+      "name": "PlanCommand",
+      "description": "The CLI command behind [[ca0f477fdded]].",
+      "content": "arch_plan_command.md",
+      "implements": [
+        "cf4f1ab8264a",
+        "dbe693b25c8d",
+        "ac02e911999d",
+        "049e8ae9cc51"
+      ],
+      "uses": [
+        "80afb22dab75",
+        "972faea162a6",
+        "8aa1ab5ac102",
+        "4c1146bb7287"
+      ]
+    }
+  ],
+  "data_flows": [
+    {
+      "id": "878c885a2517",
+      "name": "Plan flow",
+      "description": "The flow of a plan run, from its inputs to `changeset.json`.",
+      "content": "flow_plan.md",
+      "uses": [
+        "80afb22dab75",
+        "972faea162a6",
+        "8aa1ab5ac102",
+        "b5bbdc05f7ef",
+        "659abe167891",
+        "6efd7f8ebdb2",
+        "4c1146bb7287",
+        "92ae9dab6d6d"
+      ]
+    }
+  ],
+  "test_sections": [
+    {
+      "id": "187f7044bd5f",
+      "name": "Task matching tests",
+      "content": "test_task_matching.md",
+      "describes": [
+        "80afb22dab75",
+        "972faea162a6"
+      ]
+    },
+    {
+      "id": "f3c4a2c35344",
+      "name": "Classification tests",
+      "content": "test_classification.md",
+      "describes": [
+        "8aa1ab5ac102",
+        "b5bbdc05f7ef"
+      ]
+    },
+    {
+      "id": "338edabe0796",
+      "name": "Changeset builder tests",
+      "content": "test_changeset_builder.md",
+      "describes": [
+        "4c1146bb7287",
+        "b5bbdc05f7ef",
+        "659abe167891",
+        "6efd7f8ebdb2"
+      ]
+    },
+    {
+      "id": "7f529376c087",
+      "name": "Plan command tests",
+      "content": "test_plan_command.md",
+      "describes": [
+        "92ae9dab6d6d"
+      ]
+    }
+  ],
+  "apis": [
+    {
+      "id": "ca0f477fdded",
+      "name": "spex plan",
+      "provided_by": [
+        "92ae9dab6d6d"
+      ],
+      "group": "cli"
+    }
+  ]
+}
