@@ -1,1195 +1,957 @@
 {
   "units": [
     {
-      "id": "a10762728a82",
-      "name": "76b02694d6e8",
+      "id": "27a1926340ef",
+      "name": "b27fb9d647bb",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "The cli module is the cross-cutting command-line infrastructure of spex."
+      "text": "The cli module is cross-cutting CLI infrastructure: it provides the root command, the version subcommand and the subcommand registration framework, all using cobra."
     },
     {
-      "id": "39b70e869cbb",
-      "name": "f1d5a057da0c",
+      "id": "13e1f3cac0fe",
+      "name": "2fe1f2e004cf",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "A subcommand of spex exits 0 when it succeeds, [[283080bfd0cd]] among them."
+      "text": "`spex` with no arguments prints cobra's help and exits 0, and `spex --help` gives the same output and exits 0."
     },
     {
-      "id": "db9cd6dc5988",
-      "name": "2891455cf3cb",
+      "id": "626c964da524",
+      "name": "9a23e8932e6c",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "[[b6758cdfabc4]] is the top-level `spex` command."
+      "text": "The help of `spex` stands on stdout, contains `Usage:` and lists all registered top-level subcommands, plus cobra's own `completion` and `help`."
     },
     {
-      "id": "2df1bd9b0a5a",
-      "name": "e088e99b0999",
+      "id": "fa8bf169c1b4",
+      "name": "ae5ed4d70b34",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "[[b6758cdfabc4]] presents the binary as `spex`, with a one-line summary and longer usage text."
+      "text": "A subcommand's own children are not in the list that the help of `spex` prints: the three children of [[1f1b7fdacbf3]] and the four of `spex completion` appear under their parent's help instead."
     },
     {
-      "id": "895a62d69dc6",
-      "name": "4bad621d75e2",
+      "id": "c3cb1d408f75",
+      "name": "103d85df862b",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "The entry point of [[b6758cdfabc4]] returns the configured root."
+      "text": "[[528f91e5fb7d]] with `--help` prints validate-specific usage text and flags on stdout and exits 0."
     },
     {
-      "id": "3979b6c5fdf7",
-      "name": "168a290b6f78",
+      "id": "983836af809f",
+      "name": "62f5f8153d78",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "[[b6758cdfabc4]] does not attach the subcommands."
+      "text": "In `spex -- validate`, with a double dash, cobra treats `validate` as an argument to the root command, not as a subcommand, and the root command handles it gracefully by printing help or an error."
     },
     {
-      "id": "71eda70108a2",
-      "name": "fe8ac2933580",
+      "id": "03f4cf59f3b2",
+      "name": "d1329f3d1591",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "The binary's entry point attaches the subcommands."
+      "text": "[[b6758cdfabc4]] answers an unknown subcommand with exit code 1 and an error on stderr that names the unrecognised word: for `spex versio` it is `unknown command \"versio\" for \"spex\"`."
     },
     {
-      "id": "e8fd07f6d7b5",
-      "name": "79a524258111",
+      "id": "e5966e7dc176",
+      "name": "5421f79d38bc",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "All nineteen subcommand constructors are attached in a single registration call."
+      "text": "Only when the unrecognised word is a near miss for a registered subcommand is the unknown-subcommand error followed by a `Did you mean this?` line, which for `spex versio` names `version`; `spex foobar` gets the error line and nothing else."
     },
     {
-      "id": "bc51149b20c4",
-      "name": "6d962dbbf9aa",
+      "id": "fc0af638aeef",
+      "name": "04f56675233d",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "The single registration call is in `cmd/spex/main.go`."
+      "text": "On failure [[b6758cdfabc4]] puts the error message alone on stderr, never the usage block with it, so that a failing pipeline's stderr carries one readable line rather than a screen of flags: a failing subcommand reports the failure upwards rather than exiting itself, and the root turns that report into this message."
     },
     {
-      "id": "85ac1206365d",
-      "name": "27ef5fc3436e",
+      "id": "ce2fc9d5f6e4",
+      "name": "2577c8a4163c",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "The subcommands registered on the root, in their registration order, are `hash-id`, `diff`, `validate`, `plan`, `map`, `register`, `log`, `template`, `version`, `render`, `ingest`, `upgrade`, `init`, `doctor`, `node`, `edge`, `leaf`, `profile` and `migrate`."
+      "text": "A subcommand's payload, and nothing else, goes to stdout: JSON, text or DOT, whichever the subcommand documents."
     },
     {
-      "id": "c0e9ae9594d5",
-      "name": "8f473846f46f",
+      "id": "a751dddb8e60",
+      "name": "41144477c1a8",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "[[063aeb01cdfe]] and [[c318df455dcc]] get no special standing in the root's wiring: they register exactly as the other subcommands do."
+      "text": "A subcommand's diagnostics go to stderr, and so does its progress output where the subcommand emits any."
     },
     {
-      "id": "1f2d97ef8df9",
-      "name": "0ecd419bdaf8",
+      "id": "ebfa84d484e2",
+      "name": "c3a5f8f3d556",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "[[b6758cdfabc4]] sets the global flags."
+      "text": "The root turns a subcommand's outcome into the process exit code: 0 when it succeeds, and non-zero when it fails, which is 1 where the subcommand documents no exit codes of its own."
     },
     {
-      "id": "2ae3c6e5df23",
-      "name": "0a2daa0a819d",
+      "id": "8da4fc5eb04f",
+      "name": "bf2eb6a5d1dc",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "The global flags of [[b6758cdfabc4]] are persistent flags."
+      "text": "The binary's entry point, `cmd/spex/main.go`, builds the root and attaches all nineteen subcommand constructors to it in a single registration call. That call is the whole registry of subcommands and is exhaustive by construction: there is no registrar type and no registration side effect."
     },
     {
-      "id": "ce2e4bb963fd",
-      "name": "9176092197be",
+      "id": "ec25e7008733",
+      "name": "16301967b400",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "`--spec-dir` is a persistent flag of the root, [[b6758cdfabc4]]."
+      "text": "The subcommands are attached in this order: `hash-id`, `diff`, `validate`, `plan`, `map`, `register`, `log`, `template`, `version`, `render`, `ingest`, `upgrade`, `init`, `doctor`, `node`, `edge`, `leaf`, `profile`, `migrate`."
     },
     {
-      "id": "86beb5d24086",
-      "name": "04ead1164284",
+      "id": "4f35bae11796",
+      "name": "86740fd6e0b7",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "A persistent flag such as `--spec-dir` is accepted before or after the subcommand word."
+      "text": "Every subcommand, any new one included, must be added the one way subcommands are added: defined and constructed in the `cmd/spex` package, a `main` package, in a `cmd/spex/<name>.go` file of its own such as `cmd/spex/diff.go`, `cmd/spex/plan.go` or `cmd/spex/ingest.go`, which exports nothing and provides an unexported constructor of its own, and attached in the binary's registration call."
     },
     {
-      "id": "3c2e86291f38",
-      "name": "25f550ac995e",
+      "id": "190c037c283d",
+      "name": "2a25a2ce610e",
+      "owner": "0d7b10a39eb0",
+      "kind": "rationale",
+      "text": "A command constructed anywhere else is unreachable from the binary, and a command attached outside the registration call splits the list that the help output and the shell completions are generated from. — [[4f35bae11796]]"
+    },
+    {
+      "id": "2454e4cb9552",
+      "name": "6aba76675e28",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "The `--spec-dir` flag, shorthand `-s`, names the spec directory that a subcommand such as [[6c378662424f]] or [[528f91e5fb7d]] reads, `spec/` when the flag is not given."
+      "text": "[[b6758cdfabc4]] sets the global flags, which are `--spec-dir` today, as persistent flags on the root, so every subcommand inherits and accepts them and sees the same default; a subcommand reads `--spec-dir` by name and never re-declares it, so there is one default and one spelling of it in the binary."
     },
     {
-      "id": "705532933fdf",
-      "name": "4c56597bb2a9",
+      "id": "ecd65fd6327b",
+      "name": "0e29b7cac73c",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "A subcommand writes its payload, and nothing else, to stdout."
+      "text": "The global flag `--spec-dir` is a string, the path to the spec directory; it locates the authored spec tree and nothing else."
     },
     {
-      "id": "760091e0d1d7",
-      "name": "1cdfda931dc7",
+      "id": "902e63bb2ca7",
+      "name": "92dae950f66c",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "`spex` with no arguments prints cobra's help."
+      "text": "A caller may write a global flag in its long form or its shorthand, anywhere on the line, before or after the subcommand word: cobra parses persistent flags regardless of their position relative to the subcommand."
     },
     {
-      "id": "c6837ec0b1ae",
-      "name": "75310a838a65",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "Bare `spex` runs no operation of its own."
-    },
-    {
-      "id": "9b51d8762873",
-      "name": "b34bc49486fc",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "`spex` answers an unknown subcommand with an unknown command error."
-    },
-    {
-      "id": "f8a508558747",
-      "name": "3698761b82f2",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "The error `spex` gives for an unknown subcommand names the unrecognised word."
-    },
-    {
-      "id": "9998c8e86a86",
-      "name": "fa2535641a65",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "`spex` adds a did-you-mean suggestion when an unknown word is a near miss for a registered subcommand."
-    },
-    {
-      "id": "6279599b397a",
-      "name": "ca4853ef56d6",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "[[b6758cdfabc4]] owns the did-you-mean suggestions."
-    },
-    {
-      "id": "72be3ad404c8",
-      "name": "c172e5e71d77",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "A failing spex command puts its error message on stderr."
-    },
-    {
-      "id": "4c23d09b36de",
-      "name": "1e0a58072083",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "[[8aae44eabf47]] is one pass with no branching until a subcommand is chosen."
-    },
-    {
-      "id": "4de86ad93932",
-      "name": "4e5f946e0a15",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "The binary receives the raw argument list as the operating system supplied it."
-    },
-    {
-      "id": "f9f903944598",
-      "name": "9de10f2a4a86",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "[[b6758cdfabc4]] parses its persistent flags and selects the subcommand by the first non-flag word."
-    },
-    {
-      "id": "818eaf094911",
-      "name": "b6dd28d58563",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "A subcommand's outcome becomes the process exit code."
-    },
-    {
-      "id": "5ab7f31f3c00",
-      "name": "ecacbb36da4e",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "A subcommand's own children appear under their parent's help, not in the top-level list."
-    },
-    {
-      "id": "12f48c934e02",
-      "name": "50acfa855adf",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "For `spex versio` the did-you-mean line names `version`."
-    },
-    {
-      "id": "5c2810e9813f",
-      "name": "adf44aee85f3",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "[[528f91e5fb7d]] with `--help` prints validate-specific usage and flags."
-    },
-    {
-      "id": "f272161fef00",
-      "name": "b417e702cf89",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "Parsing splits the argument list into four parts, the persistent flags, the [[5c5fe5f05e40]], the [[2c59dfa0a2b4]] and the [[aa26d6371560]], and nothing downstream sees the raw list."
-    },
-    {
-      "id": "82128343c50f",
-      "name": "817e4d896e9b",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "No spec state crosses to a subcommand, which opens the spec directory itself if it needs one."
-    },
-    {
-      "id": "c2ac7fd1a972",
-      "name": "bdac0fefdc7f",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "Standard input crosses to the subcommand and carries the payload for two subcommands."
-    },
-    {
-      "id": "58386882d11b",
-      "name": "0fdabf800780",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "[[ca0f477fdded]] reads the merkle diff from stdin when `--diff` names no file, and [[44a9d44c7eec]] always reads the task JSON from stdin."
-    },
-    {
-      "id": "49870db12722",
-      "name": "92fea42ebe18",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "A subcommand that documents no exit codes exits 1 on failure."
-    },
-    {
-      "id": "e02757e8cf23",
-      "name": "62db329f9b14",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "Any new persistent flag on [[b6758cdfabc4]] must be documented in [[8aae44eabf47]]."
-    },
-    {
-      "id": "f9412a290f21",
-      "name": "27820e9805fc",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "A subcommand never re-declares `--spec-dir`, so the binary has one default and one spelling of it."
-    },
-    {
-      "id": "06a664035d84",
-      "name": "0e4715e25ac3",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "spex adds no did-you-mean suggestion when an unknown word is not a near miss for a registered subcommand."
-    },
-    {
-      "id": "3f1738edc77c",
-      "name": "0f4e453a345e",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "spex has no registrar type and no registration side effect."
-    },
-    {
-      "id": "8a987a379924",
-      "name": "5ff30c1cf714",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "Every subcommand accepts and receives the root's persistent global flags."
-    },
-    {
-      "id": "cfa95d2bf292",
-      "name": "91be9802d23d",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "The selected subcommand receives its own [[2c59dfa0a2b4]]."
-    },
-    {
-      "id": "46cbd1beeeef",
-      "name": "b9c07777b98c",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "A failing subcommand ends in a non-zero exit."
-    },
-    {
-      "id": "196401b7ca29",
-      "name": "ee9076a77a7c",
+      "id": "da558c890298",
+      "name": "04f97a6b54e6",
       "owner": "e15f238e9534",
       "kind": "statement",
-      "text": "[[283080bfd0cd]] prints the build metadata: the commit hash, the build date and the Go toolchain version."
+      "text": "[[283080bfd0cd]] prints the version string and the build metadata, which is the commit hash, the build date and the Go toolchain version, in a single write to stdout, and does nothing else."
     },
     {
-      "id": "3c09cb2fb9fc",
-      "name": "69f5d176c2b3",
+      "id": "a08767e4848c",
+      "name": "98ca61b9f6d8",
       "owner": "e15f238e9534",
       "kind": "statement",
-      "text": "[[283080bfd0cd]] rejects a stray positional argument with an error rather than ignoring it."
+      "text": "[[283080bfd0cd]] reads neither the spec directory, nor the network, nor any file."
     },
     {
-      "id": "5f9244dac99e",
-      "name": "834b106541c1",
+      "id": "25e041a96b89",
+      "name": "00d9ffcee7a6",
       "owner": "e15f238e9534",
       "kind": "statement",
-      "text": "[[bbdb70e6f9f7]] is the subcommand behind [[283080bfd0cd]]."
+      "text": "`spex --version` is not supported, because version is a subcommand, not a flag: it exits 1, prints nothing on stdout and writes `unknown flag: --version` to stderr."
     },
     {
-      "id": "48dbc66909b1",
-      "name": "4fba3e7597e5",
+      "id": "e466199afb2c",
+      "name": "cc6e3fbdf027",
       "owner": "e15f238e9534",
       "kind": "statement",
-      "text": "[[bbdb70e6f9f7]] tells which binary is running."
+      "text": "If structured version info is needed in the future, a `--json` flag can be added to [[283080bfd0cd]] rather than its four lines being reshaped."
     },
     {
-      "id": "345d7220bb34",
-      "name": "b9e29ffe46fc",
+      "id": "c3da809b8c2c",
+      "name": "ca27173b9cae",
+      "owner": "e15f238e9534",
+      "kind": "rationale",
+      "text": "Anything already reading the four lines would break. — [[e466199afb2c]]"
+    },
+    {
+      "id": "176eff0044d0",
+      "name": "517b609650f9",
       "owner": "e15f238e9534",
       "kind": "statement",
-      "text": "[[283080bfd0cd]] reads neither the spec directory, the network nor any file."
+      "text": "[[283080bfd0cd]] reports three values that are compiled in with a default, reported when nothing is injected, and overridden at build time through ldflags, with the linker's `-X` flag: the version on the line `spex <version>`, with the default `dev` and set as in `-X main.version=v0.1.0`; the commit hash on the `commit:` line, with the default `unknown` and set as in `-X main.commit=abc1234`; and the build date on the `built:` line, with the default `unknown` and set as in `-X main.date=2026-03-10T12:00:00Z`."
     },
     {
-      "id": "8e3753b32906",
-      "name": "8fd939539543",
+      "id": "079a1fb620b0",
+      "name": "69c384f3cace",
       "owner": "e15f238e9534",
       "kind": "statement",
-      "text": "[[283080bfd0cd]] prints the version string."
+      "text": "The value on the `go:` line is the version of the toolchain that compiled the binary: it is read from the toolchain, has no default, is not injectable and cannot be overridden at all."
     },
     {
-      "id": "76fbcf39a3fc",
-      "name": "de609d94a7c6",
+      "id": "c9a07a2e90e5",
+      "name": "b94bba1e03d3",
       "owner": "e15f238e9534",
-      "kind": "statement",
-      "text": "[[283080bfd0cd]] prints four human-readable lines, one key-value pair per line."
+      "kind": "rationale",
+      "text": "The defaults tell a development build apart from a release without anyone having to be asked. — [[176eff0044d0]]"
     },
     {
-      "id": "e6eb73437fa7",
-      "name": "bf84c6a72073",
-      "owner": "e15f238e9534",
-      "kind": "statement",
-      "text": "The version, commit and date [[283080bfd0cd]] reports are injected at build time through the linker's `-X` flag, as `-X main.version`, `-X main.commit` and `-X main.date`."
-    },
-    {
-      "id": "bbb1b2ec10a7",
-      "name": "b8f55af6bc9b",
-      "owner": "e15f238e9534",
-      "kind": "statement",
-      "text": "When nothing is injected, the version line of [[283080bfd0cd]] defaults to `dev`."
-    },
-    {
-      "id": "f7a573b9befa",
-      "name": "8a2ba3ee1581",
-      "owner": "e15f238e9534",
-      "kind": "statement",
-      "text": "When nothing is injected, the commit and built lines of [[283080bfd0cd]] default to `unknown`."
-    },
-    {
-      "id": "877303bb9413",
-      "name": "f8595fc67d2c",
-      "owner": "e15f238e9534",
-      "kind": "statement",
-      "text": "The Go toolchain version [[283080bfd0cd]] reports is read from the toolchain and cannot be overridden."
-    },
-    {
-      "id": "b45a34cc3e78",
-      "name": "790f09fcd99a",
-      "owner": "e15f238e9534",
-      "kind": "statement",
-      "text": "On success [[283080bfd0cd]] writes nothing to stderr and has no side effect."
-    },
-    {
-      "id": "de7021b05772",
-      "name": "179ab34aef11",
+      "id": "419baf26dd96",
+      "name": "793b08fa4208",
       "owner": "0c395440d59f",
       "kind": "statement",
-      "text": "For a node type the resolved profile declares, the identity string [[6c378662424f]] hashes is `<module>/<type>/<name>`, with the declared type name as its middle part."
+      "text": "[[6c378662424f]] computes the identity hash for a spec node and prints it."
     },
     {
-      "id": "1de9fa13e827",
-      "name": "95468a817ffa",
+      "id": "b497b8afb0d7",
+      "name": "c7ad0268bc67",
       "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "The hash [[6c378662424f]] prints is exactly 12 lowercase hex characters."
+      "kind": "rationale",
+      "text": "The command exists so that an id is derived rather than invented, and so that spec authors, both humans and LLMs, can compute identity hashes without writing Go code or running shell pipelines. — [[419baf26dd96]]"
     },
     {
-      "id": "8f8457709968",
-      "name": "9dffa5dd8aa5",
+      "id": "17feb7f7fe1f",
+      "name": "c548a7f02e87",
       "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "The `--module` flag of [[6c378662424f]] carries the module name and is required for a module-scoped node."
+      "kind": "rationale",
+      "text": "The command is also useful for debugging: a hash in the diff output is impossible to reverse, but given a node's module, type and name its hash is trivially recomputable. — [[419baf26dd96]]"
     },
     {
-      "id": "822172a3005e",
-      "name": "eb9c94e1d7b9",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "The `--module` flag of [[6c378662424f]] is omitted for a project-level node."
-    },
-    {
-      "id": "c79f478a0a59",
-      "name": "0abd84809fb2",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "For `--type requirement` given without `--module`, [[6c378662424f]] uses the identity string `project/requirement/<name>`, hashing it with `project` as the module."
-    },
-    {
-      "id": "eb33041978be",
-      "name": "f8a472ef48f7",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "For `--type component`, [[6c378662424f]] requires `--module`."
-    },
-    {
-      "id": "86cbba281da5",
-      "name": "4e8a3f9b00d9",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "For `--type data_flow`, [[6c378662424f]] requires `--module`."
-    },
-    {
-      "id": "a72534337243",
-      "name": "03434df48f8b",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "For `--type test_section`, [[6c378662424f]] requires `--module`."
-    },
-    {
-      "id": "677650bf133d",
-      "name": "1273ebfc7099",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "For `--type api`, [[6c378662424f]] requires `--module`."
-    },
-    {
-      "id": "0c490057ad4e",
-      "name": "c97d2f398c06",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "For `--type claim` given without `--module`, [[6c378662424f]] uses the identity string `project/claim/<name>`."
-    },
-    {
-      "id": "d3b67cc161a4",
-      "name": "3be7f2a2eeff",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "For `--type module`, [[6c378662424f]] uses the identity string `module/<name>`."
-    },
-    {
-      "id": "9a95bf502c4e",
-      "name": "f8f63c39312a",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "For `--type module`, [[6c378662424f]] ignores `--module`: the identity string includes no `--module` value."
-    },
-    {
-      "id": "f3a2bc1f9f44",
-      "name": "ea5a37f09d41",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "For `--type api`, the `--name` of [[6c378662424f]] is the exact external surface string a caller types."
-    },
-    {
-      "id": "01066f308a8c",
-      "name": "6847b3f1363b",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "The `--name` flag of [[6c378662424f]] carries the node's human-readable name for every type."
-    },
-    {
-      "id": "c00c2197f1dc",
-      "name": "ebcb1214f869",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "[[6c378662424f]] validates `--type` against the node types the resolved profile declares plus the fixed `module` type, rather than a fixed switch, so the set of types that produce a hash is exactly that set."
-    },
-    {
-      "id": "bbcb0b700c89",
-      "name": "000f6285a81f",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "Under the default profile, the profile-declared node types [[6c378662424f]] accepts for `--type` are `requirement`, `component`, `data_flow`, `test_section`, `api` and `claim`."
-    },
-    {
-      "id": "9625de69a0ee",
-      "name": "8b41bdaa7e66",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "[[6c378662424f]] exits 1 with a usage error when `--type` is missing."
-    },
-    {
-      "id": "0014d36ab602",
-      "name": "52b11d5fb2f7",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "[[6c378662424f]] exits 1 with a usage error when its required `--name` flag is missing."
-    },
-    {
-      "id": "0df9946982f2",
-      "name": "4c2097708d6a",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "[[6c378662424f]] exits 1 with an error saying `--module` is required when `--module` is omitted for a type that requires it."
-    },
-    {
-      "id": "1ddddd43af5f",
-      "name": "2a64e99b0099",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "The validator recomputes the identity hash of every declared api and rejects an api whose id does not match it."
-    },
-    {
-      "id": "47c52111274b",
-      "name": "cce4bc2b0bc2",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "When no `spec/profile.json` exists under the spec directory, [[6c378662424f]] resolves the built-in default profile."
-    },
-    {
-      "id": "a4db61849484",
-      "name": "e1c12e53142d",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "[[6c378662424f]] prints its identity hash on stdout."
-    },
-    {
-      "id": "b6741f556b54",
-      "name": "41a9aa18bb2c",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "[[6c378662424f]] exits 0 after printing the hash."
-    },
-    {
-      "id": "304abd3174a4",
-      "name": "7776f82c57f9",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "[[6c378662424f]] maps `--type` onto the identity string the schema defines for that node type and hashes it with the schema's identity hash function, from parts derived from its flags."
-    },
-    {
-      "id": "4b34b4dbd37a",
-      "name": "6d1fedfd3a8b",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "[[6c378662424f]] rejects a `--type` outside the set it accepts by exiting 1 with an unknown-type error that lists the valid types."
-    },
-    {
-      "id": "3c4b6e443ac6",
-      "name": "3241258a39e7",
-      "owner": "0c395440d59f",
-      "kind": "statement",
-      "text": "Given the resolved profile, the output of [[6c378662424f]] is a pure function of its flags."
-    },
-    {
-      "id": "80604602108b",
-      "name": "6ab745502d60",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "cobra is the only third-party CLI framework in the binary."
-    },
-    {
-      "id": "671dfb957758",
-      "name": "19ced19e2a84",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "Argument and flag parsing comes from cobra, via pflag."
-    },
-    {
-      "id": "2376fd84ca66",
-      "name": "96e916dd59ab",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "Help and usage text comes from cobra's generated help."
-    },
-    {
-      "id": "07b0d2931874",
-      "name": "c5655cd9b651",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "The unknown command error comes from cobra's built-in."
-    },
-    {
-      "id": "25c215dc357e",
-      "name": "214cf0c6511b",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "The did-you-mean suggestion for an unknown subcommand is cobra's built-in."
-    },
-    {
-      "id": "c2ef09440ec1",
-      "name": "32674ec41dd3",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "The shell completions of `spex`, for bash, zsh, fish and powershell, come from cobra's built-in `completion` subcommand, which cobra generates from the registered command tree with no custom code."
-    },
-    {
-      "id": "8ed65f904021",
-      "name": "f453d893851f",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "The bounded CLI surface fixes both which third-party module may be used and how far it reaches."
-    },
-    {
-      "id": "1f4bface0949",
-      "name": "a1962b6fe4c3",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "No package other than `cli` and `cmd/spex` imports cobra."
-    },
-    {
-      "id": "1aea20d3b06c",
-      "name": "a928f651a2e7",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "[[b6758cdfabc4]], in `cli/root.go`, is built on cobra and imports nothing else: no standard library, no internal package and no worker package."
-    },
-    {
-      "id": "4e521b695429",
-      "name": "a22f906e26c3",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "`cmd/spex` imports both the root command and the worker packages, and is the only place the two meet."
-    },
-    {
-      "id": "4cbe2d910c5b",
-      "name": "5ac46914bdda",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "cobra stops at command construction."
-    },
-    {
-      "id": "6564cbd5f019",
-      "name": "a3dd88daeced",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "Each subcommand is defined, with its constructor, in its own `cmd/spex/<name>.go` file."
-    },
-    {
-      "id": "4c2512e912b6",
-      "name": "2e640c9861b9",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "The constructor of each subcommand in `cmd/spex` is unexported."
-    },
-    {
-      "id": "b53394d9581c",
-      "name": "42c67adc6d53",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "No subcommand is constructed outside `cmd/spex`."
-    },
-    {
-      "id": "e2e1c362e9ba",
-      "name": "fe5762ea21ac",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "The worker packages define no commands."
-    },
-    {
-      "id": "f0835676a849",
-      "name": "fda9d9b0e7a6",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "The worker packages import no CLI framework, and a subcommand's run function reads flags into plain Go values before calling them."
-    },
-    {
-      "id": "bea102f48693",
-      "name": "f30d5af86397",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "pflag and mousetrap arrive transitively through cobra and are never imported directly."
-    },
-    {
-      "id": "05f80497d78c",
-      "name": "b139f3f880cd",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "A subcommand needing a capability cobra lacks uses the standard library, and anything else first amends the project's declared stack."
-    },
-    {
-      "id": "96b41cee7412",
-      "name": "d0c5f59afaab",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "Each [[22256c16d2b4]] is declared in the module that owns the subcommand's entry-point component."
-    },
-    {
-      "id": "0af9908d8a33",
-      "name": "ed0a948bd935",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "`spex node`, `spex edge`, `spex leaf` and `spex profile` are groupings that run nothing and declare no [[22256c16d2b4]]."
-    },
-    {
-      "id": "0eac52714a19",
-      "name": "d4da2bee6dd5",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "The name of every api is unique across all modules, so no two modules can claim one invocation."
-    },
-    {
-      "id": "9966b32d28e4",
-      "name": "66b3a636e4c1",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "The absence of an [[22256c16d2b4]] for the bare `spex` root is deliberate."
-    },
-    {
-      "id": "1135bd438df7",
-      "name": "06f97410c716",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "Everything the root owns is a persistent flag or a cobra built-in, none of which is part of an api name."
-    },
-    {
-      "id": "bb5cd40b0188",
-      "name": "305dfa173c33",
-      "owner": "293b27f73924",
-      "kind": "statement",
-      "text": "The removal-time name check searches the spec corpus for a removed api's name, longest match first, discarding hits a longer live name covers."
-    },
-    {
-      "id": "e6dccdbd1341",
-      "name": "a3b3663e8f12",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "[[766b86a25cc2]] is a thin front-end for self-update of the installed binary."
-    },
-    {
-      "id": "388b19b58919",
-      "name": "785fda54b3c2",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "[[766b86a25cc2]] drives the embedded installer's upgrade mode."
-    },
-    {
-      "id": "9143c85f8e21",
-      "name": "8a3468af3ba7",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "[[766b86a25cc2]] reimplements none of the resolve, download, verify or replace logic."
-    },
-    {
-      "id": "acbf3f4d71c4",
-      "name": "aa5b45503722",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "Bare [[766b86a25cc2]] moves forward-only to the latest signed release."
-    },
-    {
-      "id": "ce5dbf191dab",
-      "name": "6b608bcb0ce3",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "[[766b86a25cc2]] with `--version` installs that exact release, in either direction."
-    },
-    {
-      "id": "61623ed53e12",
-      "name": "e4f3fd2cc1a2",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "[[766b86a25cc2]] with `--check` or `--dry-run` reports the comparison and changes nothing."
-    },
-    {
-      "id": "8673fc1119b8",
-      "name": "0e317302d6fb",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "A report from [[766b86a25cc2]] exits 0."
-    },
-    {
-      "id": "7925de3b3d55",
-      "name": "57feda317f6d",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "`--check` and `--dry-run` of [[766b86a25cc2]] bind the same field, and when the latest release is older than the installed one the command warns of the anomaly and exits 0."
-    },
-    {
-      "id": "65d90b386a3f",
-      "name": "9f6cbd8429a2",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "[[766b86a25cc2]] with `--rollback` restores the previous binary from its kept backup."
-    },
-    {
-      "id": "e01ed1407fe9",
-      "name": "048b7c743347",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "[[766b86a25cc2]] has no `--force` flag."
-    },
-    {
-      "id": "51de1b29ff91",
-      "name": "936c157afffa",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "The parser of [[766b86a25cc2]] rejects an unknown flag before anything is invoked."
-    },
-    {
-      "id": "98f439c70447",
-      "name": "8a3750f1016d",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "[[766b86a25cc2]] with `--check` and `--version` reports the comparison against that release."
-    },
-    {
-      "id": "46238912a51f",
-      "name": "5aee5179540e",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "[[766b86a25cc2]] refuses `--rollback` with `--version`, and `--rollback` with `--check` or `--dry-run`, as a usage error naming the fix, before anything is invoked."
-    },
-    {
-      "id": "c45d3fc0bc4f",
-      "name": "81d5f1f46227",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "[[766b86a25cc2]] invokes the installer against the running binary's own path."
-    },
-    {
-      "id": "b54ed4beebda",
-      "name": "bb3f1e6f8851",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "A `dev` build of [[766b86a25cc2]] omits the current version and lets the installer script probe the target."
-    },
-    {
-      "id": "ed2d64d5d065",
-      "name": "c699b9330e33",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "[[766b86a25cc2]] passes a pinned `--version` to the installer script through the script's version environment contract rather than a new flag."
-    },
-    {
-      "id": "0c73041a4ec5",
-      "name": "45364aa8e52b",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "[[766b86a25cc2]] passes the check and rollback flags to the installer script as given."
-    },
-    {
-      "id": "a0584ee7aa56",
-      "name": "ad26fa58e577",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "[[766b86a25cc2]] appears in the top-level help."
-    },
-    {
-      "id": "51187fe6ff3b",
-      "name": "3f981d34f024",
-      "owner": "cb1775f0a576",
-      "kind": "statement",
-      "text": "A refusal from the installer script is a failure of [[766b86a25cc2]]."
-    },
-    {
-      "id": "90b9813b2718",
-      "name": "0fc064c21d62",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "`spex` is one token and it prefixes all twenty-six live api names, so the removal-time name check, which discards hits a longer live name covers, clears only the mentions of `spex` that are part of a longer invocation."
-    },
-    {
-      "id": "87b97f564d33",
-      "name": "406aaa6fdc76",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "Every other mention of `spex` survives the removal-time name check, and the spec corpus is full of them: \"the `spex` CLI\", \"the spex binary\", the project's own name."
-    },
-    {
-      "id": "2c48f273a106",
-      "name": "641f4f9fef72",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "Retiring an api node named `spex` would make the removal-time name check report every one of those mentions, each of them correct prose that must stay."
-    },
-    {
-      "id": "8cf98b600ebf",
-      "name": "131004665d8c",
-      "owner": "e15f238e9534",
-      "kind": "statement",
-      "text": "A build that injects none of `main.version`, `main.commit` and `main.date` reports `dev` with `unknown` twice, which is how a development build is told apart from a release without anyone having to be asked."
-    },
-    {
-      "id": "e99b81139b2e",
-      "name": "600256c5825e",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "No test executes the subcommand registration against the real registration list in `cmd/spex/main.go`: `cli/root_test.go` substitutes dummy subcommands and asserts only that an \"Available Commands:\" block is printed."
-    },
-    {
-      "id": "b9d36322a5d1",
-      "name": "8a6da5bd8a60",
+      "id": "e45d9c243131",
+      "name": "b4cf8597ca6e",
       "owner": "0c395440d59f",
       "kind": "statement",
       "text": "The `/spec` skill calls [[6c378662424f]] during authoring to populate `id` fields in `project.json` and `module.json`."
     },
     {
-      "id": "22256c16d2b4",
-      "name": "2ee45e8ff5b7",
-      "owner": "430f8b037415",
-      "kind": "term",
-      "text": "A node of a module's `apis` array: an invocation with a contract behind it.",
-      "label": "ApiNode"
+      "id": "1da327384b88",
+      "name": "8b83ecd2ed62",
+      "owner": "0c395440d59f",
+      "kind": "statement",
+      "text": "[[6c378662424f]], a child of [[b6758cdfabc4]], takes the spec directory from the root's persistent flag `--spec-dir` and resolves the profile in that directory."
     },
     {
-      "id": "5c5fe5f05e40",
-      "name": "47330008e472",
-      "owner": "430f8b037415",
-      "kind": "term",
-      "text": "The words that selected a command, one of the parts parsing yields.",
-      "label": "SubcommandPath"
+      "id": "bda7c126d03f",
+      "name": "6817bc3a94ae",
+      "owner": "0c395440d59f",
+      "kind": "statement",
+      "text": "The resolution of the profile is the only spec access [[6c378662424f]] makes: it reads no other spec file."
     },
     {
-      "id": "2c59dfa0a2b4",
-      "name": "388e3d40256d",
-      "owner": "430f8b037415",
-      "kind": "term",
-      "text": "The selected subcommand's own flags, handed to it.",
-      "label": "LocalFlags"
+      "id": "399fdf68699d",
+      "name": "22812f6181a3",
+      "owner": "0c395440d59f",
+      "kind": "statement",
+      "text": "Given the resolved profile, the output of [[6c378662424f]] is a pure function of its three flags: the same input produces the same output."
     },
     {
-      "id": "aa26d6371560",
-      "name": "574f11ce54de",
-      "owner": "430f8b037415",
-      "kind": "term",
-      "text": "The words left over after parsing.",
-      "label": "PositionalArguments"
+      "id": "033b4f618598",
+      "name": "081ff7c1a5a2",
+      "owner": "0c395440d59f",
+      "kind": "statement",
+      "text": "The valid types for `--type` are the node types the resolved profile declares plus the fixed `module` type: [[6c378662424f]] validates the value against this set rather than against a fixed switch."
     },
     {
-      "id": "2155a2928f44",
-      "name": "85f0f327463a",
-      "owner": "0d7b10a39eb0",
-      "kind": "rationale",
-      "text": "A command constructed outside the registration call is unreachable from the binary, and one attached outside it splits the list the help output and the shell completions are generated from. — [[a10762728a82]], [[39b70e869cbb]], [[db9cd6dc5988]], [[2df1bd9b0a5a]], [[895a62d69dc6]], [[3979b6c5fdf7]], [[71eda70108a2]], [[e8fd07f6d7b5]], [[bc51149b20c4]], [[85ac1206365d]], [[c0e9ae9594d5]], [[1f2d97ef8df9]], [[2ae3c6e5df23]], [[ce2e4bb963fd]], [[86beb5d24086]], [[3c2e86291f38]], [[705532933fdf]], [[760091e0d1d7]], [[c6837ec0b1ae]], [[9b51d8762873]], [[f8a508558747]], [[9998c8e86a86]], [[6279599b397a]], [[72be3ad404c8]], [[4c23d09b36de]], [[4de86ad93932]], [[f9f903944598]], [[818eaf094911]], [[5ab7f31f3c00]], [[12f48c934e02]], [[5c2810e9813f]], [[f272161fef00]], [[82128343c50f]], [[c2ac7fd1a972]], [[58386882d11b]], [[49870db12722]], [[e02757e8cf23]], [[f9412a290f21]], [[06a664035d84]], [[3f1738edc77c]], [[8a987a379924]], [[cfa95d2bf292]], [[46cbd1beeeef]], [[90b9813b2718]], [[87b97f564d33]], [[2c48f273a106]], [[e99b81139b2e]], [[c2ef09440ec1]]"
+      "id": "7d859529d8af",
+      "name": "9e601e57d9f1",
+      "owner": "0c395440d59f",
+      "kind": "statement",
+      "text": "Under the default profile the valid values of `--type` are `requirement`, `component`, `data_flow`, `test_section`, `api`, `claim` and `module`."
     },
     {
-      "id": "449a733d93f3",
-      "name": "fb44f21589ba",
-      "owner": "e15f238e9534",
-      "kind": "rationale",
-      "text": "The four lines stay as they are, and structured output would come as a new `--json` flag, because reshaping them would break anything already reading them. — [[196401b7ca29]], [[3c09cb2fb9fc]], [[5f9244dac99e]], [[48dbc66909b1]], [[345d7220bb34]], [[8e3753b32906]], [[76fbcf39a3fc]], [[e6eb73437fa7]], [[bbb1b2ec10a7]], [[f7a573b9befa]], [[877303bb9413]], [[b45a34cc3e78]], [[8cf98b600ebf]]"
+      "id": "635c78ea74a3",
+      "name": "ae1357c53370",
+      "owner": "0c395440d59f",
+      "kind": "statement",
+      "text": "The `module` type is not the profile's to declare, and its identity string does not fit the generic pattern `<module>/<type>/<name>`, because a module is an interior node of the merkle tree: frame, not vocabulary."
     },
     {
-      "id": "39f5c5c3b185",
-      "name": "1e9dbe77c91b",
+      "id": "bab57cbbb364",
+      "name": "3dbba2b114ef",
+      "owner": "0c395440d59f",
+      "kind": "statement",
+      "text": "For `--type requirement` and `--type claim`, `--module` is required only for a module-scoped node: for a project-level node it is omitted, and [[6c378662424f]] then hashes a claim as `project/claim/<name>`."
+    },
+    {
+      "id": "ef0e170ac7a0",
+      "name": "62a1e24eb418",
+      "owner": "0c395440d59f",
+      "kind": "statement",
+      "text": "`--module` is not required for `--type module`, the one type that ignores it: a supplied flag is silently ignored, because its value is not part of the identity string of a module."
+    },
+    {
+      "id": "52fc1946e6af",
+      "name": "ba9fc5b5ac36",
+      "owner": "0c395440d59f",
+      "kind": "statement",
+      "text": "For `--type api` the `--name` is the exact external surface string a caller types: `spex map get`, not `spex map get <key>`."
+    },
+    {
+      "id": "c4edbc3beda1",
+      "name": "d0dc1034ca95",
       "owner": "0c395440d59f",
       "kind": "rationale",
-      "text": "An id is derived rather than invented, and spec authors, humans and language models alike, compute identity hashes without writing Go code or shell pipelines. A hash in the diff output cannot be reversed to the node it came from, while the node's module, type and name recompute it, which makes the command useful for debugging. The types `milestone` and `scenario` were deleted from the schema, so ids minted for them would name nodes the schema rejects. — [[de7021b05772]]"
+      "text": "An api's id cannot be authored any other way: the validator rejects an id that does not match the identity hash, so hand-writing the hex is a guaranteed error rather than a shortcut. — [[52fc1946e6af]]"
     },
     {
-      "id": "f1e051b0ecd5",
-      "name": "99ae29b1b043",
+      "id": "6bf2ce1f8bc3",
+      "name": "bcef3e70d144",
+      "owner": "0c395440d59f",
+      "kind": "rationale",
+      "text": "A command that minted ids for `milestone` or `scenario` would hand authors ids for nodes the schema rejects. — [[ce551cbda3d7]]"
+    },
+    {
+      "id": "dacc4805f463",
+      "name": "227515d02c44",
+      "owner": "293b27f73924",
+      "kind": "statement",
+      "text": "cobra is the only third-party CLI framework in the binary: no second command library and no hand-rolled argument parser stands beside it, and every capability the CLI framework owes the user is taken from a cobra built-in rather than reimplemented or added alongside it. These capabilities are argument and flag parsing via pflag, help and usage text from cobra's generated help, the unknown-subcommand error, its did-you-mean suggestion, and the shell completions."
+    },
+    {
+      "id": "e34c88cea226",
+      "name": "2942ed8b932a",
       "owner": "293b27f73924",
       "kind": "rationale",
-      "text": "cobra is the de facto standard for Go CLIs, and it is the one sanctioned exception to the standard-library-first rule, because reimplementing its infrastructure adds complexity without value. Placing each api in the module that owns its entry point makes the graph agree with the wiring, and declaring every api in cli would leave `provided_by` with no component to point at for most of them. An api named `spex` would be unremovable, and a name the gate can never clear is worse than no node, because it teaches readers to override the check. — [[96b41cee7412]]"
+      "text": "cobra is the de facto standard for command-line tools in Go (`kubectl`, `docker`, `hugo`). Its built-ins, declarative subcommand registration and POSIX flag parsing among them, come with zero custom code, and reimplementing this infrastructure would add complexity without value. — [[dacc4805f463]], [[56aa36b533ef]]"
     },
     {
-      "id": "4e35e6d3f5cb",
-      "name": "4f03fdd70ceb",
-      "owner": "6c378662424f",
+      "id": "56aa36b533ef",
+      "name": "ce9c1f4fe195",
+      "owner": "293b27f73924",
       "kind": "statement",
-      "text": "The [[6c378662424f]] invocation.",
-      "slot": "usage"
+      "text": "cobra is a sanctioned exception to the standard-library-first rule of the declared stack."
     },
     {
-      "id": "f32b6665bfe4",
-      "name": "50b037072166",
-      "owner": "283080bfd0cd",
+      "id": "65ac207126cb",
+      "name": "1bd644094393",
+      "owner": "293b27f73924",
       "kind": "statement",
-      "text": "The [[283080bfd0cd]] invocation.",
-      "slot": "usage"
+      "text": "cobra generates the built-in `completion` subcommand and, from the registered command tree, its shell completions for bash, zsh, fish and powershell."
     },
     {
-      "id": "0370aa618a5e",
-      "name": "7da890bcf7c8",
-      "owner": "766b86a25cc2",
+      "id": "6369f7df2e05",
+      "name": "3d588b72bf95",
+      "owner": "293b27f73924",
       "kind": "statement",
-      "text": "The [[766b86a25cc2]] invocation.",
-      "slot": "usage"
+      "text": "cobra is confined to exactly two packages, `cli` and `cmd/spex`: no other package imports it."
     },
     {
-      "id": "b61348403589",
-      "name": "30d26183d0fa",
+      "id": "ca65979fa694",
+      "name": "a2ede374411c",
+      "owner": "293b27f73924",
+      "kind": "rationale",
+      "text": "This boundary keeps the exception to the standard-library-first rule from widening. — [[6369f7df2e05]], [[e66f5eb90013]]"
+    },
+    {
+      "id": "ac560ce00fb5",
+      "name": "a6f708ea39aa",
+      "owner": "293b27f73924",
+      "kind": "statement",
+      "text": "The `cli` package holds the root command and nothing else."
+    },
+    {
+      "id": "d5f9678fdd98",
+      "name": "2069454eacfe",
+      "owner": "293b27f73924",
+      "kind": "statement",
+      "text": "The root command, `cli/root.go`, imports cobra and nothing else: no standard library and no internal package."
+    },
+    {
+      "id": "332d2e5ed7aa",
+      "name": "0627984b5ad4",
+      "owner": "293b27f73924",
+      "kind": "statement",
+      "text": "`cmd/spex` imports both the root and the worker packages and is the only place the two meet."
+    },
+    {
+      "id": "756242112525",
+      "name": "a7510d8d609b",
+      "owner": "293b27f73924",
+      "kind": "rationale",
+      "text": "Nothing outside the binary can then reach a subcommand constructor, so no worker package can grow a CLI dependency by accident: this is what makes the boundary between the root and the worker packages unforgeable. — [[4f35bae11796]], [[332d2e5ed7aa]]"
+    },
+    {
+      "id": "8759e7d0b664",
+      "name": "8c5628806375",
+      "owner": "293b27f73924",
+      "kind": "statement",
+      "text": "The worker packages, which do the actual work (validator, merkle, plan, ingest, mapping, proposal, render and schema), define no commands."
+    },
+    {
+      "id": "e66f5eb90013",
+      "name": "163b17d9d516",
+      "owner": "293b27f73924",
+      "kind": "statement",
+      "text": "A subcommand's run function reads flags into plain Go values before calling into the worker packages, and hands back nothing a CLI framework would recognise."
+    },
+    {
+      "id": "c4cda43fe1ef",
+      "name": "2ee8b15c7603",
+      "owner": "293b27f73924",
+      "kind": "statement",
+      "text": "pflag and mousetrap arrive transitively through cobra and are never imported directly."
+    },
+    {
+      "id": "13e28df3e6e2",
+      "name": "ff46ad02e2cd",
+      "owner": "293b27f73924",
+      "kind": "statement",
+      "text": "A subcommand that needs a capability cobra does not provide uses the standard library, and anything else only once the project's `Declared stack` requirement permits it."
+    },
+    {
+      "id": "877160fec5d2",
+      "name": "1fde1cd9b96b",
+      "owner": "293b27f73924",
+      "kind": "statement",
+      "text": "The project's `Declared stack` requirement enumerates the permitted modules, against which the direct requires of `go.mod` are read."
+    },
+    {
+      "id": "41052d785b03",
+      "name": "8a18460158a3",
+      "owner": "293b27f73924",
+      "kind": "statement",
+      "text": "An api node names an invocation with a contract behind it."
+    },
+    {
+      "id": "a237a000b19b",
+      "name": "00dab7df2959",
+      "owner": "293b27f73924",
+      "kind": "statement",
+      "text": "Each api node is declared in the module that owns the subcommand's entry-point component: [[528f91e5fb7d]] in validator, [[063aeb01cdfe]] and [[c318df455dcc]] in lifecycle, and in the cli module, which is that of [[b6758cdfabc4]], only the three whose entry points it owns, [[6c378662424f]], [[283080bfd0cd]] and [[766b86a25cc2]]."
+    },
+    {
+      "id": "2e7c7fff5327",
+      "name": "9cc3a704fdc4",
+      "owner": "293b27f73924",
+      "kind": "rationale",
+      "text": "This makes the graph agree with the wiring: the registration list is flat, but the ownership of the subcommands is not. — [[a237a000b19b]]"
+    },
+    {
+      "id": "8c24ac43162c",
+      "name": "f069d0d22b77",
+      "owner": "293b27f73924",
+      "kind": "rationale",
+      "text": "Declaring all twenty-six api names in the cli module would attach every surface to the module whose components exist precisely to hold no worker logic, and `provided_by` would have no component of that module to point at for twenty-three of them. — [[a237a000b19b]]"
+    },
+    {
+      "id": "7a52640efab3",
+      "name": "16a92208a434",
+      "owner": "293b27f73924",
+      "kind": "statement",
+      "text": "Of the subcommands registered on the root, fifteen are declared as api nodes; the other four, `spex node`, `spex edge`, `spex leaf` and `spex profile`, are groupings that run nothing and declare none."
+    },
+    {
+      "id": "3413970ece44",
+      "name": "f145ae5c304b",
+      "owner": "293b27f73924",
+      "kind": "rationale",
+      "text": "A grouping has no contract behind it; its children carry the contracts. — [[7a52640efab3]]"
+    },
+    {
+      "id": "b25ffaf8235d",
+      "name": "0c1729191046",
+      "owner": "293b27f73924",
+      "kind": "statement",
+      "text": "The bare `spex` root has no api node, by decision and not by oversight."
+    },
+    {
+      "id": "8ebe332cbfcc",
+      "name": "713cb467a938",
+      "owner": "293b27f73924",
+      "kind": "rationale",
+      "text": "Bare `spex` has no contract behind it, because it runs no operation. — [[b25ffaf8235d]]"
+    },
+    {
+      "id": "04f832b58e82",
+      "name": "41c4e7eba9b4",
+      "owner": "293b27f73924",
+      "kind": "rationale",
+      "text": "Everything the root owns is either a flag or a cobra built-in, and neither is ever part of an api name, so a `spex` node would carry no identity that any of the declared surfaces does not already carry as its first word. — [[b25ffaf8235d]]"
+    },
+    {
+      "id": "fe2a48f156d9",
+      "name": "cc9918726c2a",
+      "owner": "293b27f73924",
+      "kind": "statement",
+      "text": "The removal-time name check searches for the longest match first."
+    },
+    {
+      "id": "c719252d2cfa",
+      "name": "f7d058bc17ab",
+      "owner": "293b27f73924",
+      "kind": "rationale",
+      "text": "The name `spex` would be unremovable: it is one token and prefixes every live api name, and the spec corpus is full of mentions of it that are not part of a longer invocation, such as \"the `spex` CLI\", \"the spex binary\" and the project's own name. Retiring a `spex` node would make the removal-time name check report all of these, every one correct prose that must stay. — [[b25ffaf8235d]]"
+    },
+    {
+      "id": "c6260af3040c",
+      "name": "c8a9f5c1b19c",
+      "owner": "293b27f73924",
+      "kind": "statement",
+      "text": "The check that two modules do not both claim an invocation needs globally unique api names: a uniqueness rule scoped to a single array in a single file could not state it."
+    },
+    {
+      "id": "5e11203b83e0",
+      "name": "da6cbed82c96",
+      "owner": "293b27f73924",
+      "kind": "rationale",
+      "text": "A name that the removal-time name check can never clear is worse than no node at all, because it teaches readers to override the check. — [[b25ffaf8235d]]"
+    },
+    {
+      "id": "7893a14df118",
+      "name": "d12128d8837a",
+      "owner": "cb1775f0a576",
+      "kind": "statement",
+      "text": "[[766b86a25cc2]] self-updates the installed binary by driving the embedded installer's upgrade mode: [[ab15d9e23c4a]], the thin front-end behind it, translates the command's flags into an invocation of the installer's script that always passes this mode and, as the target, the running binary's own path."
+    },
+    {
+      "id": "34be052398a5",
+      "name": "72e74ca317a1",
+      "owner": "cb1775f0a576",
+      "kind": "statement",
+      "text": "[[766b86a25cc2]] reimplements none of the resolve, download, verify or replace logic: that mechanism is the delivery module's self-update component, and the command decides what to ask of it."
+    },
+    {
+      "id": "a9b8570ab423",
+      "name": "d52308b11a7d",
+      "owner": "b6758cdfabc4",
+      "kind": "statement",
+      "text": "[[b6758cdfabc4]] is the top-level `spex` command and the point the top-level subcommands hang from: it presents the binary as `spex`, with its help text, a one-line summary and longer usage text."
+    },
+    {
+      "id": "9eafb412b636",
+      "name": "c4cf74629ebe",
+      "owner": "b6758cdfabc4",
+      "kind": "statement",
+      "text": "[[b6758cdfabc4]] offers one entry point, which hands back the configured root with no subcommands attached: attaching them is the binary's job, not the root's."
+    },
+    {
+      "id": "fea40d42fc70",
+      "name": "a9d175b05a2a",
+      "owner": "b6758cdfabc4",
+      "kind": "statement",
+      "text": "[[b6758cdfabc4]] parses the persistent flags it owns and matches the first non-flag word against its registered children to select the subcommand."
+    },
+    {
+      "id": "84fe0adf8c86",
+      "name": "12920d4a5ca9",
       "owner": "bbdb70e6f9f7",
-      "kind": "data",
-      "text": "spex v0.1.0\ncommit: abc1234\nbuilt:  2026-03-10T12:00:00Z\ngo:     go1.22.1",
-      "lang": "text"
+      "kind": "statement",
+      "text": "[[bbdb70e6f9f7]] is the subcommand behind [[283080bfd0cd]]; it answers the question \"which binary am I looking at?\"."
     },
     {
-      "id": "b1a809b252bc",
-      "name": "fbe38c86c9f7",
-      "owner": "a338e50fec70",
-      "kind": "data",
-      "text": "spex hash-id --module <module> --type <type> --name <name>",
-      "lang": "text"
+      "id": "ad7d7f896232",
+      "name": "2b6e0ed25f84",
+      "owner": "bbdb70e6f9f7",
+      "kind": "statement",
+      "text": "[[bbdb70e6f9f7]] is a child of [[b6758cdfabc4]] and reads none of the persistent flags it inherits from it."
     },
     {
-      "id": "02594dc93ed1",
-      "name": "9487860ce071",
-      "owner": "a338e50fec70",
-      "kind": "data",
-      "text": "$ spex hash-id --module plan --type component --name NodeMatcher\na1b2c3d4e5f6\n\n$ spex hash-id --type module --name schema\n0f1e2d3c4b5a\n\n$ spex hash-id --type requirement --name \"Validate spec structure\"\n9988776655ee\n\n$ spex hash-id --module validator --type requirement --name \"ID uniqueness\"\nddeeff001122",
-      "lang": "text"
-    },
-    {
-      "id": "e19cc7abd2e9",
-      "name": "f94540779464",
+      "id": "f97f21cdafc2",
+      "name": "097814c8f985",
       "owner": "a338e50fec70",
       "kind": "statement",
-      "text": "(Hex values above are illustrative, not real hashes.)"
+      "text": "[[a338e50fec70]] maps `--type` onto the identity string the schema defines for that node type and hashes it by calling `schema.IdentityHash` with the parts of that string, derived from the flags."
     },
     {
-      "id": "9e620bdb96b3",
-      "name": "16d1c7bae0d2",
+      "id": "ac5d8cde773d",
+      "name": "e03b27809849",
+      "owner": "ab15d9e23c4a",
+      "kind": "statement",
+      "text": "[[ab15d9e23c4a]] passes the script the current version too, sourced from the compiled-in version stamp; a `dev` build omits it and lets the script probe the target."
+    },
+    {
+      "id": "4e40a228f7b0",
+      "name": "c69a8291c0e9",
+      "owner": "ab15d9e23c4a",
+      "kind": "statement",
+      "text": "[[ab15d9e23c4a]] passes check and rollback to the script as script flags, as given."
+    },
+    {
+      "id": "7fcc47120dc4",
+      "name": "556c74817cbe",
+      "owner": "ab15d9e23c4a",
+      "kind": "statement",
+      "text": "[[ab15d9e23c4a]] passes a pinned `--version` through the script's existing version environment contract rather than a new flag."
+    },
+    {
+      "id": "e8e51fd4514a",
+      "name": "ade75491d724",
+      "owner": "ab15d9e23c4a",
+      "kind": "statement",
+      "text": "On a bare [[766b86a25cc2]], [[ab15d9e23c4a]] sets no version pin in the script's environment."
+    },
+    {
+      "id": "cd484af478ec",
+      "name": "56e258fb7134",
+      "owner": "ab15d9e23c4a",
+      "kind": "rationale",
+      "text": "The version environment contract being unset is precisely what selects the script's forward-only latest path. — [[7fcc47120dc4]], [[e8e51fd4514a]]"
+    },
+    {
+      "id": "b4669bedffc3",
+      "name": "eccef504d352",
+      "owner": "8aae44eabf47",
+      "kind": "statement",
+      "text": "Dispatch takes user input from argv through cobra to the correct subcommand handler in one pass, with no branching until a subcommand has been chosen."
+    },
+    {
+      "id": "601324cc2638",
+      "name": "a69ffb201f87",
+      "owner": "8aae44eabf47",
+      "kind": "statement",
+      "text": "The input to [[b6758cdfabc4]] is the raw argument list, which the binary receives exactly as the operating system supplied it."
+    },
+    {
+      "id": "fd448850bfd6",
+      "name": "3440b0671ac5",
+      "owner": "8aae44eabf47",
+      "kind": "statement",
+      "text": "Parsing splits the raw argument list into four things, the root's own persistent flags, the subcommand path, the selected subcommand's own local flags and the positional arguments, and nothing downstream sees the raw list again."
+    },
+    {
+      "id": "db35c7475626",
+      "name": "ee777da9f3b0",
+      "owner": "8aae44eabf47",
+      "kind": "statement",
+      "text": "The subcommand path is the words that selected a command: one word for a top-level subcommand, two when a subcommand's own child is selected, as with [[38ddf587012f]]."
+    },
+    {
+      "id": "4a69beaac847",
+      "name": "e8a789142330",
+      "owner": "8aae44eabf47",
+      "kind": "statement",
+      "text": "The positional arguments are whatever is left over after parsing."
+    },
+    {
+      "id": "bcd86422301b",
+      "name": "345e6003c2ff",
+      "owner": "8aae44eabf47",
+      "kind": "statement",
+      "text": "[[b6758cdfabc4]] hands the subcommand its parsed local flags, the root's persistent flags and the leftover positional arguments; no spec state and no shared object crosses with them."
+    },
+    {
+      "id": "974bd804b6d7",
+      "name": "1fabfafdf83a",
+      "owner": "8aae44eabf47",
+      "kind": "statement",
+      "text": "A subcommand opens the spec directory itself if it needs one."
+    },
+    {
+      "id": "06924c16a4a0",
+      "name": "05d03a52fcb0",
+      "owner": "8aae44eabf47",
+      "kind": "statement",
+      "text": "The process's standard input crosses to the subcommand too."
+    },
+    {
+      "id": "f60679eb0d53",
+      "name": "da0c19a7c194",
+      "owner": "8aae44eabf47",
+      "kind": "statement",
+      "text": "The root's own help line for [[44a9d44c7eec]] says that the command reads the task JSON from standard input."
+    },
+    {
+      "id": "3d20d6087ec2",
+      "name": "a8ccc04a4eda",
+      "owner": "8aae44eabf47",
+      "kind": "statement",
+      "text": "The selected subcommand parses its own local flags, reads whichever persistent flags it needs from the root, and then runs."
+    },
+    {
+      "id": "5143bef42a56",
+      "name": "25d8c5c4f791",
+      "owner": "8aae44eabf47",
+      "kind": "statement",
+      "text": "[[bbdb70e6f9f7]] is the degenerate case of dispatch: it declares no local flags."
+    },
+    {
+      "id": "93fb5fb34843",
+      "name": "1494ddb4d966",
       "owner": "8aae44eabf47",
       "kind": "data",
       "text": "spex completion bash > /etc/bash_completion.d/spex\nspex completion zsh > \"${fpath[1]}/_spex\"\nspex completion fish > ~/.config/fish/completions/spex.fish\nspex completion powershell > spex.ps1",
       "lang": "sh"
     },
     {
-      "id": "5c613ac1ba26",
-      "name": "0f364c86ff1c",
+      "id": "799218ee816b",
+      "name": "d6c61d515a5a",
       "owner": "476f594a2f5f",
       "kind": "statement",
-      "text": "Build the `spex` binary with `go build -o bin/spex ./cmd/spex/`."
+      "text": "The root command tests are integration and acceptance tests for [[b6758cdfabc4]]."
     },
     {
-      "id": "d7170f7aa59a",
-      "name": "5dc0e8bc8849",
+      "id": "7de1aafca442",
+      "name": "7172a8d202f2",
       "owner": "476f594a2f5f",
       "kind": "statement",
-      "text": "Tests can also use `cmd.Execute()` programmatically by constructing the root command in-process."
+      "text": "The setup builds the `spex` binary with `go build -o bin/spex ./cmd/spex/`."
     },
     {
-      "id": "15cd60128cc6",
-      "name": "243863266d9d",
+      "id": "44b65823739e",
+      "name": "ac4183f7531f",
       "owner": "476f594a2f5f",
       "kind": "statement",
-      "text": "**Given** the compiled `spex` binary with every subcommand registered."
+      "text": "The root command tests can also use `cmd.Execute()` programmatically by constructing the root command in-process."
     },
     {
-      "id": "e20a4a91f2fc",
-      "name": "bfc5ea6c877e",
+      "id": "0812c78fa0f4",
+      "name": "ba4b0558c093",
       "owner": "476f594a2f5f",
       "kind": "statement",
-      "text": "**Given** the compiled `spex` binary with every subcommand registered."
+      "text": "No test executes the check of the subcommands listed by `spex --help` against the real registration list in `cmd/spex/main.go`: `cli/root_test.go` substitutes dummy subcommands and asserts only that an `Available Commands:` block is printed."
     },
     {
-      "id": "f44eda99bf59",
-      "name": "eb0c995f3aae",
-      "owner": "476f594a2f5f",
-      "kind": "statement",
-      "text": "**Given** the compiled `spex` binary and a subcommand name that matches nothing registered."
-    },
-    {
-      "id": "55dbe5b19294",
-      "name": "329186fa0a6d",
-      "owner": "476f594a2f5f",
-      "kind": "statement",
-      "text": "**Given** the compiled `spex` binary and a valid spec directory at `./testdata/valid-spec`."
-    },
-    {
-      "id": "7948300c7b0e",
-      "name": "510e9bd6ad65",
-      "owner": "476f594a2f5f",
-      "kind": "statement",
-      "text": "**Given** the compiled `spex` binary built from `cmd/spex/main.go`'s registration list."
-    },
-    {
-      "id": "d5a68e133f47",
-      "name": "4f86ce9f882d",
-      "owner": "476f594a2f5f",
-      "kind": "statement",
-      "text": "**Given** the compiled `spex` binary with the validate subcommand registered."
-    },
-    {
-      "id": "d46bae83f489",
-      "name": "6904065cdcde",
-      "owner": "1d4fca99754e",
-      "kind": "data",
-      "text": "  go build -ldflags \"-X main.version=v1.2.3 -X main.commit=abc1234 -X main.date=2026-01-01T00:00:00Z\" -o bin/spex ./cmd/spex/",
-      "lang": "sh"
-    },
-    {
-      "id": "f0702c66fd29",
-      "name": "b22d0d1d67a4",
+      "id": "e03f11520c87",
+      "name": "85f8e5bb87d0",
       "owner": "1d4fca99754e",
       "kind": "statement",
-      "text": "For dev build tests, build without ldflags: `go build -o bin/spex ./cmd/spex/`."
+      "text": "The version command tests are integration and acceptance tests for [[bbdb70e6f9f7]]."
     },
     {
-      "id": "56908ef0f8bd",
-      "name": "8834dbb6377a",
+      "id": "d04dcfe1bba2",
+      "name": "51ecace2beb8",
       "owner": "1d4fca99754e",
       "kind": "statement",
-      "text": "**Given** a `spex` binary built with version, commit and date injected through ldflags."
+      "text": "The build with injected values uses ldflags to inject known version values: `go build -ldflags \"-X main.version=v1.2.3 -X main.commit=abc1234 -X main.date=2026-01-01T00:00:00Z\" -o bin/spex ./cmd/spex/`."
     },
     {
-      "id": "62526d874338",
-      "name": "603346453aab",
-      "owner": "1d4fca99754e",
-      "kind": "data",
-      "text": "`v1.2.3`\n`abc1234`\n`2026-01-01T00:00:00Z`\nA Go version string matching `go1.*`",
-      "lang": "text"
-    },
-    {
-      "id": "2be0a1abfd88",
-      "name": "8406544fa7f5",
+      "id": "0d2a92fe9a90",
+      "name": "5bddd079faaa",
       "owner": "1d4fca99754e",
       "kind": "statement",
-      "text": "**Given** a `spex` binary built without ldflags, so no version, commit or date was injected."
+      "text": "For the dev build tests the binary is built without ldflags, with `go build -o bin/spex ./cmd/spex/`, so no version, commit or date is injected."
     },
     {
-      "id": "5f440911b399",
-      "name": "cc12f7086a2d",
-      "owner": "1d4fca99754e",
-      "kind": "data",
-      "text": "`dev`",
-      "lang": "text"
-    },
-    {
-      "id": "bbe38fd9eb53",
-      "name": "6906c244d140",
-      "owner": "1d4fca99754e",
-      "kind": "data",
-      "text": "A Go version string matching `go1.*`",
-      "lang": "text"
-    },
-    {
-      "id": "5d5bc1dd7b79",
-      "name": "2eaa0042b246",
-      "owner": "1d4fca99754e",
-      "kind": "statement",
-      "text": "**Given** the compiled `spex` binary, invoked in any working directory."
-    },
-    {
-      "id": "cf510018353a",
-      "name": "d83dffdc647a",
-      "owner": "1d4fca99754e",
-      "kind": "statement",
-      "text": "**Given** the compiled `spex` binary, invoked in any working directory."
-    },
-    {
-      "id": "5b4a2a1104c9",
-      "name": "ba5d94969e04",
+      "id": "ab6bc37d6e9c",
+      "name": "968b3083dcd9",
       "owner": "379d1bf22453",
       "kind": "statement",
-      "text": "Tests invoke the compiled `spex` binary (or the cobra command directly via Go test) with various flag combinations. Most scenarios run with no `spec/profile.json` under the spec directory (default profile); E4b is the one that places a profile file."
+      "text": "The hash ID command tests are integration and acceptance tests for [[a338e50fec70]]."
     },
     {
-      "id": "506b0394f0a2",
-      "name": "9de03b35d126",
+      "id": "3f82129e54fb",
+      "name": "af3b72403208",
       "owner": "379d1bf22453",
       "kind": "statement",
-      "text": "**Given** a `spec/profile.json` under the spec directory declaring an `endpoint` type."
+      "text": "The hash ID command tests invoke the compiled `spex` binary, or the cobra command directly via Go test, with various flag combinations. Each scenario runs on the built-in default profile, with no `spec/profile.json` under the spec directory; the one exception is the scenario of a type declared by the profile, which places a profile file."
     },
     {
-      "id": "6d6af68c0ed5",
-      "name": "985a8f8683d4",
+      "id": "ea73abd01436",
+      "name": "8821d309c34c",
       "owner": "ccfae4f355b3",
       "kind": "statement",
-      "text": "Tests of [[ab15d9e23c4a]]. The update mechanics are checked by [[24a49bd622f7]]; these cases check only the claims each names."
+      "text": "The upgrade command tests cover the flag translation and the verdict handling of [[ab15d9e23c4a]], and assert only what the command adds on top of the update mechanics (resolve, verify, replace, rollback), which the delivery module's self-update tests cover."
     },
     {
-      "id": "f42b82deaf89",
-      "name": "34e812adbfa7",
+      "id": "d89215a60309",
+      "name": "7165e05c3f08",
       "owner": "ccfae4f355b3",
       "kind": "statement",
-      "text": "A stub installer script capturing its argv and environment, substituted for the embedded script through the command's test seam."
+      "text": "A stub installer script captures its argv and environment; it is substituted for the embedded script through the command's test seam."
     },
     {
-      "id": "cdba7b1a3eb2",
-      "name": "f04c7a6e5fa3",
+      "id": "4576021b998e",
+      "name": "78789ba0cefe",
       "owner": "ccfae4f355b3",
       "kind": "statement",
-      "text": "Command built with a stamped version, and once without (a `dev` build)."
+      "text": "The command is built with a stamped version, and once without, as a `dev` build."
+    },
+    {
+      "id": "cfa232424264",
+      "name": "be67c1099e4c",
+      "owner": "6c378662424f",
+      "kind": "data",
+      "text": "spex hash-id --module <module> --type <type> --name <name>",
+      "lang": "text",
+      "slot": "usage"
+    },
+    {
+      "id": "0aa416c8545b",
+      "name": "d29fb4f8ef33",
+      "owner": "6c378662424f",
+      "kind": "data",
+      "text": "$ spex hash-id --module plan --type component --name NodeMatcher\na1b2c3d4e5f6\n\n$ spex hash-id --type module --name schema\n0f1e2d3c4b5a\n\n$ spex hash-id --type requirement --name \"Validate spec structure\"\n9988776655ee\n\n$ spex hash-id --module validator --type requirement --name \"ID uniqueness\"\nddeeff001122\n\n(Hex values above are illustrative, not real hashes.)",
+      "lang": "text",
+      "slot": "usage"
+    },
+    {
+      "id": "c266d8190613",
+      "name": "7ec629639305",
+      "owner": "6c378662424f",
+      "kind": "statement",
+      "text": "The `--module` flag of [[6c378662424f]] is the module name, such as `plan`.",
+      "slot": "options"
+    },
+    {
+      "id": "e3b7744b5c53",
+      "name": "158c8651e277",
+      "owner": "6c378662424f",
+      "kind": "statement",
+      "text": "The `--name` flag of [[6c378662424f]] is the node name, the human-readable identifier, which is one field for every type.",
+      "slot": "options"
+    },
+    {
+      "id": "dff56cf24d87",
+      "name": "45cd2216d3f9",
+      "owner": "6c378662424f",
+      "kind": "statement",
+      "text": "The output of [[6c378662424f]] is a single string of exactly 12 lowercase hex characters, with no trailing newline junk, so that it can be substituted straight into a spec file.",
+      "slot": "output"
+    },
+    {
+      "id": "98c776306052",
+      "name": "5f5a8a1cb886",
+      "owner": "6c378662424f",
+      "kind": "statement",
+      "text": "When a required flag, `--type` or `--name`, is missing, [[6c378662424f]] exits 1 with a usage error that mentions that flag.",
+      "slot": "exit_codes"
+    },
+    {
+      "id": "2727d5b3d3c0",
+      "name": "360d2ab3a8b7",
+      "owner": "6c378662424f",
+      "kind": "statement",
+      "text": "`--module` is required for the module-scoped types, under the default profile `component`, `data_flow`, `test_section` and `api`: when it is omitted for one of them, [[6c378662424f]] exits 1 with an error that says `--module` is required for that type; for `component` it contains `--module is required for type \"component\"`.",
+      "slot": "exit_codes"
+    },
+    {
+      "id": "ce551cbda3d7",
+      "name": "d9d414581c98",
+      "owner": "6c378662424f",
+      "kind": "statement",
+      "text": "When the `--type` value is unknown, [[6c378662424f]] exits 1 with an error that mentions an unknown type and lists the valid types.",
+      "slot": "exit_codes"
+    },
+    {
+      "id": "6576c8b554a3",
+      "name": "be8b0fcc3277",
+      "owner": "283080bfd0cd",
+      "kind": "statement",
+      "text": "The output of [[283080bfd0cd]] is four lines, one key-value pair per line; it is human-readable and deliberately not machine-parseable.",
+      "slot": "output"
+    },
+    {
+      "id": "85e87f50d574",
+      "name": "aeabdbd79410",
+      "owner": "283080bfd0cd",
+      "kind": "data",
+      "text": "spex v0.1.0\ncommit: abc1234\nbuilt:  2026-03-10T12:00:00Z\ngo:     go1.22.1",
+      "lang": "text",
+      "slot": "output"
+    },
+    {
+      "id": "24060387a940",
+      "name": "7b18f10468ed",
+      "owner": "283080bfd0cd",
+      "kind": "statement",
+      "text": "`spex version --help` prints usage text for the version subcommand on stdout and exits 0.",
+      "slot": "output"
+    },
+    {
+      "id": "7e2c243a978f",
+      "name": "430ae49388cd",
+      "owner": "283080bfd0cd",
+      "kind": "statement",
+      "text": "On success [[283080bfd0cd]] writes nothing to stderr.",
+      "slot": "exit_codes"
+    },
+    {
+      "id": "1d19ed33b0ff",
+      "name": "4d9c7f099155",
+      "owner": "283080bfd0cd",
+      "kind": "statement",
+      "text": "[[283080bfd0cd]] accepts no positional arguments: a stray word after `version` is a clean error, never silently ignored, and `spex version foo` exits 1, prints nothing on stdout and writes `unknown command \"foo\" for \"spex version\"` to stderr.",
+      "slot": "exit_codes"
+    },
+    {
+      "id": "78d1312090df",
+      "name": "83fafa66dbf4",
+      "owner": "766b86a25cc2",
+      "kind": "statement",
+      "text": "With no flag, [[766b86a25cc2]] resolves the latest signed release and moves to it, forward-only.",
+      "slot": "options"
+    },
+    {
+      "id": "2c73ae7a462e",
+      "name": "c28356552515",
+      "owner": "766b86a25cc2",
+      "kind": "statement",
+      "text": "With `--version vX.Y.Z`, [[766b86a25cc2]] installs that exact release, in any direction: this is the deliberate-older path.",
+      "slot": "options"
+    },
+    {
+      "id": "34fcf1c8a39d",
+      "name": "60dfcae7c436",
+      "owner": "766b86a25cc2",
+      "kind": "statement",
+      "text": "With `--check` or `--dry-run`, which both bind the same field, [[766b86a25cc2]] only reports the comparison and changes nothing; beside `--version vX.Y.Z`, the comparison is against that release.",
+      "slot": "options"
+    },
+    {
+      "id": "c392b78015f0",
+      "name": "cd9ebe627ebb",
+      "owner": "766b86a25cc2",
+      "kind": "statement",
+      "text": "With `--rollback`, [[766b86a25cc2]] restores the previous binary from its kept backup.",
+      "slot": "options"
+    },
+    {
+      "id": "d3804ad23204",
+      "name": "46e0dd009115",
+      "owner": "766b86a25cc2",
+      "kind": "statement",
+      "text": "[[766b86a25cc2]] has no `--force` flag.",
+      "slot": "options"
+    },
+    {
+      "id": "82e08cc6babf",
+      "name": "ca42774139c7",
+      "owner": "766b86a25cc2",
+      "kind": "statement",
+      "text": "The parser of [[766b86a25cc2]] rejects an unknown flag before anything is invoked.",
+      "slot": "options"
+    },
+    {
+      "id": "7fe4a32c3390",
+      "name": "36643997e292",
+      "owner": "766b86a25cc2",
+      "kind": "statement",
+      "text": "[[766b86a25cc2]] refuses `--rollback` with `--version` as a usage error before anything is invoked, and the error names the fix: drop `--version`.",
+      "slot": "options"
+    },
+    {
+      "id": "52d7f3ac3390",
+      "name": "91e50d737756",
+      "owner": "766b86a25cc2",
+      "kind": "rationale",
+      "text": "A rollback takes no target. — [[7fe4a32c3390]]",
+      "slot": "options"
+    },
+    {
+      "id": "28d46f9bbadd",
+      "name": "08105ac22d39",
+      "owner": "766b86a25cc2",
+      "kind": "statement",
+      "text": "[[766b86a25cc2]] refuses `--rollback` with `--check` or `--dry-run` as a usage error before anything is invoked, and the error names the fix: drop `--check` or `--dry-run`.",
+      "slot": "options"
+    },
+    {
+      "id": "e7cc54660115",
+      "name": "2e441cbb6861",
+      "owner": "766b86a25cc2",
+      "kind": "rationale",
+      "text": "A rollback has no comparison to report. — [[28d46f9bbadd]]",
+      "slot": "options"
+    },
+    {
+      "id": "0e69e9838a2d",
+      "name": "451de129ff32",
+      "owner": "766b86a25cc2",
+      "kind": "statement",
+      "text": "A report of [[766b86a25cc2]] under `--check` or `--dry-run` exits 0, even when the latest release is older than the installed one, which it reports as an anomaly warning.",
+      "slot": "exit_codes"
+    },
+    {
+      "id": "d9b24369710f",
+      "name": "d5ef3af60f29",
+      "owner": "766b86a25cc2",
+      "kind": "statement",
+      "text": "The exit status of the installer's script is the exit status of [[766b86a25cc2]]: a refusal by the script, such as a forward-only refusal, propagates as the command's own non-zero exit.",
+      "slot": "exit_codes"
     }
   ]
 }

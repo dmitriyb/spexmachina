@@ -2,31 +2,29 @@
 
 ## Responsibilities
 
-- [[5f9244dac99e]]
-- [[8e3753b32906]]
-- [[196401b7ca29]]
-- [[705532933fdf]]
-- [[b45a34cc3e78]]
-- [[48dbc66909b1]]
-- [[345d7220bb34]]
-- [[3c09cb2fb9fc]]
-- [[39b70e869cbb]]
+- [[84fe0adf8c86]]
+- [[da558c890298]]
+- [[a08767e4848c]]
+- [[ad7d7f896232]]
+- [[25e041a96b89]]
 
-### Output Format
+### Version variables
 
-- [[b61348403589]]
-- [[76fbcf39a3fc]]
-- [[449a733d93f3]]
+- [[176eff0044d0]]
+- [[079a1fb620b0]]
+- [[c9a07a2e90e5]]
 
-### Version Variables
+## Interface
 
-- [[e6eb73437fa7]]
-- [[877303bb9413]]
-- [[bbb1b2ec10a7]]
-- [[f7a573b9befa]]
-- [[8cf98b600ebf]]
+### Output
 
-### Registration
+- [[6576c8b554a3]]
+- [[85e87f50d574]]
+- [[e466199afb2c]]
+- [[c3da809b8c2c]]
+- [[24060387a940]]
 
-- [[e8fd07f6d7b5]]
-- [[8a987a379924]]
+### Exit codes
+
+- [[7e2c243a978f]]
+- [[1d19ed33b0ff]]

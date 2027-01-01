@@ -2,54 +2,50 @@
 
 ## Responsibilities
 
-- [[a4db61849484]]
-- [[39f5c5c3b185]]
+- [[419baf26dd96]]
+- [[b497b8afb0d7]]
+- [[17feb7f7fe1f]]
+- [[e45d9c243131]]
+
+### Profile resolution
+
+- [[1da327384b88]]
+- [[bda7c126d03f]]
+- [[399fdf68699d]]
+
+### Node types
+
+- [[033b4f618598]]
+- [[7d859529d8af]]
+- [[635c78ea74a3]]
+
+### Identity string construction
+
+- [[f97f21cdafc2]]
+- [[bab57cbbb364]]
+- [[ef0e170ac7a0]]
+- [[52fc1946e6af]]
+- [[c4edbc3beda1]]
+
+## Interface
 
 ### Usage
 
-- [[b1a809b252bc]]
-- [[b6741f556b54]]
-- [[de7021b05772]]
-- [[c79f478a0a59]]
-- [[1de9fa13e827]]
-- [[705532933fdf]]
-- [[3c2e86291f38]]
-- [[47c52111274b]]
-- [[3c4b6e443ac6]]
+- [[cfa232424264]]
+- [[0aa416c8545b]]
 
 ### Flags
 
-- [[8f8457709968]]
-- [[822172a3005e]]
-- [[c00c2197f1dc]]
-- [[bbcb0b700c89]]
-- [[0014d36ab602]]
-- [[01066f308a8c]]
+- [[c266d8190613]]
+- [[e3b7744b5c53]]
 
-### Identity String Construction
+### Output
 
-- [[304abd3174a4]]
-- [[4b34b4dbd37a]]
-- [[d3b67cc161a4]]
-- [[9a95bf502c4e]]
-- [[eb33041978be]]
-- [[86cbba281da5]]
-- [[a72534337243]]
-- [[677650bf133d]]
-- [[0c490057ad4e]]
-- [[f3a2bc1f9f44]]
-- [[1ddddd43af5f]]
+- [[dff56cf24d87]]
 
-### Examples
+### Exit codes
 
-- [[02594dc93ed1]]
-- [[e19cc7abd2e9]]
-
-### Error Handling
-
-- [[9625de69a0ee]]
-- [[0df9946982f2]]
-
-### Design Rationale
-
-- [[b9d36322a5d1]]
+- [[98c776306052]]
+- [[2727d5b3d3c0]]
+- [[ce551cbda3d7]]
+- [[6bf2ce1f8bc3]]
