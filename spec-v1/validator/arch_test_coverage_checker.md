@@ -2,34 +2,33 @@
 
 ## Responsibilities
 
-- [[d5a8991770ba]]
-- [[3f5cffeb76c4]]
-- [[537f817370bc]]
-- [[37737ecac9f1]]
-- [[45e9588d79e4]]
-- [[635c00234b72]]
-- [[55303dd58879]]
+- [[a9d72308506c]]
+- [[3fef38c50914]]
 
-### Behavior
+### Declared coverage chain
 
-- [[07d8dca605ef]]
-- [[32f0d60bcd51]]
-- [[56f1cfef09c7]]
-- [[059c6460c320]]
+- [[b02b244f9fb0]]
+- [[465a6bbae6af]]
+- [[662e3e697a6e]]
 
-### Error Format
+### Special cases
 
-- [[608302ddf449]]
-- [[9390a20e8173]]
-
-### Edge Cases
-
-- [[fd6c4717259b]]
-- [[30f5dc952859]]
-- [[b71637356e42]]
-- [[80f8bacdc390]]
+- [[7d0e65202069]]
+- [[1a6e4271713d]]
 
 ## Interface
 
-- [[59b341eb2a31]]
-- [[51affad90305]]
+- [[a74ef7530b36]]
+- [[aa08602c10ea]]
+
+### Entry format
+
+- [[ce82035e90df]]
+- [[8e26b2fa6a18]]
+- [[a7a11146c230]]
+
+### Load failures
+
+- [[0167287c8663]]
+- [[e0aeed7280e5]]
+- [[c11d3f065df9]]

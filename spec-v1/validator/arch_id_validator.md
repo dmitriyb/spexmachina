@@ -2,72 +2,69 @@
 
 ## Responsibilities
 
-- [[dd652f4da6b3]]
-- [[68e0ae4216e8]]
-- [[1fe2cf015392]]
-- [[c38ceb532347]]
-- [[38ddb11da0b9]]
+### ID uniqueness
 
-### ID Uniqueness
+- [[8994378f0739]]
+- [[0923d27a03f2]]
+- [[5e44e1286bb1]]
 
-- [[1f5b7eeebbd5]]
-- [[120e0a784c96]]
-- [[fd287e288c07]]
+### API name uniqueness
 
-### API Name Uniqueness
+- [[5a35e87c5e25]]
+- [[aec364349370]]
+- [[633deb187864]]
 
-- [[00dfbe7af997]]
-- [[4f0a1e0d4ca3]]
-- [[3f943e249af6]]
+### Name recoverability
 
-### API Name Recoverability
+- [[5cf591178435]]
+- [[f14d59e7b8b7]]
+- [[fc9558fc2d71]]
+- [[2a37cf71abc0]]
 
-- [[ea8a809cd9e3]]
-- [[c02269a8a28f]]
-- [[4f0edda79f60]]
-- [[530730c6ab2a]]
+### Cross-reference integrity
 
-### Cross-Reference Integrity
+- [[bd421ce9be71]]
+- [[e63ca95bf2ae]]
+- [[8a515f17f4e3]]
+- [[3aa72c513f53]]
+- [[c355d90a8f4a]]
+- [[f14bb54f34b9]]
+- [[664fd7bc7244]]
+- [[951ca2a1d661]]
+- [[396c17260172]]
+- [[d922e21299a5]]
 
-- [[a4f0e248e903]]
-- [[bf0b95c00234]]
-- [[9babb135171a]]
-- [[17a0b5bae88e]]
-- [[bb75b00918b9]]
-- [[0e598a5ba02f]]
-- [[cc9c70b6fcd6]]
-- [[74d7963c9972]]
-- [[059c6460c320]]
-- [[635c00234b72]]
-- [[141c77139b93]]
-- [[35315a9c5c51]]
-- [[f3b59a7b9a93]]
-- [[ee9ef226f520]]
-- [[0c7552cde9b2]]
+### Mandatory project requirement reference
 
-### Priority Presence
+- [[f2745777b8c2]]
 
-- [[bbc7feefe2b4]]
+### Priority presence
 
-### Error Format
+- [[66ea823b64ea]]
+- [[a791c3da14f6]]
 
-- [[057eb516889b]]
-- [[f459c3323fcd]]
-- [[a23e12b1cdb7]]
-- [[9390a20e8173]]
-- [[33611812b8c8]]
-- [[0856376e9b7f]]
-- [[c8a155267108]]
+### Id derivation
+
+- [[cfcfe2d6f83c]]
 
 ## Interface
 
-- [[59b341eb2a31]]
-- [[51affad90305]]
-- [[696150e9053f]]
-- [[68da13bc7aef]]
-- [[695ebf18a2a9]]
-- [[b21e5f0a4521]]
-- [[60bc7a1508b3]]
-- [[1c627f00905b]]
-- [[8513de1a4e06]]
-- [[0c6f92d152eb]]
+- [[a74ef7530b36]]
+- [[132febc04b73]]
+- [[0167287c8663]]
+- [[b698149d9d35]]
+- [[ce3d17c6a061]]
+- [[f5aff39890f4]]
+
+### Order of the checks
+
+- [[5780c1944319]]
+- [[19b3960987b7]]
+- [[a3419daed298]]
+
+### Error format
+
+- [[b89aad885a16]]
+- [[881947f03082]]
+- [[2db57a8ac38b]]
+- [[7610080a2341]]

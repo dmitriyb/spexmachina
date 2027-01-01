@@ -1,6 +1,6 @@
 {
   "name": "validator",
-  "description": "The spex tool's validator of spec directories.",
+  "description": "The validation of spec directories.",
   "requirements": [
     {
       "id": "8599f07272ad",
@@ -121,7 +121,7 @@
     {
       "id": "651d5315eebf",
       "name": "SchemaChecker",
-      "description": "The validator's schema conformance check.",
+      "description": "The validator's check of the spec's JSON files against their JSON Schemas.",
       "content": "arch_schema_checker.md",
       "implements": [
         "8599f07272ad",
@@ -132,7 +132,7 @@
     {
       "id": "5dcca0dab9bd",
       "name": "ContentResolver",
-      "description": "The validator's content path check.",
+      "description": "The validator's check of declared content paths.",
       "content": "arch_content_resolver.md",
       "implements": [
         "5a1ce39e1c9d",
@@ -142,7 +142,7 @@
     {
       "id": "c6c770a59d68",
       "name": "DAGChecker",
-      "description": "The validator's `dag` check.",
+      "description": "The validator's cycle check of the spec's dependency graphs.",
       "content": "arch_dag_checker.md",
       "implements": [
         "d0451520f7be"
@@ -154,7 +154,7 @@
     {
       "id": "00beeeda5ddd",
       "name": "IDValidator",
-      "description": "The validator's identity-hash and cross-reference check.",
+      "description": "The validator's check of identity hashes, declared names, cross-references and priorities.",
       "content": "arch_id_validator.md",
       "implements": [
         "707094f8868b",
@@ -165,7 +165,7 @@
     {
       "id": "0f98ca780873",
       "name": "ErrorReporter",
-      "description": "The validator's report builder.",
+      "description": "The validator's builder of the JSON report.",
       "content": "arch_error_reporter.md",
       "implements": [
         "608f8ca2e1b0"
@@ -174,7 +174,7 @@
     {
       "id": "59235a75aa44",
       "name": "ValidateCommand",
-      "description": "The validator's command-line entry point.",
+      "description": "The command-line component of the validator.",
       "content": "arch_validate_command.md",
       "implements": [
         "608f8ca2e1b0",
@@ -223,7 +223,7 @@
     {
       "id": "e36112523589",
       "name": "CoupledSectionChecker",
-      "description": "The validator's check of the sections array.",
+      "description": "The validator's check of the `sections` array.",
       "content": "arch_coupled_section_checker.md",
       "implements": [
         "d99ef6b9b776"
@@ -297,7 +297,7 @@
     {
       "id": "04bb3f3f91b2",
       "name": "Format conformance tests",
-      "description": "Acceptance scenarios of the format check.",
+      "description": "Acceptance scenarios for the format check.",
       "content": "test_format_conformance.md",
       "describes": [
         "6391fca96e9c"

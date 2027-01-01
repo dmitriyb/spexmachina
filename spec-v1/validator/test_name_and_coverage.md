@@ -2,43 +2,35 @@
 
 ## Setup
 
-- [[8034df762a3f]]
-- [[c8a155267108]]
-- [[e3cd06a06ab1]]
-- [[1f34496ceda2]]
-- [[bca8773f8206]]
+- [[bdbd037b4a75]]
+- [[69d919c98674]]
+- [[5ee722c17ad3]]
+- [[2cb7996122a1]]
 
-### Naming Conventions
+### Naming conventions
 
-- [[9cb249b06c95]]
-- [[a4824399d857]]
-- [[510caf7afa30]]
+- [[cd43ef30803c]]
+- [[25279b4699df]]
+- [[912e0080051a]]
 
 ## Scenarios
 
-### Declared Coverage Chain Scenarios
+### CC1: a dropped coverage chain
 
-- [[3f5cffeb76c4]]
-- [[39e33805c522]]
+- The input is a `spec/profile.json` identical to the default except that the coverage link from component to `test_section` is absent, over a fixture with an uncovered component. — [[662e3e697a6e]], [[b02b244f9fb0]]
+- Run the validation pipeline under this profile and count the test-coverage errors. — [[b02b244f9fb0]]
+- Run the validation pipeline over the same fixture under the default profile and read the test-coverage errors. — [[662e3e697a6e]], [[a9d72308506c]]
 
-#### CC1: checks a dropped link dropping its check and the default test coverage chain
+### CC3: a spec under its own profile and under the default
 
-- [[537f817370bc]]
-- [[37737ecac9f1]]
-- **When** the validation pipeline runs. — [[537f817370bc]]
-- **Then** zero test-coverage errors. The same fixture under the default profile yields the uncovered-component error unchanged (uncovered components reported). — [[55303dd58879]]
-
-#### CC3: checks schemas composed from the resolved profile and only declared chains enforced
-
-- [[eab68b3395d6]]
-- **When** the full validation pipeline runs, then runs again with the profile file removed. — [[eab68b3395d6]]
-- **Then** the first run reports zero errors; the second reports schema-conformance errors for the renamed type's array and would report the dropped link's coverage errors. — [[eab68b3395d6]], [[537f817370bc]]
+- [[30ab8cb7f7ca]]
+- The input is a fixture spec authored against a deliberately different profile, with one type renamed and one coverage link dropped, and with the profile file in place. — [[4345cb3e0b29]], [[b02b244f9fb0]]
+- Run the full validation pipeline, then run it again with the profile file removed. — [[4345cb3e0b29]], [[b02b244f9fb0]]
+- Read the errors of both runs: the first, under the spec's own profile, reports zero errors; the second, under the default profile, fails with schema-conformance errors for the array of the renamed type and would report the coverage errors of the dropped link. — [[4345cb3e0b29]], [[b02b244f9fb0]]
 
 ## Edge Cases
 
-### E1: checks the name check despite a schema failure and the name read from parseable JSON
+### E1: the name check beside a schema failure
 
-- [[2fe3b7e0d90f]]
-- [[60f8d1e31980]]
-- **When** both [[651d5315eebf]] and [[88dd4060cb44]] run in the pipeline. — [[2fe3b7e0d90f]]
-- **Then** both produce errors independently. — [[2fe3b7e0d90f]], [[60f8d1e31980]]
+- The input is an `alpha/module.json` that fails schema validation, for example by missing required fields, but has a `name` field that mismatches `project.json`. — [[ec6d65d2d685]], [[25279b4699df]]
+- Run both [[651d5315eebf]] and [[88dd4060cb44]] in the pipeline and read the errors of each. — [[ec6d65d2d685]]

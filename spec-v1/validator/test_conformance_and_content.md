@@ -2,54 +2,44 @@
 
 ## Setup
 
-- [[9ff8c0b81723]]
-- [[0c5a39b25f61]]
-- [[7751e55c3b4b]]
-- [[029c28bac3d7]]
-- [[72f85b288ba9]]
-- [[96b24b356698]]
+- [[c0e01783dafc]]
+- [[b9153a8f71f0]]
+- [[d221ee6d11ce]]
 
-### Shared Assertions
+### Shared assertions
 
-- [[fa31618e418d]]
-- [[c70410fa89f2]]
-- [[4c1348975b03]]
-- [[bcbb1dc85161]]
-- [[66646c2a0ec5]]
-- [[0c2380538366]]
-- [[05c1b150e1f9]]
-- [[ee2f7181d46d]]
-- [[44e2200c671c]]
+- [[3cc772cdb7ac]]
+- [[e2a0fe2ca7f8]]
+- [[f7e2df659ff6]]
 
 ## Scenarios
 
-### S15: checks module schema conformance and missing content files
+### S15: schema and content checks on multiple modules
 
-- [[3c841328b785]]
-- [[56c8f948feca]]
-- **When** `CheckSchema` and `CheckContentPaths` are both called. — [[3c841328b785]], [[56c8f948feca]]
-- **Then** `CheckSchema` returns one error referencing `beta/module.json`. `CheckContentPaths` returns one error referencing the missing file in `beta/`. No errors reference `alpha` (no entries when content resolves). — [[56c8f948feca]], [[60d68e8a620a]]
+- To check that the schema and content checks run on multiple modules, take a project with two modules, `alpha`, which is fully valid, and `beta`, whose `beta/module.json` has a schema violation and a missing content file, and call both `CheckSchema` and `CheckContentPaths`. — [[1f288fa2091d]], [[163ebd7edf35]]
+- Count the errors of each call, one from each, and compare the file that the error of `CheckSchema` references with `beta/module.json`, and the path in the message of the error of `CheckContentPaths` with the missing file in `beta/`; no error references `alpha`. — [[5455e6ca632d]], [[163ebd7edf35]], [[bb54f4189ead]]
 
-### S16: checks schemas composed from the resolved profile and schema_path and the profile
+### S16: profile-composed schemas
 
-- [[eab68b3395d6]]
-- [[a36547e72d9a]]
-- **When** `CheckSchema(specDir)` is called over the fixture and over the copy. — [[eab68b3395d6]], [[a36547e72d9a]]
-- **Then** zero errors over the fixture, and one `additionalProperties` error at `alpha/module.json` over the copy. The error's `schema_path` is read against the schema composed from the profile that run resolved. — [[a36547e72d9a]]
+- Take the baseline fixture plus a `spec/profile.json` declaring an additional module-scoped `endpoint` type, with an `endpoints` array in `alpha/module.json` that conforms to the envelope, and call `CheckSchema(specDir)`. — [[4345cb3e0b29]]
+- Read the list that the call returns: the declared `endpoints` array is accepted. — [[4345cb3e0b29]], [[37af6f02a8d5]]
+- Remove the profile file and run again: there is one `additionalProperties` error at `alpha/module.json`, because the default profile does not declare the `endpoint` type. — [[4345cb3e0b29]], [[ebdac9aef954]]
 
-### S17: checks a malformed profile
+### S17: malformed profile
 
-- **When** the validation pipeline runs. — [[4c1348975b03]]
-- **Then** one error naming `spec/profile.json` and the parse defect, and zero schema-conformance errors. — [[4c1348975b03]]
+- Take the baseline fixture plus a `spec/profile.json` that is not valid JSON and run the validation pipeline. — [[9dc1710fa607]]
+- Count the errors that the pipeline returns, which is one, and the schema-conformance errors among them, which is zero, and look in the one error for `spec/profile.json` and the parse defect. — [[9dc1710fa607]]
 
-### S18: checks the declared content-bearing types
+### S18: declared content-bearing types
 
-- [[05adfb2a24f3]]
-- **When** `CheckContentPaths(specDir)` is called. — [[05adfb2a24f3]]
-- **Then** one `content` error for the endpoint's declared path. — [[05adfb2a24f3]], [[56c8f948feca]]
+- Take a `spec/profile.json` declaring an `endpoint` type that requires a content leaf, with an endpoint in `alpha/module.json` whose `content` names a missing file, and call `CheckContentPaths(specDir)`. — [[c48cd773d9af]]
+- Read the `path` of the one `content` error that the call returns against the declaration of the endpoint. — [[163ebd7edf35]], [[8158341175ad]]
 
-### S19: checks units files against their schema
+### S19: units files against the composed units schema
 
-- [[d0fb649f7081]]
-- **When** `spex validate` is run over the fixture, over each broken copy, and over each copy with the field restored. — [[d0fb649f7081]], [[a26393fc7da6]], [[e68cf7c908cf]]
-- **Then** the fixture and every restored copy exit 0 (a valid spec exits 0). Each broken copy exits 1 with exactly one `check: "schema"` entry, its `path` the units file followed by the JSON pointer to the unit's index and the field — `alpha/claims.json:/units/<index>/kind`, `alpha/claims.json:/units/<index>/retired`, `claims.json:/units/0/value` (the pointer to the violating field). No entry names `beta` (no units file is no error). The three copies are S28's breakages in [[96f944302b78]], so these runs assert that scenario's [[528f91e5fb7d]] half. — [[a26393fc7da6]], [[44e2200c671c]], [[e68cf7c908cf]]
+- Take a fixture spec at `spec_version` 2, otherwise valid, whose module `alpha` carries a `claims.json` beside its `module.json`, whose module `beta` carries none, and whose project `claims.json` holds one `exit_code` unit. — [[1f288fa2091d]], [[aa86512f8a32]]
+- Take also three copies of the fixture, each breaking the shape of one unit against the composed units schema: a unit of `alpha` with `kind` `remark`, a `term` of `alpha` with `retired` given as a string instead of a list, and the project's exit code with `value` given as a string. — [[1f288fa2091d]]
+- Run [[528f91e5fb7d]] over the fixture, over each broken copy, and over each copy with the field restored. — [[1f288fa2091d]], [[aa86512f8a32]]
+- Read the exit status of each run, and count the `check: "schema"` entries of each broken copy, which is exactly one. — [[1f288fa2091d]], [[61b08653f7cb]], [[61f44569d179]]
+- Compare the `path` of that entry, in which `<index>` is the index of the unit, with `alpha/claims.json:/units/<index>/kind` for the `kind` copy, with `alpha/claims.json:/units/<index>/retired` for the `retired` copy and with `claims.json:/units/0/value` for the `value` copy. — [[5455e6ca632d]]
+- Look in the reports of all these runs for an entry that names `beta`. — [[aa86512f8a32]]
