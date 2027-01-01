@@ -2,40 +2,50 @@
 
 ## Responsibilities
 
-- [[8264ca06c23e]]
-- [[a9e732cef44f]]
-- [[d6f9a36c4790]]
-- [[6b925013e24c]]
-- [[5a2b2d016ed1]]
-- [[8d4faf81895a]]
+- [[0a35ae74b69e]]
 
 ### Modes
 
-- [[88a905ab5326]]
-- [[addbcb278cdc]]
-- [[890ab2d72bf0]]
-- [[329fcbf7c8bc]]
-- [[8dd487a96162]]
-- [[2d9c85ac1610]]
-- [[21bddc7fe768]]
+- [[f0d191d114ef]]
+- [[68dac51b5f0b]]
+- [[fc29ca5b4339]]
+- [[264d9dee9745]]
+- [[192dd4f799b5]]
+- [[ee15875e9a4a]]
+- [[43796df17058]]
+- [[938bb0127e9f]]
 
 ### Safe self-replace
 
-- [[7911812d77dd]]
-- [[58d62677aceb]]
-- [[cf9c2b8fc01e]]
-- [[b8251522b8ca]]
+- [[3aaecc46aec9]]
+- [[0f747886e9d5]]
+- [[4a7897188de6]]
+- [[922ebedc2e71]]
+- [[a1d14175010a]]
+- [[d5be3c71d102]]
+- [[763527b5aca7]]
 
 ### Forward-only guard
 
-- [[149c66ad050d]]
-- [[83d0cbfb71ab]]
-- [[a0e56bfef535]]
-- [[da057b07b9a6]]
-- [[12f9d39dfe9a]]
-- [[bb46c0d48eb4]]
+- [[781d800710a2]]
+- [[cad1a924704d]]
+- [[c3376194478c]]
+- [[e9eb7086eaf5]]
+- [[571134f55803]]
+- [[e3e2eb426207]]
+- [[99e0026818a2]]
+- [[fb5f1d7db366]]
+- [[e87953891aa4]]
+
+### Embedded equals released
+
+- [[e0c9269a986f]]
+- [[ddb44828a748]]
+- [[d80a9a2f2ed9]]
+- [[0aa650f66aec]]
 
 ### Test-only origin hooks
 
-- [[fdf8c6369032]]
-- [[a73fa20bc116]]
+- [[1bba86415618]]
+- [[44a34854853b]]
+- [[39c4cb7598e3]]

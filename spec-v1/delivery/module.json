@@ -75,7 +75,7 @@
     {
       "id": "4153dbd38133",
       "name": "SpecGate",
-      "description": "The CI job that checks the spec of the spex repository.",
+      "description": "The CI job for the spec of the spex repository.",
       "content": "arch_spec_gate.md",
       "implements": [
         "07bbd73df14f"
@@ -95,7 +95,7 @@
     {
       "id": "5f9a7e641c09",
       "name": "ReleaseManifest",
-      "description": "The machine-readable description of a spex release, `manifest.json`.",
+      "description": "The machine-readable description of a spex release.",
       "content": "arch_manifest.md",
       "implements": [
         "99127d3a1b95"
@@ -107,7 +107,7 @@
     {
       "id": "a1e437df5c01",
       "name": "SelfUpdate",
-      "description": "The install script's upgrade mode.",
+      "description": "The upgrade mode of the embedded install script.",
       "content": "arch_self_update.md",
       "implements": [
         "d051819c3224",
