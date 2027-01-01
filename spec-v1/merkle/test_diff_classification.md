@@ -2,41 +2,34 @@
 
 ## Setup
 
-- [[cd929e7ced91]]
-- [[cc82a78416e8]]
-- [[a55790ec5983]]
-- [[be52d53be15a]]
-- [[c00645fa7d6a]]
-- [[08876d7109af]]
-- [[57ce620eba13]]
-- [[de42051ba8b9]]
-- [[76feaa78d3c9]]
-- [[61c85c9e496c]]
-- [[06a2a9479522]]
-- [[a7b368f0581c]]
-
-### **Snapshot tree** (the "before" state)
-
-- [[eb5387a57d37]]
+- [[e994e6fb9499]]
+- [[8731bd85d423]]
+- [[3b6fc4b7429c]]
+- [[f510e24d8aa8]]
+- [[331685d8a765]]
 
 ## Scenarios
 
-### S14: `Diff` then `Classify` on one mutated tree
+### S14: Diff then Classify end-to-end integration
 
-- **When** `Diff(current, snapshot)` is called, then `Classify(changes, ModuleNames(current), defaultProfile)` is called on the result — [[d2a6416345e0]]
-- **Then** the test_section change, the component change and gamma's envelope change carry the levels impl_only, arch_impl and structural — [[058878c0beb8]], [[c986698804e3]], [[08a0629535ed]]
-- **And** each classified change is the diff change returned in order, its level read from the node metadata it carries (no path parsed) — [[8f7aa56f50e0]], [[be52d53be15a]], [[a9745af99fbd]], [[150ebde6f75b]]
-- [[9e83db4253bd]]
+- [[0851952d4ba8]]
+- In the current tree, change the hash of alpha's `test_section` leaf (`TEST1_HASH`) and the hash of beta's component leaf (`COMP1_HASH`), and add a new module gamma, which the snapshot tree does not have, with its `meta/<GAMMA_HASH>` envelope leaf. — [[331685d8a765]]
+- Call `Diff(current, snapshot)`, then call `Classify(changes, ModuleNames(current), defaultProfile)` on the result. — [[7cd6f14948f4]], [[d66a5edeb30b]]
+- Read the impact level of the change of alpha's `test_section` leaf. — [[6a0fceb29a55]]
+- Read the impact level of the change of beta's component leaf. — [[2faf61908128]]
+- Read the impact level of gamma's envelope change. — [[39cd56122f86]]
 
 ## Edge Cases
 
 ### E2: Added leaf in new module
 
-- **When** `Diff` then `Classify` are called — [[cb262b280963]], [[f1a672216ce9]]
-- **Then** gamma's envelope change and gamma's component change carry the levels structural and arch_impl, the component change with Module=`"gamma"` — [[08a0629535ed]], [[c986698804e3]], [[5d10a41acc02]]
+- Take a snapshot with the modules alpha and beta, and a current tree that adds a new module gamma with its `meta/<GAMMA_HASH>` envelope leaf and a component leaf. — [[331685d8a765]]
+- Call `Diff`, then `Classify`. — [[7cd6f14948f4]], [[d66a5edeb30b]]
+- Check gamma's envelope change as in S14, then read the impact level of gamma's component change, and compare its `Module` with `"gamma"`. — [[39cd56122f86]], [[2faf61908128]], [[f5c07b1c7b38]]
 
 ### E3: Removed entire module
 
-- **When** `Diff` then `Classify` are called — [[cb262b280963]], [[f1a672216ce9]]
-- **Then** every node of beta appears as a change of kind removed — [[cc82a78416e8]]
-- **And** the removal of beta's `meta/<BETA_HASH>` envelope leaf carries the level structural — [[08a0629535ed]]
+- Take a snapshot with the modules alpha and beta, and a current tree that has only alpha, with beta entirely removed. — [[331685d8a765]]
+- Call `Diff`, then `Classify`. — [[7cd6f14948f4]], [[d66a5edeb30b]]
+- Look for a change for each of beta's nodes and read its kind. — [[f5f74367a410]]
+- Read the impact level of the removal of beta's `meta/<BETA_HASH>` envelope leaf. — [[39cd56122f86]]
