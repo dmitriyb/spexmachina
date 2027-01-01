@@ -2,60 +2,34 @@
 
 ## Setup
 
-- [[3ef8eeadc54d]]
-- [[6d296e52e3a9]]
-- [[32f846f113bf]]
-- [[1d9e287e6b02]]
-- [[71dd0cdf551d]]
-- [[439896e52d1f]]
-- [[b1556e3ebcb3]]
-- [[985849b50a83]]
-- [[f94a393d610f]]
+- [[39725e08d11a]]
+- [[e9c466058f56]]
+- [[66791c4a35de]]
+- [[6bb46491ce92]]
+- [[aa0fb444acc8]]
 
-### Run 1 Scenario
+## Scenarios
 
-- [[fee8df2251df]]
+### Run 1
 
-#### Expected
+- Run `spex ingest --changeset changeset1.json --receipts receipts1.json`, read the exit code, and compare the snapshot with its content before the run. — [[5196f7a1bbbd]], [[6f3d5670f939]], [[689a4dc05ea0]]
+- After Run 1, read in [[c2674677ac57]] the change events and `task_created` receipts of A and B with their task ids. — [[5196f7a1bbbd]], [[592ce726a395]]
+- After Run 1, read in [[c2674677ac57]] the `removed` event of the removed node that the close names, and its `task_closed`. — [[5196f7a1bbbd]], [[c0d68ae0c12b]]
+- After Run 1, search [[c2674677ac57]] for any event or receipt of C. — [[74549cc07088]]
 
-- [[318127935b25]]
-- [[f68edb74575f]]
-- [[572bb1daf38d]]
-- [[ae675040e4f4]]
-- [[5c88d83c1157]]
-- [[6de4b1f081f7]]
+### Run 2
 
-### Run 2 Scenario
+- Re-run the pipeline in the order [[d487fc9c4fa5]], [[ca0f477fdded]], the adapter, [[3589714e50f8]]. — [[b72acf7a45a2]]
+- Read the changeset of the new plan run for any op besides C's create: A and B are already tracked, because their open pairings' events record the same `after` hashes that the unchanged leaves still carry. — [[b72acf7a45a2]]
+- Read the label of C's create in the changeset of Run 2. — [[16239612137b]]
+- The adapter creates C fresh, with `was_existing=false` in its receipt; after the ingest of Run 2, read C's change event and `task_created` receipt in [[c2674677ac57]]. — [[592ce726a395]]
+- After Run 2, compare the A and B lines of [[c2674677ac57]] with their Run-1 form: they are byte-identical. — [[a70bd19cc8e0]]
+- After Run 2, compare the snapshot file with the one that Run 1 left. — [[689a4dc05ea0]]
+- After Run 2, parse the written snapshot and compare its merkle root hash with a value computed independently from the spec tree. — [[689a4dc05ea0]], [[a77b77a4b42f]]
 
-- [[b70f99385eef]]
-- [[83adad0bc403]]
-- [[5c88d83c1157]]
-- [[76b7b197bbb4]]
-- [[c2092492ff3b]]
-- [[3ef8eeadc54d]]
-- [[ae675040e4f4]]
+## Edge Cases
 
-#### Assertions
+### Partial run with adapter-side duplicates
 
-- [[27cc735557e9]]
-- [[a02cfd2f8942]]
-- [[f68edb74575f]]
-- [[5c88d83c1157]]
-- [[adae6bb4eff3]]
-
-### Partial with Adapter-Side Duplicates
-
-- [[b1556e3ebcb3]]
-- [[985849b50a83]]
-- [[d858a8bd648c]]
-- [[0a32a262f4ce]]
-- [[b6bbdba61094]]
-
-#### Assertion
-
-- [[01f6324f137d]]
-- [[3ef8eeadc54d]]
-
-### Snapshot Correctness
-
-- [[f1533a501e86]]
+- The adapter, mid-run, died after creating C in the tracker but before writing receipts; re-run the dead run's changeset unchanged, with the adapter mocked to return `was_existing: true` for C's receipt, and for A and B alike. — [[16ce07ac14ec]]
+- The receipts of this re-run land complete; ingest them and read in [[c2674677ac57]] the pairings of A, B and C and the task id that C's carries; the run ends with no error, and the tracker holds no duplicate task. — [[5196f7a1bbbd]], [[3cf4669d247b]]

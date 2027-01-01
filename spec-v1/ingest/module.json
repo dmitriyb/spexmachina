@@ -1,6 +1,6 @@
 {
   "name": "ingest",
-  "description": "The module of [[3589714e50f8]], with its normal and refresh pathways.",
+  "description": "The module of [[3589714e50f8]], the recorder of an adapter run's outcome.",
   "requirements": [
     {
       "id": "539030e8c5a4",
@@ -77,7 +77,7 @@
     {
       "id": "2b5158af774b",
       "name": "Reconciler",
-      "description": "The normal-mode orchestrator of an ingest run (its run).",
+      "description": "The orchestrator of a normal-mode ingest run.",
       "content": "arch_reconciler.md",
       "implements": [
         "539030e8c5a4",
@@ -92,7 +92,7 @@
     {
       "id": "3c0569749972",
       "name": "EventBuilder",
-      "description": "The constructor of a batch's [[c2674677ac57]] lines (its construction paths).",
+      "description": "The constructor of a batch's [[c2674677ac57]] lines.",
       "content": "arch_event_builder.md",
       "implements": [
         "539030e8c5a4",
@@ -104,7 +104,7 @@
     {
       "id": "5fd9613616e1",
       "name": "InvariantChecker",
-      "description": "The checker of the [[c2674677ac57]] consistency invariants (its checks).",
+      "description": "The checker of the mapping consistency invariants.",
       "content": "arch_invariant_checker.md",
       "implements": [
         "ee28b5d190ae"
@@ -113,7 +113,7 @@
     {
       "id": "6ce1df0a456b",
       "name": "JournalEncoder",
-      "description": "The encoder of [[c2674677ac57]] lines (its schema gate).",
+      "description": "The encoder of [[c2674677ac57]] lines.",
       "content": "arch_journal_encoder.md",
       "implements": [
         "ee28b5d190ae"
@@ -122,7 +122,7 @@
     {
       "id": "f85bd2f94aeb",
       "name": "SnapshotSaver",
-      "description": "The normal-mode snapshot writer (its status gate).",
+      "description": "The normal-mode writer of the snapshot.",
       "content": "arch_snapshot_saver.md",
       "implements": [
         "cf47671793fa",
@@ -132,7 +132,7 @@
     {
       "id": "db90eb607bcb",
       "name": "IngestCommand",
-      "description": "The CLI entry point of [[3589714e50f8]] (its dispatch).",
+      "description": "The CLI entry point of [[3589714e50f8]].",
       "content": "arch_ingest_command.md",
       "implements": [
         "20589ccf7072"
@@ -146,7 +146,7 @@
     {
       "id": "f9033352c13f",
       "name": "RefreshHandler",
-      "description": "The refresh-mode ingest pathway (refresh).",
+      "description": "The refresh-mode ingest pathway.",
       "content": "arch_refresh.md",
       "implements": [
         "e68653819f38"

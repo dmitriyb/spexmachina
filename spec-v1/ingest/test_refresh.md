@@ -2,121 +2,77 @@
 
 ## Setup
 
-- [[1465fa0feb5a]]
-- [[443153a90fb2]]
-- [[ea52585be566]]
-- [[144c0afcf094]]
-- [[7d594491d256]]
-- [[e137a33c3299]]
-- [[147c94ed22af]]
-- [[a015715185b1]]
-- [[d052682b6b64]]
-- [[aa21198c689c]]
-- [[986e48e441cd]]
-- [[f204eb8b8374]]
-- [[5daa9a3fb913]]
-- [[ddcde4ff3dd5]]
-- [[433efe14157e]]
-- [[c24c2e9f6f92]]
-- [[3e8cfe4e17ab]]
-- [[7c46da0ffee7]]
-- [[4793013ef297]]
-- [[6a1891f985c4]]
-- [[aefb94bf3427]]
-- [[6792705ac1f0]]
-- [[b7b882eeab36]]
-- [[2904357154b1]]
+- [[963273808e53]]
+- [[77336da6f07a]]
+- [[58613094844d]]
+- [[e74438ee959d]]
+- [[930b4958de50]]
+- [[b8b59d5c5874]]
+- [[f9c031ae3965]]
+- [[02ad3808ea60]]
+- [[53f9a7a19820]]
+- [[71af1f73fd86]]
 
 ## Scenarios
 
-### Checks drifted content leaves and the snapshot rewrite
+### Content-only drift
 
-- [[92be788169fe]]
-- [[e1aa7e97911a]]
-- **When** `runIngest("--mode", "refresh", "--changeset", "...", "--receipts", "...")` is called — [[f9033352c13f]], [[3589714e50f8]]
-- **Then** the exit code is checked against the refresh exit code — [[9b00a84f8aca]]
-- **And** the new [[c2674677ac57]] lines are checked against one event per entry, before and after hashes and the refresh receipt — [[ff762c98c906]], [[92be788169fe]], [[830223908dde]]
-- **And** the receipt's stamp is checked against the --git-head stamp, with and without the flag — [[e4313fa9ec14]]
-- **And** the pre-existing [[c2674677ac57]] lines are compared byte-for-byte against existing lines unaltered — [[e3eab439b556]]
-- **And** the snapshot is compared with the current spec state against the snapshot rewrite — [[e1aa7e97911a]]
+- [[c593641a960c]]
+- Edit content files of the fixture, as the handler-level tests do for this headline scenario, so that `beta/arch_handler.md` and `alpha/test_widget_logic.md` are modified relative to the snapshot and no other content changed, and call `runIngest("--mode", "refresh", "--changeset", "...", "--receipts", "...")`. — [[f65f3985b96f]], [[938c075c6e9e]]
+- Read the exit status and the lines appended to [[c2674677ac57]], with the hashes of each event and the `absorbed` list of the receipt, compare the earlier lines, none of which is altered, with those before the run, and compare the snapshot with the current spec state. — [[6f3d5670f939]], [[38d04b703fdc]], [[4c2e71dd6b80]], [[e16bd17170ae]]
+- Read what the `refresh` receipt records for the commit when `--git-head` was given and when it was not. — [[b4ce88d3891f]]
 
-### Checks an absorbed addition
+### Added task-producing leaf
 
-- [[7c72e4734708]]
-- **When** `runIngest("--mode", "refresh", ...)` is called — [[f9033352c13f]], [[3589714e50f8]]
-- **Then** the exit code is checked against the refresh exit code — [[9b00a84f8aca]]
-- **And** the new [[c2674677ac57]] lines are checked against the added event and the refresh receipt — [[7c72e4734708]], [[830223908dde]]
-- **And** the snapshot is compared with the current spec state against the snapshot rewrite — [[e1aa7e97911a]]
+- Edit the fixture to introduce a new content leaf of a task-producing kind, a new component referenced from `alpha/module.json`, so that the diff contains an `added` entry, and call `runIngest("--mode", "refresh", ...)`. — [[f65f3985b96f]]
+- Read the exit status, the identity, name, kind, module and `after` hash that the new node's event in [[c2674677ac57]] carries and the receipt after it, and compare the snapshot with the current spec state. — [[6f3d5670f939]], [[38d04b703fdc]], [[4c2e71dd6b80]], [[e16bd17170ae]]
 
-### Checks an absorbed removal and no pairing gate
+### Removed leaf with an unclosed pairing
 
-- [[bbe3f5ddfabb]]
-- **When** `runIngest("--mode", "refresh", ...)` is called — [[f9033352c13f]], [[3589714e50f8]]
-- **Then** the exit code is checked against the refresh exit code — [[9b00a84f8aca]]
-- **And** the new [[c2674677ac57]] lines are checked against the removed event and the refresh receipt — [[7c72e4734708]], [[830223908dde]]
-- **And** the snapshot is searched for the removed node against the snapshot rewrite — [[e1aa7e97911a]]
+- Edit the fixture to delete a leaf, a `data_flow` removed from `beta/module.json`, whose fold in [[c2674677ac57]] still shows a `task_created` with no `task_closed`, a precondition that the handler-level tests seed for the node about to be removed, and call `runIngest("--mode", "refresh", ...)`. — [[f58f50d1f35a]], [[8443f921a605]]
+- Read the exit status, the kind and the `after` of the node's new event in [[c2674677ac57]] and the receipt after it. — [[6f3d5670f939]], [[38d04b703fdc]], [[4c2e71dd6b80]]
+- Search the snapshot for the removed node. — [[e16bd17170ae]]
 
-### Checks the default profile's structural set
+### Whole declared structural set
 
-- [[dd5d93a9cae9]]
-- **When** `runIngest("--mode", "refresh", ...)` is called — [[f9033352c13f]], [[3589714e50f8]]
-- **Then** the exit code is checked against the refresh exit code — [[9b00a84f8aca]]
-- **And** the six new events and their receipt are checked against added and removed events, requirement and api nodes and the refresh receipt — [[7c72e4734708]], [[da433bc854cc]], [[830223908dde]]
-- **And** the snapshot is compared with the current spec state against the snapshot rewrite — [[e1aa7e97911a]]
+- Call `runIngest("--mode", "refresh", ...)` on the structural-set fixture. — [[b8b59d5c5874]], [[226f116e18b5]]
+- Read the exit status, count the change events appended to [[c2674677ac57]], which are six, compare their ids with the `absorbed` list of the receipt, and compare the snapshot with the current spec state. — [[6f3d5670f939]], [[38d04b703fdc]], [[4c2e71dd6b80]], [[e16bd17170ae]]
 
-### Checks the module envelope refusal
+### Added module envelope
 
-- [[1a50aefff6c9]]
-- **When** `runIngest("--mode", "refresh", ...)` is called — [[f9033352c13f]], [[3589714e50f8]]
-- **Then** the exit code and stderr are checked against the refusal, the fixed rule, the structured error on stderr and the named entries — [[1a50aefff6c9]], [[febe455ff339]], [[6a8676257e8a]], [[247ac4369c4b]], [[5782dbd668b8]]
-- **And** the [[c2674677ac57]] and the snapshot are compared byte-for-byte against a refusal writes nothing — [[6a8676257e8a]]
+- Edit the fixture to add a whole module, a new directory with its `module.json`, listed in `project.json`, so that the diff carries an `added` `meta` leaf, and call `runIngest("--mode", "refresh", ...)`. — [[a669b7bee756]]
+- Read the exit status and the structured error on stderr, and compare [[c2674677ac57]] and the snapshot byte for byte with those before the run. — [[29755c7f608e]], [[4f6d9743aafe]]
 
-### Checks the no-drift no-op
+### No-change spec
 
-- [[67634952ab27]]
-- **When** `runIngest("--mode", "refresh", ...)` is called — [[f9033352c13f]], [[3589714e50f8]]
-- **Then** the exit code and stdout are checked against the refresh exit code and success on a clean spec — [[9b00a84f8aca]], [[6dafd94f94aa]]
-- **And** the [[c2674677ac57]] and the snapshot are compared byte-for-byte against the no-drift no-op, no empty receipt and neither file written — [[67634952ab27]], [[cdf9f3022191]]
+- Call `runIngest("--mode", "refresh", ...)` on the fixture left byte-identical to the snapshot; in a separate scenario, on the fixture of the normal-mode run on the same kind of drift, with the drift reverted and no new component; and again immediately after a refresh run that completed successfully and appended events, without spec edits between the runs. For each, read the exit status, for the first two also stdout, and compare [[c2674677ac57]] and the snapshot byte for byte with those before the call. — [[d59c7b55bfa2]], [[6f3d5670f939]], [[64e9d17cc571]], [[05d421c88a16]]
 
-### Checks the refresh re-run
+### Normal-mode run on the same kind of drift
 
-- [[111a3d9a867b]]
-- **When** `runIngest("--mode", "refresh", ...)` is called again immediately, without spec edits between runs — [[f9033352c13f]], [[111a3d9a867b]]
-- **Then** the exit code is checked against the refresh exit code — [[9b00a84f8aca]]
-- **And** both files are compared byte-for-byte with their state after the first run against the refresh re-run and re-runs append nothing — [[111a3d9a867b]], [[59ce64658966]]
+- [[131a802abbc9]]
+- On a fixture where one leaf drifted content-only and one new component has been added, run a normal-mode `runIngest` with a complete-status receipts file that contains the added component's create receipt. — [[592ce726a395]], [[689a4dc05ea0]]
+- Read the lines appended to [[c2674677ac57]] for the added component, search them for the drifted leaf, and read the drifted leaf's hash in the snapshot. — [[592ce726a395]], [[56dd01febaee]], [[131a802abbc9]]
 
-### Checks the pathway for drift owing no task work against a normal run
+### Absorbable table of the resolved profile
 
-- [[c49694af1a45]]
-- **When** a normal-mode `runIngest` is run with a complete-status receipts file containing the added component's create receipt — [[db90eb607bcb]], [[2b5158af774b]]
-- **Then** the new [[c2674677ac57]] lines are checked against the create pairing and ok ops append, the snapshot against the complete-status write, and the [[c2674677ac57]] is searched for an event of the drifted leaf against the pathway for drift owing no task work — [[7b48e297f935]], [[f68edb74575f]], [[ae675040e4f4]], [[c49694af1a45]]
-- **And in a separate scenario**, the same fixture with the drift reverted and no new component is refreshed and checked against the no-drift no-op — [[67634952ab27]]
-
-### Checks the profile's absorbable table
-
-- [[d24cb60f0334]]
-- **When** `runIngest("--mode", "refresh", ...)` is called on each — [[f9033352c13f]], [[3589714e50f8]]
-- **Then** the absorbed entries of both runs are compared against the profile's absorbable table and the default profile's structural set — [[d24cb60f0334]], [[dd5d93a9cae9]]
-- **And** with a profile declaring an `endpoint` type and no absorbable entry for it, an added endpoint is checked against the structural gate — [[5f07bcccb5aa]]
-- **And** with a profile that declares `component` absorbable on removal only, an added and a removed component are checked against the structural gate and the profile's absorbable table — [[5f07bcccb5aa]], [[d24cb60f0334]]
+- [[00741f9248cd]]
+- Call `runIngest("--mode", "refresh", ...)` on the structural-set fixture once with no profile file and once with a `spec/profile.json` byte-identical to the default declaration, and compare what the two runs absorb. — [[981e224c0ae5]], [[226f116e18b5]]
+- With a profile that declares an `endpoint` type and no absorbable entry for it, add an endpoint, run refresh, and read the exit status and the structured error on stderr. — [[125587b5a228]], [[29755c7f608e]]
+- With a profile that declares `component` absorbable on removal only, run refresh on an added component and on a removed one, and compare the outcomes. — [[125587b5a228]], [[f65f3985b96f]], [[00741f9248cd]]
 
 ## Edge Cases
 
-### Checks the bootstrap guard
+### Bootstrap guard
 
-- [[9a1a5778fcd1]]
-- **When** `runIngest("--mode", "refresh", ...)` is called — [[f9033352c13f]], [[3589714e50f8]]
-- **Then** the exit code and stderr are checked against the bootstrap guard and the completed cycle it requires — [[9a1a5778fcd1]], [[40bc9841a05c]]
-- **And** both files are compared byte-for-byte against a refusal writes nothing — [[6a8676257e8a]]
+- [[436312572ef1]]
+- Take an initialised project whose snapshot is present, be it the empty tree that [[063aeb01cdfe]] seeded or any later state, but whose [[c2674677ac57]] contains zero lines, and call `runIngest("--mode", "refresh", ...)`. — [[e91937b23448]]
+- Read the exit status and stderr, and compare both files with those before the run. — [[e91937b23448]], [[4f6d9743aafe]]
 
-### Checks empty inputs
+### Non-empty changeset or receipts
 
-- [[ec2b7739f7de]]
-- **When** `runIngest("--mode", "refresh", ...)` is called — [[f9033352c13f]], [[3589714e50f8]]
-- **Then** the exit code and stderr are checked against empty inputs — [[ec2b7739f7de]]
+- Give a changeset or a receipts file that contains any ops, call `runIngest("--mode", "refresh", ...)`, and read the exit status and stderr. — [[9357bb7c6496]], [[1c3cf4f1c47d]]
 
-### Checks the one commit boundary
+### Snapshot write failure mid-refresh
 
-- [[3201310da390]]
-- **When** `runIngest("--mode", "refresh", ...)` is called — [[f9033352c13f]], [[3589714e50f8]]
-- **Then** the exit code, the [[c2674677ac57]]'s content and stderr's named step are checked against the one commit boundary and atomic writes — [[3201310da390]], [[820e9b5ed38c]]
+- Make the snapshot write step fail, with the filesystem error simulated by an unwritable target, and call `runIngest("--mode", "refresh", ...)`. — [[7a3ee8b18772]], [[947267488562]]
+- Read the exit status and stderr, and compare [[c2674677ac57]] with its content before the refresh. — [[fd60a9364987]], [[7a3ee8b18772]]

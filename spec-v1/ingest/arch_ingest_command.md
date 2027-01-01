@@ -2,125 +2,101 @@
 
 ## Responsibilities
 
-- [[2b10076b9386]]
-- [[cdf439788c89]]
-- [[f11bf00281e7]]
-- [[226682ee8b74]]
-
-### Usage
-
-- [[af97210a809b]]
-
-#### Flags
-
-- [[430dae487a4f]]
-- [[11ebf7de15a4]]
-- [[24b7d18177a7]]
-- [[ec2b7739f7de]]
-- [[dc56dc7262bc]]
-- [[5b5a861884ea]]
-- [[083b884be4c1]]
-- [[e4313fa9ec14]]
-- [[06b12f6b6271]]
-- [[0222fba457c7]]
-- [[e0b32acdfd41]]
-- [[34ada710f7db]]
-- [[36f089142420]]
-- [[02375ca99d4a]]
-- [[ec2ad7704e5f]]
-- [[8f0bace7fad6]]
-- [[85fdab5eeec8]]
-- [[ff86dc12c6d6]]
-
-### Output (mode: normal)
-
-- [[6afc458bccab]]
-
-### Output (mode: refresh)
-
-- [[6c5a30bfeb87]]
-- [[c818efc2d6f2]]
-
-### Exit codes
-
-- [[7de923eac117]]
-- [[b95c7641f0ed]]
-- [[e47ab6959cfc]]
-- [[b001b83365e8]]
-- [[049dcc271f89]]
-- [[644c1d418de3]]
-- [[1a50aefff6c9]]
-- [[5f07bcccb5aa]]
-- [[6e378f291594]]
-- [[dd5d93a9cae9]]
-- [[febe455ff339]]
-- [[9df7fb439ba8]]
-- [[b55be7976ecf]]
-- [[a956704f63a5]]
-- [[d18d28b2a010]]
+- [[7d7383c3f633]]
+- [[0f679d32f1e1]]
 
 ### Wiring
 
-- [[5359e27e7f64]]
-- [[87fb9fc05da3]]
-- [[efd68a82de47]]
+- [[54bde9b4a774]]
+- [[a3ac701c6056]]
+- [[b03e74424624]]
+- [[5e00529979c6]]
 
-#### Normal.
+### Pre-flight in both modes
 
-- [[8aa8ca895d21]]
-- [[ae675040e4f4]]
-- [[a8f181463942]]
+- [[db6810f34169]]
+- [[b883b16cc5f6]]
+- [[f3a8ab55d5c1]]
+- [[99f2d9ab97a2]]
 
-#### Refresh.
+### Pre-flight in refresh mode
 
-- [[3201310da390]]
-- [[c49694af1a45]]
-- [[37eff3d5f6d7]]
-- [[ff762c98c906]]
-- [[830223908dde]]
-- [[5a2467c42387]]
+- [[e91937b23448]]
+- [[ac3b2c0c0c79]]
+- [[9357bb7c6496]]
 
-### Pre-flight
+### Transaction order in normal mode
 
-#### Both modes
+- [[c84915cd9cf1]]
+- [[569541e96a67]]
+- [[462f5553be34]]
+- [[d13310002975]]
 
-- [[60b66f771e54]]
-- [[3753f2d25b28]]
+### Transaction order in refresh mode
 
-#### Mode: normal
+- [[947267488562]]
+- [[7a3ee8b18772]]
+- [[2bfd633aed47]]
 
-- [[12587ff59f4b]]
+### Purity
 
-#### Mode: refresh
+- [[682d10fee26b]]
+- [[9634f4eed88c]]
+- [[655e7aa653f0]]
+- [[8dfda3cfe147]]
 
-- [[9a1a5778fcd1]]
-- [[40bc9841a05c]]
-- [[7cf778efd23d]]
-- [[539ddf02220a]]
-- [[6a8676257e8a]]
-- [[5136ebb07b94]]
+### Limits
 
-### Transaction Order (mode: normal)
+- [[9a5d31dae2d3]]
+- [[fccf12bf5126]]
 
-- [[820e9b5ed38c]]
-- [[b3875defdd5e]]
-- [[7c99b74646fc]]
-- [[644effc18be2]]
-- [[b74687acf3ea]]
-- [[59ce64658966]]
-- [[1946f405e5be]]
-- [[52c217d46f26]]
+## Interface
 
-### Composability
+### Surface
 
-- [[6068091c1dc5]]
-- [[1551302fcb74]]
+- [[12799f0cdc59]]
+- [[5dbdbbbcb9f5]]
 
-### Non-Responsibilities
+### Usage
 
-- [[a27364883c19]]
-- [[70e72c69bf8e]]
-- [[551442b04c4c]]
-- [[063468a9d541]]
-- [[6df1e88fc3ea]]
-- [[822fa0756de5]]
+- [[2f71472d41a4]]
+- [[bd0b7d56bbf9]]
+- [[7d01a9e105de]]
+- [[9ab6702f08d7]]
+- [[47d66df494aa]]
+
+### Flags
+
+- [[50df2cda9802]]
+- [[13e58379f092]]
+- [[6b7baf6c6513]]
+- [[b4ce88d3891f]]
+- [[858b790f2959]]
+- [[b74d0d2ead34]]
+- [[7716527f5cc7]]
+
+### Output
+
+- [[3e4dd682fc2f]]
+- [[475eaa553963]]
+
+### Summary in normal mode
+
+- [[224995e0ade4]]
+
+### Summary in refresh mode
+
+- [[755c1663992d]]
+- [[4d10b25dc92c]]
+
+### Exit codes
+
+- [[6f3d5670f939]]
+- [[1c3cf4f1c47d]]
+- [[74b89c537dfa]]
+- [[66e970a4d41b]]
+- [[fd60a9364987]]
+- [[d62023c3ee97]]
+- [[29755c7f608e]]
+- [[d777a58f3830]]
+- [[a762d4d5be09]]

@@ -2,99 +2,91 @@
 
 ## Setup
 
-- [[862ebe7af350]]
-- [[6a8676257e8a]]
-- [[6ba82b8b032f]]
-- [[063468a9d541]]
-- [[917e0dcddd3b]]
-- [[f8cbb5f2afa6]]
-- [[0e9621a2797a]]
-- [[34cdd2657cba]]
-- [[c1a29ba619be]]
-- [[e3e4e93627be]]
-- [[1d880ac7314f]]
-- [[3b34d4e125b6]]
-- [[beec93e62bd4]]
-- [[d176ae62aaa6]]
-- [[6ef307cee0a8]]
-- [[ed37cb06d898]]
-- [[ca031d3051ef]]
-- [[a6b95bbbc612]]
-- [[1d4da3270139]]
-- [[e93a76f47f8d]]
+- [[61039b8d98ec]]
+- [[63a436e28ca0]]
+- [[5a97896259b8]]
+- [[c48420a00f19]]
 
-### The invariants
+### Fixtures
 
-- [[4ee057c5bdbd]]
-- [[00a8aedee016]]
-- [[830223908dde]]
-- [[a3e03d55a5f7]]
-- [[7d03461a12df]]
-- [[21a47e1b1bba]]
-- [[59ce64658966]]
-- [[ae675040e4f4]]
-- [[063468a9d541]]
+- [[8c2cecbf8caf]]
+- [[20288766dc18]]
+- [[91d9b9754a33]]
 
-### Happy Path
+### The five invariants
 
-- [[80127fc3956a]]
-- [[862ebe7af350]]
-- [[ae675040e4f4]]
-- [[063468a9d541]]
+- [[9bccb3d4325b]]
+- [[25905bdd12ae]]
+- [[7ec58c8febe6]]
+- [[bd37164d1e26]]
+- [[47f12946e259]]
+- [[689a4dc05ea0]]
+- [[f41a401d676d]]
 
 ## Scenarios
 
-### Invariant 1: a create with no referent
+### Happy path
 
-- Expected: a structured error naming the op; nothing appended. — [[9968becb3916]], [[6a8676257e8a]]
+- Make a full complete run with 5 ok creates and 2 ok closes: 2 of the creates are for nodes whose earlier tasks are finished, 1 is a cleanup, and the closes are a removal and a fold-back. — [[592ce726a395]], [[9c47c761ab2a]], [[c0d68ae0c12b]], [[50e9d9ccf60a]]
+- Check all the invariants over this run, which is to run clean: all of them pass, and [[c2674677ac57]] gains exactly the expected events and receipts. — [[9bccb3d4325b]], [[bd37164d1e26]], [[47f12946e259]], [[689a4dc05ea0]], [[f41a401d676d]]
+- Read [[c2674677ac57]] and the snapshot at the locations that [[a9aa93774cc2]] answered for the fixture project, compare both with their content before the clean complete run, and check that both are schema-valid. — [[655e7aa653f0]], [[5196f7a1bbbd]], [[689a4dc05ea0]], [[f41a401d676d]]
+
+### Invariant 1: an ok create with no referent
+
+- [[57e73107715d]]
+- As a negative test via an injected bug, run a pair of changeset and receipts constructed so that an ok create op has no referent; read the returned error, and compare the file of [[c2674677ac57]] byte for byte with its state before the run. — [[9bccb3d4325b]], [[57e73107715d]], [[bd37164d1e26]], [[62b89f81a6fd]]
 
 ### Invariant 1: a double pairing
 
-- Expected: an error naming the invariant; nothing appended. — [[6ba82b8b032f]], [[6a8676257e8a]]
-
-### Invariant 2: a dangling reference
-
-- Expected: refused with the error `"ingest: receipt references unknown event <eid>"`, naming the eid; nothing appended. — [[21a47e1b1bba]], [[ec1ed5c49feb]], [[6a8676257e8a]]
-
-### Invariant 3: a re-run
-
-- **When** the identical changeset+receipts pair runs again. — [[2b5158af774b]], [[59ce64658966]]
-- Expected: the [[c2674677ac57]] equals the captured bytes and the run reports success. Assert via content equality, not just line count. — [[17f6e1d707cc]]
-
-### Invariant 4: partial status
-
-- Expected: the snapshot equals the pre-run baseline on disk, by content equality, and the [[c2674677ac57]] carries the ok ops' lines, ahead of the snapshot. — [[5c88d83c1157]], [[f68edb74575f]], [[a02cfd2f8942]]
-
-### Invariant 4: complete status
-
-- Expected: the snapshot is rewritten, its merkle root hash equal to one computed from the spec tree, in the run that appends the [[c2674677ac57]] lines. — [[ae675040e4f4]]
-
-### One snapshot format across both writers
-
-- [[cdedbde73f0d]]
-- **When** the atomic write of [[f85bd2f94aeb]] produces one file and the `merkle` module's own in-place `Save` produces the other. — [[f85bd2f94aeb]], [[cdedbde73f0d]]
-- **Then** the two files are byte-identical. — [[cdedbde73f0d]]
-
-### Invariant 5: a schema-invalid line
-
-- Expected: refused before the write, the error naming the violated constraint; the on-disk [[c2674677ac57]] untouched. — [[063468a9d541]], [[6a8676257e8a]]
-- Expected: the line passes the schema and is refused by the encoder's profile check before the write, the error naming the kind; the [[c2674677ac57]] untouched. — [[2437c35021dc]]
-- Rerun under a profile declaring `endpoint` and assert the line is appended. — [[6ce1df0a456b]], [[2437c35021dc]]
-
-### Lineage
-
-- [[f204eb8b8374]]
-- Expected: the [[c2674677ac57]] holds both pairings, the earlier `task_created` with no `task_closed` after it, and the fold answers with the new task only. The test asserts the old line's presence, unclosed; no assertion demands it be gone or closed. — [[3a60af2f0f58]], [[0e431593facf]], [[f204eb8b8374]], [[a230e9f0bd58]]
+- [[b712d194f5d8]]
+- Run a batch where two `task_created` receipts would pair with the same change event; read the error and [[c2674677ac57]]. — [[b712d194f5d8]], [[62b89f81a6fd]]
 
 ### Invariant 1: a retarget pairing
 
-- Expected: the clean run appends exactly the `modified` event plus its `task_retargeted`, no `task_closed` and no `task_created`; the variant is refused, naming the eid, nothing appended. A re-run of the clean pair appends nothing, and both lines validate before the write. — [[00a8aedee016]], [[c13516919221]], [[21a47e1b1bba]], [[ec1ed5c49feb]], [[59ce64658966]], [[063468a9d541]]
+- Run an ok retarget pair of changeset and receipts over the temporary `.spex/` to completion and validate both appended lines against [[65013bcc73e6]]; then reconcile the same pair again over the [[c2674677ac57]] that already holds them and count the appended lines. — [[25905bdd12ae]], [[47f12946e259]], [[f41a401d676d]], [[a70bd19cc8e0]]
 
 ### Invariant 1: an absorbed batch
 
-- Expected: the clean run appends two `modified` events and exactly one `refresh` receipt naming both eids and nothing else; the variant is refused before the write, its `absorbed` list checked as `for` is. — [[830223908dde]], [[7d03461a12df]]
+- Run a batch with two absorbed entries to completion, read every line that the run appended, and check that nothing lands besides what the cited units name. — [[7ec58c8febe6]], [[5572b8d56dff]], [[d3134d8f4f72]]
+- Then construct a variant of the batch whose `refresh` receipt names an eid that no absorbed event carries, run it, and read the error and [[c2674677ac57]]. — [[bd37164d1e26]], [[62b89f81a6fd]]
 
 ### Invariant 1: a cleanup's self-minted removal
 
-- [[92bd94665416]]
-- Expected: exactly one `removed` event, its eid derived from the cleanup op's own `(git_head, op_id)`, and exactly one `task_created` naming it. A re-run of the pair appends nothing. — [[92bd94665416]], [[df18be29814f]], [[4ee057c5bdbd]], [[16590fea3307]], [[59ce64658966]]
+- Run to completion a cleanup create op for a node whose [[c2674677ac57]] holds no prior `removed` event, then re-run its pair of changeset and receipts and compare [[c2674677ac57]] before and after the re-run. — [[388f496db4d5]], [[9c47c761ab2a]], [[47f12946e259]], [[fbc4c35f9959]]
+
+### Invariant 2: a dangling receipt reference
+
+- Run a batch with a receipt whose `for` names an eid absent from both the existing [[c2674677ac57]] and the batch being appended, and then a variant of an ok retarget batch in which the receipt with such a `for` is the `task_retargeted` one; read the error and [[c2674677ac57]] after each. — [[bd37164d1e26]], [[62b89f81a6fd]]
+
+### Invariant 3: a re-run
+
+- Run a complete reconcile and capture byte-for-byte the [[c2674677ac57]] that it left behind, then run the identical pair of changeset and receipts again; read what the second run reports, and compare [[c2674677ac57]] with the capture by content equality, not just by line count. — [[47f12946e259]], [[a70bd19cc8e0]]
+
+### Invariant 4: partial status
+
+- Run with a receipts document whose top-level status is `partial`; compare the snapshot on disk with its pre-run baseline by content equality, and look in [[c2674677ac57]] for the events of the ok ops. — [[689a4dc05ea0]], [[5196f7a1bbbd]], [[231e68d5ca92]], [[8780aad351ee]]
+
+### Invariant 4: complete status
+
+- Run with a receipts document whose top-level status is `complete`, and read the snapshot on disk. — [[689a4dc05ea0]]
+
+### One snapshot format across both writers
+
+- From a fixture spec tree, a fixed timestamp and two destinations, produce one file by the atomic write of [[f85bd2f94aeb]] and the other by the `merkle` module's own in-place `Save`, and compare the two files byte by byte, so that a second implementation of the snapshot format fails loudly instead of silently. The timestamp is fixed because `created_at` is the only field that would otherwise differ between two writes. — [[4f79b663354b]], [[670d4e9ca5e5]]
+
+### Invariant 5: a schema-invalid line
+
+- Run a batch that would append a change event missing its `node` field; read the error and the [[c2674677ac57]] on disk. — [[f41a401d676d]], [[553cd23b56a1]], [[62b89f81a6fd]]
+
+### Invariant 5: an undeclared node type
+
+- Run a batch that would append a change event whose `node_type` is `endpoint`, a line that passes [[65013bcc73e6]], while the resolved profile is the default, which declares no such type; read the error and [[c2674677ac57]]. — [[1f146550588a]], [[62b89f81a6fd]]
+- Rerun the batch under a profile that declares `endpoint`, and look for the line in [[c2674677ac57]]. — [[1f146550588a]]
+
+### Lineage of a node's tasks
+
+- [[16819aaf54ae]]
+- [[fd36b9fcd9f8]]
+- [[7a4d7d057f80]]
+- Over a [[c2674677ac57]] that holds an earlier `task_created` for a node whose task is finished, run to completion a changeset that carries a plain create for that node, with no close beside it. — [[ec31c1d9a863]], [[16819aaf54ae]]
+- Look in [[c2674677ac57]] for the earlier `task_created`, for a `task_closed` after it and for the new pairing, and ask the fold for the node's task; the assertion on the presence of the old line, unclosed, is the test itself. — [[ec31c1d9a863]], [[8443f921a605]], [[7a4d7d057f80]]
