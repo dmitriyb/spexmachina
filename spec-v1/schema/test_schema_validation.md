@@ -2,51 +2,36 @@
 
 ## Setup
 
-- [[3bf67e849b7e]]
-- [[d520c7f885df]]
-- [[ffa3748d0b3b]]
-- [[31083d2f52aa]]
-
-### Preconditions
-
-- [[fb00b5a37de0]]
-- [[5a2bec444034]]
-- [[12d371911cc9]]
-- [[8be5d7156fb2]]
+- [[63f9441d3992]]
+- [[cae6b72503a5]]
+- [[01afaefed61e]]
+- [[7c9e738ad7fc]]
+- [[7fbdb7bb86af]]
 
 ## Scenarios
 
-- [[9c16f81845e2]]
+- [[9576ac1c09e5]]
 
 ## Edge Cases
 
-### S27: Declared arrays, declared fields and undeclared ones
+### S27: Declared and undeclared arrays and fields
 
-- [[76c31e10f03a]]
-- [[cb935b06e44b]]
-- **Steps:** Validate documents against the composed schema: — [[78883b84c32d]], [[76c31e10f03a]]
+- [[480816dad9a0]]
+- [[c89060aae454]]
+- [[2a93ef8812f1]]
+- Declared array: validate the document above against the module schema composed from that profile, and read whether it passes validation. — [[b41e66eea94d]], [[656a3bb0cc7c]]
+- Declared reference field: compose the schema from the same profile extended with a `serves` field on `endpoint`, of kind reference, target `component` and cardinality many, validate the same document with `"serves": ["000000000002"]` added to the endpoint entry, and read whether it passes validation. — [[1bf69c192049]]
+- Declare `serves` with cardinality one instead, validate the document with the array form again, and look for an error on the type of `serves`. — [[1bf69c192049]]
+- Declared text field with an enumeration: extend the profile with a `protocol` text field on `endpoint`, enum `["http", "grpc"]`, and validate two documents, the endpoint entry carrying `"protocol": "http"` in the first and `"protocol": "ftp"` in the second; read whether each passes validation, and look for the error of the second at `endpoints/0/protocol`. — [[1bf69c192049]]
+- Declared integer field with bounds: extend the profile with a `port` integer field on `endpoint`, bounds 1–65535, and validate two documents, the endpoint entry carrying `"port": 8080` in the first and `"port": 0` in the second; read whether each passes validation, and look for the error of the second at `endpoints/0/port`, on the declared minimum. — [[1bf69c192049]]
+- Declared required field absent: mark the profile's `protocol` field required, validate the endpoint entry without it, and look at `endpoints/0` for an error that names `protocol`; then validate the entry with `"protocol": ""`, and read whether it passes validation. — [[dff0d06c879f]]
+- Undeclared field: validate the document carrying `"serves"` against the schema composed from the first step's profile, which declares no fields, and look for an error at the endpoint entry. — [[58b6eb71a04a]]
+- Undeclared array: validate the first document with `"widgets": []` added, and look for an error at the root. — [[c4df44029dfb]]
 
-#### Input (declared array)
+### S28: The composed schema of a units file
 
-- [[5f5d46d1afd4]]
-- **Expected:** Passes, checking the declared array under the envelope and the identity-hash pattern. — [[76c31e10f03a]], [[0f0beab82ae7]], [[fabb6d516f26]]
-- **Input (declared reference field):** compose instead from the same profile extended with a `serves` field on `endpoint` — kind reference, target `component`, cardinality many; the same document with `"serves": ["000000000002"]` added to the endpoint entry. — [[76c31e10f03a]], [[b308d9c9688a]]
-- **Expected:** Passes (a declared reference field). Declared with cardinality one instead, the array form fails on type (cardinality one). — [[76c31e10f03a]], [[b308d9c9688a]]
-- **Input (declared text field with an enumeration):** the profile extended with a `protocol` text field on `endpoint`, enum `["http", "grpc"]`; the endpoint entry carrying `"protocol": "http"` and, in a second document, `"protocol": "ftp"`. — [[76c31e10f03a]]
-- **Expected:** The first passes; the second fails at `endpoints/0/protocol` (declared fields). — [[76c31e10f03a]]
-- **Input (declared integer field with bounds):** the profile extended with a `port` integer field on `endpoint`, bounds 1–65535; the endpoint entry carrying `"port": 8080` and, in a second document, `"port": 0`. — [[76c31e10f03a]]
-- **Expected:** The first passes; the second fails at `endpoints/0/port` on the minimum (declared fields). — [[76c31e10f03a]]
-- **Input (declared required field absent):** the profile's `protocol` field marked required; the endpoint entry without it. — [[82882bedde1a]]
-- **Expected:** Fails at `endpoints/0`, missing required `protocol`; `"protocol": ""` fails too (a required text field). — [[82882bedde1a]]
-- **Input (undeclared field):** the `"serves"`-carrying document validated against the schema composed from the field-less profile of the first step. — [[cb935b06e44b]]
-- **Expected:** Fails at the endpoint entry (undeclared field). — [[cb935b06e44b]]
-- **Input (undeclared array):** the first document with `"widgets": []` added. — [[cb935b06e44b]]
-- **Expected:** Fails at the root (undeclared array). — [[cb935b06e44b]]
-- [[fcbde30124b4]]
-- [[381eea512a43]]
-- [[bb39d1ad8b8f]]
-
-### S28: The units file's composed schema
-
-- **When** [[528f91e5fb7d]] is run over it, then over three copies, each breaking one unit's shape: the rationale with `kind` `remark`; the term with `retired` given as a string instead of a list; the exit code with `value` given as a string. — [[a6cfe9af2884]], [[830c26208b27]]
-- **Then** the first run exits 0. Each broken copy fails schema conformance, the error naming the units file, the unit's index under `units` and the field — `kind`, `retired`, `value` — and the same copy with the field restored validates. A `data` unit without `lang` passes the schema (fields not paired with kinds). A `retired` list on a component in `module.json` is accepted (a component's retired list), and on a data flow is rejected (undeclared field). — [[a6cfe9af2884]], [[a26e140f5751]], [[cb935b06e44b]]
+- [[8971c5b54df1]]
+- Run [[528f91e5fb7d]] over the fixture, which exits 0, then over three copies, each breaking one unit's shape: the rationale with `kind` `remark`; the term with `retired` given as a string instead of a list; the exit code with `value` given as a string. Over each broken copy, look for a schema conformance error, and compare the units file, the unit's index under `units` and the field that it names with the unit broken, the fields being `kind`, `retired` and `value`. — [[898ea049fa37]]
+- Restore the field in each broken copy and run the command over it again: the copy validates. — [[898ea049fa37]]
+- Take `lang` off the `data` unit and validate the units file against its composed schema. — [[f0e05a4d7849]]
+- Put a `retired` list on a component in `module.json` and validate it, then put one on a data flow and validate again; read whether each passes validation, and look for an `additionalProperties` error at the data flow entry. — [[975f607f01b8]], [[58b6eb71a04a]]
