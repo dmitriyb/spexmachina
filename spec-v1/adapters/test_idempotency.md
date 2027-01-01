@@ -2,107 +2,81 @@
 
 ## Setup
 
-- [[363ac0db1c8d]]
-- [[7364b57e99bd]]
-- [[1fc87effc1ea]]
-- [[9acc45548639]]
-- [[9cebd27a427f]]
-- [[f99cb808a447]]
-- [[457ba29094d4]]
-- [[7b87e048855a]]
-- [[7511a27c2d02]]
-- [[53e8797dbe3b]]
-- [[94cbe9754716]]
-- [[7e2607153974]]
-- [[b4a88a55672e]]
-- [[00f6a0d6211e]]
-- [[a8b3d156865d]]
-- [[99a1b7d6a69b]]
-- [[ff8e0b7ed3f9]]
-- [[9572b3d4f1b2]]
-- [[6f75949cace7]]
-- [[f087e4ac435d]]
-- [[754a7ec01842]]
-- [[19d8280057af]]
-- [[b80525a6ed9b]]
-- [[da673764f726]]
-- [[1eb3ae67d5d3]]
-- [[a59fa2ecb858]]
-- [[e60b0ecabdcc]]
-- [[212c30c7f8bc]]
-- [[a3394b4b5d92]]
-- [[aa9af05e3a90]]
-- [[d20f8bf9dbc0]]
+- [[1304c409b898]]
+- [[12551060ca40]]
+- [[5b03747f420e]]
+- [[b25100e0954c]]
+- [[959a09a7071c]]
 
 ### Fixtures
 
-- [[f99cb808a447]]
-- [[17603f55e15a]]
-- [[38bdafd38095]]
+- [[62b26287fd6d]]
+- [[431f818a363f]]
 
-### Test Harness
+### Test harness
 
-#### `scripts/apply-br_test.sh`
-
-- [[911d9cb1ea7d]]
+- [[48c9e92830a5]]
+- [[b8de94be4c07]]
 
 ## Scenarios
 
 ### Create: first run
 
-- Expected: the mock's log holds one `br create`; receipt `was_existing=false`, `task_id=<new>`, `status=ok`. — [[cd86b48e4d76]], [[077eee9e53e2]]
+- Run a changeset with one create op whose `idempotency.label` is `spex:cafe1234:op-component-a1b2c3d4e5f6` against an empty `br` sandbox; read the invocation log and the receipt. — [[d31d5908d5bf]], [[720d31b70c62]]
 
-### Create: re-run matches existing
+### Create: re-run with an existing task
 
-- Expected: the log holds `br list --json --all --limit 0 --label spex:cafe1234:op-component-a1b2c3d4e5f6` and no `br create`; receipt `was_existing=true`, `task_id=<existing>`, `status=ok`. — [[6a31aee4a7bb]], [[cbb1d466606c]], [[d47d91d1d788]], [[776509e7042b]]
+- Run the same changeset with the same label `spex:cafe1234:op-component-a1b2c3d4e5f6` against a `br` sandbox holding a task that carries that label from a prior run; read the probe and the calls after it in the invocation log, and the receipt. — [[d20b8301032b]], [[6eff973dff12]]
 
-### Create: re-run matches a closed task too
+### Create: re-run with a closed task
 
-- Expected: as in the previous case — no `br create`; receipt `was_existing=true`, `task_id=<existing>`, `status=ok`. — [[d2256eb89c67]], [[31e6523648b5]], [[cbb1d466606c]], [[d47d91d1d788]]
+- Run the same changeset with the same label against a sandbox whose task carrying `spex:cafe1234:op-component-a1b2c3d4e5f6` is closed in the tracker; read the invocation log and the receipt. — [[d20b8301032b]], [[6eff973dff12]]
 
 ### Create: label mismatch
 
-- Expected: the log holds one `br create`; receipt `was_existing=false`. — [[31e6523648b5]], [[cd86b48e4d76]], [[077eee9e53e2]], [[5313d9905607]]
+- Run a changeset with the label `spex:<eid-A>` against a sandbox holding a task with the label `spex:<eid-B>`, a different event's eid, the case of a finished predecessor of the same node included; read the invocation log and the receipt. — [[d20b8301032b]], [[d31d5908d5bf]]
 
 ### Create: cleanup task production
 
-- Expected: the log holds `br list --json --all --limit 0 --label spex:E1`, then `br create --title "Code cleanup: m/X" --labels spex:E1 --type task --json --priority 3`, and no `--deps` and no `br update`; receipt `status=ok`, `was_existing=false`, `task_id=<new>`. After the run, `br show <new> --json` returns `issue_type=task`, `labels` holding exactly `spex:E1`, and no dependency. — [[363ac0db1c8d]], [[b715c6ec7149]], [[e0c372d934a7]], [[2dc674272dcc]], [[cd86b48e4d76]], [[077eee9e53e2]], [[72ef7275fa3f]]
+- Run a changeset create op with `spec_node_kind: "cleanup"`, `idempotency.label: "spex:E1"`, `title: "Code cleanup: m/X"`, no `labels` key, no `deps` and `priority: 3` against an empty `br` sandbox, and read the receipt. — [[d31d5908d5bf]]
+- Compare the invocation log with the check `br list --json --all --limit 0 --label spex:E1`, which finds nothing here, followed by `br create --title "Code cleanup: m/X" --labels spex:E1 --type task --json --priority 3`, with no `--deps` flag at all, and look in the log for a `br update`. — [[d20b8301032b]], [[720d31b70c62]], [[a3fa628b0dd8]], [[1654124454e4]], [[9d5b978f5eab]]
+- After the run, compare the output of `br show <new> --json` with `issue_type=task`, with `labels` that contains exactly `spex:E1`, and with no dependency. — [[a3fa628b0dd8]], [[720d31b70c62]]
 
 ### Create: cleanup task re-run
 
-- Expected: no `br create`; receipt `was_existing=true`, `task_id=<existing>`, `status=ok`. — [[6a31aee4a7bb]], [[cbb1d466606c]], [[d47d91d1d788]], [[776509e7042b]]
+- Run the same cleanup changeset against a sandbox already holding a task with the label `spex:E1` from a prior run; read the probe `br list --json --all --limit 0 --label spex:E1` and the calls after it in the invocation log, and the receipt. — [[d20b8301032b]], [[6eff973dff12]]
 
 ### Close: first run
 
-- Expected: the log holds `br show br-abc --format json`, then `br close br-abc --force --reason <op.reason>` — the `close_first_run` fixture carries a reason — and no `br update`; receipt `status=ok`. — [[7364b57e99bd]], [[474bdb843f41]], [[e125b6cbb5ff]], [[a6150e02569b]], [[291d4e87195d]]
+- Run the `close_first_run` fixture, a changeset close op that targets task `br-abc`, carries a reason and has no `labels` key, while `br-abc` exists and is open; read the invocation log and the receipt. — [[a6c09d07cfb7]], [[bbd08337feb3]], [[b9a4c5b3215b]]
 
-### Close: re-run against an already-closed task
+### Close: re-run with an already-closed task
 
-- Expected: no `br close` and no `br update`; receipt `status=ok`. — [[6abe67b0bc1f]], [[7e3c46100052]], [[d432e4d3ff3e]]
+- Run a changeset close op that targets task `br-abc` after an earlier run of this changeset closed `br-abc` in the tracker; read the invocation log and the receipt. — [[1bc055445f43]], [[b9a4c5b3215b]]
 
-### Close: task doesn't exist
+### Close: missing task
 
-- Expected: receipt `status=error`, its error holding the failed command, with the task id, and the tracker's output. — [[2288d3ba66e3]]
+- Run a changeset close op that targets `br-xyz` against a tracker with no such task; read the receipt and its error message. — [[954d4177a77f]], [[795c70e6d79f]]
 
 ### Retarget: first run
 
-- Expected: the log holds no `br list`; it holds `br show br-open --format json`, `br update br-open --add-label spex:cafe1234:op-retarget-a1b2c3d4e5f6` and `br dep add br-open br-dep2 --type blocks`, and nothing else; receipt `status=ok`, `task_id=br-open`, no `was_existing` field. — [[1fc87effc1ea]], [[83489daf16ff]], [[0391e0078d8d]], [[f8fb9ef8024d]], [[84e087c28b33]], [[0930f7645d50]], [[85f1418e64c4]], [[087858eb431f]], [[a23ab775e7fe]]
+- Run a changeset retarget op that targets task `br-open` with `labels: ["spex:cafe1234:op-retarget-a1b2c3d4e5f6"]` and two deps, which resolve to `br-dep1`, which `br-open` already carries, and `br-dep2`, which it does not; read the whole invocation log in order, and the receipt. — [[6f2377ce9a28]], [[11ecf1bc091c]], [[9d5b978f5eab]], [[148c519fd6b8]], [[cff8226290d5]]
 
 ### Retarget: re-run
 
-- Expected: no `br dep add`; `status=ok`; the mock's state identical before and after. — [[802d74d53e9a]], [[544b5467201a]], [[41fc3d15abbc]]
+- Run the same changeset again, with `br-open` now carrying the event label and both deps; read the invocation log and the receipt, and compare the tracker state before and after. — [[129ad78a4266]], [[cff8226290d5]]
 
-### Export: a projection of the live listing
+### Export: projection of the live listing
 
-- Run `scripts/export-br.sh` with stdout captured. — [[94dde18cf39e]]
-- Expected: the document validates against the task-state schema and holds exactly two entries, `{task_id, status}` for the open and the in_progress task, in the mock listing's order, with no third key. — [[c4ec7db0752b]], [[48460aec6af4]], [[ca0e186aac88]], [[9acc45548639]], [[6aeecc33180f]]
+- Run `scripts/export-br.sh` with stdout captured against a sandbox holding three tasks, one open, one in_progress and one closed; validate the document against the task-state schema, and compare its entries, their keys and their order with what `br list` returned. — [[54eb069e9b8e]], [[68f303eecc6f]], [[ed5eaab04853]], [[0d53d675c93b]], [[715097fc6e1a]]
 
 ### Export: empty and deterministic
 
-- Expected: `{"version": 1, "tasks": []}` from both. Run the export twice over an unchanged sandbox and compare the two outputs byte for byte. — [[b2e01c6e228d]], [[9acc45548639]], [[6aeecc33180f]]
+- [[e0a635c5e1f6]]
+- Run the export against a sandbox holding only closed tasks, and separately against an empty sandbox; read the exit status and the document of each. — [[8436e3d5993f]]
+- Run the export twice over an unchanged sandbox and compare the two outputs byte for byte. — [[e0a635c5e1f6]]
 
 ### Full idempotent round-trip
 
-- Run adapter once. Compare all 5 receipts with the case's `expected_receipts.json`. — [[108c776cb2b4]]
-- Run adapter AGAIN with the same inputs. — [[776509e7042b]], [[41fc3d15abbc]]
-- Expected: the second run's receipts read `status=ok` on every op, `was_existing=true` on every create; the mock's state identical before and after the second run. — [[d47d91d1d788]], [[cbb1d466606c]], [[41fc3d15abbc]], [[776509e7042b]], [[7e3c46100052]]
+- Run the adapter once on a changeset with 3 creates, 2 new and 1 matching an existing task, and 2 closes, 1 of an open task and 1 of an already closed one; compare all 5 receipts with the expected ones. — [[d31d5908d5bf]], [[6eff973dff12]], [[bbd08337feb3]], [[1bc055445f43]]
+- Run the adapter again with the same inputs; read the `status` of every op, `was_existing` of every create and the calls made for every close, and compare the tracker state before and after this second run. — [[6eff973dff12]], [[1bc055445f43]]

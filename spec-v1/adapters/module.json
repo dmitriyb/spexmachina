@@ -1,6 +1,6 @@
 {
   "name": "adapters",
-  "description": "Adapters between spex and a task tracker.",
+  "description": "The contract of an adapter between spex and a task tracker, and a reference adapter.",
   "requirements": [
     {
       "id": "4277dbd90063",
@@ -70,7 +70,7 @@
     {
       "id": "7f2e76cecab3",
       "name": "BrReferenceAdapter",
-      "description": "The reference adapter: the scripts `scripts/export-br.sh` and `scripts/apply-br.sh`.",
+      "description": "The reference adapter for the `br` tracker.",
       "content": "arch_br_reference_adapter.md",
       "implements": [
         "4277dbd90063",
