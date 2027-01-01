@@ -2,34 +2,40 @@
 
 ## Responsibilities
 
-- [[f890a822527b]]
+- [[1780dd57e747]]
+- [[ab32a4120b93]]
 
-### What it rewrites
+### The title-to-name rename
 
-- [[2e433944da1c]]
-- [[3a1842e4bed0]]
-- [[86b815cd74f8]]
-- [[0e4cae84f478]]
-- [[ae00e0b4da53]]
-- [[8c821cfb0254]]
-- [[17ea368d3f6e]]
-- [[3fafc3bb9509]]
-- [[9c80a31912d9]]
-- [[3474e6b9090f]]
-- [[fac1acbdbf0d]]
-- [[a1f7abe0ee50]]
+- [[c3bcec58586d]]
+- [[442ed64e7b10]]
+- [[dd7dafdade65]]
+- [[d3159280b703]]
+- [[d1516d2a8e04]]
+
+### Undeclared arrays
+
+- [[ca77edbf000f]]
+- [[88a51ce646d7]]
+- [[bd8e6aa916df]]
+- [[56c459e5c447]]
+- [[61dc2b6fc32b]]
+
+### The version stamp
+
+- [[4deea52474d6]]
+- [[c0b60b86450f]]
+- [[428555812e00]]
+
+### Authoring defects of the input
+
+- [[9df4450e7b6d]]
+- [[86ed0e25842c]]
+- [[960a071086b6]]
+- [[57f0b01452ae]]
+- [[1bfa06c78eee]]
 
 ### Idempotence
 
-- [[f7df66d9ba09]]
-- [[2aad91715d52]]
-- [[25a424a03766]]
-- [[2ac4f1f0b0e3]]
-
-### Boundaries
-
-- [[009e7b75adeb]]
-- [[4c4e371e2b65]]
-- [[005f2799854e]]
-- [[fbe7b172420e]]
-- [[ccd61b1b67c9]]
+- [[581f4c3cffa4]]
+- [[b5d683ef8031]]

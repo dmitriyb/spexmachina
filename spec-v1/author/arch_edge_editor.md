@@ -2,48 +2,45 @@
 
 ## Responsibilities
 
-- [[1a60e64b702b]]
-- [[b125ed9e0914]]
-- [[c1dcccbdde38]]
-- [[4c4e371e2b65]]
-- [[36f1d900d907]]
-- [[a6a2d6643fc1]]
+- [[f9ba4f1fd031]]
+- [[32a1f53e0cb8]]
+- [[7ae01c66a21b]]
 
-### One entry, four checks
+### Checks before the write
 
-- [[25eb70c9108e]]
-- [[62c02494af07]]
-- [[29e6d2f07139]]
-- [[84233649342d]]
-- [[e78e58eff4c5]]
-- [[eeabb1c60ea9]]
-- [[eec1498d8587]]
-- [[8d665c260787]]
-- [[eced39987bed]]
-- [[ad6f139aa1db]]
-- [[15f8856ba6de]]
-- [[174cf6b9202d]]
-- [[8726db79a53f]]
+- [[cc4583802e84]]
+- [[546b5103bee3]]
+- [[665241732927]]
+- [[b04567147268]]
+- [[31a225afd438]]
 
-### Idempotence
+### Cycle check
 
-- [[054d8bd40dbe]]
-- [[2dada5342fbf]]
-- [[4bfcf38eb2b2]]
-- [[6e806d72f022]]
-- [[424df36c73ba]]
-- [[f73b0f244590]]
-- [[5822def058d9]]
-- [[cee7b1342479]]
+- [[751d50ff54c1]]
+- [[27c6719a46d6]]
+- [[fe9569aedbbc]]
+
+### Module dependencies
+
+- [[a73a6d7e7151]]
+
+### Idempotence and cardinality
+
+- [[451f462dddd9]]
+- [[2f710d05c1b4]]
+- [[ec19b73ab3e1]]
+- [[a905bae633c6]]
+- [[f90ee89b7fbb]]
 
 ### Obligations
 
-- [[bd343c3ee3c3]]
-- [[14e7b2f19bf4]]
-- [[8f9720237856]]
-- [[6b7687c3b3d8]]
-- [[c7e3ef4acb6a]]
-- [[a76cd0805988]]
-- [[c9713ac2a76e]]
-- [[4b1afaacf488]]
-- [[fb508c400c50]]
+- [[31da4dde1c36]]
+- [[373a7b2b77e7]]
+- [[0bee983505b3]]
+- [[2a47376f20be]]
+- [[75e9b2042a92]]
+- [[196a944541f3]]
+
+## Interface
+
+- [[6bd44f3451a1]]

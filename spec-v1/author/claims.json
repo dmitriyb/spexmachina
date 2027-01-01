@@ -1,2137 +1,1762 @@
 {
   "units": [
     {
-      "id": "b7efe513fbde",
-      "name": "c56416f3cf90",
+      "id": "6862a78f8f48",
+      "name": "9f117918227b",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "Removing a node with [[d0f7520b4171]] is refused while any unit's text links it."
+      "text": "[[e4ce2bde9c43]] declares a node of the type given as `--type`: any type the resolved profile declares, or the frame value `module`, which is the one addition outside the profile's types because modules are frame nodes, not declared ones."
     },
     {
-      "id": "b46e7b9f1107",
-      "name": "31222a59dd73",
+      "id": "ff90437d6a56",
+      "name": "eeb49d9ef4d5",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "[[e4ce2bde9c43]] is handled by [[cb8ef2b70999]]."
+      "text": "The caller of [[e4ce2bde9c43]] names a type, a name, a module where the type is module-scoped, and one value per declared field; the worker receives these, with the field values keyed by declared field name."
     },
     {
-      "id": "e345aa5b14d8",
-      "name": "f687dead3b4a",
+      "id": "a3e6ca4581a2",
+      "name": "997238f15062",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "[[d0f7520b4171]] is handled by [[cb8ef2b70999]], whose contracts are adding and removing nodes by profile and setting declared field values."
+      "text": "The type's declared scope decides which file a new node goes to, `project.json` or `<module>/module.json`."
     },
     {
-      "id": "5626ae2c794a",
-      "name": "bed379de418a",
+      "id": "8202c0853150",
+      "name": "1332ec390ccb",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "[[e4ce2bde9c43]] scaffolds a content-bearing node's leaf through [[b1a81efbd240]] when the node is added."
+      "text": "For a type declared at both scopes, whether the caller named a module decides the file: `<module>/module.json` when a module is named, `project.json` when none is, and then no `module.json` changes."
     },
     {
-      "id": "4223fec89ce0",
-      "name": "a79178a9c104",
+      "id": "1cd96f040f46",
+      "name": "d8c925f62cca",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "[[e4ce2bde9c43]] declares a node of any type the resolved profile declares."
+      "text": "[[e4ce2bde9c43]] places a new node in the array under its type's declared plural key."
     },
     {
-      "id": "174cf6b9202d",
-      "name": "afdb70287d01",
+      "id": "6af9fd9cec30",
+      "name": "3f4aa44f4743",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "The `--type` flag of [[e4ce2bde9c43]] also takes the frame value `module`, the one addition outside the profile's types."
+      "text": "[[e4ce2bde9c43]] derives a new node's `id` as the identity hash of its scope, type name and name, the value that [[6c378662424f]] prints for the same three."
     },
     {
-      "id": "9ae7bc083ac1",
-      "name": "2b363534fd4b",
+      "id": "b4eb42f2ef01",
+      "name": "dcae3d3e9640",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "[[e4ce2bde9c43]] and [[d0f7520b4171]] name no type, key, field or prefix as a literal: they read them from the resolved profile."
+      "text": "[[e4ce2bde9c43]] requires every field that the field declarations of the new node's type mark required, and refuses when one is absent."
     },
     {
-      "id": "4ad8e5d634a2",
-      "name": "a972847b9f53",
+      "id": "623e359d9a4c",
+      "name": "9070b34bc3bc",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "A project whose profile declares other types gets the same [[e4ce2bde9c43]] and [[d0f7520b4171]] with the same behaviour."
+      "text": "For a content-bearing type only, [[e4ce2bde9c43]] sets a new node's `content` to the conventional path: the type's declared content prefix joined to a snake-case slug of the name."
     },
     {
-      "id": "8fc4c4cf460a",
-      "name": "5668e4be7b17",
+      "id": "dd8d49463506",
+      "name": "2a279a92bc3f",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "[[cb8ef2b70999]] decides every structural placement of a new node from the profile and the identity contract."
+      "text": "The slug of a content path is the name split into lowercase words at every character that is neither a letter nor a digit, at a lower-to-upper case change and where an acronym meets a word."
     },
     {
-      "id": "9f450022d0a4",
-      "name": "472405f002b6",
+      "id": "69645996a3f0",
+      "name": "61258f9aa00b",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "[[e4ce2bde9c43]] chooses a new node's file, `project.json` or the module's `module.json`, by the type's declared scope."
+      "text": "The slug of a content path leaves out a trailing word of the name that repeats the prefix's own word, singular or plural, being equal to it as it stands or with a trailing `s` dropped. A name made of that word alone keeps it."
     },
     {
-      "id": "e2cb8b5c2786",
-      "name": "33d8154fab52",
+      "id": "6647aca5618d",
+      "name": "8d6ec973eb9f",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "[[e4ce2bde9c43]] appends a new unit to its owner's units file: the one beside the owner's `module.json`, or beside `project.json` for a project-level owner."
+      "text": "The name `Format conformance tests` under the prefix `test_` gives `test_format_conformance`, `Demo flow` under `flow_` gives `flow_demo`, and `IDValidator` under `arch_` gives `arch_id_validator`."
     },
     {
-      "id": "0489cd744f2b",
-      "name": "ec5a206045c7",
+      "id": "1ae688b57831",
+      "name": "822149cafa06",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "For an owner whose type the profile marks `ordered`, [[e4ce2bde9c43]] also writes the new unit into the owner's leaf as one unit item, a list line holding only a link to the unit, appended at the end of the leaf or inserted directly after an item the caller names."
+      "text": "For a content-bearing type only, [[e4ce2bde9c43]] scaffolds the new node's leaf on disk through [[b1a81efbd240]], from the same profile."
     },
     {
-      "id": "dcf1d3121f2c",
-      "name": "70300ba962f5",
+      "id": "dffca53a96a5",
+      "name": "c7cdd7bca839",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "[[d0f7520b4171]] on a unit removes the unit's line from its owner's leaf."
+      "text": "[[e4ce2bde9c43]] and [[d0f7520b4171]] read the resolved profile and name no node type, plural key, field or prefix of their own; every type and field name that any worker receives is looked up there, never matched against a literal in the code. This is the whole design of [[cb8ef2b70999]]: a project whose profile declares other types, such as `endpoint` and `resource`, gets the same commands with the same behaviour, and a golden test over a second, test-only profile holds [[cb8ef2b70999]] to that."
     },
     {
-      "id": "81f32587683c",
-      "name": "673c6ae677a1",
+      "id": "33ed91043c74",
+      "name": "26a5f42fc0cb",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "Removing a name-declarable node, a component or an api under the default profile, is also a removal for the vocabulary sweep."
+      "text": "[[e4ce2bde9c43]] and [[d0f7520b4171]] refuse a type or a field the profile does not declare, and the fix names what it does declare: the declared types, and `module`, for a type, the type's fields for a field."
     },
     {
-      "id": "1b5c8384e658",
-      "name": "a914cbac3267",
+      "id": "51526ba4f25a",
+      "name": "6e864fa4ff84",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "A retired name still mentioned in prose earns a `surviving_name` error from [[d487fc9c4fa5]] at each mention until the mention is rewritten."
+      "text": "[[e4ce2bde9c43]] with `--type module` registers the module by appending an entry to `modules` of `project.json` with the name, a path equal to the name, and the derived module id."
     },
     {
-      "id": "263f0a466ebf",
-      "name": "94b704e907e4",
+      "id": "e25f7b34aaf0",
+      "name": "d35773515cc9",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "The same tree, command and arguments given to [[cb8ef2b70999]] produce the same files, apart from a unit's drawn token."
+      "text": "[[e4ce2bde9c43]] with `--type module` also writes the module's `module.json` as a skeleton that declares the name and nothing else."
     },
     {
-      "id": "356a5866dcf7",
-      "name": "4a821a79af8a",
+      "id": "ab9e3dc659e2",
+      "name": "5bb24454f93c",
+      "owner": "fe62312f507b",
+      "kind": "rationale",
+      "text": "A directory that `project.json` does not name is invisible to [[528f91e5fb7d]], [[d487fc9c4fa5]] and [[2c08890a5e56]] alike. Creating the two together closes that hole: the module is visible to every gate from its first moment. — [[51526ba4f25a]], [[e25f7b34aaf0]]"
+    },
+    {
+      "id": "7329da3c3ec3",
+      "name": "b250692ba7b7",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "[[cb8ef2b70999]] touches nothing outside `spec/`."
+      "text": "[[e4ce2bde9c43]] creates a node and refuses a duplicate; it is not an upsert."
     },
     {
-      "id": "3e341cb99de4",
-      "name": "5fed38cd61ea",
+      "id": "851bdc922053",
+      "name": "b388a91c95b2",
+      "owner": "fe62312f507b",
+      "kind": "rationale",
+      "text": "An upsert would be a second write path for a field. A command that either creates or changes, depending on what the tree already holds, answers \"what did this run do\" with the tree's prior state rather than with its name. — [[7329da3c3ec3]]"
+    },
+    {
+      "id": "5212367753e5",
+      "name": "38fec14c6aa5",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "[[d0f7520b4171]] refuses to remove a node while inbound references to it remain."
+      "text": "[[e4ce2bde9c43]] with `--type claim` takes the unit's kind, owner and text, and the kind's extra fields, `lang`, `label`, `retired`, `value` or `slot`."
     },
     {
-      "id": "8ab49fd3112b",
-      "name": "95f68b881e6b",
+      "id": "4eaaef155dfe",
+      "name": "428210ac295c",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "[[d0f7520b4171]] with `--force` performs the removal despite remaining inbound references and lists those references as dangling."
+      "text": "The caller does not choose a unit's name: for a unit's add the node name that the worker receives is empty, because [[e4ce2bde9c43]] with `--type claim` draws the unit's token at random in its place."
     },
     {
-      "id": "2de2dd1673a3",
-      "name": "0e645f756eb2",
+      "id": "c8d388ece038",
+      "name": "b20754eb0ef8",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "[[d0f7520b4171]] finds every site still naming the node, references and typed links alike, by file and line, and a refused removal lists every one of them as its error."
+      "text": "The owner, carried among the field values, decides the placement of an added unit rather than a plural key, since a unit lives in a units file and not in `module.json`; for this reason the module that the worker receives for a unit's add is empty. The unit is appended to the units file beside the owner's `module.json`, or beside `project.json` for a project-level owner."
     },
     {
-      "id": "35ce913d8343",
-      "name": "f7951b811197",
+      "id": "98f9068bc3d1",
+      "name": "79d84f829c4f",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "Removing a node deletes its entry."
+      "text": "[[e4ce2bde9c43]] creates no first units file: a unit whose owner's units file does not exist, in a module or beside `project.json`, is refused, the fix naming the module's migration first or, for a project-level owner, writing the project's units file first."
     },
     {
-      "id": "b062942c9465",
-      "name": "85b3579ecf19",
+      "id": "2417f45a6091",
+      "name": "be9296e644be",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "Removing a node deletes its content file."
+      "text": "For an owner whose type the profile marks `ordered`, [[e4ce2bde9c43]] also writes the new unit into the owner's leaf as one unit item, which links the unit by its id and is appended at the end of the leaf, or inserted directly after an item the caller names. The report shows exactly that one leaf line added, and besides it and the unit's entry in the units file no other line of any file changes."
     },
     {
-      "id": "97a02e5f01d2",
-      "name": "db3b7a38882f",
+      "id": "3b8778a25dca",
+      "name": "0517f17c0c83",
+      "owner": "fe62312f507b",
+      "kind": "rationale",
+      "text": "The leaf's order and the units file then never disagree. — [[2417f45a6091]]"
+    },
+    {
+      "id": "ca15ce75b896",
+      "name": "c935c155729f",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "Removing a unit is refused while another leaf lists it or a leaf's text links it."
+      "text": "When [[e4ce2bde9c43]] adds a unit, the refusal of an owner that does not exist is the format check's and the refusal of a kind that is not declared is schema conformance's, each with the same fix as the validator's."
     },
     {
-      "id": "1fc744f3facc",
-      "name": "c2f88f98a0af",
+      "id": "386553cb27cd",
+      "name": "6e739680cdc2",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "A unit is the one declared type whose name the caller does not choose."
+      "text": "[[d0f7520b4171]] takes a node's id and deletes the node's entry and its content file."
     },
     {
-      "id": "22d858539ba4",
-      "name": "5c975221a64f",
+      "id": "3e4b5aa617ae",
+      "name": "0d1c491597b4",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "[[e4ce2bde9c43]] with `--type claim` draws a random token as the unit's name."
+      "text": "After the deletion, [[d0f7520b4171]] sweeps the tree for what still names the node: every reference field entry carrying its id in every `project.json`, `module.json` and units file, the `owner` of every unit the node owns among them, and every typed link naming the id in every content leaf and in every unit's text. Its list of these inbound references names an entry by file and field, a link by file and line, and each unit that the node owns or whose text links the node by its units file."
     },
     {
-      "id": "2ba2d9adcab2",
-      "name": "c1b6441766cd",
+      "id": "65ea4da6fb76",
+      "name": "6311bd3883de",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "[[e4ce2bde9c43]] with `--type claim` takes the kind, the owner and the text."
+      "text": "While any inbound reference to the node remains, [[d0f7520b4171]] refuses, and the list of every such reference is the error. With `--force` it performs the removal all the same and prints the same list as what the removal left dangling, so that the references can be retargeted."
     },
     {
-      "id": "40eb6b8d86f9",
-      "name": "9eec0d25f27d",
+      "id": "30c8b01ebe31",
+      "name": "89201064ec9b",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "A node's content path is the type's content prefix joined to a snake-case slug of the name, less a trailing word repeating the prefix's word unless the name is that word alone."
+      "text": "A refused removal pairs each inbound reference with the [[b2f2dd8e0dfc]] invocation that would retarget it, and its fix is that invocation and `--force`."
     },
     {
-      "id": "73eac579de94",
-      "name": "7eb6f5c558be",
+      "id": "3b4a1e6b373f",
+      "name": "e496b9b6942a",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "[[e4ce2bde9c43]] with `--type module` registers the module in the `modules` of `project.json`."
+      "text": "When the removed node is a unit, [[d0f7520b4171]] deletes, besides its entry, the unit's line from its owner's leaf, and nothing else."
     },
     {
-      "id": "71d7f0845926",
-      "name": "65ce76f7ec3f",
+      "id": "2ee334370ebf",
+      "name": "1d95688f4535",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "[[e4ce2bde9c43]] with `--type module` creates the module's `module.json` skeleton."
+      "text": "Where any leaf other than its owner's lists the unit to be removed, the fix of the refused removal is to remove that item first."
     },
     {
-      "id": "ca75bf7ac8e6",
-      "name": "94328d0d8fa8",
+      "id": "88e238d56781",
+      "name": "6faf4a88a48a",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "A node's id is the identity hash of its scope, type and name, equal to what [[6c378662424f]] prints for the same scope, type and name, and [[e4ce2bde9c43]] derives a new node's id from it."
+      "text": "[[d0f7520b4171]] refuses a module id, forced or not, as owned by the hand edit that retires a module, and the fix names the three parts of that hand edit: the module's entry in `project.json`, its directory and every `requires_module` edge naming it."
     },
     {
-      "id": "0de0aac882d6",
-      "name": "b5b80bde8b51",
+      "id": "09d1ce0f47da",
+      "name": "2b4a1cf1ab0a",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "The caller of [[e4ce2bde9c43]] names a type, a name, a module where the type is module-scoped, and one value per declared field."
+      "text": "The removal of a name-declarable node is also a removal for the vocabulary sweep: the retired name still stands wherever prose mentioned it, and [[d487fc9c4fa5]] reports a `surviving_name` error for every mention that the sweep finds, until that mention is rewritten."
     },
     {
-      "id": "97c65bd4074c",
-      "name": "c731eadeba81",
+      "id": "bcfc0ae11138",
+      "name": "21d16452f0a3",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "A retired node is removed with [[d0f7520b4171]]."
+      "text": "[[d0f7520b4171]] prints the retired name of a name-declarable node it removes."
     },
     {
-      "id": "31b279832d56",
-      "name": "7393f4bbca2b",
+      "id": "208371234c66",
+      "name": "c3ab732afdbf",
+      "owner": "fe62312f507b",
+      "kind": "rationale",
+      "text": "The vocabulary sweep then starts from the command's output rather than from memory. — [[bcfc0ae11138]]"
+    },
+    {
+      "id": "4c861c06cd4b",
+      "name": "99daeedf9f9f",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "A type the profile does not declare is refused with the types the profile declares, and `module`, listed as the fix."
+      "text": "The message that refuses an undeclared type names the type as undeclared, and never a fixed list compiled into the command."
     },
     {
-      "id": "7b3e2b6b18b3",
-      "name": "9bad99e4e8d3",
+      "id": "2cb9ccb6a859",
+      "name": "c13fcced7d9b",
       "owner": "fe62312f507b",
       "kind": "statement",
-      "text": "[[e4ce2bde9c43]] places a new node under its type's declared plural key."
+      "text": "After a forced removal [[528f91e5fb7d]] holds the tree red until the references left dangling are retargeted, and reports each of them, as an `id` error for an entry in an array and as a `link` error for a link in a leaf."
     },
     {
-      "id": "6aa25eb1d99c",
-      "name": "ee4e6d41a72f",
+      "id": "3ba904895bc3",
+      "name": "6deabe20153a",
       "owner": "fe62312f507b",
-      "kind": "statement",
-      "text": "[[e4ce2bde9c43]] places a project requirement under `requirements` in `project.json` and changes no `module.json`."
+      "kind": "rationale",
+      "text": "A first units file beside `project.json` would bind the description of every project-level node the moment it existed. — [[98f9068bc3d1]]"
     },
     {
-      "id": "d7f19c21f7df",
-      "name": "aebe855f0517",
-      "owner": "fe62312f507b",
-      "kind": "statement",
-      "text": "[[e4ce2bde9c43]] requires every field the profile marks required: a missing required field is refused with a fix naming the field and its kind."
-    },
-    {
-      "id": "3d8d27f95583",
-      "name": "8d0d0611e192",
+      "id": "d7ee136bfe1c",
+      "name": "3f6c5227e622",
       "owner": "dfd7be4b1dd0",
       "kind": "statement",
-      "text": "[[1035b507e2d9]] is handled by [[14b673e2a502]]."
+      "text": "A rename by [[1035b507e2d9]] is one transaction: all of it lands or none of it."
     },
     {
-      "id": "1cd3f7172325",
-      "name": "0981e6f11355",
+      "id": "93fa8cb9fdec",
+      "name": "09bff8c8716e",
+      "owner": "dfd7be4b1dd0",
+      "kind": "rationale",
+      "text": "Under the identity contract a new name is a new id, which makes this edit expensive by hand. — [[d7ee136bfe1c]]"
+    },
+    {
+      "id": "ad3567cfded6",
+      "name": "a591a9af57c2",
       "owner": "dfd7be4b1dd0",
       "kind": "statement",
-      "text": "[[1035b507e2d9]] prints the retired name for the vocabulary sweep, as data under the `retired_name` key of its write report."
+      "text": "The caller of [[1035b507e2d9]] names a node's id and a new name."
     },
     {
-      "id": "cfd497568ace",
-      "name": "5742110aca6f",
+      "id": "12dba42aa453",
+      "name": "7012d95f658a",
       "owner": "dfd7be4b1dd0",
       "kind": "statement",
-      "text": "A rename is one transaction."
+      "text": "As the first step of a rename, [[1035b507e2d9]] derives the new id from the node's scope, its type and the new name, the value that [[6c378662424f]] would print."
     },
     {
-      "id": "ded58de759a8",
-      "name": "49b4ab7d38b9",
+      "id": "8184e0b2c1e0",
+      "name": "343fd30d98f1",
       "owner": "dfd7be4b1dd0",
       "kind": "statement",
-      "text": "[[14b673e2a502]] takes a node's id and a new name."
+      "text": "As the second step of a rename, [[1035b507e2d9]] rewrites the node's entry in place with the new name, the new id and, for a content-bearing type, the new conventional content path."
     },
     {
-      "id": "7423528ae697",
-      "name": "cbee4113436b",
+      "id": "135caf189af5",
+      "name": "a081ae8ecfca",
       "owner": "dfd7be4b1dd0",
       "kind": "statement",
-      "text": "A rename gives the node a new id, and [[14b673e2a502]] rewrites the node's entry with the new name and the new id."
+      "text": "As the third step of a rename, [[1035b507e2d9]] rewrites every reference field entry that names the old id, in every `project.json`, `module.json` and units file in the tree: `implements`, `uses`, `describes`, `provided_by`, `preq_id`, `depends_on`, `requires_module`, a unit's `owner` and any reference field a profile declares."
     },
     {
-      "id": "6ab6aefb32f3",
-      "name": "b198e577c13a",
+      "id": "7f8a9383d6ab",
+      "name": "bebe94c9a40d",
       "owner": "dfd7be4b1dd0",
       "kind": "statement",
-      "text": "A rename repoints every typed link and every reference field entry naming the old id at the new id."
+      "text": "As the fourth step of a rename, [[1035b507e2d9]] repoints every typed link naming the old id, in every content leaf and in every unit's text, at the new id, and leaves the link's display text alone."
     },
     {
-      "id": "6b9acb00b839",
-      "name": "9d4b84548578",
+      "id": "8fb52ecf8d9a",
+      "name": "e88508acb1b7",
+      "owner": "dfd7be4b1dd0",
+      "kind": "rationale",
+      "text": "Display text is prose, and [[14b673e2a502]] does not judge whether it still fits. — [[7f8a9383d6ab]]"
+    },
+    {
+      "id": "079291fc5999",
+      "name": "86505f376351",
       "owner": "dfd7be4b1dd0",
       "kind": "statement",
-      "text": "A rename moves the node's content file to the new path."
+      "text": "As the fifth step of a rename, [[1035b507e2d9]] moves the node's content file to the new conventional path, its contents unchanged."
     },
     {
-      "id": "f0eefd48f1cd",
-      "name": "d662188ac563",
+      "id": "5320fd149eff",
+      "name": "745773ddfe38",
       "owner": "dfd7be4b1dd0",
       "kind": "statement",
-      "text": "A rename's new id is checked for collision."
+      "text": "As the sixth and last step of a rename, [[1035b507e2d9]] prints the retired name, as data in the write report under the key `retired_name`, so that the vocabulary sweep receives it."
     },
     {
-      "id": "4c9ab83818db",
-      "name": "d26458cbeada",
+      "id": "61d119f3ae17",
+      "name": "854690b4443b",
       "owner": "dfd7be4b1dd0",
       "kind": "statement",
-      "text": "A rename's new name is checked for declarability by the tokenization the validator applies."
+      "text": "A rename reaches [[d487fc9c4fa5]] exactly as the identity contract says it should: one node removed under the old id and one node added under the new."
     },
     {
-      "id": "5572faa89007",
-      "name": "30535d639a67",
+      "id": "31b34c07eef4",
+      "name": "aade1c6f36e1",
       "owner": "dfd7be4b1dd0",
       "kind": "statement",
-      "text": "There is no lineage edge between a renamed node's old and new ids; the lineage is what [[934d627f0e90]] keeps."
+      "text": "A rename leaves nothing dangling: there is no `id` error for a stale reference and no `link` error for a stale link, and [[528f91e5fb7d]] is green afterwards."
     },
     {
-      "id": "cf9662284588",
-      "name": "d2b8c53f372d",
+      "id": "865e56604d46",
+      "name": "13a927ad55d1",
       "owner": "dfd7be4b1dd0",
       "kind": "statement",
-      "text": "Which mentions the vocabulary sweep finds is the sweep's own rule, not one of [[14b673e2a502]]."
+      "text": "There is no lineage edge between the node a rename removes and the node it adds; the [[c2674677ac57]] is the lineage."
     },
     {
-      "id": "9c9d60d8d331",
-      "name": "cc4d61b69407",
+      "id": "2c6e7d22de7d",
+      "name": "a19a0fe9f22a",
       "owner": "dfd7be4b1dd0",
       "kind": "statement",
-      "text": "A rename to the same name is a no-op that says so."
+      "text": "A new name equal to the old one is a no-op, and [[1035b507e2d9]] says so."
     },
     {
-      "id": "bd90ea4d8aac",
-      "name": "31bece8f9967",
+      "id": "9992bba8a93f",
+      "name": "e8c62b1dc5ae",
       "owner": "dfd7be4b1dd0",
       "kind": "statement",
-      "text": "A rename shows in [[d487fc9c4fa5]] as one node removed and one added, with nothing dangling."
+      "text": "[[1035b507e2d9]] refuses a new name that collides with an existing node of the same type and scope. As in every refusal of a duplicate id or name, the fix is the existing node's id and file."
     },
     {
-      "id": "c2f77ce70dc2",
-      "name": "304245345a9e",
+      "id": "b25cc4e3dc58",
+      "name": "8aadcee1187e",
       "owner": "dfd7be4b1dd0",
       "kind": "statement",
-      "text": "[[1035b507e2d9]] rewrites every unit owner naming the old id to the new id."
+      "text": "[[1035b507e2d9]] refuses a new name, and [[e4ce2bde9c43]] a name, that the tokenizer would not reproduce; as in every refusal of such a name, the fix is the declarable form, the one the tokenizer would reproduce."
     },
     {
-      "id": "f393c8187577",
-      "name": "b7d4c7503ba6",
+      "id": "f748216efba4",
+      "name": "a838b88571c4",
+      "owner": "dfd7be4b1dd0",
+      "kind": "rationale",
+      "text": "A name that the removal sweep could never rebuild is a rename nobody could later verify. — [[b25cc4e3dc58]]"
+    },
+    {
+      "id": "d5a0cd96a03b",
+      "name": "b49522586bfa",
       "owner": "dfd7be4b1dd0",
       "kind": "statement",
-      "text": "[[528f91e5fb7d]] is green after an authoring command's write, the write of [[1035b507e2d9]] included."
+      "text": "[[1035b507e2d9]] refuses a unit outright, because a unit is edited in place in its text and its name was never authored, so that there is no name to change. The fix says that a unit's name is a drawn token and that its text is edited with [[1aaff8ac0ae3]]."
     },
     {
-      "id": "1a60e64b702b",
-      "name": "02dddae99eb7",
+      "id": "375accc9d07c",
+      "name": "f8358e905e65",
+      "owner": "dfd7be4b1dd0",
+      "kind": "statement",
+      "text": "[[1035b507e2d9]] refuses a module id as owned by the hand edit that renames a module, and the fix names that hand edit: an edit of `project.json` plus a directory move."
+    },
+    {
+      "id": "47ecdfed04d5",
+      "name": "b0dec5865968",
+      "owner": "dfd7be4b1dd0",
+      "kind": "rationale",
+      "text": "A module's name is its path and its `module.json` name at once. — [[375accc9d07c]]"
+    },
+    {
+      "id": "32a1f53e0cb8",
+      "name": "986d8a1203cb",
       "owner": "2b6317fa1307",
       "kind": "statement",
-      "text": "[[b0aa34fa5593]] is handled by [[e26d5ac76610]]."
+      "text": "[[b0aa34fa5593]] adds and [[b2f2dd8e0dfc]] removes one entry of one reference field on one node."
     },
     {
-      "id": "b125ed9e0914",
-      "name": "08f35e67dd91",
+      "id": "7ae01c66a21b",
+      "name": "ff4df84da58f",
       "owner": "2b6317fa1307",
       "kind": "statement",
-      "text": "[[b2f2dd8e0dfc]] is handled by [[e26d5ac76610]]."
+      "text": "The reference fields that [[b0aa34fa5593]] and [[b2f2dd8e0dfc]] edit are `implements`, `uses`, `describes`, `preq_id`, `depends_on`, `provided_by`, `requires_module` and any reference field a profile declares."
     },
     {
-      "id": "c1dcccbdde38",
-      "name": "c57774d5dbe4",
+      "id": "6bd44f3451a1",
+      "name": "761dd26fd968",
       "owner": "2b6317fa1307",
       "kind": "statement",
-      "text": "[[b0aa34fa5593]] and [[b2f2dd8e0dfc]] each add or remove one entry of one reference field on one node."
+      "text": "The caller of [[b0aa34fa5593]] or [[b2f2dd8e0dfc]] names a source node and a target node by id, and a field by its field name."
     },
     {
-      "id": "25eb70c9108e",
-      "name": "62aac81e9ee4",
+      "id": "546b5103bee3",
+      "name": "5fdd1d66f233",
       "owner": "2b6317fa1307",
       "kind": "statement",
-      "text": "[[b0aa34fa5593]] and [[b2f2dd8e0dfc]] each take a source node id, a field name and a target node id."
+      "text": "The target node of an edge edit, like any reference target, must exist; otherwise the refusal carries as its fix the array that was searched, by file and key."
     },
     {
-      "id": "a6a2d6643fc1",
-      "name": "fee950f9fd08",
+      "id": "665241732927",
+      "name": "f8f44ddfc130",
       "owner": "2b6317fa1307",
       "kind": "statement",
-      "text": "[[e26d5ac76610]] is the one write path of reference fields, and its contract is to edit them with graph checks."
+      "text": "The profile must declare the field of an edge edit on the source node's type, as a reference kind; otherwise the refusal carries the reference fields the profile declares on that type."
     },
     {
-      "id": "62c02494af07",
-      "name": "571cde8516c4",
+      "id": "b04567147268",
+      "name": "000c0755dc42",
       "owner": "2b6317fa1307",
       "kind": "statement",
-      "text": "Before writing, [[e26d5ac76610]] consults the resolved profile and the tree."
+      "text": "The field of an edge edit must permit the target node's type; otherwise the refusal carries the target types the field permits."
     },
     {
-      "id": "e78e58eff4c5",
-      "name": "a823ed02ed0f",
+      "id": "31a225afd438",
+      "name": "314f4d49bc2f",
       "owner": "2b6317fa1307",
       "kind": "statement",
-      "text": "An edge whose target's type the field does not permit is refused, with the target types the field permits as the fix."
+      "text": "A module-local field, `provided_by` under the default profile, must stay module-local in an edge edit; otherwise the refusal carries the components of the source's own module."
     },
     {
-      "id": "eeabb1c60ea9",
-      "name": "e7649087ce96",
+      "id": "fe9569aedbbc",
+      "name": "453258fef021",
       "owner": "2b6317fa1307",
       "kind": "statement",
-      "text": "[[e26d5ac76610]] refuses an edge that would take a module-local field such as `provided_by` outside the source's module."
+      "text": "Every cycle-checked field, `uses` and the frame's `requires_module` among them, must stay acyclic after an edge edit; otherwise the refusal is the validator's `dag` entry naming the cycle, and its fix is the cycle as that entry states it."
     },
     {
-      "id": "ad6f139aa1db",
-      "name": "23d8aa2428b0",
+      "id": "451f462dddd9",
+      "name": "c6a170238b7c",
       "owner": "2b6317fa1307",
       "kind": "statement",
-      "text": "A field the profile marks `cyclic` is exempt from the acyclicity check, as in [[528f91e5fb7d]]."
+      "text": "Adding an entry the field already holds, or removing one it does not hold, changes nothing, and the command says so; the add prints that the entry already exists."
     },
     {
-      "id": "15f8856ba6de",
-      "name": "707a3fb2fa97",
+      "id": "2f710d05c1b4",
+      "name": "62388333e8b0",
       "owner": "2b6317fa1307",
       "kind": "statement",
-      "text": "[[e26d5ac76610]] holds no cycle logic of its own."
+      "text": "[[b0aa34fa5593]] sets the one target of a field with cardinality one, such as `preq_id`, and one add of a different target replaces the target held."
     },
     {
-      "id": "8726db79a53f",
-      "name": "702a5225160e",
+      "id": "ec19b73ab3e1",
+      "name": "e3097851450f",
       "owner": "2b6317fa1307",
       "kind": "statement",
-      "text": "`requires_module` is a reference field like any other and is cycle-checked."
+      "text": "When [[b0aa34fa5593]] replaces the target of a field with cardinality one, the write report carries the replaced target under `replaced_target`."
     },
     {
-      "id": "054d8bd40dbe",
-      "name": "6dd818b72edf",
+      "id": "a905bae633c6",
+      "name": "4b7bad5e74a5",
+      "owner": "2b6317fa1307",
+      "kind": "rationale",
+      "text": "The retarget is then visible rather than silent. — [[ec19b73ab3e1]]"
+    },
+    {
+      "id": "f90ee89b7fbb",
+      "name": "8dcd02aab677",
       "owner": "2b6317fa1307",
       "kind": "statement",
-      "text": "Adding an edge entry the field already holds changes nothing and says so."
+      "text": "[[b2f2dd8e0dfc]] clears a field with cardinality one, but refuses to clear a required field, and the refusal carries the validator's `schema` and `id` entries."
     },
     {
-      "id": "2dada5342fbf",
-      "name": "68581d5fd1ee",
+      "id": "31da4dde1c36",
+      "name": "d8d2b73a082f",
       "owner": "2b6317fa1307",
       "kind": "statement",
-      "text": "[[b2f2dd8e0dfc]] says so when the entry it is asked to remove is absent and nothing changes."
+      "text": "A unit's `owner` is the one reference field that [[b0aa34fa5593]] and [[b2f2dd8e0dfc]] refuse, because it is set only when the unit is created and never moved; the fix names adding a unit under the new owner and removing this one."
     },
     {
-      "id": "6e806d72f022",
-      "name": "bc9741f1c7a1",
+      "id": "373a7b2b77e7",
+      "name": "49ae1e9800c5",
       "owner": "2b6317fa1307",
       "kind": "statement",
-      "text": "A cardinality-one field is retargeted by an add."
+      "text": "Every edge other than a unit's `owner` is a change of a `module.json` or of `project.json`."
     },
     {
-      "id": "cee7b1342479",
-      "name": "169a4729dc4f",
+      "id": "196a944541f3",
+      "name": "d6b24c9fcfab",
       "owner": "2b6317fa1307",
       "kind": "statement",
-      "text": "A required cardinality-one field never passes through a cleared state."
+      "text": "A leaf that an edge edit obliges also owes a link. The leaf of a component owes, and carries, one typed link per entry in its `uses`, per entry in its `implements`, and per api whose `provided_by` names it; the leaf of a data flow owes one per entry in its `uses`."
     },
     {
-      "id": "5822def058d9",
-      "name": "9d202a5e66da",
-      "owner": "2b6317fa1307",
-      "kind": "statement",
-      "text": "The refusal of a cleared required cardinality-one field such as `preq_id` carries the validator's `id` entry too."
-    },
-    {
-      "id": "4bfcf38eb2b2",
-      "name": "4cfd5e93a42b",
-      "owner": "2b6317fa1307",
-      "kind": "statement",
-      "text": "An edge add that displaces a cardinality-one target reports the replaced target under `replaced_target` in the write report."
-    },
-    {
-      "id": "bd343c3ee3c3",
-      "name": "9d7179407ad3",
-      "owner": "2b6317fa1307",
-      "kind": "statement",
-      "text": "The edge commands refuse a unit's `owner` field, the fix naming adding a unit under the new owner and removing this one."
-    },
-    {
-      "id": "4b1afaacf488",
-      "name": "7dc56eff229d",
-      "owner": "2b6317fa1307",
-      "kind": "statement",
-      "text": "An edge change is a `module.json` change."
-    },
-    {
-      "id": "a1e3e16e6128",
-      "name": "7bf43a2cc65c",
-      "owner": "2b6317fa1307",
-      "kind": "statement",
-      "text": "The reference fields include `implements`, `uses`, `describes`, `provided_by`, `preq_id`, `depends_on` and any reference field the profile declares."
-    },
-    {
-      "id": "eec1498d8587",
-      "name": "63ca0b05c088",
-      "owner": "2b6317fa1307",
-      "kind": "statement",
-      "text": "An edge edit that would make a cycle-checked field cyclic is refused with the validator's `dag` entry naming the cycle."
-    },
-    {
-      "id": "76fec94b3905",
-      "name": "d813ffe69051",
+      "id": "ead506728583",
+      "name": "85ad0aaa5508",
       "owner": "1631cb19fac3",
       "kind": "statement",
-      "text": "A type declaring no leaf_sections gets no `##` heading in the skeleton [[eecc2fb02918]] writes."
+      "text": "[[eecc2fb02918]] takes the id of an existing node whose type is content-bearing and, where the leaf at the node's declared `content` path is absent or zero bytes long, writes the skeleton of a content leaf there."
     },
     {
-      "id": "27e4ee8dfc3d",
-      "name": "a5ae5d048938",
+      "id": "4ec29670096a",
+      "name": "56299fbcee83",
       "owner": "1631cb19fac3",
       "kind": "statement",
-      "text": "For an ordered type in a module that carries a units file, the skeleton [[eecc2fb02918]] writes is the declared headings alone, with no placeholder lines."
+      "text": "The skeleton is the structural half of a leaf: what a leaf of that type carries before any prose is written."
     },
     {
-      "id": "0f6e1b6dd896",
-      "name": "1de7dcb632ca",
+      "id": "f7404aae1f44",
+      "name": "2256506fb6e8",
+      "owner": "1631cb19fac3",
+      "kind": "rationale",
+      "text": "The headings that the review lenses expect and the links that the leaf owes are then on disk before the agent starts writing. — [[ac6fdda66803]], [[9410bf7e241d]]"
+    },
+    {
+      "id": "75a462dfd4f7",
+      "name": "52bd8f720973",
       "owner": "1631cb19fac3",
       "kind": "statement",
-      "text": "In a module without a units file, the skeleton [[eecc2fb02918]] writes keeps its placeholder lines whatever the type's ordered mark."
+      "text": "A skeleton opens with the title heading, `# <name>`."
     },
     {
-      "id": "2808a7752a1f",
-      "name": "aed2033d2a1d",
+      "id": "ac6fdda66803",
+      "name": "a98596309b55",
       "owner": "1631cb19fac3",
       "kind": "statement",
-      "text": "[[eecc2fb02918]] is handled by [[b1a81efbd240]]."
+      "text": "After the title heading, a skeleton holds one `##` heading per entry of the `leaf_sections` that the profile declares for the node's type, in declared order, and none at all for a type that declares none. These headings never come from the command, and [[b1a81efbd240]] names no section and no type: a project whose profile declares `endpoint` with sections `Contract` and `Errors` gets those two."
     },
     {
-      "id": "5c7093fbc289",
-      "name": "7881ac3e357e",
+      "id": "9410bf7e241d",
+      "name": "190c3a5af832",
       "owner": "1631cb19fac3",
       "kind": "statement",
-      "text": "[[b1a81efbd240]]'s contract is to scaffold content leaves: it writes a content-bearing node's leaf skeleton at the node's declared `content` path, from the profile's declarations and the node's declared edges."
+      "text": "After the headings, a skeleton holds one placeholder line per declared edge that the leaf owes a link for."
     },
     {
-      "id": "d996db58603e",
-      "name": "8fccf24a9b56",
+      "id": "3b65e2d11d05",
+      "name": "651917c9277b",
       "owner": "1631cb19fac3",
       "kind": "statement",
-      "text": "The skeleton opens with the title heading `# <name>`."
+      "text": "Each placeholder line of a skeleton carries the typed link to its edge's target that the obligation scanner will look for, so that a leaf scaffolded and then written satisfies the link obligation by construction."
     },
     {
-      "id": "8a6bb9655856",
-      "name": "1358d0383da0",
+      "id": "2f3ffc47cc5d",
+      "name": "ba13ca5887cf",
       "owner": "1631cb19fac3",
       "kind": "statement",
-      "text": "The skeleton has one `##` heading per entry of the type's `leaf_sections` declaration in the profile, in declared order."
+      "text": "For a type that the profile marks `ordered`, in a module that carries a units file, the skeleton is its headings alone, with no placeholder line and nothing else under them."
     },
     {
-      "id": "3083380bdd61",
-      "name": "dacc3d1136be",
+      "id": "926daaf6b57e",
+      "name": "920c0049f3a3",
+      "owner": "1631cb19fac3",
+      "kind": "rationale",
+      "text": "In an ordered leaf of a module that carries a units file, a placeholder line would be an `order` finding of the format check the moment it was written. — [[2f3ffc47cc5d]]"
+    },
+    {
+      "id": "876affddd29c",
+      "name": "369423ac8d81",
       "owner": "1631cb19fac3",
       "kind": "statement",
-      "text": "[[b1a81efbd240]] names no section and no type of its own."
+      "text": "In a module without a units file the skeleton is the whole one, placeholder lines included, whatever the type's `ordered` mark."
     },
     {
-      "id": "da595dc9fe70",
-      "name": "1621247ad631",
+      "id": "75604a2e9f4b",
+      "name": "46927fcd5612",
+      "owner": "1631cb19fac3",
+      "kind": "rationale",
+      "text": "The `ordered` mark constrains a leaf only where the format check reads it. — [[876affddd29c]]"
+    },
+    {
+      "id": "38488bacebc9",
+      "name": "59e35de8849c",
       "owner": "1631cb19fac3",
       "kind": "statement",
-      "text": "Each placeholder line of a scaffolded leaf is replaced by the sentence that discusses its target."
+      "text": "`leaf_sections` is read only in [[b1a81efbd240]], so a change to a type's declared headings reaches newly scaffolded leaves and leaves every existing leaf valid."
     },
     {
-      "id": "6cb10a7fcf41",
-      "name": "0881045d1361",
+      "id": "3eeb817a39d9",
+      "name": "ea6871b89b5b",
       "owner": "1631cb19fac3",
       "kind": "statement",
-      "text": "Only [[b1a81efbd240]] reads `leaf_sections`, so a change to a type's declared sections leaves every existing leaf valid."
+      "text": "[[eecc2fb02918]] never overwrites a leaf that exists and is non-empty: it refuses it as a leaf that already holds prose and that another surface owns."
     },
     {
-      "id": "69d29e7c03ce",
-      "name": "829b98e4c15a",
+      "id": "96f68e4f99a3",
+      "name": "79341e67df5e",
+      "owner": "1631cb19fac3",
+      "kind": "rationale",
+      "text": "The tool must not destroy prose. — [[3eeb817a39d9]]"
+    },
+    {
+      "id": "f2de4c0704da",
+      "name": "a51810255e6e",
       "owner": "1631cb19fac3",
       "kind": "statement",
-      "text": "[[b1a81efbd240]] treats a zero-byte leaf as absent."
+      "text": "The `fix` of the refusal of a non-empty leaf by [[eecc2fb02918]] names the file and says to empty or move it."
     },
     {
-      "id": "c59c5c11f284",
-      "name": "53d91021ee98",
+      "id": "57ede150ba8a",
+      "name": "479ae7648eca",
       "owner": "1631cb19fac3",
       "kind": "statement",
-      "text": "Scaffolding a node whose type is not content-bearing is refused, the fix listing the content-bearing types."
+      "text": "Scaffolding is idempotent: over a leaf that already holds exactly the skeleton it would write, as on a second run, [[eecc2fb02918]] changes nothing, leaves the file byte-identical, says on stdout that the leaf already carries the skeleton, and exits 0."
     },
     {
-      "id": "58debe14d4f2",
-      "name": "7a1ff9c8e8d5",
+      "id": "4432f42b3c6b",
+      "name": "13daab435b47",
       "owner": "1631cb19fac3",
       "kind": "statement",
-      "text": "The fix of the refusal of a non-empty leaf by [[eecc2fb02918]] names the file and says to empty or move it."
+      "text": "A node of a type that the profile marks as not content-bearing, an api under the default profile, has no leaf to scaffold: [[eecc2fb02918]] refuses it with an error that names the type as carrying no content leaf, and the `fix` lists the content-bearing types that the profile declares."
     },
     {
-      "id": "99611066c262",
-      "name": "a142dae7d767",
+      "id": "b36bf71ed0ef",
+      "name": "b7847e715ad1",
       "owner": "1631cb19fac3",
       "kind": "statement",
-      "text": "The skeleton is the structural half of a leaf."
+      "text": "[[eecc2fb02918]] refuses a node that does not exist, and the refusal names the array that was searched."
     },
     {
-      "id": "e14b0d2fa7cf",
-      "name": "52f7fea0157c",
+      "id": "c6b648095d3c",
+      "name": "ff3bb1b2e0ea",
       "owner": "1631cb19fac3",
       "kind": "statement",
-      "text": "The prose of a scaffolded leaf is the one thing an agent writes directly, by hand."
+      "text": "Scaffolding a leaf reports no obligations of its own."
     },
     {
-      "id": "4e9361701160",
-      "name": "994fcfa5c0bb",
+      "id": "408320d2f1ba",
+      "name": "de4db4da84d3",
+      "owner": "1631cb19fac3",
+      "kind": "rationale",
+      "text": "A written leaf is what discharges an obligation, never what incurs one. — [[c6b648095d3c]]"
+    },
+    {
+      "id": "40ac874859e5",
+      "name": "746e03c971db",
       "owner": "1631cb19fac3",
       "kind": "statement",
-      "text": "Nothing in this module generates a sentence."
+      "text": "The prose is the creative half of a leaf, and nothing in [[b1a81efbd240]] generates a sentence."
     },
     {
-      "id": "6fece054120c",
-      "name": "0b93e7fe56a6",
-      "owner": "1631cb19fac3",
-      "kind": "statement",
-      "text": "Scaffolding a leaf that already holds exactly the skeleton [[eecc2fb02918]] would write changes nothing and says so."
-    },
-    {
-      "id": "8cc5b88a89e5",
-      "name": "9d8dd2dd99e4",
-      "owner": "1631cb19fac3",
-      "kind": "statement",
-      "text": "[[eecc2fb02918]] refuses a non-empty leaf, one that already holds prose, and leaves it unchanged."
-    },
-    {
-      "id": "3a4b2e7e77c4",
-      "name": "348d5ec2946b",
-      "owner": "1631cb19fac3",
-      "kind": "statement",
-      "text": "The skeleton [[eecc2fb02918]] writes carries one placeholder line per declared edge the leaf owes a link for, each holding a typed link to that edge's target."
-    },
-    {
-      "id": "3d509d5d2033",
-      "name": "411b20bcae73",
+      "id": "b734f4fdb3cc",
+      "name": "c4f587671a23",
       "owner": "7f193910f7ef",
       "kind": "statement",
-      "text": "[[62468f3bab3c]] is the one read surface of the author module."
+      "text": "The output of [[574e8085f3c9]] holds the declared types, their plural keys, their fields with kinds, the reference kinds and targets, the coverage chains, the plan-relevant list and, per content-bearing type, the conventions, which are the content prefix and the leaf sections."
     },
     {
-      "id": "8c0e52ae58b8",
-      "name": "6ed83ddde202",
+      "id": "bdbbc8af0ce6",
+      "name": "20f3df1d22f6",
+      "owner": "7f193910f7ef",
+      "kind": "rationale",
+      "text": "A caller, such as an agent, then reads the declarations instead of memorising them, which is the precondition for the commands of the author module being usable without memorised knowledge. Without this document a skill that must never name a node type has nothing to read the types from; with it the skill stays ontology-free. — [[b734f4fdb3cc]]"
+    },
+    {
+      "id": "59f5c9ed0e0d",
+      "name": "c1a9d45b035c",
       "owner": "7f193910f7ef",
       "kind": "statement",
-      "text": "A malformed or out-of-range profile fails with the same single message everywhere, [[574e8085f3c9]] and [[528f91e5fb7d]] included, naming the file, its version and the supported range."
+      "text": "The document that [[574e8085f3c9]] prints is the resolved profile itself after its validation, not the bytes of the profile file. A version 1 profile is therefore printed with the version 2 conventions filled in, because that is what resolution yields for it."
     },
     {
-      "id": "1aadbc081add",
-      "name": "1b2a4dbecfec",
+      "id": "55f4d4f8ea34",
+      "name": "63affd410b61",
       "owner": "7f193910f7ef",
       "kind": "statement",
-      "text": "[[574e8085f3c9]] prints the profile after the same validation every other command applies to it."
+      "text": "When the project commits no `spec/profile.json`, the document that [[574e8085f3c9]] prints equals, as a JSON value, the built-in default profile, whose `profile_version` is 3."
     },
     {
-      "id": "b0a040cde1da",
-      "name": "ca6d40fa24df",
+      "id": "05904cb6389d",
+      "name": "055adef6c184",
       "owner": "7f193910f7ef",
       "kind": "statement",
-      "text": "A version 1 profile is printed with the version 2 conventions, `content_prefix` and `leaf_sections`, filled in with their defaults."
+      "text": "The document that [[574e8085f3c9]] prints round-trips through profile resolution unchanged, and the golden test holds it to that: written to `spec/profile.json` and resolved again, it prints equal as a JSON value."
     },
     {
-      "id": "a417cec4fea0",
-      "name": "e209e3ab92f2",
+      "id": "02491b9a0766",
+      "name": "38483472ce27",
       "owner": "7f193910f7ef",
-      "kind": "statement",
-      "text": "[[62468f3bab3c]] is the only command of the module that never touches [[b9e7b96f6aa7]]."
+      "kind": "rationale",
+      "text": "The round trip is what makes the printed document a safe starting point for a project authoring its own profile. — [[05904cb6389d]]"
     },
     {
-      "id": "49762a15df13",
-      "name": "d4ef9ba6bcb8",
-      "owner": "7f193910f7ef",
-      "kind": "statement",
-      "text": "[[574e8085f3c9]] is the only place a skill learns a type's name from."
-    },
-    {
-      "id": "026efdba53c9",
-      "name": "5893e182fede",
-      "owner": "7f193910f7ef",
-      "kind": "statement",
-      "text": "[[574e8085f3c9]], through [[62468f3bab3c]], prints on stdout the resolved profile itself, not the bytes of `spec/profile.json`."
-    },
-    {
-      "id": "10c6b35ec5ec",
-      "name": "559f40f2a559",
-      "owner": "7f193910f7ef",
-      "kind": "statement",
-      "text": "[[574e8085f3c9]] prints the declared types, their plural keys, their fields, reference kinds and targets, and the coverage chains."
-    },
-    {
-      "id": "fe10bb53513b",
-      "name": "49563259eec5",
-      "owner": "7f193910f7ef",
-      "kind": "statement",
-      "text": "[[574e8085f3c9]] prints each content-bearing type's content prefix and leaf sections, and is where an agent reads a type's leaf sections before writing."
-    },
-    {
-      "id": "cb7a94b66f52",
-      "name": "9f5efa251280",
-      "owner": "7f193910f7ef",
-      "kind": "statement",
-      "text": "The printed profile round-trips through profile resolution unchanged: written to `spec/profile.json` and resolved again, it prints equal as a JSON value."
-    },
-    {
-      "id": "d66f733d3f19",
-      "name": "be6f5bf83254",
-      "owner": "7f193910f7ef",
-      "kind": "statement",
-      "text": "The printed profile is a safe starting point for a project authoring its own profile."
-    },
-    {
-      "id": "f890a822527b",
-      "name": "17896e956a47",
+      "id": "ab32a4120b93",
+      "name": "2c4c44f580a5",
       "owner": "fae0f8a6db18",
       "kind": "statement",
-      "text": "The contract of [[b9b80a158949]], carried out by [[e205f67eb446]], is to rewrite a spec from an earlier format version to the current one."
+      "text": "[[e205f67eb446]] rewrites a spec tree from an earlier format version to the current one in one pass."
     },
     {
-      "id": "2e433944da1c",
-      "name": "6845b1d5ce48",
-      "owner": "fae0f8a6db18",
-      "kind": "statement",
-      "text": "[[b9b80a158949]] works over a spec tree in one pass."
-    },
-    {
-      "id": "86b815cd74f8",
-      "name": "f5ab0a9f813a",
-      "owner": "fae0f8a6db18",
-      "kind": "statement",
-      "text": "The title-to-name rename of [[e205f67eb446]] moves no id, because identity is value-derived."
-    },
-    {
-      "id": "0e4cae84f478",
-      "name": "3d782b7f6677",
-      "owner": "fae0f8a6db18",
-      "kind": "statement",
-      "text": "[[e205f67eb446]] removes every array the resolved profile does not declare, such as `impl_sections` and `milestones`."
-    },
-    {
-      "id": "8c821cfb0254",
-      "name": "5e4b5fd5b454",
-      "owner": "fae0f8a6db18",
-      "kind": "statement",
-      "text": "[[e205f67eb446]] reports each removed entry."
-    },
-    {
-      "id": "ae00e0b4da53",
-      "name": "b66508ead909",
-      "owner": "fae0f8a6db18",
-      "kind": "statement",
-      "text": "[[e205f67eb446]] reports each orphaned content file by path."
-    },
-    {
-      "id": "17ea368d3f6e",
-      "name": "db5b8f01326c",
-      "owner": "fae0f8a6db18",
-      "kind": "statement",
-      "text": "[[528f91e5fb7d]] does not read an unreferenced orphaned file."
-    },
-    {
-      "id": "9c80a31912d9",
-      "name": "b99b81baa6d4",
-      "owner": "fae0f8a6db18",
-      "kind": "statement",
-      "text": "From spec format version 1 [[e205f67eb446]] rewrites nothing besides the version 2 stamp, because units are optional and a version 1 tree is a valid version 2 tree with no units file."
-    },
-    {
-      "id": "3474e6b9090f",
-      "name": "38702668a724",
-      "owner": "fae0f8a6db18",
-      "kind": "statement",
-      "text": "[[e205f67eb446]] writes no units file."
-    },
-    {
-      "id": "fac1acbdbf0d",
-      "name": "fbb79bb67d9b",
-      "owner": "fae0f8a6db18",
-      "kind": "statement",
-      "text": "[[528f91e5fb7d]] accepts a migrated tree as far as format age goes."
-    },
-    {
-      "id": "a1f7abe0ee50",
-      "name": "ff3e42b7c51d",
-      "owner": "fae0f8a6db18",
-      "kind": "statement",
-      "text": "A migration by [[e205f67eb446]] lands even when its input fails validation for an authoring defect of its own."
-    },
-    {
-      "id": "25a424a03766",
-      "name": "e46878d678c6",
-      "owner": "fae0f8a6db18",
-      "kind": "statement",
-      "text": "A second run of [[e205f67eb446]] over a migrated tree is the already-current case."
-    },
-    {
-      "id": "2ac4f1f0b0e3",
-      "name": "987bdc8e93dc",
-      "owner": "fae0f8a6db18",
-      "kind": "statement",
-      "text": "[[e205f67eb446]] has no `--check` flag, since running it is the check."
-    },
-    {
-      "id": "3fafc3bb9509",
-      "name": "6ae2ea870f90",
-      "owner": "fae0f8a6db18",
-      "kind": "statement",
-      "text": "[[e205f67eb446]] stamps `spec_version` in `project.json` at the current format version."
-    },
-    {
-      "id": "3a1842e4bed0",
-      "name": "8ab9e1896d45",
+      "id": "c3bcec58586d",
+      "name": "4a875151d608",
       "owner": "fae0f8a6db18",
       "kind": "statement",
       "text": "[[e205f67eb446]] renames `title` to `name` on every requirement at both scopes."
     },
     {
-      "id": "f7df66d9ba09",
-      "name": "e1260c272587",
+      "id": "442ed64e7b10",
+      "name": "55d16fb2dba0",
+      "owner": "fae0f8a6db18",
+      "kind": "rationale",
+      "text": "A pre-versioning document fails schema validation, with `schema` errors, because its requirements carry `title`. — [[c3bcec58586d]]"
+    },
+    {
+      "id": "d1516d2a8e04",
+      "name": "d765e03c79b2",
       "owner": "fae0f8a6db18",
       "kind": "statement",
-      "text": "[[e205f67eb446]] over a spec already at the current format writes nothing, leaving the tree byte-identical."
+      "text": "[[e205f67eb446]] reports each renamed requirement by file and JSON pointer."
     },
     {
-      "id": "2aad91715d52",
-      "name": "26b97c1cd600",
+      "id": "dd7dafdade65",
+      "name": "f104644f96af",
       "owner": "fae0f8a6db18",
       "kind": "statement",
-      "text": "[[e205f67eb446]] over a spec already at the current format reports that the spec is current."
+      "text": "The title-to-name rename moves no identity hash, and every `id` stays byte-identical, because identity is value-derived."
     },
     {
-      "id": "47f1c60f9577",
-      "name": "338e4a4da25c",
+      "id": "d3159280b703",
+      "name": "870266308935",
+      "owner": "fae0f8a6db18",
+      "kind": "statement",
+      "text": "The title-to-name rename moves each requirement leaf's serialization once, and the adoption refresh absorbs that move."
+    },
+    {
+      "id": "ca77edbf000f",
+      "name": "10fb6a9dbfac",
+      "owner": "fae0f8a6db18",
+      "kind": "statement",
+      "text": "[[e205f67eb446]] removes every array the resolved profile does not declare: `impl_sections`, `milestones`, `test_plan` or anything else a document carries under a key no declared type owns."
+    },
+    {
+      "id": "88a51ce646d7",
+      "name": "7f68037a7055",
+      "owner": "fae0f8a6db18",
+      "kind": "statement",
+      "text": "[[e205f67eb446]] reports each removed entry by file, array and name."
+    },
+    {
+      "id": "bd8e6aa916df",
+      "name": "6e4b12ff309d",
+      "owner": "fae0f8a6db18",
+      "kind": "statement",
+      "text": "Where a removed entry named a content file, [[e205f67eb446]] reports the file's path as orphaned and leaves the file on disk untouched."
+    },
+    {
+      "id": "56c459e5c447",
+      "name": "c51cfc6e2a19",
+      "owner": "fae0f8a6db18",
+      "kind": "rationale",
+      "text": "The tool cannot know which leaf the content belongs in. — [[bd8e6aa916df]]"
+    },
+    {
+      "id": "61dc2b6fc32b",
+      "name": "9684920b10e0",
+      "owner": "fae0f8a6db18",
+      "kind": "statement",
+      "text": "[[528f91e5fb7d]] does not read an unreferenced file: no `content` field references an orphaned file, and no checker reads it."
+    },
+    {
+      "id": "4deea52474d6",
+      "name": "90f5acbb7b5e",
+      "owner": "fae0f8a6db18",
+      "kind": "statement",
+      "text": "[[e205f67eb446]] stamps `spec_version` in `project.json` at the current version, which is 2; on a tree of spec format version 1 it rewrites nothing else."
+    },
+    {
+      "id": "c0b60b86450f",
+      "name": "38a9a16ebbfd",
+      "owner": "fae0f8a6db18",
+      "kind": "rationale",
+      "text": "Units are optional, so a version 1 tree is a valid version 2 tree with no units file. — [[4deea52474d6]]"
+    },
+    {
+      "id": "428555812e00",
+      "name": "f7755d610b72",
+      "owner": "fae0f8a6db18",
+      "kind": "statement",
+      "text": "Writing a module's units is the format v1 migration, a separate authored step that [[e205f67eb446]] does not perform."
+    },
+    {
+      "id": "9df4450e7b6d",
+      "name": "69f13582de2e",
+      "owner": "fae0f8a6db18",
+      "kind": "statement",
+      "text": "A migrated tree is one that [[528f91e5fb7d]] accepts as far as format age goes."
+    },
+    {
+      "id": "86ed0e25842c",
+      "name": "2a5cd8dd9dd2",
+      "owner": "fae0f8a6db18",
+      "kind": "statement",
+      "text": "[[e205f67eb446]] never refuses on account of an authoring defect that the input carried and for which the migrated tree may still fail [[528f91e5fb7d]], such as a module requirement with no `preq_id` or a component nothing describes: the migration lands and reports what it did."
+    },
+    {
+      "id": "960a071086b6",
+      "name": "9665f6d68ee1",
+      "owner": "fae0f8a6db18",
+      "kind": "rationale",
+      "text": "Migration owns format age, not authoring. — [[86ed0e25842c]]"
+    },
+    {
+      "id": "1bfa06c78eee",
+      "name": "c64408ae74a0",
+      "owner": "fae0f8a6db18",
+      "kind": "rationale",
+      "text": "The title-to-name rename and the removals introduce no finding. — [[86ed0e25842c]]"
+    },
+    {
+      "id": "581f4c3cffa4",
+      "name": "01e55fcaa0cd",
+      "owner": "fae0f8a6db18",
+      "kind": "statement",
+      "text": "Over a tree already at the current format, as on a second run over a migrated tree, [[e205f67eb446]] reports the spec as current and writes nothing, so the tree stays byte-identical and nothing is reformatted."
+    },
+    {
+      "id": "b5d683ef8031",
+      "name": "238fa457720d",
+      "owner": "fae0f8a6db18",
+      "kind": "statement",
+      "text": "[[e205f67eb446]] has no `--check`, because running the command is the check."
+    },
+    {
+      "id": "37c5deee1a78",
+      "name": "8809c5ee5c34",
       "owner": "6ce5fdd9e930",
       "kind": "statement",
-      "text": "[[1f9fec7c42f6]] is the command-line entry point of the authoring commands."
+      "text": "Every refusal is a structured error document on stdout that holds the validator's entry list, and each entry names its fix: beside the validator's `check`, `message` and `path` it carries a `fix` field, which holds the command, flag or value that resolves the refusal."
     },
     {
-      "id": "d9f9e57ff096",
-      "name": "e922506da718",
+      "id": "ad145d23a017",
+      "name": "6a0957f21020",
       "owner": "6ce5fdd9e930",
       "kind": "statement",
-      "text": "In the author module cobra reaches only [[1f9fec7c42f6]]; the workers see no command-line framework."
+      "text": "A refusal is the validator's own predicate: before writing, a command applies the change to an in-memory copy of the spec, and [[b9e7b96f6aa7]] runs over that after-state the validator's own checkers that the change can violate, never a re-implementation of a rule; for this reason no writing command carries a rule of its own."
     },
     {
-      "id": "361be504fa1d",
-      "name": "e41a2a603001",
+      "id": "fb87757ee8d2",
+      "name": "30812077cf29",
       "owner": "6ce5fdd9e930",
       "kind": "statement",
-      "text": "[[1f9fec7c42f6]] reads flags into plain values, hands them to the workers and owns the exit codes."
+      "text": "The entry of a refusal has the same `check` value and the same message as the error that a hand edit of the same shape earns from [[528f91e5fb7d]] on a copy of the spec."
     },
     {
-      "id": "8d5030a4d15c",
-      "name": "c101b31023d5",
+      "id": "b46fe1e14c79",
+      "name": "c4687a12e741",
       "owner": "6ce5fdd9e930",
       "kind": "statement",
-      "text": "The authoring surface is the root subcommands `node`, `edge`, `leaf`, `profile` and `migrate`, whose bare groupings print their help and exit with [[f5ad8c13d9d8]], with nine declared api children."
+      "text": "The parity with the validator is a contract in both directions: a change the validator would refuse is refused, and a change the validator would accept is written, never refused."
     },
     {
-      "id": "0138301ab9c7",
-      "name": "411c44cb0b3e",
+      "id": "c4a30b3da943",
+      "name": "1531124cdf48",
       "owner": "6ce5fdd9e930",
       "kind": "statement",
-      "text": "A child added under an existing grouping adds no root constructor and nothing the cli module owes."
+      "text": "A command that writes leaves a tree that [[528f91e5fb7d]] accepts to the same degree as a copy with the same change made by hand: that copy fails with exactly the entries that the report listed as obligations, and with nothing that the report called a refusal."
     },
     {
-      "id": "0e6c7ff79ac0",
-      "name": "7501b5b0adca",
+      "id": "054aad550ebf",
+      "name": "506f018ae845",
       "owner": "6ce5fdd9e930",
       "kind": "statement",
-      "text": "The declared api names of the author module are the invocation strings alone."
+      "text": "Where any part of a change is refused, by any checker or because another surface owns it, nothing of the change reaches disk, not even the part that was fine, and every file of the tree stays byte-identical."
     },
     {
-      "id": "2b5864e59917",
-      "name": "e1020f8f5b8f",
+      "id": "bbc931ebce68",
+      "name": "260570a6824f",
       "owner": "6ce5fdd9e930",
       "kind": "statement",
-      "text": "An api's `description` is the one field in which its command surface is written down."
+      "text": "A refused command exits non-zero, with [[b69ec2865303]], whether [[b9e7b96f6aa7]] refused the change or a worker refused a field, a node or a leaf that another surface owns."
     },
     {
-      "id": "7d94049f3e4e",
-      "name": "4fc55b2665a0",
+      "id": "57f0b01452ae",
+      "name": "a6ecb51f458c",
       "owner": "6ce5fdd9e930",
       "kind": "statement",
-      "text": "The authoring commands use three exit codes, [[f5ad8c13d9d8]], [[b6f7f6ccf36f]] and [[b69ec2865303]], with the values [[ca0f477fdded]] documents for the same meanings."
+      "text": "[[b9e7b96f6aa7]] has one rule for refusing a write: a refusal is a finding the change introduced, an entry of the validator's checkers that is present in the after-state and absent from the before-state. An entry that the tree already carried before the command ran is not the change's fault and is not held against it: it travels in the report as an obligation."
     },
     {
-      "id": "2383c8e91339",
-      "name": "92623774b649",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "A missing flag or a spec directory without `project.json` is an input error that exits with [[b6f7f6ccf36f]]."
-    },
-    {
-      "id": "0029e1c3b2d1",
-      "name": "c621097aab85",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "On an input error, stderr names the input that failed."
-    },
-    {
-      "id": "91cd66419a4e",
-      "name": "2a41127d7040",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "A caller branches on the exit code, never on a message."
-    },
-    {
-      "id": "a88ef9c45759",
-      "name": "73aa628d7598",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "An uninitialised project is the intended first use of the authoring commands."
-    },
-    {
-      "id": "aa2630d67a07",
-      "name": "789ee6a9f206",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "The authoring commands need no initialised project."
-    },
-    {
-      "id": "e0f021c4fbee",
-      "name": "58b0cb2a3761",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "The authoring commands need no `.spex/` directory."
-    },
-    {
-      "id": "009e7b75adeb",
-      "name": "df1033fa5d68",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "The authoring commands read nothing under `.spex/`."
-    },
-    {
-      "id": "4b3874f3459e",
-      "name": "64347de7b1bd",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "No authoring command runs a subprocess."
-    },
-    {
-      "id": "ce66caebf1be",
-      "name": "88545c36973e",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "Every authoring surface honours the root's persistent `--spec-dir`, reading and writing only under the tree it names, so any other spec tree is left byte-identical."
-    },
-    {
-      "id": "3a55f92be6e0",
-      "name": "30312e53955a",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "A writing command, [[1aaff8ac0ae3]] among them, refuses a field, node or leaf that another surface owns, naming that surface, or the hand edit, as the fix."
-    },
-    {
-      "id": "29e6d2f07139",
-      "name": "5f0874a9176b",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "A node or reference target that does not exist is refused with the array that was searched, by file and key, as the fix."
-    },
-    {
-      "id": "ccd61b1b67c9",
-      "name": "742d3fba9c19",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "A finding the input already carried is reported as an obligation."
-    },
-    {
-      "id": "34b4d8e7bf64",
-      "name": "a6ee4d85bd0f",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "[[e4ce2bde9c43]] refuses a unit whose owner's units file does not exist, the fix naming the module's migration first."
-    },
-    {
-      "id": "b255546912a7",
-      "name": "f9112e7a0186",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "[[1aaff8ac0ae3]] and [[d0f7520b4171]] refuse a module id with a fix naming the hand edit, since retiring a module is a hand edit."
-    },
-    {
-      "id": "c1bdd5901d26",
-      "name": "431841f96da0",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "A removal refused over inbound references pairs each reference with the [[b2f2dd8e0dfc]] invocation that would retarget it."
-    },
-    {
-      "id": "f8949699913b",
-      "name": "aa0d499c1338",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "Every field has exactly one write path."
-    },
-    {
-      "id": "059a82f0fad5",
-      "name": "47ece12ec279",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "[[b9e7b96f6aa7]] does not write: the caller writes after it answers, or does not."
-    },
-    {
-      "id": "fb0ec042b15b",
-      "name": "42715949f406",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "A refusal prints on stdout an error document each of whose entries carries a `fix`: the command, flag or value that resolves it."
-    },
-    {
-      "id": "84233649342d",
-      "name": "5925f8892bdc",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "[[1aaff8ac0ae3]], [[b0aa34fa5593]] and [[b2f2dd8e0dfc]] refuse a field the profile does not declare on the node's type (for an edge, the source node's type), the refusal naming as its fix the fields the profile declares on that type (for an edge, its reference fields)."
-    },
-    {
-      "id": "3b89fa606202",
-      "name": "f3f522b850b7",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "The authoring commands write nothing under `.spex/`."
-    },
-    {
-      "id": "4c4e371e2b65",
-      "name": "792c62b4e285",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "Every writing command, scaffolding included, passes through [[b9e7b96f6aa7]], the shared refusal-and-obligation stage, which checks the change before any file is touched."
-    },
-    {
-      "id": "fbe7b172420e",
-      "name": "78cf07024552",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "[[b9e7b96f6aa7]] answers a change either with a refusal or with an acceptance."
-    },
-    {
-      "id": "005f2799854e",
-      "name": "899ed1dde8a5",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "A refusal is a finding the change introduced: present in the after-state and absent from the before-state."
-    },
-    {
-      "id": "c2bf89a34706",
-      "name": "6279d7f778a2",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "The writing commands refuse exactly what the validator would refuse: they add no validation rule of their own, a change the validator would refuse is not written, and every change it would accept is written."
-    },
-    {
-      "id": "9018dfdd25d0",
-      "name": "67a73187e721",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "Ownership is the one refusal of the writing commands that is not the validator's predicate, and it adds no validation rule."
-    },
-    {
-      "id": "27333544ea49",
-      "name": "92ce81cb159c",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "The fix a refusal carries is computed from the profile and the tree, never from a table of messages."
-    },
-    {
-      "id": "a3a8db065920",
-      "name": "96210f8f7b41",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "A duplicate name or id is refused with the existing node's id as the fix."
-    },
-    {
-      "id": "a59e629e7499",
-      "name": "9392abfee996",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "A name the tokenizer would not reproduce is refused with the form it would reproduce as the fix."
-    },
-    {
-      "id": "58bab8c99f5c",
-      "name": "cb07facf3698",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "[[b9e7b96f6aa7]] carries no profile knowledge beyond what the checkers read from the resolved profile."
-    },
-    {
-      "id": "0cc55292b07a",
-      "name": "775631cb6fd8",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "A short authoring skill depends on refusals carrying their fix."
-    },
-    {
-      "id": "36f1d900d907",
-      "name": "3a2b40772f3f",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "[[b9e7b96f6aa7]] runs the validator's own checkers, never re-implementations of its rules, over the in-memory after-state of the change rather than over a directory."
-    },
-    {
-      "id": "d7728bdb2455",
-      "name": "1c04af0b2f4f",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "Each run of an authoring command prints one JSON document on stdout, with nothing around it."
-    },
-    {
-      "id": "e3b2b7a798e5",
-      "name": "5cb5c2146b1d",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "The [[f72baab0289d]] turns a change proposal into a validated spec through the authoring commands."
-    },
-    {
-      "id": "a6644cb933dd",
-      "name": "12d70c48ea35",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "The authoring loop is: read the profile with [[574e8085f3c9]], declare nodes, link them, scaffold leaves, write prose, validate."
-    },
-    {
-      "id": "0a51f14c53d3",
-      "name": "c78d9556ee20",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "When a write is refused, the agent applies the fix the refusal names and reissues the command."
-    },
-    {
-      "id": "fa96d1e8c822",
-      "name": "7f2c91fa1e5a",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "The validation step of the authoring loop runs [[528f91e5fb7d]] over the tree."
-    },
-    {
-      "id": "18a461209115",
-      "name": "1f58381fa5a1",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "Since every write is checked by the predicate [[528f91e5fb7d]] applies, it can find only what the prose step introduced or what an obligation left open."
-    },
-    {
-      "id": "3fa92d26022a",
-      "name": "f7281de800c5",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "A refusal performs no write: it leaves every file of the tree byte-identical."
-    },
-    {
-      "id": "4027cb8d7c04",
-      "name": "231485e551ff",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "A refusal exits non-zero, with the contract-refusal value 2."
-    },
-    {
-      "id": "8d665c260787",
-      "name": "84c31898fe03",
-      "owner": "6ce5fdd9e930",
-      "kind": "statement",
-      "text": "A refusal's entries are the validator's own error entries, each with its check and its message: the same entries [[528f91e5fb7d]] gives a hand edit of the same change."
-    },
-    {
-      "id": "a76cd0805988",
-      "name": "d8d3d9a4aa0f",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "The whole-module obligation does not apply when a requirement in the module was also added or changed."
-    },
-    {
-      "id": "56ee888cef95",
-      "name": "77d944863cac",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "A successful writing command exits with [[f5ad8c13d9d8]], and its output is the write report."
-    },
-    {
-      "id": "f17e81df0b55",
-      "name": "d2216917e17f",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "Every fact a caller needs from a writing command is a key in the report document rather than prose."
-    },
-    {
-      "id": "238bca8a43bf",
-      "name": "ef1197e58a14",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "Command output on stdout is compact JSON when piped and pretty-printed on a terminal."
-    },
-    {
-      "id": "fb508c400c50",
-      "name": "a440bc1c2fc4",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "A component leaf owes a typed link to each entry of its `implements` and `uses` and to every api whose `provided_by` names it."
-    },
-    {
-      "id": "445f7296c382",
-      "name": "ba339084e281",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "A description change to a project requirement obliges, through every module requirement deriving from it, every component implementing those module requirements."
-    },
-    {
-      "id": "de80e21d4335",
-      "name": "96cd0b4c7869",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "A change to a field the profile declares unhashed, such as `derivation` under the default profile, moves no requirement leaf and obliges nothing."
-    },
-    {
-      "id": "b32cfc7dbf0a",
-      "name": "f9a4c241c65a",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "The project envelope's `meta` leaf records the byte change of a field the profile declares unhashed."
-    },
-    {
-      "id": "8d7b259f723e",
-      "name": "261eae0657be",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "The obligations are printed as data under an `obligations` key."
-    },
-    {
-      "id": "c7e3ef4acb6a",
-      "name": "d29e3b3cd09b",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "A change's obligations are printed at the moment the change is made, rather than at the end of the session."
-    },
-    {
-      "id": "14e7b2f19bf4",
-      "name": "ae89e4a75260",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "A `module.json` change moves the module's `meta` leaf."
-    },
-    {
-      "id": "ac0b36ea879a",
-      "name": "352c94e7414a",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "Adding a new node to an existing module is a `module.json` change that changes no requirement in the module."
-    },
-    {
-      "id": "40379a3c37c4",
-      "name": "8420f8884d68",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "The completeness check runs after the checkers accept the change."
-    },
-    {
-      "id": "eced39987bed",
-      "name": "d3987563d222",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "[[b9e7b96f6aa7]] runs the completeness rules over the before-and-after pair, whose after-state is the in-memory tree about to be written."
-    },
-    {
-      "id": "88f1aeb02776",
-      "name": "2fdf6344d2bb",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "The before-state of [[b9e7b96f6aa7]] is the tree on disk, so a command's obligations are relative to the previous command's result."
-    },
-    {
-      "id": "40d979305f97",
-      "name": "cd9ab424783a",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "[[b9e7b96f6aa7]] reads nothing under `.spex/`."
-    },
-    {
-      "id": "cf1057b5bee0",
-      "name": "579a80bcd988",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "Obligations are a function of the pair they are computed over, not a running total."
-    },
-    {
-      "id": "c9713ac2a76e",
-      "name": "cb2604a4c149",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "The obligations are the entries [[de3309dfbd3c]] returns, unchanged: what the completeness rules of [[6f8284df92a2]] compute from the change."
-    },
-    {
-      "id": "6b7687c3b3d8",
-      "name": "0956fdc69fb7",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "The report of an accepted write carries the obligations the change incurs: the content leaves the change obliges, which [[b9e7b96f6aa7]] returns and prints."
-    },
-    {
-      "id": "56fedb1feadb",
-      "name": "1b7695ccdd0b",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "Obligations never block a write."
-    },
-    {
-      "id": "30c5f075e0d7",
-      "name": "359a07092dfa",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "A validator finding an accepted change leaves open, such as an underived project requirement, travels under obligations, not as a refusal."
-    },
-    {
-      "id": "8a7baf7f18ac",
-      "name": "deaa773a3e54",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "The hand copy of an accepted change fails [[528f91e5fb7d]] only with entries the command reported as obligations."
-    },
-    {
-      "id": "a4873a92517d",
-      "name": "bcf38b765851",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "[[d487fc9c4fa5]] with --json, run afterwards, reports in its errors array the same entries as the command's obligations, entry for entry, because the two are one computation over one pair."
-    },
-    {
-      "id": "8f9720237856",
-      "name": "79744f82363a",
-      "owner": "11f21556b421",
-      "kind": "statement",
-      "text": "A change that moves a module's meta leaf obliges the leaf of every component in the module."
-    },
-    {
-      "id": "a7cae44ae9cb",
-      "name": "d25a37dcf680",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "[[1aaff8ac0ae3]] is handled by [[cb8ef2b70999]]."
-    },
-    {
-      "id": "a7b5c30e371b",
-      "name": "6e716c157f08",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "[[1aaff8ac0ae3]] refuses a field name given to both `--field` and `--unset`."
-    },
-    {
-      "id": "2b7d98d54768",
-      "name": "601eaa940211",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "[[1aaff8ac0ae3]] takes a node's id with its field flags, alone or together in one invocation, and its worker receives that id and the flags' values and names."
-    },
-    {
-      "id": "c267fdc3b071",
-      "name": "deeda14224a5",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "[[1aaff8ac0ae3]] takes its field values as a repeatable `--field name=value` and its fields to unset as `--unset name`."
-    },
-    {
-      "id": "2f0fdee8df51",
-      "name": "93f11d858ee8",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "Every field [[1aaff8ac0ae3]] will not touch has a surface that owns it."
-    },
-    {
-      "id": "0e145f35de3d",
-      "name": "813c106f5583",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "[[1aaff8ac0ae3]] replaces the value of a field on an existing node."
-    },
-    {
-      "id": "ea99f8b8e858",
-      "name": "df43a45e85bf",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "[[1aaff8ac0ae3]] accepts a text, integer or enumerated field the node's type declares, or the envelope's `description`."
-    },
-    {
-      "id": "00f590f6aa7a",
-      "name": "df8226c03ab2",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "[[1aaff8ac0ae3]] rewrites the entry in place, and nothing else on the entry moves."
-    },
-    {
-      "id": "f9a0e169f579",
-      "name": "220196401ca0",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "`--unset` on [[1aaff8ac0ae3]] removes an optional field."
-    },
-    {
-      "id": "f5dbc7de5839",
-      "name": "5ad39a10db0f",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "`--unset priority` on a project requirement is refused with the validator's `id` entry."
-    },
-    {
-      "id": "4c5269de6a55",
-      "name": "38d0874dcf9a",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "[[1aaff8ac0ae3]] refuses the `name` field, naming [[1035b507e2d9]] as the fix."
-    },
-    {
-      "id": "43a7aef727de",
-      "name": "1ea416b512cb",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "[[1aaff8ac0ae3]] writes a module's description as one value to both the module's entry in `project.json` and its `module.json`."
-    },
-    {
-      "id": "c370fb5ea816",
-      "name": "655e3b77e793",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "Setting a field with [[1aaff8ac0ae3]] to the value it already holds changes nothing and says so."
-    },
-    {
-      "id": "af3ae44dd0c6",
-      "name": "ce2d2a208d2d",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "Unsetting a field with [[1aaff8ac0ae3]] that is absent changes nothing and says so."
-    },
-    {
-      "id": "891720364479",
-      "name": "8cbc15d1fd10",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "[[1aaff8ac0ae3]] refuses `id` and `content` as derived fields that nothing sets."
-    },
-    {
-      "id": "f93c9f0d7ea1",
-      "name": "a538c02becbe",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "[[1aaff8ac0ae3]] refuses a reference field before any requiredness check, naming [[b0aa34fa5593]] and [[b2f2dd8e0dfc]] as the fix."
-    },
-    {
-      "id": "54e9029222ca",
-      "name": "68049c1aa89c",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "Setting a field with [[1aaff8ac0ae3]] leaves the node's id unchanged."
-    },
-    {
-      "id": "7173b51c9ba5",
-      "name": "88351d95c06e",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "A unit's text is edited with [[1aaff8ac0ae3]]."
-    },
-    {
-      "id": "54a58fe2e98b",
-      "name": "ab4899f67c4f",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "[[1aaff8ac0ae3]] sets a module's description, the one module field it sets, and refuses every other module field."
-    },
-    {
-      "id": "0211f44eb870",
-      "name": "1c86a716e43e",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "A written file is in one canonical form: two-space indent, the profile's key order for node fields, arrays in declaration order."
-    },
-    {
-      "id": "1c7464a9041b",
-      "name": "e43c25f89ec7",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "A hand-formatted file is reformatted on its first write."
-    },
-    {
-      "id": "1f91e07782b9",
-      "name": "de3d78b4e048",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "Reformatting a file moves no hash, because hashes are computed from field values, not bytes."
-    },
-    {
-      "id": "1a25a4451725",
-      "name": "1d53da939c5f",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "A value of the wrong kind or outside its enumeration, such as a non-integer for an integer field or a value outside an enumerated field's enumeration, is refused with the validator's own `schema` entry and the declared kind or enumeration as the fix."
-    },
-    {
-      "id": "f73b0f244590",
-      "name": "8ee3d6758f4e",
-      "owner": "6b69d1984dbe",
-      "kind": "statement",
-      "text": "Removing a required field, by `--unset` on [[1aaff8ac0ae3]] or by clearing a required cardinality-one field such as `preq_id` with [[b2f2dd8e0dfc]], is refused with the validator's `schema` entry."
-    },
-    {
-      "id": "424df36c73ba",
-      "name": "dad552e5042d",
-      "owner": "906398db4723",
-      "kind": "term",
-      "text": "The same change applied by hand to a copy of the fixture, then [[528f91e5fb7d]] run over the copy; what it must find is stated by the refusal parity claim.",
-      "label": "ParityOracle"
-    },
-    {
-      "id": "2677c0b3125d",
-      "name": "6aaeb390d9a7",
+      "id": "e11337c7128e",
+      "name": "cac663348784",
       "owner": "6ce5fdd9e930",
       "kind": "rationale",
-      "text": "A grouping such as `spex node` gets no api node, unlike the parent of [[1f1b7fdacbf3]], because it owns nothing its children do not already carry. Errors that do not carry their fix make an authoring skill pre-empt them. — [[0cc55292b07a]]"
+      "text": "A tree that fails validation can then be edited towards passing it one command at a time, and the parity oracle can be read in both directions. — [[57f0b01452ae]]"
     },
     {
-      "id": "0b800bb5f1e1",
-      "name": "ce575ae17402",
+      "id": "ebdb61568636",
+      "name": "22a5f5d4fff6",
+      "owner": "6ce5fdd9e930",
+      "kind": "rationale",
+      "text": "A short authoring skill depends on this property. A tool whose errors are terse makes the skill pre-empt them; a tool whose errors carry the fix lets the skill's loop be \"run the command, apply the fix it names\". — [[37c5deee1a78]]"
+    },
+    {
+      "id": "a4a4bdb4ca9d",
+      "name": "67f216d952af",
+      "owner": "6ce5fdd9e930",
+      "kind": "statement",
+      "text": "The `fix` field has the shape that [[c318df455dcc]] uses for its findings."
+    },
+    {
+      "id": "c3ae2884b2a0",
+      "name": "dd7f63ab7eb9",
+      "owner": "6ce5fdd9e930",
+      "kind": "statement",
+      "text": "The fix is computed from the profile and the tree, never from a table of messages."
+    },
+    {
+      "id": "91a0d8e3aa6f",
+      "name": "b0c959495ee3",
+      "owner": "6ce5fdd9e930",
+      "kind": "statement",
+      "text": "A command owns what it writes."
+    },
+    {
+      "id": "fc7b4799c575",
+      "name": "0aae350c9080",
+      "owner": "6ce5fdd9e930",
+      "kind": "statement",
+      "text": "The one refusal that is not the validator's predicate is ownership: a field, a node or a leaf that another surface owns is refused before the checkers run, so that no field has two write paths, and the fix names that surface or the hand edit."
+    },
+    {
+      "id": "febbb756e937",
+      "name": "ec32f27cea29",
+      "owner": "6ce5fdd9e930",
+      "kind": "statement",
+      "text": "Ownership adds no validation rule: the hand edit that its refusal points at is still judged by the validator alone."
+    },
+    {
+      "id": "27e18833c5a5",
+      "name": "82577fe48afd",
+      "owner": "6ce5fdd9e930",
+      "kind": "statement",
+      "text": "The refusal of a missing required field, also where it carries the validator's `schema` entry, names the field and its declared kind as its `fix`."
+    },
+    {
+      "id": "27c6719a46d6",
+      "name": "78259dc46c9f",
+      "owner": "11f21556b421",
+      "kind": "statement",
+      "text": "Every write of a writing command goes through [[b9e7b96f6aa7]], the shared refusal-and-obligation stage, before anything of it reaches disk: [[b9e7b96f6aa7]] does not write, and the caller writes only after [[b9e7b96f6aa7]] has answered with an acceptance, or does not write."
+    },
+    {
+      "id": "0bee983505b3",
+      "name": "90d50ff9437e",
+      "owner": "11f21556b421",
+      "kind": "statement",
+      "text": "Every writing command ends by running the completeness rules: after the checkers pass and before the change is written, [[b9e7b96f6aa7]] runs [[de3309dfbd3c]] over the before-and-after pair that the command produced, and prints in the report of the write the entries it returns, which are the content leaves that the moved hashes now oblige, unchanged, as data under an `obligations` key."
+    },
+    {
+      "id": "2a47376f20be",
+      "name": "81f13b35c08c",
+      "owner": "11f21556b421",
+      "kind": "statement",
+      "text": "A change of a `module.json` or of `project.json` moves its `meta` leaf, as a new node in an existing module does."
+    },
+    {
+      "id": "75e9b2042a92",
+      "name": "9525b47b2e81",
+      "owner": "11f21556b421",
+      "kind": "statement",
+      "text": "For a component whose own edges changed, the completeness rules oblige its own leaf."
+    },
+    {
+      "id": "37f987016e20",
+      "name": "a32de94898be",
+      "owner": "11f21556b421",
+      "kind": "statement",
+      "text": "A changed project requirement, a change of its description included, obliges, through every module requirement deriving from it, the leaf of every component implementing one of those."
+    },
+    {
+      "id": "66c96f2318b1",
+      "name": "53ec3b506460",
+      "owner": "11f21556b421",
+      "kind": "statement",
+      "text": "A change of a field the profile declares unhashed, `derivation` under the default profile, moves no requirement leaf and obliges nothing."
+    },
+    {
+      "id": "1fb3db78400c",
+      "name": "2bdc842013b8",
+      "owner": "11f21556b421",
+      "kind": "rationale",
+      "text": "The agent then sees the cost of a change, such as the leaves that a description change obliges, printed when it is incurred rather than discovered when [[d487fc9c4fa5]] runs at the end of the session, where a hand edit of the same entry leaves it. [[b9e7b96f6aa7]] exists for this, and it is most of what [[1aaff8ac0ae3]] is for. — [[0bee983505b3]]"
+    },
+    {
+      "id": "b18e8336febd",
+      "name": "a89d0519f15f",
+      "owner": "11f21556b421",
+      "kind": "statement",
+      "text": "An authoring command that succeeds exits with [[f5ad8c13d9d8]]; a writing command succeeds when its change is accepted, also when its report carries obligations, which never block a write."
+    },
+    {
+      "id": "e29dcf19b5f5",
+      "name": "27752b37b175",
+      "owner": "11f21556b421",
+      "kind": "statement",
+      "text": "The validator's own finding on a change it would accept, such as the `requirement_coverage` validation error on a project requirement that nothing derives from yet, is reported in the same `obligations` array as the completeness entries, because both are what the write leaves open, and not as a refusal, because the validator would have written the change too."
+    },
+    {
+      "id": "bac47d760bd0",
+      "name": "8a066909fce5",
+      "owner": "11f21556b421",
+      "kind": "statement",
+      "text": "A validator finding under `obligations` stands there alone and not in the `errors` array of [[d487fc9c4fa5]] with `--json`, because [[d487fc9c4fa5]] runs no validator check."
+    },
+    {
+      "id": "e0aa98972281",
+      "name": "78e4c46bbd2f",
+      "owner": "11f21556b421",
+      "kind": "statement",
+      "text": "[[d487fc9c4fa5]] with `--json`, run after a command against a snapshot taken before it of the tree the command ran over, reports in its `errors` array the same completeness entries, entry for entry, that the command printed under `obligations` on stdout."
+    },
+    {
+      "id": "bb3a653e2f2b",
+      "name": "33e852544edc",
+      "owner": "11f21556b421",
+      "kind": "rationale",
+      "text": "The two lists are one computation over one pair. — [[e0aa98972281]]"
+    },
+    {
+      "id": "d2c89c95f8e7",
+      "name": "a54d46ca7c93",
+      "owner": "11f21556b421",
+      "kind": "statement",
+      "text": "Obligations are a function of the pair they are computed over, not a running total: the suppression of the whole-module sweep is decided per diff, while [[d487fc9c4fa5]] against the session's starting snapshot reports the session as a whole."
+    },
+    {
+      "id": "2dd363160994",
+      "name": "d2036165ed72",
+      "owner": "6b69d1984dbe",
+      "kind": "statement",
+      "text": "[[1aaff8ac0ae3]] replaces the value of a declared non-reference field on an existing node at either scope, in whichever file holds the node's entry. The resolved profile decides which fields these are, the same way it does for adding: those that the node's type declares as text, integer or enumeration, a unit's `text` included, and the envelope's `description`."
+    },
+    {
+      "id": "0a9bc7ff9c0d",
+      "name": "c3a553a3152b",
+      "owner": "6b69d1984dbe",
+      "kind": "statement",
+      "text": "The caller of [[1aaff8ac0ae3]] names a node's id and one or more declared fields with a value each, by the repeatable flag `--field name=value`, the form that [[e4ce2bde9c43]] has, one or more optional fields to unset, by `--unset name`, which removes them, or both in one invocation. A field name given to both is refused, and the fix says that the name was given to both."
+    },
+    {
+      "id": "27cbb224bd00",
+      "name": "8c05c0d9d67d",
+      "owner": "6b69d1984dbe",
+      "kind": "statement",
+      "text": "[[1aaff8ac0ae3]] rewrites the node's entry in place, and no value but those set moves, on the entry or elsewhere in the files that it writes."
+    },
+    {
+      "id": "b23288195fa4",
+      "name": "101d7ff1a474",
+      "owner": "6b69d1984dbe",
+      "kind": "statement",
+      "text": "[[1aaff8ac0ae3]] converts a value by kind exactly as [[e4ce2bde9c43]] does."
+    },
+    {
+      "id": "0c180f7f411d",
+      "name": "b0083fe5998a",
+      "owner": "6b69d1984dbe",
+      "kind": "statement",
+      "text": "A value of the wrong kind for its field, as a non-integer for an integer field, or a value outside the enumeration of an enumerated field is refused with the validator's own `schema` entry, and the fix is the field's declared kind or the values its enumeration admits."
+    },
+    {
+      "id": "4a489c670612",
+      "name": "12e49f49081b",
+      "owner": "6b69d1984dbe",
+      "kind": "statement",
+      "text": "`--unset` on a field the validator requires is refused: with the validator's `schema` entry for a field the type declares required, and with its `id` entry for the `priority` of a project requirement, which the schema leaves optional and the validator's presence check does not."
+    },
+    {
+      "id": "fbda4f94b248",
+      "name": "771d71b62ed3",
+      "owner": "6b69d1984dbe",
+      "kind": "statement",
+      "text": "[[1aaff8ac0ae3]] refuses `name`, naming [[1035b507e2d9]], because the name is the identity."
+    },
+    {
+      "id": "196e08dee169",
+      "name": "8383af1e5d7c",
+      "owner": "6b69d1984dbe",
+      "kind": "statement",
+      "text": "[[1aaff8ac0ae3]] refuses `id` and `content`, saying that both are derived and that nothing sets them."
+    },
+    {
+      "id": "d0d2619812f1",
+      "name": "a6eac17c5b35",
+      "owner": "6b69d1984dbe",
+      "kind": "statement",
+      "text": "[[1aaff8ac0ae3]] refuses every reference field, naming [[b0aa34fa5593]] and [[b2f2dd8e0dfc]]."
+    },
+    {
+      "id": "48c28f8a53bf",
+      "name": "f5850229c727",
       "owner": "6b69d1984dbe",
       "kind": "rationale",
-      "text": "The two flags of [[1aaff8ac0ae3]] are fixed by the spec because the command arrived after the flag vocabulary was settled. [[e4ce2bde9c43]] is not an upsert, because a command that either creates or changes depending on what the tree already holds answers what a run did with the tree's prior state rather than with its name. — [[a7cae44ae9cb]], [[a7b5c30e371b]], [[2b7d98d54768]], [[c267fdc3b071]], [[2f0fdee8df51]], [[0e145f35de3d]], [[ea99f8b8e858]], [[00f590f6aa7a]], [[f9a0e169f579]], [[f5dbc7de5839]], [[4c5269de6a55]], [[43a7aef727de]], [[c370fb5ea816]], [[af3ae44dd0c6]], [[891720364479]], [[f93c9f0d7ea1]], [[54e9029222ca]], [[7173b51c9ba5]], [[54a58fe2e98b]], [[0211f44eb870]], [[1c7464a9041b]], [[1f91e07782b9]], [[1a25a4451725]], [[f73b0f244590]]"
+      "text": "Accepting the reference fields as a convenience would leave two commands able to write the same array, which would let it be edited without the graph checks the edge commands apply. — [[d0d2619812f1]]"
     },
     {
-      "id": "16368ca3ef4c",
-      "name": "9dbaa87f0331",
-      "owner": "e4ce2bde9c43",
+      "id": "4e52d0c7f8f3",
+      "name": "8e52404abd48",
+      "owner": "6b69d1984dbe",
       "kind": "statement",
-      "text": "The authoring command for adding a node.",
-      "slot": "usage"
+      "text": "[[1aaff8ac0ae3]] refuses a field the node's type does not declare, naming the fields it does declare, as the validator's `schema` entry for an undeclared property carries them."
     },
     {
-      "id": "59453fe8dd3e",
-      "name": "f23263981610",
-      "owner": "d0f7520b4171",
+      "id": "42ed3a9fa4c3",
+      "name": "eea083c719a7",
+      "owner": "6b69d1984dbe",
       "kind": "statement",
-      "text": "The authoring command for removing a node.",
-      "slot": "usage"
+      "text": "`description` is the one module field that [[1aaff8ac0ae3]] sets: on a module id, every other field and `--unset` are refused as owned by the hand edit, of the `project.json` entry and the `module.json`, which the fix names."
     },
     {
-      "id": "b5298b98abe5",
-      "name": "5033db541835",
-      "owner": "1035b507e2d9",
+      "id": "34174ab778f3",
+      "name": "786b45e05f98",
+      "owner": "6b69d1984dbe",
       "kind": "statement",
-      "text": "The authoring command for renaming a node.",
-      "slot": "usage"
+      "text": "A module is described twice, by its entry in `project.json` and by its own `module.json`, and [[1aaff8ac0ae3]] writes the one value of `description` identically to both."
     },
     {
-      "id": "4326307e7f64",
-      "name": "3090e95f78f4",
-      "owner": "b0aa34fa5593",
+      "id": "d575297ae214",
+      "name": "8e6f39ff1b7d",
+      "owner": "6b69d1984dbe",
+      "kind": "rationale",
+      "text": "The two descriptions then never disagree, while two hand edits let them drift apart. — [[34174ab778f3]]"
+    },
+    {
+      "id": "9ecf11b254e2",
+      "name": "12dbf79a73d5",
+      "owner": "6b69d1984dbe",
       "kind": "statement",
-      "text": "The authoring command for adding a reference field entry.",
-      "slot": "usage"
+      "text": "Setting a field to the value it already holds, or unsetting a field that is absent, changes nothing: [[1aaff8ac0ae3]] exits 0 and says that the field already holds the value, or that it is absent."
     },
     {
-      "id": "54d28336e69d",
-      "name": "61acd6186206",
-      "owner": "b2f2dd8e0dfc",
+      "id": "6d9415a5eec6",
+      "name": "6295bed4d05e",
+      "owner": "6b69d1984dbe",
       "kind": "statement",
-      "text": "The authoring command for removing a reference field entry.",
-      "slot": "usage"
+      "text": "Every JSON file that a writing command writes is in one canonical form: two-space indent, the profile's key order for node fields, and arrays in declaration order."
     },
     {
-      "id": "afc33bbdeba0",
-      "name": "96daaf009fea",
-      "owner": "eecc2fb02918",
+      "id": "e31a02e5c89f",
+      "name": "d66e2bf61780",
+      "owner": "6b69d1984dbe",
       "kind": "statement",
-      "text": "The authoring command for scaffolding a content leaf.",
-      "slot": "usage"
+      "text": "The reformat that a hand-formatted file gets on its first write by [[cb8ef2b70999]] or [[e26d5ac76610]] moves no hash, and [[d487fc9c4fa5]] reports nothing for it, because hashes and merkle leaves are computed from field values, not bytes."
     },
     {
-      "id": "9b4bb0e4fbae",
-      "name": "0473196bae8f",
-      "owner": "574e8085f3c9",
+      "id": "90bca7d09b01",
+      "name": "a465797b2433",
+      "owner": "cb8ef2b70999",
       "kind": "statement",
-      "text": "The authoring command for reading the resolved profile.",
-      "slot": "usage"
+      "text": "The contract of [[cb8ef2b70999]] is the requirement \"Add and remove nodes by profile\" for adding and removing a node, and the requirement \"Set declared field values\" for changing a declared value on a node that exists."
     },
     {
-      "id": "0aae08a542d2",
-      "name": "01719702b904",
-      "owner": "e205f67eb446",
+      "id": "da65fa3f5e0c",
+      "name": "4f84b4584c1a",
+      "owner": "cb8ef2b70999",
       "kind": "statement",
-      "text": "The authoring command for migrating a spec's format.",
-      "slot": "usage"
+      "text": "[[cb8ef2b70999]] is the one place where a new node's array, id and content path are decided."
     },
     {
-      "id": "08f7817b244c",
-      "name": "682378f6bf9a",
-      "owner": "1aaff8ac0ae3",
+      "id": "954436c90b7a",
+      "name": "a7dba24797c9",
+      "owner": "cb8ef2b70999",
+      "kind": "rationale",
+      "text": "Nothing about the placement is then the caller's to get wrong. — [[da65fa3f5e0c]]"
+    },
+    {
+      "id": "fdca5f2039b8",
+      "name": "392dd518cef7",
+      "owner": "14b673e2a502",
       "kind": "statement",
-      "text": "The authoring command for setting a node's declared field values.",
-      "slot": "usage"
+      "text": "The contract of [[14b673e2a502]] is the requirement \"Rename a node as one transaction\"."
     },
     {
-      "id": "8224908ce38a",
-      "name": "b03886c00398",
+      "id": "fddd3e5e8b4e",
+      "name": "ed598ddde1bf",
+      "owner": "14b673e2a502",
+      "kind": "statement",
+      "text": "Which mentions the vocabulary sweep finds is the sweep's own rule, stated with [[d487fc9c4fa5]]; [[14b673e2a502]] promises only the typed links and the file."
+    },
+    {
+      "id": "f9ba4f1fd031",
+      "name": "7a4d8d71e146",
+      "owner": "e26d5ac76610",
+      "kind": "statement",
+      "text": "The contract of [[e26d5ac76610]] is the requirement \"Edit reference fields with graph checks\"."
+    },
+    {
+      "id": "cc4583802e84",
+      "name": "57b5cfb4f1b9",
+      "owner": "e26d5ac76610",
+      "kind": "statement",
+      "text": "Before the file is touched, [[e26d5ac76610]] runs on the one entry the four checks that make the edit safe, asking the resolved profile and the tree."
+    },
+    {
+      "id": "751d50ff54c1",
+      "name": "5bbb4a753953",
+      "owner": "e26d5ac76610",
+      "kind": "statement",
+      "text": "The cycle check of an edge edit is the fifth check and comes after the four of [[e26d5ac76610]], which holds no cycle logic of its own."
+    },
+    {
+      "id": "a73a6d7e7151",
+      "name": "3b5bcbdcdc61",
+      "owner": "e26d5ac76610",
+      "kind": "statement",
+      "text": "[[e26d5ac76610]] carries `requires_module` as the frame's own field on the module entry in `project.json`, with the target type `module`."
+    },
+    {
+      "id": "0ffbb04809ce",
+      "name": "082013de7365",
+      "owner": "b1a81efbd240",
+      "kind": "statement",
+      "text": "The contract of [[b1a81efbd240]] is the requirement \"Scaffold content leaves\"."
+    },
+    {
+      "id": "e784fd52e2bc",
+      "name": "672f77dfab08",
+      "owner": "b1a81efbd240",
+      "kind": "statement",
+      "text": "Scaffolding changes no JSON, so what [[b1a81efbd240]] takes from [[b9e7b96f6aa7]] is the write report's shape and the parity check on the tree."
+    },
+    {
+      "id": "4f7b3268fba4",
+      "name": "4426a4810831",
+      "owner": "62468f3bab3c",
+      "kind": "statement",
+      "text": "The contract of [[62468f3bab3c]] is the requirement \"Show the resolved profile\"."
+    },
+    {
+      "id": "dc141cfe93d3",
+      "name": "f7cd4bcb1fe6",
+      "owner": "62468f3bab3c",
+      "kind": "statement",
+      "text": "[[62468f3bab3c]] writes nothing, reports no obligations and never touches [[b9e7b96f6aa7]]."
+    },
+    {
+      "id": "1780dd57e747",
+      "name": "b1920c0fad41",
+      "owner": "b9b80a158949",
+      "kind": "statement",
+      "text": "[[b9b80a158949]] is the mechanical half of the migration that the format-version contract promises. Its own contract is the requirement \"Migrate a spec to the current format\"."
+    },
+    {
+      "id": "1f665da75bef",
+      "name": "1e51b6507b4b",
+      "owner": "b9e7b96f6aa7",
+      "kind": "statement",
+      "text": "[[b9e7b96f6aa7]] answers two questions about a change: whether it may be written, which is the requirement \"Refusals name the fix\", and what writing it obliges, which is the requirement \"Report obligations before writing\"."
+    },
+    {
+      "id": "9ffb863fa197",
+      "name": "919437c69ad8",
+      "owner": "b9e7b96f6aa7",
+      "kind": "statement",
+      "text": "The validator's checkers that [[b9e7b96f6aa7]] runs are [[651d5315eebf]] for conformance of the composed documents, [[00beeeda5ddd]] for id derivation, uniqueness and reference integrity, [[c6c770a59d68]] for acyclicity of every cycle-checked field, the `link` check, a check of the validator's pipeline that no component owns, for every typed link in every leaf, [[6391fca96e9c]] for format v1 conformance of every module that carries a units file, and, for declarability, the same name tokenization that the validator applies."
+    },
+    {
+      "id": "6592c6595a4c",
+      "name": "44403038dc2f",
+      "owner": "b9e7b96f6aa7",
+      "kind": "statement",
+      "text": "The validator's checkers take a loaded spec, an in-memory tree, rather than a directory, and [[528f91e5fb7d]] is the caller that loads it from disk."
+    },
+    {
+      "id": "5932970588a2",
+      "name": "ad0c181833f4",
+      "owner": "b9e7b96f6aa7",
+      "kind": "statement",
+      "text": "A refusal costs one validation pass over each state, the one before and the one after."
+    },
+    {
+      "id": "91c9675f6b59",
+      "name": "4dfe0e38a479",
+      "owner": "b9e7b96f6aa7",
+      "kind": "statement",
+      "text": "The before-and-after pair is the tree as read from disk, which is the previous command's result and not the baseline snapshot, and the tree as the worker left it in memory, about to be written, both hashed the way [[d487fc9c4fa5]] hashes them."
+    },
+    {
+      "id": "42ae53d7bc6f",
+      "name": "3aa6793f979c",
+      "owner": "b9e7b96f6aa7",
+      "kind": "statement",
+      "text": "[[b9e7b96f6aa7]] carries no profile knowledge of its own beyond what the checkers and the completeness rules already read from the resolved profile handed to it."
+    },
+    {
+      "id": "884acda101e6",
+      "name": "14cd076c1ef1",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "[[1f9fec7c42f6]] holds the CLI entry points of the authoring surface, which has nine commands: [[e4ce2bde9c43]], [[1aaff8ac0ae3]], [[d0f7520b4171]], [[1035b507e2d9]], [[b0aa34fa5593]], [[b2f2dd8e0dfc]], [[eecc2fb02918]], [[574e8085f3c9]] and [[e205f67eb446]]."
+    },
+    {
+      "id": "6a189d288802",
+      "name": "8d1b7b6b1899",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "The worker of [[e4ce2bde9c43]], [[1aaff8ac0ae3]] and [[d0f7520b4171]] is [[cb8ef2b70999]], that of [[1035b507e2d9]] is [[14b673e2a502]], that of [[b0aa34fa5593]] and [[b2f2dd8e0dfc]] is [[e26d5ac76610]], that of [[eecc2fb02918]] is [[b1a81efbd240]], that of [[574e8085f3c9]] is [[62468f3bab3c]], and that of [[e205f67eb446]] is [[b9b80a158949]]."
+    },
+    {
+      "id": "38bd02d91b5a",
+      "name": "a8a7ae879456",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "The exit codes of the authoring commands belong to [[1f9fec7c42f6]]."
+    },
+    {
+      "id": "3253f141e09d",
+      "name": "b217568d35f5",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "cobra stops at command construction in `cmd/spex`: in the author module it reaches [[1f9fec7c42f6]] and nothing else."
+    },
+    {
+      "id": "458668752f6f",
+      "name": "a4d5eb9c17a4",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "The author module reads the resolved profile through the schema module."
+    },
+    {
+      "id": "76873242d95a",
+      "name": "288fd3c6e22d",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "No authoring command reads or writes `.spex/`, needs an initialised project or runs a subprocess."
+    },
+    {
+      "id": "504ed8f9c737",
+      "name": "afb2883ab541",
+      "owner": "1f9fec7c42f6",
+      "kind": "rationale",
+      "text": "No step of the authoring flow can then move a baseline. — [[76873242d95a]]"
+    },
+    {
+      "id": "c8a7b41ec17d",
+      "name": "37768cdd327e",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "Each of the groupings `spex node`, `spex edge`, `spex leaf` and `spex profile`, when it is run bare, prints its grouping's help and exits with [[f5ad8c13d9d8]]."
+    },
+    {
+      "id": "83394b7b0751",
+      "name": "6ef493e390c7",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "No authoring grouping is declared as an api, because a bare one runs nothing and carries no contract, and because a grouping owns nothing that a child does not: a node for it would carry no identity that a child does not already carry as its first two words."
+    },
+    {
+      "id": "d0eed15f82a0",
+      "name": "3002de23efdd",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "A child added under an existing grouping adds no constructor to the root's registration list."
+    },
+    {
+      "id": "36d7e502a13b",
+      "name": "2ee9b631069c",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "Each of the nine authoring commands is declared as an api in the author module, the module that owns the entry points."
+    },
+    {
+      "id": "f27a22ae5529",
+      "name": "6c5484ccbd94",
+      "owner": "1f9fec7c42f6",
+      "kind": "rationale",
+      "text": "This is what lets `provided_by` stay module-local. — [[36d7e502a13b]]"
+    },
+    {
+      "id": "448ed1064afa",
+      "name": "b6ff99a85917",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "Every authoring command has help, and `--help` exits with [[f5ad8c13d9d8]] on each of them as well as on `spex node` and `spex edge`."
+    },
+    {
+      "id": "687473844807",
+      "name": "ef0e518702c8",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "Every authoring command is registered: `spex --help` lists `node`, `edge`, `leaf`, `profile` and `migrate` among the subcommands, `spex node --help` lists `add`, `set`, `remove` and `rename`, `spex edge --help` lists `add` and `remove`, `spex leaf --help` lists `scaffold`, and `spex profile --help` lists `show`."
+    },
+    {
+      "id": "ebe990b3a116",
+      "name": "0dcf6cd20bed",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "The declared name of an authoring api is its invocation string alone; flags sit behind the name."
+    },
+    {
+      "id": "a4d0ba3ff871",
+      "name": "4012fcc29a57",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "The `description` of an api records its surface, the flag vocabulary and any change of it included, because an api has no content file and no other field that records the surface."
+    },
+    {
+      "id": "8743af9e9963",
+      "name": "089f8df58eaa",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "Every authoring command honours `--spec-dir` by reading and writing under the directory it names alone."
+    },
+    {
+      "id": "fd1720684d5a",
+      "name": "f8996a178c19",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "The authoring commands have three exit codes, [[f5ad8c13d9d8]], [[b6f7f6ccf36f]] and [[b69ec2865303]], in the documented shape that the project requirement \"Composable\" asks for and with the values that [[ca0f477fdded]] documents for the same meanings."
+    },
+    {
+      "id": "749f8e9de193",
+      "name": "196e75c6f312",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "An authoring command exits with [[b6f7f6ccf36f]] on an input validation error, and stderr then names the input that failed. A missing flag and a spec directory that holds no `project.json` are such errors before any worker runs, and a malformed flag is one too."
+    },
+    {
+      "id": "cbea2df2fd72",
+      "name": "a44132ec3919",
+      "owner": "1f9fec7c42f6",
+      "kind": "rationale",
+      "text": "The input failed, and nothing about the spec was judged. — [[749f8e9de193]], [[e41876a9ec68]]"
+    },
+    {
+      "id": "e41876a9ec68",
+      "name": "5ee26b3b33b0",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "A malformed or out-of-range `spec/profile.json` is an input validation error too: it fails every command of the author module at resolution, exactly as it fails [[528f91e5fb7d]], with the one message that the schema module owns, which gives the file, its version and the supported range."
+    },
+    {
+      "id": "a04e7c55ee7f",
+      "name": "8299f05d73d4",
+      "owner": "1f9fec7c42f6",
+      "kind": "rationale",
+      "text": "The input of an ownership refusal was well-formed, which rules out [[b6f7f6ccf36f]]. — [[bbc931ebce68]]"
+    },
+    {
+      "id": "2bffd1c6f991",
+      "name": "b39dd6eb3dde",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "The authoring commands have no exit code for a directory that is not a spex project, because they run no pre-flight."
+    },
+    {
+      "id": "6c753589c729",
+      "name": "f2c3193183b4",
+      "owner": "1f9fec7c42f6",
+      "kind": "rationale",
+      "text": "An uninitialised adopter is the intended first use of the authoring commands: a spec is authored, migrated and validated before it is ever initialised. — [[2bffd1c6f991]], [[76873242d95a]]"
+    },
+    {
+      "id": "738e732d8c9f",
+      "name": "9d944778bcb8",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "Each run of an authoring command puts one machine-readable JSON document on stdout, the write report and the profile document of [[574e8085f3c9]] alike, with no prose and nothing else around it, compact when piped and pretty-printed on a terminal."
+    },
+    {
+      "id": "208ab76a56d8",
+      "name": "f6ccdba20682",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "The write report that [[1f9fec7c42f6]] prints when a writing command succeeds holds what was written, by file."
+    },
+    {
+      "id": "73535a45e74b",
+      "name": "51b4c13804d3",
+      "owner": "1f9fec7c42f6",
+      "kind": "rationale",
+      "text": "The report is the only prose-free channel that the authoring skills read, so a fact that a skill needs is a key in it rather than a sentence. A caller feeding the vocabulary sweep likewise reads the retired name from the document rather than from prose. — [[0bee983505b3]], [[5320fd149eff]]"
+    },
+    {
+      "id": "1e785de2f5b2",
+      "name": "522f828d64ef",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "A run of an authoring command is deterministic: the same tree, command and arguments give the same files and the same stdout, a unit's drawn token aside."
+    },
+    {
+      "id": "338923954f99",
+      "name": "ad0672603f9b",
+      "owner": "1f9fec7c42f6",
+      "kind": "statement",
+      "text": "The exit code, and never a message, is what a caller of an authoring command branches on."
+    },
+    {
+      "id": "02028bb0c29c",
+      "name": "152089666aca",
       "owner": "f72baab0289d",
-      "kind": "data",
-      "text": "digraph authoring_flow {\n    \"proposal\"                 [style=dashed];\n    \"62468f3bab3c\"             [label=\"ProfileInspector\\n62468f3b\"];\n    \"1f9fec7c42f6\"             [label=\"AuthorCommands\\n1f9fec7c\"];\n    \"cb8ef2b70999\"             [label=\"NodeEditor\\ncb8ef2b7\"];\n    \"14b673e2a502\"             [label=\"NodeRenamer\\n14b673e2\"];\n    \"e26d5ac76610\"             [label=\"EdgeEditor\\ne26d5ac7\"];\n    \"b1a81efbd240\"             [label=\"LeafScaffolder\\nb1a81efb\"];\n    \"b9b80a158949\"             [label=\"Migrator\\nb9b80a15\"];\n    \"b9e7b96f6aa7\"             [label=\"ObligationReporter\\nb9e7b96f\"];\n    \"spec/ on disk\"            [style=dashed];\n    \"prose, by hand\"           [style=dashed];\n    \"spex validate\"            [style=dashed];\n\n    \"proposal\"       -> \"1f9fec7c42f6\"  [label=\"1. the agent reads it\"];\n    \"1f9fec7c42f6\"   -> \"62468f3bab3c\"  [label=\"2. profile show\"];\n    \"62468f3bab3c\"   -> \"1f9fec7c42f6\"  [label=\"resolved profile, JSON\"];\n    \"1f9fec7c42f6\"   -> \"b9b80a158949\"  [label=\"0. migrate, adopters only\"];\n    \"1f9fec7c42f6\"   -> \"cb8ef2b70999\"  [label=\"3. node add / set / remove\"];\n    \"1f9fec7c42f6\"   -> \"14b673e2a502\"  [label=\"3. node rename\"];\n    \"1f9fec7c42f6\"   -> \"e26d5ac76610\"  [label=\"4. edge add / remove\"];\n    \"1f9fec7c42f6\"   -> \"b1a81efbd240\"  [label=\"5. leaf scaffold\"];\n    \"cb8ef2b70999\"   -> \"b1a81efbd240\"  [label=\"content-bearing node\"];\n    \"cb8ef2b70999\"   -> \"b9e7b96f6aa7\"  [label=\"after-state\"];\n    \"14b673e2a502\"   -> \"b9e7b96f6aa7\"  [label=\"after-state\"];\n    \"e26d5ac76610\"   -> \"b9e7b96f6aa7\"  [label=\"after-state\"];\n    \"b1a81efbd240\"   -> \"b9e7b96f6aa7\"  [label=\"after-state\"];\n    \"b9b80a158949\"   -> \"b9e7b96f6aa7\"  [label=\"after-state\"];\n    \"b9e7b96f6aa7\"   -> \"1f9fec7c42f6\"  [label=\"refuse: fix | accept: obligations\"];\n    \"cb8ef2b70999\"   -> \"spec/ on disk\"  [label=\"write, on accept\"];\n    \"14b673e2a502\"   -> \"spec/ on disk\"  [label=\"write, on accept\"];\n    \"e26d5ac76610\"   -> \"spec/ on disk\"  [label=\"write, on accept\"];\n    \"b1a81efbd240\"   -> \"spec/ on disk\"  [label=\"write, on accept\"];\n    \"b9b80a158949\"   -> \"spec/ on disk\"  [label=\"write, on accept\"];\n    \"spec/ on disk\"  -> \"prose, by hand\" [label=\"6. scaffolded leaves\"];\n    \"prose, by hand\" -> \"spex validate\"  [label=\"7.\"];\n    \"spex validate\"  -> \"1f9fec7c42f6\"   [label=\"8. errors → next command\"];\n}",
-      "lang": "dot"
+      "kind": "statement",
+      "text": "In the authoring flow a change proposal becomes a validated spec through the commands."
     },
     {
-      "id": "5ee3c78197a8",
-      "name": "bcc67873c66e",
+      "id": "d67c3148930d",
+      "name": "8439feeef4ee",
       "owner": "f72baab0289d",
       "kind": "statement",
-      "text": "**Into a worker**: for an add, a type, a name, a module and field values, a unit's placement following its owner; for a set, an id with values to set, names to unset, or both; for edges, a source id, a field name and a target id; for a rename, an id and a new name; for a scaffold, an id. Every id is a 12-character identity hash and every type and field name is read from the resolved profile."
+      "text": "The leaf item that the caller of a unit's add names, where one is named, travels to the worker beside the field values, never among them."
     },
     {
-      "id": "db4d165b2c05",
-      "name": "4d20be4f741a",
-      "owner": "f72baab0289d",
-      "kind": "statement",
-      "text": "**Out of the reporter**: either a refusal, the validator's entry list, each entry carrying `check`, `message`, `path` and a fix, or an acceptance carrying obligations: the completeness checker's entries and any validator finding the change leaves open."
-    },
-    {
-      "id": "3e1b44f1e3cc",
-      "name": "76ff539353a9",
-      "owner": "f72baab0289d",
-      "kind": "statement",
-      "text": "**On stdout**: one JSON document per run. A refusal's error document, or a write report carrying the files written, the obligations, for a rename the retired name, and for an edge add that displaced a cardinality-one target the replaced target; for [[574e8085f3c9]], the resolved profile itself. Compact when piped, pretty-printed on a terminal."
-    },
-    {
-      "id": "f39f0ea03710",
-      "name": "82097fb7f18b",
-      "owner": "f72baab0289d",
-      "kind": "statement",
-      "text": "A refusal at any write leaves the tree byte-identical and exits with the contract-refusal code; the agent applies the fix and reissues. A missing flag or a directory without `project.json` is an input error, raised before any worker runs. A malformed or out-of-range profile fails every command at resolution, exactly as it fails [[528f91e5fb7d]]. Nothing in this flow reads or writes `.spex/`, [[574e8085f3c9]] included, and a session of commands over an uninitialised adopter is the intended first use."
-    },
-    {
-      "id": "66a4f8062d3a",
-      "name": "8e9a93613459",
+      "id": "cfc8c98294a8",
+      "name": "27e46e453124",
       "owner": "aa4656487ccd",
       "kind": "statement",
-      "text": "Integration and acceptance scenarios for [[cb8ef2b70999]], [[14b673e2a502]] and [[e26d5ac76610]] as [[e4ce2bde9c43]], [[1aaff8ac0ae3]], [[d0f7520b4171]], [[1035b507e2d9]], [[b0aa34fa5593]] and [[b2f2dd8e0dfc]] drive them. Every scenario runs a command over a fixture tree, then reads the tree back through [[528f91e5fb7d]] and [[d487fc9c4fa5]], because the property under test is that a command's write is indistinguishable from a correct hand edit."
+      "text": "The node editing tests are integration and acceptance scenarios for [[cb8ef2b70999]], [[14b673e2a502]] and [[e26d5ac76610]] as [[e4ce2bde9c43]], [[1aaff8ac0ae3]], [[d0f7520b4171]], [[1035b507e2d9]], [[b0aa34fa5593]] and [[b2f2dd8e0dfc]] drive them."
     },
     {
-      "id": "aa0d463fed35",
-      "name": "8e86003a05da",
+      "id": "872366599fe2",
+      "name": "04c37c9b6d7a",
       "owner": "aa4656487ccd",
       "kind": "statement",
-      "text": "A fixture spec under a temporary directory, built once per scenario from a committed copy:"
+      "text": "Every node editing scenario runs a command over a fixture tree, then reads the tree back through [[528f91e5fb7d]] and [[d487fc9c4fa5]], run as `spex validate --spec-dir tmp/spec/` and `spex diff --spec-dir tmp/spec/ --json` against a snapshot taken of the fixture before the command ran, because the property under test is that a command's write is indistinguishable from a correct hand edit."
     },
     {
-      "id": "0386fef87232",
-      "name": "7737e55b6e32",
+      "id": "c569fcb964fb",
+      "name": "3965b98a0aa2",
+      "owner": "aa4656487ccd",
+      "kind": "statement",
+      "text": "The node editing tests use a fixture spec under a temporary directory, `tmp/spec/`, built once per scenario from a committed copy."
+    },
+    {
+      "id": "ff75f45e3705",
+      "name": "e692b401dba1",
       "owner": "aa4656487ccd",
       "kind": "data",
       "text": "tmp/spec/\n  project.json          # two requirements: P1, and P2 declaring derivation pending; one module: alpha\n  alpha/\n    module.json         # requirement R1 (preq → project requirement P1)\n                        # components Comp1 (implements R1), Comp2 (uses Comp1)\n                        # test_section T1 describing Comp1 and Comp2\n                        # api \"demo run\" provided_by Comp1\n    arch_comp1.md       # links [[R1]] and is linked from arch_comp2.md\n    arch_comp2.md       # links [[Comp1]]\n    test_t1.md          # links [[Comp1]] and [[Comp2]]",
       "lang": "text"
     },
     {
-      "id": "cf1e2e3ff421",
-      "name": "7f195eb6fbca",
+      "id": "80ef7cfb89ce",
+      "name": "0108fbddba91",
       "owner": "aa4656487ccd",
       "kind": "statement",
-      "text": "The fixture has no `spec/profile.json`, so the default profile applies, and no `.spex/` directory, as the authoring commands need none. Every command is invoked as `spex <command> --spec-dir tmp/spec/`; where a scenario reads the tree back, `spex validate --spec-dir tmp/spec/` and `spex diff --spec-dir tmp/spec/ --json` are run against a snapshot taken of the fixture before the command ran. A refusal is asserted on three things together: its non-zero exit, no byte of the tree changed, and an error document on stdout whose `fix` field is what the scenario names."
+      "text": "The fixture of the node editing tests has no `spec/profile.json`."
     },
     {
-      "id": "f1f9cab15a3e",
-      "name": "3e18047562d5",
+      "id": "4b4ba1a6d3d7",
+      "name": "b48c04190339",
       "owner": "aa4656487ccd",
       "kind": "statement",
-      "text": "The refusal scenarios check that a refusal's entries are the validator's through [[424df36c73ba]]: the command's refusal and the error `spex validate` gives over the hand copy must carry the same `check` value and the same message. An accepted write is checked in the accepting direction: `spex diff --json` over the hand copy against the fixture's snapshot must carry the entries the command printed under `obligations`, entry for entry."
+      "text": "The fixture of the node editing tests has no `.spex/` directory."
     },
     {
-      "id": "4cfada821dd9",
-      "name": "f62036c9bcef",
+      "id": "79ededae37ec",
+      "name": "fc3521c6782a",
       "owner": "aa4656487ccd",
       "kind": "statement",
-      "text": "**Given** the fixture, and a snapshot of it."
+      "text": "Every command of the node editing scenarios is invoked as `spex <command> --spec-dir tmp/spec/`."
     },
     {
-      "id": "0f2b82f5ec6e",
-      "name": "f11156f0f398",
+      "id": "4bdb8872feaa",
+      "name": "924b115246b7",
       "owner": "aa4656487ccd",
       "kind": "statement",
-      "text": "**Given** the fixture."
+      "text": "A refusal in the node editing tests is asserted on three things together: the exit status, the bytes of the tree, and the error document on stdout, whose `fix` field is compared with what the scenario names."
     },
     {
-      "id": "c481c81050ec",
-      "name": "568750155314",
+      "id": "39ece31323d7",
+      "name": "32c8636b80d1",
       "owner": "aa4656487ccd",
       "kind": "statement",
-      "text": "**Given** the fixture."
+      "text": "The refusal scenarios of the node editing tests share the parity oracle: the same change is applied by hand to a copy of the fixture, then [[528f91e5fb7d]] runs over the copy."
     },
     {
-      "id": "a9e699e02ca4",
-      "name": "5e7d5e499d91",
+      "id": "f1994a5a8643",
+      "name": "97e6ae2277ce",
       "owner": "aa4656487ccd",
       "kind": "statement",
-      "text": "**Given** the fixture."
+      "text": "For an accepted write the parity oracle reads the other way: [[d487fc9c4fa5]] with `--json`, run over the hand-edited copy against the fixture's snapshot, must carry the entries the command printed under `obligations`, entry for entry."
     },
     {
-      "id": "74d09b606c1f",
-      "name": "c285430b1b21",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture."
-    },
-    {
-      "id": "c7fa162e610c",
-      "name": "1a1abcedd393",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture."
-    },
-    {
-      "id": "cd03a7f3e4b3",
-      "name": "86dfccae16cb",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture."
-    },
-    {
-      "id": "464bef8e6075",
-      "name": "68b38be8d7cc",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture, and a snapshot of it."
-    },
-    {
-      "id": "2e57f927c83c",
-      "name": "e9aeb5bcc391",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture."
-    },
-    {
-      "id": "4d00486283d1",
-      "name": "1ed6b57f554c",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture, where Comp2 already uses Comp1."
-    },
-    {
-      "id": "a6e2f2481370",
-      "name": "c7a8fe37437b",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture, and a snapshot of it."
-    },
-    {
-      "id": "c32895f74d2f",
-      "name": "07b8c1dbd955",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture, and a snapshot of it."
-    },
-    {
-      "id": "2145a8c7d02b",
-      "name": "425e34909d3c",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture, where P1 carries `priority` `1`, and a snapshot of it."
-    },
-    {
-      "id": "e747e9d6f622",
-      "name": "f285bdc8d337",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture, where P2 declares `derivation: pending` and `spex validate` printed the `pending_derivation` note for it until a prior [[e4ce2bde9c43]] declared a module requirement R2 in `alpha` with `preq_id` P2 and a prior [[b0aa34fa5593]] made Comp2 implement R2 — after which the note is already gone, since it is printed for an underived pending requirement only; a snapshot taken after those two commands."
-    },
-    {
-      "id": "7ac2d40173c5",
-      "name": "6dcabd57586d",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture at `spec_version` 2 with an `alpha/claims.json` holding one statement owned by Comp1, `arch_comp1.md` and `arch_comp2.md` and `test_t1.md` rewritten as ordered leaves — Comp1's listing its statement — and a snapshot of it."
-    },
-    {
-      "id": "8178a9fa3db1",
-      "name": "cc42eeecb540",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the N22 tree after both runs, with T1's leaf listing the first new unit as a reference."
-    },
-    {
-      "id": "360cd3a50ffe",
-      "name": "376fccfcbaca",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the N22 tree after both runs, and a copy of the original fixture at `spec_version` 2 with no units file."
-    },
-    {
-      "id": "af8a05dbbff0",
-      "name": "928563640007",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture, whose `alpha` module carries one description in `project.json` and a different one in `alpha/module.json`, and a snapshot of it."
-    },
-    {
-      "id": "6df1376a8e7e",
-      "name": "4d18acefe765",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture with a second module `beta` declaring component `Other`."
-    },
-    {
-      "id": "45627fa4c1b9",
-      "name": "a25f58a25cf0",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture with `alpha/module.json` rewritten by hand as one line with four-space indentation, and a snapshot taken after that rewrite."
-    },
-    {
-      "id": "e719c8062f54",
-      "name": "26a813819e0a",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture with no `.spex/` directory, and a copy of it with an initialised, healthy `.spex/`."
-    },
-    {
-      "id": "181392b73d1d",
-      "name": "564b31dfd075",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture, where R1's `preq_id` holds P1, and a snapshot of it."
-    },
-    {
-      "id": "a817d107a546",
-      "name": "8484002dbc14",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture."
-    },
-    {
-      "id": "9818e6ff8c8f",
-      "name": "695621b7548f",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture."
-    },
-    {
-      "id": "8282e1a8cec4",
-      "name": "ed1ae5547de4",
-      "owner": "aa4656487ccd",
-      "kind": "statement",
-      "text": "**Given** the fixture, and a snapshot of it; R1's description is D."
-    },
-    {
-      "id": "0c8bb6c64061",
-      "name": "a1ea9084c4ee",
+      "id": "91390c9f943e",
+      "name": "3bd80197ac17",
       "owner": "491f9099c1dc",
       "kind": "statement",
-      "text": "The fixture of the [[aa4656487ccd]] — `tmp/spec/` with module `alpha`, components Comp1 and Comp2, test section T1 and api `demo run` — plus a second fixture, `tmp/custom/`, identical in layout but carrying a `spec/profile.json` at profile format version 2 whose types share no name with the defaults: a module-scoped content-bearing `endpoint` with content prefix `ep_` and leaf sections `Contract` and `Errors`, and a module-scoped `resource` with no leaf sections. Every command is invoked with `--spec-dir` naming the fixture. A skeleton is asserted by reading the file back: its first line, its `##` headings in order, and its placeholder lines."
+      "text": "The scenarios are integration and acceptance scenarios for [[b1a81efbd240]] and [[62468f3bab3c]] as [[eecc2fb02918]] and [[574e8085f3c9]] drive them, and for [[b1a81efbd240]] as [[e4ce2bde9c43]] drives it on its way through; the two components meet in every scenario."
     },
     {
-      "id": "8112e04ee98e",
-      "name": "bacbd51c7024",
+      "id": "52fc810d83ee",
+      "name": "2db8a9c80593",
       "owner": "491f9099c1dc",
       "kind": "statement",
-      "text": "**Given** `tmp/spec/` with `arch_comp2.md` deleted and `alpha/module.json` unchanged, so Comp2 is a declared component whose leaf is missing."
+      "text": "The first fixture is that of the node editing tests."
     },
     {
-      "id": "f789a037c8fb",
-      "name": "5d2808dd6553",
+      "id": "35a8cc6d8c2a",
+      "name": "96741d5dbc57",
       "owner": "491f9099c1dc",
       "kind": "statement",
-      "text": "**Given** `tmp/spec/` intact, where `arch_comp2.md` holds prose."
+      "text": "The second fixture, `tmp/custom/`, is identical in layout to `tmp/spec/` but carries a `spec/profile.json` at profile format version 2 whose types share no name with the defaults: a module-scoped content-bearing `endpoint` with content prefix `ep_` and leaf sections `Contract` and `Errors`, and a module-scoped `resource` with no leaf sections."
     },
     {
-      "id": "0c7e57e79157",
-      "name": "2f155da1578c",
+      "id": "cff73c7aa2bc",
+      "name": "59205c54a6cd",
       "owner": "491f9099c1dc",
       "kind": "statement",
-      "text": "**Given** `tmp/spec/` after L1."
+      "text": "Every command of the leaf and profile tests is invoked with `--spec-dir` naming the fixture."
     },
     {
-      "id": "e1d174e01f90",
-      "name": "fe5f24eacfeb",
+      "id": "89b6d84b7088",
+      "name": "78bd20f4da0e",
       "owner": "491f9099c1dc",
       "kind": "statement",
-      "text": "**Given** `tmp/custom/` with an `endpoint` node declared in `alpha/module.json` and no leaf on disk."
+      "text": "A skeleton is asserted by reading the file back: its first line, its `##` headings in order, and its placeholder lines."
     },
     {
-      "id": "d4876c76362c",
-      "name": "7f57dc7a245e",
-      "owner": "491f9099c1dc",
-      "kind": "statement",
-      "text": "**Given** `tmp/spec/` with no `spec/profile.json`."
-    },
-    {
-      "id": "dd494eaff97d",
-      "name": "d38dff03b036",
-      "owner": "491f9099c1dc",
-      "kind": "statement",
-      "text": "**Given** `tmp/spec/` with a `spec/profile.json` at `profile_version` 1 declaring the default types without `content_prefix` or `leaf_sections`, and a copy declaring `profile_version` 4."
-    },
-    {
-      "id": "af409a7fb1da",
-      "name": "e0c4e7863a85",
-      "owner": "491f9099c1dc",
-      "kind": "statement",
-      "text": "**Given** `tmp/spec/`."
-    },
-    {
-      "id": "dd3e20574f7c",
-      "name": "38f5001bc5e2",
-      "owner": "491f9099c1dc",
-      "kind": "statement",
-      "text": "**Given** `tmp/spec/`."
-    },
-    {
-      "id": "57a8acb457bd",
-      "name": "a09555d10f34",
-      "owner": "491f9099c1dc",
-      "kind": "statement",
-      "text": "**Given** `tmp/spec/` at `spec_version` 2 with an `alpha/claims.json` holding one statement owned by Comp1, `arch_comp1.md` and `test_t1.md` rewritten as ordered leaves — Comp1's listing its statement — and `arch_comp2.md` deleted."
-    },
-    {
-      "id": "4fb7ec7c5566",
-      "name": "bc7be82c6c45",
+      "id": "7bee37dd9180",
+      "name": "3db624fa3f95",
       "owner": "89c1779ef94c",
       "kind": "statement",
-      "text": "Acceptance scenarios for [[b9b80a158949]] as [[e205f67eb446]] drives it over the fixture spec trees below, read back through [[528f91e5fb7d]] and [[d487fc9c4fa5]]."
+      "text": "The acceptance scenarios for [[b9b80a158949]] drive it through [[e205f67eb446]] over pre-versioning spec trees and read the results back through [[528f91e5fb7d]] and [[d487fc9c4fa5]]."
     },
     {
-      "id": "607ebee45f29",
-      "name": "f747abeb0e7e",
+      "id": "1a9aebf4c925",
+      "name": "afeb9216a225",
       "owner": "89c1779ef94c",
       "kind": "statement",
-      "text": "Four fixture trees under a temporary directory, each with no `.spex/` and no `spec/profile.json`:"
+      "text": "The setup has four fixture trees under a temporary directory, each with no `.spex/` and no `spec/profile.json`."
     },
     {
-      "id": "576ee789f844",
-      "name": "9899aaa5fd29",
+      "id": "9354ea85a14c",
+      "name": "ee9dbae584a2",
       "owner": "89c1779ef94c",
       "kind": "statement",
-      "text": "`tmp/titled/` — a spec whose requirements, at both scopes, carry `title` instead of `name`, and whose `project.json` has no `spec_version`."
+      "text": "The fixture `tmp/titled/` is a spec whose requirements, at both scopes, carry `title` instead of `name`, and whose `project.json` has no `spec_version`."
     },
     {
-      "id": "a84dda053d6e",
-      "name": "42c3231ae23c",
+      "id": "a4bc244ff6dc",
+      "name": "d3fe1d82201e",
       "owner": "89c1779ef94c",
       "kind": "statement",
-      "text": "`tmp/legacy/` — `tmp/titled/` plus an `impl_sections` array on module `alpha` with two entries whose `content` paths resolve to `impl_a.md` and `impl_b.md`, and a `milestones` array in `project.json`."
+      "text": "The fixture `tmp/legacy/` is `tmp/titled/` plus an `impl_sections` array on module `alpha`, with two entries whose `content` paths resolve to `impl_a.md` and `impl_b.md`, and a `milestones` array in `project.json`."
     },
     {
-      "id": "2c688b02f55f",
-      "name": "ecd85e5b2c60",
+      "id": "b7f78d0a47bb",
+      "name": "a10c02748480",
       "owner": "89c1779ef94c",
       "kind": "statement",
-      "text": "`tmp/v1/` — a valid spec format version 1 tree, `spec_version: 1` stamped, carrying no units file."
+      "text": "The fixture `tmp/v1/` is a spec format version 1 tree, stamped `spec_version: 1` and carrying no units file."
     },
     {
-      "id": "93272b639f90",
-      "name": "63c86303e993",
+      "id": "6bee4c46e79f",
+      "name": "564bad8bec96",
       "owner": "89c1779ef94c",
       "kind": "statement",
-      "text": "`tmp/current/` — `tmp/v1/` stamped `spec_version: 2`."
+      "text": "The fixture `tmp/current/` is `tmp/v1/` stamped `spec_version: 2`."
     },
     {
-      "id": "ad7c84590521",
-      "name": "d759788e74bf",
+      "id": "14842517b5a5",
+      "name": "b346558b094e",
       "owner": "89c1779ef94c",
       "kind": "statement",
-      "text": "Every command is invoked as `spex migrate --spec-dir <fixture>`. Before a scenario's run over a fixture as set up, `spex validate` over it is recorded, the baseline for validation after migration: `tmp/titled/` and `tmp/legacy/` fail it with `schema` errors, and `tmp/v1/` and `tmp/current/` pass."
+      "text": "Every command is invoked as `spex migrate --spec-dir <fixture>`."
     },
     {
-      "id": "bc83041fdb60",
-      "name": "8ef8b57789ca",
+      "id": "f1c1ce2e7695",
+      "name": "f65ba4509c32",
       "owner": "89c1779ef94c",
       "kind": "statement",
-      "text": "**Given** `tmp/titled/`."
+      "text": "Before each run, the result of [[528f91e5fb7d]] over the fixture is recorded; `tmp/v1/` and `tmp/current/` pass it."
     },
     {
-      "id": "8df6b520c704",
-      "name": "bfb98f17de91",
-      "owner": "89c1779ef94c",
-      "kind": "statement",
-      "text": "**Given** `tmp/legacy/`."
-    },
-    {
-      "id": "d3cf729160e2",
-      "name": "5bcc0bf8e3da",
-      "owner": "89c1779ef94c",
-      "kind": "statement",
-      "text": "**Given** `tmp/titled/` after M1."
-    },
-    {
-      "id": "a71b2c86fb4a",
-      "name": "c397b33778c1",
-      "owner": "89c1779ef94c",
-      "kind": "statement",
-      "text": "**Given** `tmp/current/`."
-    },
-    {
-      "id": "e1fee39b332d",
-      "name": "8ff7b0eb62e2",
-      "owner": "89c1779ef94c",
-      "kind": "statement",
-      "text": "**Given** `tmp/v1/`."
-    },
-    {
-      "id": "30f1db2b7e84",
-      "name": "811b24a87f01",
-      "owner": "89c1779ef94c",
-      "kind": "statement",
-      "text": "**Given** `tmp/titled/` with one module requirement additionally lacking `preq_id`."
-    },
-    {
-      "id": "b6fb94b89bc9",
-      "name": "c3fc5a8bf119",
-      "owner": "89c1779ef94c",
-      "kind": "statement",
-      "text": "**Given** `tmp/legacy/` with no `.spex/`, and a copy carrying a healthy `.spex/`."
-    },
-    {
-      "id": "a36daae68b92",
-      "name": "aaa7bc52a1ee",
+      "id": "af41a6034b4c",
+      "name": "5b508cee7030",
       "owner": "31212f1a9d20",
       "kind": "statement",
-      "text": "The fixture of the node editing tests — `tmp/spec/` with project requirements P1 and P2 (P2 declaring derivation pending), module `alpha`, requirement R1 deriving from P1, components Comp1 and Comp2, test section T1 and api `demo run` — with a snapshot taken before each scenario so that `spex diff --spec-dir tmp/spec/ --json` afterwards reports the change the command made. The two oracles every scenario is read against:"
+      "text": "The obligation tests are acceptance scenarios for [[b9e7b96f6aa7]] as every writing command drives it."
     },
     {
-      "id": "8c0987543679",
-      "name": "cc660edadb0a",
+      "id": "2dc71b9dddcb",
+      "name": "34a24263c60b",
       "owner": "31212f1a9d20",
       "kind": "statement",
-      "text": "**Parity**: the parity oracle. A command's refusal is compared with the error `spex validate` gives on the hand copy, same `check` and same message; a command's write is compared with the findings on the hand copy."
+      "text": "The fixture of the obligation tests is that of the node editing tests."
     },
     {
-      "id": "ad565c11dcbf",
-      "name": "ffc1a49bdc33",
+      "id": "5b816249ce4c",
+      "name": "ce81d581af25",
       "owner": "31212f1a9d20",
       "kind": "statement",
-      "text": "**Obligations**: `spex diff --json`'s `errors` array after the write is compared, entry for entry, with the completeness entries the command printed under `obligations` on stdout; a validator finding an accepted change leaves open, such as O5's `requirement_coverage`, is looked for under `obligations` alone, not in `spex diff`'s `errors`. The comparison is made for a command run over the tree the snapshot recorded; O3 runs a second command without a fresh snapshot."
+      "text": "A snapshot of the fixture is taken before each scenario, so that `spex diff --spec-dir tmp/spec/ --json` afterwards reports the change the command made."
     },
     {
-      "id": "4051a2bd2605",
-      "name": "c034f3d7d25d",
+      "id": "3721f73f2082",
+      "name": "0bdf9e3911fe",
       "owner": "31212f1a9d20",
       "kind": "statement",
-      "text": "**Given** the fixture, where Comp1 implements R1 and nothing implements anything else."
+      "text": "Every scenario is read against two oracles, the parity oracle and the obligations oracle."
     },
     {
-      "id": "93fc3104f184",
-      "name": "a5f0fa8a2d5c",
+      "id": "85f3b3648e2c",
+      "name": "b8f8d09672f5",
       "owner": "31212f1a9d20",
       "kind": "statement",
-      "text": "**Given** the fixture."
+      "text": "The parity oracle is that of the node editing tests, and its result is compared with the command's refusal or with the tree the command wrote."
     },
     {
-      "id": "fda9c7a24d48",
-      "name": "f509ae8730e7",
+      "id": "76539e7265e2",
+      "name": "afd5aa011dad",
       "owner": "31212f1a9d20",
       "kind": "statement",
-      "text": "**Given** the fixture after O1, with no snapshot taken between."
+      "text": "The obligations oracle compares, after the write, the `errors` array of [[d487fc9c4fa5]] with `--json` and the completeness entries that the command printed under `obligations` on stdout."
     },
     {
-      "id": "3df3bc8e36bf",
-      "name": "b3050f923a30",
-      "owner": "31212f1a9d20",
-      "kind": "statement",
-      "text": "**Given** the fixture."
-    },
-    {
-      "id": "833eb5524e7a",
-      "name": "061aa63ee41a",
-      "owner": "31212f1a9d20",
-      "kind": "statement",
-      "text": "**Given** the fixture."
-    },
-    {
-      "id": "42ab76318f55",
-      "name": "f09b0b6889da",
-      "owner": "31212f1a9d20",
-      "kind": "statement",
-      "text": "**Given** the fixture, and a run of [[e4ce2bde9c43]] that would both add a valid component and — through a second value on the same invocation — an entry the schema rejects."
-    },
-    {
-      "id": "b01bafab8003",
-      "name": "25268e5cb6a9",
-      "owner": "31212f1a9d20",
-      "kind": "statement",
-      "text": "**Given** the fixture."
-    },
-    {
-      "id": "c3ef5468d6c6",
-      "name": "eac1deb42398",
+      "id": "03fd19c5190b",
+      "name": "2041862ae692",
       "owner": "0555a6152590",
       "kind": "statement",
-      "text": "The fixture of the [[aa4656487ccd]] — `tmp/spec/` with module `alpha`, components Comp1 and Comp2, test section T1 and api `demo run` — and the compiled `spex` binary. Every scenario invokes one or more of [[e4ce2bde9c43]], [[1aaff8ac0ae3]], [[d0f7520b4171]], [[1035b507e2d9]], [[b0aa34fa5593]], [[b2f2dd8e0dfc]], [[eecc2fb02918]], [[574e8085f3c9]] and [[e205f67eb446]] with `--spec-dir` naming `tmp/spec/` unless the scenario names another directory, and asserts on the exit code first."
+      "text": "The scenarios are acceptance scenarios for [[1f9fec7c42f6]] and cover the surface that the nine apis present, which is exit codes, stdout shape and flag handling; what each worker does with the values is covered by the other test leaves of the module."
     },
     {
-      "id": "a69b1cf3a9f9",
-      "name": "7e742b185a78",
+      "id": "a37532f3eac7",
+      "name": "d2ea1663f4fc",
       "owner": "0555a6152590",
       "kind": "statement",
-      "text": "**Given** the compiled binary."
+      "text": "The scenarios of the author command tests use the compiled `spex` binary and the fixture of the node editing tests."
     },
     {
-      "id": "89365d4fad26",
-      "name": "34cde57127cc",
+      "id": "98d32528ba27",
+      "name": "64cfabb95168",
       "owner": "0555a6152590",
       "kind": "statement",
-      "text": "**Given** the fixture."
-    },
-    {
-      "id": "a43bbf9a6c38",
-      "name": "cdde25fbf0d2",
-      "owner": "0555a6152590",
-      "kind": "statement",
-      "text": "**Given** the fixture."
-    },
-    {
-      "id": "404a0b75073f",
-      "name": "4d869306fa28",
-      "owner": "0555a6152590",
-      "kind": "statement",
-      "text": "**Given** two byte-identical copies of the fixture."
-    },
-    {
-      "id": "f1a7cc13287b",
-      "name": "6d3e5d51653c",
-      "owner": "0555a6152590",
-      "kind": "statement",
-      "text": "**Given** the fixture."
-    },
-    {
-      "id": "b38e8defa446",
-      "name": "77dc8e3c8f00",
-      "owner": "0555a6152590",
-      "kind": "statement",
-      "text": "**Given** two fixtures at different paths."
+      "text": "Every scenario invokes one or more of [[e4ce2bde9c43]], [[1aaff8ac0ae3]], [[d0f7520b4171]], [[1035b507e2d9]], [[b0aa34fa5593]], [[b2f2dd8e0dfc]], [[eecc2fb02918]], [[574e8085f3c9]] and [[e205f67eb446]] with `--spec-dir tmp/spec/`, and asserts on the exit code first."
     }
   ]
 }

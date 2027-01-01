@@ -2,224 +2,194 @@
 
 ## Setup
 
-- [[66a4f8062d3a]]
-- [[aa0d463fed35]]
-- [[0386fef87232]]
-- [[cf1e2e3ff421]]
-- [[009e7b75adeb]]
-- [[e0f021c4fbee]]
-- [[4027cb8d7c04]]
-- [[3fa92d26022a]]
-- [[fb0ec042b15b]]
-- [[f1f9cab15a3e]]
-- [[8d665c260787]]
-- [[424df36c73ba]]
-- [[8a7baf7f18ac]]
-- [[a4873a92517d]]
-- [[4cfada821dd9]]
-- [[0f2b82f5ec6e]]
-- [[c481c81050ec]]
-- [[a9e699e02ca4]]
-- [[74d09b606c1f]]
-- [[c7fa162e610c]]
-- [[cd03a7f3e4b3]]
-- [[464bef8e6075]]
-- [[2e57f927c83c]]
-- [[4d00486283d1]]
-- [[a6e2f2481370]]
-- [[c32895f74d2f]]
-- [[2145a8c7d02b]]
-- [[e747e9d6f622]]
-- [[7ac2d40173c5]]
-- [[8178a9fa3db1]]
-- [[360cd3a50ffe]]
-- [[af8a05dbbff0]]
-- [[6df1376a8e7e]]
-- [[45627fa4c1b9]]
-- [[e719c8062f54]]
-- [[181392b73d1d]]
-- [[a817d107a546]]
-- [[9818e6ff8c8f]]
-- [[8282e1a8cec4]]
+- [[cfc8c98294a8]]
+- [[872366599fe2]]
+- [[c569fcb964fb]]
+- [[ff75f45e3705]]
+- [[80ef7cfb89ce]]
+- [[4b4ba1a6d3d7]]
+- [[79ededae37ec]]
+- [[b18e8336febd]]
+- [[4bdb8872feaa]]
+- [[bbc931ebce68]]
+- [[054aad550ebf]]
+- [[39ece31323d7]]
+- [[fb87757ee8d2]]
+- [[f1994a5a8643]]
 
 ## Scenarios
 
-### N1: Placement under the plural key, id derivation and leaf scaffolding
+### N1: A component added
 
-- [[7b3e2b6b18b3]]
-- [[ca75bf7ac8e6]]
-- [[5626ae2c794a]]
-- **When** `spex node add` is run with type `component`, module `alpha` and name `Widget`. — [[7b3e2b6b18b3]], [[ca75bf7ac8e6]], [[5626ae2c794a]], [[d996db58603e]], [[30c5f075e0d7]], [[8f9720237856]]
-- **Then** exit 0. `alpha/module.json` carries a new entry in `components` whose `id` equals what `spex hash-id --type component --module alpha --name Widget` prints and whose `content` is `arch_widget.md`; that file exists and opens with the heading `# Widget`. `spex validate` reports the one error an undescribed component earns under the default profile's coverage chain — `test_coverage` for `Widget`, since T1 describes Comp1 and Comp2 only — and the command's stdout carried that finding under `obligations`, not as a refusal. `spex diff --json` reports exactly one `added` change of node type `component` plus the `meta` change of module `alpha`, and its `errors` array holds the meta-obligation entries for Comp1 and Comp2 — the entries the command printed under `obligations` beside the coverage finding. — [[7b3e2b6b18b3]], [[ca75bf7ac8e6]], [[d996db58603e]], [[8a7baf7f18ac]], [[30c5f075e0d7]], [[8f9720237856]], [[a4873a92517d]]
+- Take a snapshot of the fixture, run [[e4ce2bde9c43]] with type `component`, module `alpha` and name `Widget`, and read the exit status. — [[1cd96f040f46]], [[b18e8336febd]]
+- Read the new entry for `Widget` in `components` of `alpha/module.json`: compare its `id` with what [[6c378662424f]] prints for `--type component --module alpha --name Widget`, and its `content` with `arch_widget.md`. — [[1cd96f040f46]], [[6af9fd9cec30]], [[623e359d9a4c]]
+- Look for the file `arch_widget.md` on disk and read its opening line for the heading `# Widget`. — [[1ae688b57831]], [[75a462dfd4f7]]
+- Run [[528f91e5fb7d]], look for the one error that an undescribed component earns under the default profile's coverage chain, `test_coverage` for `Widget`, since `T1` does not describe it, and look for the same finding in the command's stdout. — [[e29dcf19b5f5]]
+- Run [[d487fc9c4fa5]] with `--json`, look for exactly one `added` change of node type `component` and the `meta` change of module `alpha`, and compare the entries for `Comp1` and `Comp2` in its `errors` array with those the command printed under `obligations` beside the coverage finding. — [[2a47376f20be]], [[e0aa98972281]], [[bac47d760bd0]]
 
-### N2: A project requirement in `project.json`
+### N2: A project requirement added
 
-- [[6aa25eb1d99c]]
-- **When** `spex node add` is run with type `requirement`, no module, name `New rule`, type field `functional` and priority `2`. — [[6aa25eb1d99c]]
-- **Then** exit 0. `project.json` gains the entry under `requirements` with the derived id; no `module.json` changed. `spex validate` reports the one error a new project requirement earns — that nothing derives from it — and the command's stdout carried the same finding under `obligations` before the write, not as a refusal. — [[6aa25eb1d99c]], [[8a7baf7f18ac]], [[30c5f075e0d7]]
+- Over the fixture, run [[e4ce2bde9c43]] with type `requirement`, no module, name `New rule`, type field `functional` and priority `2`, and read the exit status. — [[8202c0853150]], [[b18e8336febd]]
+- Look in `requirements` of `project.json` for the new entry and its `id`, and compare every `module.json` with its bytes before the run. — [[8202c0853150]], [[1cd96f040f46]], [[6af9fd9cec30]]
+- Run [[528f91e5fb7d]], read the one error that it reports, which is for the new requirement, and look for the same finding in the command's stdout, printed before the write. — [[e29dcf19b5f5]], [[0bee983505b3]]
 
-### N3: Module registration
+### N3: A module added
 
-- [[73eac579de94]]
-- **When** `spex node add` is run with type `module` and name `beta`. — [[73eac579de94]], [[71d7f0845926]], [[f393c8187577]]
-- **Then** exit 0. `project.json`'s `modules` gains an entry with `name` and `path` `beta` and the derived module id; `tmp/spec/beta/module.json` exists, declares `name: "beta"` and nothing else; `spex validate` is green, and `spex render --format json --slim` lists `beta` among the modules. — [[73eac579de94]], [[71d7f0845926]], [[f393c8187577]]
+- Over the fixture, run [[e4ce2bde9c43]] with type `module` and name `beta`, and read the exit status, every field of the new entry of `modules` in `project.json`, and the whole of the file `tmp/spec/beta/module.json`. — [[51526ba4f25a]], [[e25f7b34aaf0]], [[b18e8336febd]]
+- Run [[528f91e5fb7d]], which is green, then run [[2c08890a5e56]] with `--format json --slim`, and look for `beta` among the modules it lists. — [[51526ba4f25a]], [[e25f7b34aaf0]], [[ab9e3dc659e2]]
 
-### N4: An undeclared type's refusal and types read from the profile
+### N4: An undeclared type
 
-- [[31b279832d56]]
-- [[9ae7bc083ac1]]
-- **When** `spex node add` is run with type `impl_section`, module `alpha` and name `Anything`. — [[31b279832d56]], [[9ae7bc083ac1]], [[4223fec89ce0]]
-- **Then** non-zero exit, no file changed, and the error's `fix` lists the types the default profile declares — `requirement`, `component`, `data_flow`, `test_section`, `api`, `claim` — and `module`. The message names the type as undeclared, and the same run over a fixture carrying a `spec/profile.json` that declares `impl_section` succeeds. — [[4027cb8d7c04]], [[31b279832d56]], [[4223fec89ce0]]
+- [[4c861c06cd4b]]
+- Over the fixture, run [[e4ce2bde9c43]] with type `impl_section`, module `alpha` and name `Anything`, and read the exit status, the tree and the error's message. — [[33ed91043c74]], [[4c861c06cd4b]], [[bbc931ebce68]], [[054aad550ebf]]
+- Look in the error's `fix` for the default profile's `requirement`, `component`, `data_flow`, `test_section`, `api` and `claim`, and for `module`. — [[33ed91043c74]]
+- Make the same run over a fixture carrying a `spec/profile.json` that declares `impl_section`, and read the exit status. — [[6862a78f8f48]], [[dffca53a96a5]], [[b18e8336febd]]
 
 ### N5: A name the tokenizer would not reproduce
 
-- [[a59e629e7499]]
-- **When** `spex node add` is run with type `api`, module `alpha`, name `demo run [--json]`. — [[a59e629e7499]]
-- **Then** non-zero exit, no file changed, and the `fix` shows `demo run --json` as the form to declare. [[424df36c73ba]]: the same entry written by hand fails `spex validate` with the same message. — [[4027cb8d7c04]], [[a59e629e7499]], [[424df36c73ba]], [[8d665c260787]]
+- Over the fixture, run [[e4ce2bde9c43]] with type `api`, module `alpha` and name `demo run [--json]`, read the exit status and the tree, and look in the `fix` for `demo run --json`. — [[b25cc4e3dc58]], [[bbc931ebce68]], [[054aad550ebf]]
+- By the parity oracle, write the same entry by hand, and compare the message that [[528f91e5fb7d]] gives for it with the command's. — [[fb87757ee8d2]]
 
-### N6: A referenced node's removal refused and every site listed
+### N6: The removal of a referenced node
 
-- [[3e341cb99de4]]
-- [[2de2dd1673a3]]
-- **When** `spex node remove` is run with Comp1's id. — [[3e341cb99de4]], [[2de2dd1673a3]], [[c1bdd5901d26]]
-- **Then** non-zero exit and no file changed. The error lists every inbound reference: Comp2's `uses`, T1's `describes` and the api's `provided_by` by file and field, and the links in `arch_comp2.md` and `test_t1.md` by file and line. The `fix` names `--force` and pairs each of the three reference field entries with the spex edge remove invocation that would retarget it. — [[4027cb8d7c04]], [[2de2dd1673a3]], [[c1bdd5901d26]]
+- Over the fixture, run [[d0f7520b4171]] with the id of `Comp1`, and read the exit status, the tree and the `fix`. — [[65ea4da6fb76]], [[30c8b01ebe31]], [[bbc931ebce68]], [[054aad550ebf]]
+- Look in the error's list for the `uses` of `Comp2`, the `describes` of `T1`, the `provided_by` of the api and the links in `arch_comp2.md` and `test_t1.md`. — [[3e4b5aa617ae]]
 
-### N7: A forced removal, its entry deleted and its content file deleted
+### N7: A forced removal
 
-- [[8ab49fd3112b]]
-- [[35ce913d8343]]
-- [[b062942c9465]]
-- **When** `spex node remove` is run with Comp1's id and `--force`. — [[8ab49fd3112b]], [[35ce913d8343]], [[b062942c9465]], [[cf9662284588]], [[1b5c8384e658]]
-- **Then** exit 0. Comp1's entry and `arch_comp1.md` are gone; the same inbound references N6 listed are printed as dangling, and `spex validate` now reports each of them — `id` errors for the arrays, `link` errors for the leaves — and the `requirement_coverage` error for R1, which Comp1 alone implemented; that is exactly the list the command printed. `spex diff --json` reports one `removed` component. Whether a `surviving_name` error fires for the display text of the dangling links in `arch_comp2.md` and `test_t1.md` is the sweep's rule and is not asserted here, as in N8; a variant of the fixture whose `arch_comp2.md` also mentions `Comp1` in plain prose before the removal gets the surviving_name error for that line. — [[8ab49fd3112b]], [[cf9662284588]], [[1b5c8384e658]]
+- [[2cb9ccb6a859]]
+- Over the fixture, run [[d0f7520b4171]] with the id of `Comp1` and `--force`, read the exit status, look for the entry of `Comp1` and for `arch_comp1.md`, and compare the references the command prints with the list of N6. — [[65ea4da6fb76]], [[386553cb27cd]], [[b18e8336febd]]
+- Run [[528f91e5fb7d]], look for the `requirement_coverage` error for `R1`, and compare everything it reports with the list the command printed. — [[2cb9ccb6a859]], [[c4a30b3da943]]
+- Run [[d487fc9c4fa5]] with `--json`, which reports one `removed` component. — [[386553cb27cd]]
+- Repeat the removal over a variant of the fixture whose `arch_comp2.md` also mentions `Comp1` in plain prose before the removal, and look for the `surviving_name` error for that line in what [[d487fc9c4fa5]] reports. — [[09d1ce0f47da]]
 
-### N8: A rename's new id, every reference repointed, the content file moved and its shape in spex diff
+### N8: A rename
 
-- [[7423528ae697]]
-- [[6ab6aefb32f3]]
-- [[6b9acb00b839]]
-- [[bd90ea4d8aac]]
-- **When** `spex node rename` is run with Comp1's id and the new name `Core`. — [[7423528ae697]], [[6ab6aefb32f3]], [[6b9acb00b839]], [[bd90ea4d8aac]], [[1cd3f7172325]]
-- **Then** exit 0. `alpha/module.json` carries `Core` with the id `spex hash-id --type component --module alpha --name Core` prints; Comp2's `uses`, T1's `describes` and the api's `provided_by` carry the new id; `arch_comp2.md` and `test_t1.md` link the new id with their display text unchanged; `arch_core.md` exists with `arch_comp1.md`'s content and `arch_comp1.md` is gone. Stdout names `Comp1` as the retired name. `spex validate` reports no error besides any `surviving_name` error for the mentions of `Comp1` the fixture's prose still carries, which is the sweep's rule and is not asserted here; `spex diff --json` reports one `removed` and one `added` component and nothing dangling. — [[ca75bf7ac8e6]], [[1cd3f7172325]], [[1b5c8384e658]], [[cf9662284588]], [[bd90ea4d8aac]]
+- Take a snapshot of the fixture, run [[1035b507e2d9]] with the id of `Comp1` and the new name `Core`, and read the exit status. — [[d7ee136bfe1c]], [[b18e8336febd]]
+- Compare the id of `Core` in `alpha/module.json` with what [[6c378662424f]] prints for `--type component --module alpha --name Core`. — [[12dba42aa453]], [[8184e0b2c1e0]]
+- Read which id the `uses` of `Comp2`, the `describes` of `T1`, the `provided_by` of the api and the links in `arch_comp2.md` and `test_t1.md` name, and compare the display text of those links with the fixture's. — [[135caf189af5]], [[7f8a9383d6ab]]
+- Compare `arch_core.md` with the content `arch_comp1.md` had, and look for `arch_comp1.md` on disk. — [[079291fc5999]]
+- Run [[528f91e5fb7d]] and [[d487fc9c4fa5]] with `--json`, and read their errors and the `removed` and `added` components. — [[31b34c07eef4]], [[61d119f3ae17]]
+- Whether a `surviving_name` error fires is asserted neither here, for the mentions of `Comp1` that the fixture's prose still carries, nor in N7, for the display text of the dangling links in `arch_comp2.md` and `test_t1.md`. — [[fddd3e5e8b4e]]
 
-### N9: An undeclared edge field and a target type the field does not permit
+### N9: An edge the profile does not permit
 
-- [[84233649342d]]
-- [[e78e58eff4c5]]
-- **When** `spex edge add` is run with source Comp2, field `describes`, target Comp1. — [[84233649342d]], [[e78e58eff4c5]]
-- **Then** non-zero exit and no file changed: the profile declares `describes` on `test_section`, not on `component`, and the `fix` lists the reference fields the profile does declare on `component` — `implements` and `uses`. A second run with field `uses` and target R1 is refused likewise, the `fix` naming `component` as the only target type `uses` permits. — [[4027cb8d7c04]], [[84233649342d]], [[e78e58eff4c5]]
+- Over the fixture, run [[b0aa34fa5593]] with source `Comp2`, field `describes` and target `Comp1`, a field the profile declares on `test_section`, not on `component`; read the exit status and the tree, and look in the `fix` for `implements` and `uses`. — [[cc4583802e84]], [[665241732927]], [[bbc931ebce68]], [[054aad550ebf]]
+- Make a second run with field `uses` and target `R1`, read the exit status and the tree, and look in the `fix` for `component` and for any other target type. — [[b04567147268]], [[bbc931ebce68]], [[054aad550ebf]]
 
-### N10: A cycle's refusal
+### N10: A cycle
 
-- [[eec1498d8587]]
-- **When** `spex edge add` is run with source Comp1, field `uses`, target Comp2. — [[eec1498d8587]]
-- **Then** non-zero exit, no file changed, and the refusal is the validator's `dag` error naming the cycle. [[424df36c73ba]]: the same entry written by hand fails `spex validate` with the same `dag` message. — [[4027cb8d7c04]], [[3fa92d26022a]], [[8d665c260787]], [[eec1498d8587]], [[424df36c73ba]]
+- Over the fixture, where `Comp2` already uses `Comp1`, run [[b0aa34fa5593]] with source `Comp1`, field `uses` and target `Comp2`, and read the exit status, the tree and the error entry. — [[fe9569aedbbc]], [[bbc931ebce68]], [[054aad550ebf]]
+- By the parity oracle, write the same `uses` entry by hand, and compare the `dag` message that [[528f91e5fb7d]] gives for it with the command's. — [[fb87757ee8d2]]
 
-### N11: An existing edge entry and an edge removal's obligations
+### N11: An existing edge added, then removed
 
-- [[054d8bd40dbe]]
-- [[4b1afaacf488]]
-- **When** `spex edge add` is run with source Comp2, field `uses`, target Comp1, and then `spex edge remove` with the same three values. — [[054d8bd40dbe]], [[4b1afaacf488]], [[14e7b2f19bf4]]
-- **Then** the add exits 0, prints that the entry already exists, and leaves the tree byte-identical; the remove exits 0, drops the entry, and `spex diff --json` against the snapshot reports the `meta` change of `alpha` with the meta obligations on Comp1 and Comp2 — printed by the remove under `obligations` before it wrote. — [[14e7b2f19bf4]], [[a4873a92517d]]
+- Take a snapshot of the fixture and run [[b0aa34fa5593]] with source `Comp2`, field `uses` and target `Comp1`, and then [[b2f2dd8e0dfc]] with the same three values. — [[451f462dddd9]], [[32a1f53e0cb8]]
+- After the add, which exits 0, read its message on stdout, and compare the tree byte for byte with the fixture. — [[451f462dddd9]]
+- After the remove, read its exit status and the `uses` of `Comp2`, run [[d487fc9c4fa5]] with `--json` against the snapshot, look for the `meta` change of `alpha` and the meta obligations on `Comp1` and `Comp2`, and compare these with what the remove printed before it wrote. — [[32a1f53e0cb8]], [[2a47376f20be]], [[0bee983505b3]], [[e0aa98972281]], [[b18e8336febd]]
 
-### N16: A description change's obligations and no whole-module obligation beside a changed requirement
+### N16: The description of a module requirement set
 
-- [[6b7687c3b3d8]]
-- [[a76cd0805988]]
-- **When** `spex node set` is run with R1's id and `--field description=<new text>`. — [[6b7687c3b3d8]], [[a76cd0805988]]
-- **Then** exit 0. `alpha/module.json` carries the new description on R1 and every other field of the entry as it was; no other file changed. The write report's `obligations` holds exactly one entry, of type `incomplete_change` with `path` R1's id and `related` naming Comp1 alone, and no meta obligation for Comp2. `spex diff --json` against the snapshot reports R1 as `modified` beside the `meta` change of `alpha`, and its `errors` array holds that same single entry. [[424df36c73ba]] in its accepting direction: the same description written by hand into a copy's `module.json` gives `spex diff --json` the same entry. — [[6b7687c3b3d8]], [[a4873a92517d]], [[424df36c73ba]], [[8a7baf7f18ac]]
+- Take a snapshot of the fixture, run [[1aaff8ac0ae3]] with the id of `R1` and `--field description=<new text>`, and read the exit status. — [[2dd363160994]], [[b18e8336febd]]
+- Read the description and every other field of `R1` in `alpha/module.json`, and compare the other files of the tree: no other file changes. — [[2dd363160994]], [[27cbb224bd00]]
+- Read the `obligations` of the write report, whose one entry, that of the requirement-changed rule, is of type `incomplete_change` with `path` the id of `R1` and `related` naming `Comp1` alone, and look for a meta obligation for `Comp2`. — [[0bee983505b3]], [[2a47376f20be]]
+- Run [[d487fc9c4fa5]] with `--json` against the snapshot, look for `R1` as `modified` beside the `meta` change of `alpha`, and compare the `errors` array with that single entry. — [[e0aa98972281]]
+- By the parity oracle in its accepting direction, write the same description by hand into the `module.json` of a copy, and read the entry that [[d487fc9c4fa5]] with `--json` gives over it. — [[f1994a5a8643]]
 
-### N17: An integer field set, the walk down from a project requirement and a value of the wrong kind
+### N17: The priority of a project requirement set
 
-- [[ea99f8b8e858]]
-- [[445f7296c382]]
-- [[1a25a4451725]]
-- **When** `spex node set` is run with P1's id and `--field priority=2`. — [[ea99f8b8e858]], [[445f7296c382]], [[1a25a4451725]], [[f73b0f244590]], [[f5dbc7de5839]]
-- **Then** exit 0. `project.json` carries `priority` `2` on P1 as a number, not a string; no `module.json` changed. `obligations` holds, through R1, which derives from P1, one `incomplete_change` entry with `path` P1's id and `related` naming Comp1 — and `spex diff --json` against the snapshot reports P1 as `modified` with the same entry. `--unset priority` on P1 is refused with the tree unchanged, the error carrying the validator's id entry for a project requirement missing its priority. A second run with `--field priority=five` is refused with the tree unchanged: the error document carries the validator's `schema` entry for P1's `priority`, its `fix` naming the field as an integer in the range `0` to `4`. A run over R1 with `--field type=optional` is refused likewise, the `fix` listing `functional` and `non_functional`. [[424df36c73ba]]: the hand copy with `"priority": "five"` fails `spex validate` with the same `schema` entry. — [[a4873a92517d]], [[f73b0f244590]], [[f5dbc7de5839]], [[1a25a4451725]], [[424df36c73ba]], [[8d665c260787]]
+- Take a snapshot of the fixture, where `P1` carries `priority` `1`, run [[1aaff8ac0ae3]] with the id of `P1` and `--field priority=2`, and read the exit status. — [[2dd363160994]], [[b18e8336febd]]
+- Read `project.json`, which carries `priority` `2` on `P1` as a number, not a string, and compare every `module.json`: none changes. — [[b23288195fa4]], [[2dd363160994]]
+- Look in `obligations` for the one `incomplete_change` entry with `path` the id of `P1` and `related` naming `Comp1`, reached through `R1`; then run [[d487fc9c4fa5]] with `--json` against the snapshot, look for `P1` as `modified`, and compare the entry there with that one. — [[37f987016e20]], [[e0aa98972281]]
+- Run [[1aaff8ac0ae3]] on `P1` with `--unset priority`, and read the tree and the entry that the error carries. — [[4a489c670612]], [[054aad550ebf]]
+- Make a second run on `P1` with `--field priority=five`, read the tree and the error document's entry for `priority`, and look in its `fix` for the field as an integer in the range `0` to `4`. — [[0c180f7f411d]], [[054aad550ebf]]
+- Run [[1aaff8ac0ae3]] over `R1` with `--field type=optional`, read the tree, and look in the `fix` for `functional` and `non_functional`. — [[0c180f7f411d]], [[054aad550ebf]]
+- By the parity oracle, run [[528f91e5fb7d]] over the hand copy with `"priority": "five"`, and compare its `schema` entry with the command's. — [[fb87757ee8d2]]
 
-### N18: An unhashed field's change, the envelope's meta leaf and an absent field's unset
+### N18: The pending mark of a derived requirement unset
 
-- [[de80e21d4335]]
-- [[b32cfc7dbf0a]]
-- [[af3ae44dd0c6]]
-- **When** `spex node set` is run with P2's id and `--unset derivation`. — [[de80e21d4335]], [[b32cfc7dbf0a]], [[af3ae44dd0c6]]
-- **Then** exit 0. P2's entry in `project.json` no longer carries `derivation` and every other field of it is unchanged; `obligations` is empty, the default profile declaring `derivation` unhashed. `spex validate` is green with no note. `spex diff --json` against the snapshot reports exactly one change, the `meta/project` envelope leaf, and `errors: []`. A second `--unset derivation` on P2 exits 0, prints that the field is absent, and leaves the tree byte-identical. — [[de80e21d4335]], [[f393c8187577]], [[b32cfc7dbf0a]], [[af3ae44dd0c6]]
+- In the fixture, where `P2` declares `derivation: pending` and [[528f91e5fb7d]] prints the `pending_derivation` note for it, declare a module requirement `R2` in `alpha` with `preq_id` `P2` by [[e4ce2bde9c43]] and make `Comp2` implement `R2` by [[b0aa34fa5593]]. The note is then already gone; take the snapshot after those two commands. — [[6862a78f8f48]], [[32a1f53e0cb8]]
+- Now that a module derives `P2`, remove its pending mark: run [[1aaff8ac0ae3]] with the id of `P2` and `--unset derivation`, and read the exit status, every field of the entry of `P2` in `project.json`, and `obligations`. — [[0a9bc7ff9c0d]], [[27cbb224bd00]], [[66c96f2318b1]], [[b18e8336febd]]
+- Run [[528f91e5fb7d]], which is green with no note, then run [[d487fc9c4fa5]] with `--json` against the snapshot, which reports exactly one change, the `meta/project` envelope leaf, and `errors: []`. — [[66c96f2318b1]], [[2a47376f20be]]
+- Run `--unset derivation` on `P2` a second time, read the exit status and what it prints about the field, and compare the tree byte for byte. — [[9ecf11b254e2]]
 
-### N22: A unit appended, its drawn token and its unit item
+### N22: Two units added
 
-- [[e2cb8b5c2786]]
-- [[22d858539ba4]]
-- [[0489cd744f2b]]
-- **When** `spex node add --type claim` is run with owner Comp1, kind `statement` and a text; then again with owner Comp1 and the first new unit's item named as the one to insert after. — [[e2cb8b5c2786]], [[22d858539ba4]], [[0489cd744f2b]]
-- **Then** each run exits 0 and appends one unit to `alpha/claims.json`, whose `name` is 12 lowercase hex characters and whose `id` equals what `spex hash-id --type claim --module alpha --name <that token>` prints; `arch_comp1.md` gains exactly one unit item, a list line holding only a link to the new unit, per run — the first at the end of the leaf, the second directly after the first — and no other line of any file changes. `spex validate` is green, and `spex diff --json` reports the two units added and Comp1's leaf modified, with an empty errors array. — [[e2cb8b5c2786]], [[22d858539ba4]], [[ca75bf7ac8e6]], [[0489cd744f2b]], [[f393c8187577]]
+- Bring the fixture to `spec_version` 2 with an `alpha/claims.json` holding one statement owned by `Comp1`, and with `arch_comp1.md`, `arch_comp2.md` and `test_t1.md` rewritten as ordered leaves, that of `Comp1` listing its statement, and take a snapshot of it. — [[c8d388ece038]], [[2417f45a6091]]
+- Run [[e4ce2bde9c43]] with `--type claim`, owner `Comp1`, kind `statement` and a text, then again with owner `Comp1` and the first new unit's item named as the one to insert after, and read the exit status of each run. — [[5212367753e5]], [[2417f45a6091]], [[b18e8336febd]]
+- After each run, look in `alpha/claims.json` for the new unit, read the form of its `name`, and compare its `id` with what `spex hash-id --type claim --module alpha --name <that token>` prints. — [[c8d388ece038]], [[4eaaef155dfe]], [[6af9fd9cec30]]
+- After each run, read `arch_comp1.md` for the new unit item and its place, and compare all files line by line with those before the run. — [[2417f45a6091]]
+- Run [[528f91e5fb7d]], which is green, and [[d487fc9c4fa5]] with `--json`, which reports the two units added and the leaf of `Comp1` modified, with an empty `errors` array. — [[c8d388ece038]], [[2417f45a6091]]
 
-### N23: A linked unit's removal, a unit's text set and a unit's leaf line removed
+### N23: A linked unit removed, renamed and set
 
-- [[97a02e5f01d2]]
-- [[7173b51c9ba5]]
-- [[dcf1d3121f2c]]
-- **When** `spex node remove` is run with the first new unit's id; then `spex node rename` with the same id and any name; then `spex node set` with the same id and a new `text`. — [[97a02e5f01d2]], [[7173b51c9ba5]], [[dcf1d3121f2c]], [[00f590f6aa7a]]
-- **Then** the removal is refused with the tree untouched, naming `test_t1.md` and the line that lists the unit, the fix being to remove that item first; the rename is refused with the tree untouched, the fix saying a unit's name is a drawn token and its text is edited with `spex node set`; the set exits 0, rewrites only the unit's `text`, and keeps its id. Once T1's item is removed, the removal exits 0 and deletes the unit's entry and its line in `arch_comp1.md`, and nothing else. — [[97a02e5f01d2]], [[2de2dd1673a3]], [[7173b51c9ba5]], [[00f590f6aa7a]], [[35ce913d8343]], [[dcf1d3121f2c]]
+- Start from the N22 tree after both runs, with the leaf of `T1` listing the first new unit as a reference. — [[2ee334370ebf]]
+- Run [[d0f7520b4171]] with the first new unit's id, read the tree and the `fix`, and compare the site that the error names with the item in `test_t1.md`. — [[65ea4da6fb76]], [[3e4b5aa617ae]], [[2ee334370ebf]], [[054aad550ebf]]
+- Then run [[1035b507e2d9]] with the same id and any name, and read the tree and the `fix`. — [[d5a0cd96a03b]], [[054aad550ebf]]
+- Then run [[1aaff8ac0ae3]] with the same id and a new `text`, and read the exit status and every field of the unit's entry. — [[2dd363160994]], [[27cbb224bd00]], [[b18e8336febd]]
+- Remove the item of `T1`, run the removal again, read the exit status, look for the unit's entry and for its line in `arch_comp1.md`, and compare the rest of the tree with that before the run. — [[386553cb27cd]], [[3b4a1e6b373f]], [[b18e8336febd]]
 
-### N24: A unit's owner field, a first unit's units file and unit owners rewritten by a rename
+### N24: The owner of a unit
 
-- [[bd343c3ee3c3]]
-- [[34b4d8e7bf64]]
-- [[c2f77ce70dc2]]
-- **When** `spex edge add` is run with the first new unit's id, field `owner` and Comp2's id; then, over the copy, `spex node add --type claim` with owner Comp1, and again with the project as owner; then, over the N22 tree, `spex node remove` with Comp1's id; then `spex node rename` with Comp1's id and the new name `Core`. — [[bd343c3ee3c3]], [[34b4d8e7bf64]], [[c2f77ce70dc2]]
-- **Then** the edge add is refused with the tree untouched, the fix naming adding a unit under Comp2 and removing this one; each unit add over the copy is refused with the tree untouched and no units file created — neither in `alpha` nor beside `project.json` — the fix naming the module's migration first, and for the project owner writing the project's units file first; the removal is refused, listing each unit Comp1 owns by `alpha/claims.json` beside the inbound references; the rename exits 0, and every unit that named Comp1 as `owner` names the new id, with `spex validate` green. — [[bd343c3ee3c3]], [[34b4d8e7bf64]], [[2de2dd1673a3]], [[c2f77ce70dc2]]
+- Start from the N22 tree after both runs, and from a copy of the original fixture at `spec_version` 2 with no units file. — [[98f9068bc3d1]]
+- Run [[b0aa34fa5593]] with the first new unit's id, field `owner` and the id of `Comp2`, and read the tree and the `fix`. — [[31da4dde1c36]], [[054aad550ebf]]
+- Over the copy, run [[e4ce2bde9c43]] with `--type claim` and owner `Comp1`, and again with the project as owner; after each, read the tree, look for a units file in `alpha` and beside `project.json`, and read the `fix`. — [[98f9068bc3d1]], [[054aad550ebf]]
+- Over the N22 tree, run [[d0f7520b4171]] with the id of `Comp1`, and look in the error, beside the other inbound references, for each unit `Comp1` owns and for `alpha/claims.json`. — [[65ea4da6fb76]], [[3e4b5aa617ae]]
+- Then run [[1035b507e2d9]] with the id of `Comp1` and the new name `Core`, read the exit status and the `owner` of every unit that named `Comp1`, and run [[528f91e5fb7d]]. — [[135caf189af5]], [[31b34c07eef4]], [[b18e8336febd]]
 
-### N25: A module's description set in both places and other module fields refused
+### N25: The description of a module set
 
-- [[43a7aef727de]]
-- [[b255546912a7]]
-- **When** `spex node set` is run with `alpha`'s module id and a new `description`; then with the same id and `--field path=beta`; then with the same id and `--unset description`. — [[43a7aef727de]], [[b255546912a7]], [[54a58fe2e98b]]
-- **Then** the first exits 0 and both `project.json`'s `alpha` entry and `alpha/module.json` carry the new description, byte-identical, with no other field of either file changed; its report lists the meta obligations `spex diff --json` then reports. The second and third are refused with the tree untouched, the fix naming the hand edit. — [[43a7aef727de]], [[54a58fe2e98b]], [[6b7687c3b3d8]], [[14e7b2f19bf4]], [[a4873a92517d]], [[b255546912a7]]
+- Take a snapshot of the fixture, whose `alpha` module carries one description in `project.json` and a different one in `alpha/module.json`. — [[34174ab778f3]]
+- Run [[1aaff8ac0ae3]] with the module id of `alpha` and a new `description`, read the exit status, and compare the two descriptions with each other byte for byte and the other fields of both files with the fixture's. — [[34174ab778f3]], [[27cbb224bd00]], [[b18e8336febd]]
+- Compare the meta obligations the report of that run lists with those that [[d487fc9c4fa5]] with `--json` then reports. — [[2a47376f20be]], [[0bee983505b3]], [[e0aa98972281]]
+- Run [[1aaff8ac0ae3]] with the same id and `--field path=beta`, then with the same id and `--unset description`, and read the tree and the `fix` after each. — [[42ed3a9fa4c3]], [[054aad550ebf]]
 
 ## Edge Cases
 
 ### N12: A cross-module target on a module-local field
 
-- [[eeabb1c60ea9]]
-- **When** `spex edge add` is run with source `alpha`'s api `demo run`, field `provided_by`, target `Other`. — [[eeabb1c60ea9]]
-- **Then** non-zero exit and no file changed; the error is the validator's `provided_by is module-local` message, and the `fix` names the components of `alpha` as the permissible targets. — [[4027cb8d7c04]], [[8d665c260787]], [[eeabb1c60ea9]]
+- Over the fixture with a second module `beta` declaring component `Other`, run [[b0aa34fa5593]] with the api `demo run` of `alpha` as source, field `provided_by` and target `Other`. — [[31a225afd438]]
+- Read the exit status and the tree, look in the error for the validator's `provided_by is module-local` message, and compare the permissible targets that the `fix` names with the components of `alpha`. — [[31a225afd438]], [[fb87757ee8d2]], [[bbc931ebce68]], [[054aad550ebf]]
 
-### N13: A hand-formatted file reformatted, the canonical form and no hash moved
+### N13: An edge added to a hand-formatted file
 
-- [[1c7464a9041b]]
-- [[0211f44eb870]]
-- [[1f91e07782b9]]
-- **When** `spex edge add` is run with source Comp2, field `implements`, target R1 — an entry the field does not yet hold. — [[1c7464a9041b]], [[0211f44eb870]], [[1f91e07782b9]]
-- **Then** exit 0, and the file is read back for its indent, its node fields' key order against the profile and its arrays' order against the declaration. `spex diff --json` against the snapshot reports the `meta` change of `alpha` and its obligations and nothing else, and the same add over a copy left hand-formatted produces a byte-identical file. — [[0211f44eb870]], [[1c7464a9041b]]
+- Rewrite `alpha/module.json` of the fixture by hand as one line with four-space indentation, and take the snapshot after that rewrite. — [[e31a02e5c89f]]
+- Run [[b0aa34fa5593]] with source `Comp2`, field `implements` and target `R1`, an entry the field does not yet hold, and read the exit status and the file's indent, key order and array order. — [[6d9415a5eec6]], [[b18e8336febd]]
+- Run [[d487fc9c4fa5]] with `--json` against the snapshot, and look for anything besides the `meta` change of `alpha` and its obligations. — [[e31a02e5c89f]], [[2a47376f20be]]
+- Run the same add over a copy left hand-formatted, and compare the two files byte for byte. — [[6d9415a5eec6]]
 
-### N14: No initialised project and nothing written under `.spex/`
+### N14: No initialised project
 
-- [[aa2630d67a07]]
-- [[3b89fa606202]]
-- **When** N1's `spex node add` is run over both. — [[aa2630d67a07]], [[3b89fa606202]]
-- **Then** both exit 0 with byte-identical trees under `spec/`, and the initialised copy's `.spex/` is byte-identical before and after. — [[aa2630d67a07]], [[3b89fa606202]]
+- Take the fixture with no `.spex/` directory and a copy of it with an initialised, healthy `.spex/`, run the [[e4ce2bde9c43]] of N1 over both, and read both exit statuses. — [[76873242d95a]], [[b18e8336febd]]
+- Compare the two trees under `spec/` with each other, and the `.spex/` of the initialised copy before and after the run, byte for byte. — [[76873242d95a]], [[1e785de2f5b2]]
 
-### N15: A cardinality-one field retargeted by an add, the replaced target and a required field's removal
+### N15: A required field of cardinality one retargeted
 
-- [[6e806d72f022]]
-- [[4bfcf38eb2b2]]
-- **When** `spex edge add` is run with source R1, field `preq_id`, target P2, and then `spex edge remove` with source R1, field `preq_id`, target P2. — [[6e806d72f022]], [[4bfcf38eb2b2]], [[5822def058d9]], [[cee7b1342479]]
-- **Then** the add exits 0 and R1's `preq_id` holds P2; the write report carries P1 under `replaced_target`, and its `obligations` carry the completeness entry for R1 — `requirement R1 (…) changed but component Comp1 content leaf unchanged`, since a module requirement's leaf hashes its `preq_id` — and the validator's `requirement_coverage` finding for P1, now derived by nothing, as an obligation. `spex diff --json` reports R1 as `modified` alongside the `meta` change of `alpha`. The remove is refused with the tree unchanged: the error document carries the validator's `schema` entry for the missing required `preq_id`, its `fix` naming the field and its kind, and the id entry for the requirement missing its `preq_id`; [[424df36c73ba]] holds — the same entry with `preq_id` deleted by hand fails `spex validate` with the same two `check` values and messages. Together the two runs check a required cardinality-one field's retarget. — [[4bfcf38eb2b2]], [[6b7687c3b3d8]], [[30c5f075e0d7]], [[f73b0f244590]], [[5822def058d9]], [[424df36c73ba]], [[8d665c260787]], [[cee7b1342479]]
+- Take a snapshot of the fixture, where the `preq_id` of `R1` holds `P1`, run [[b0aa34fa5593]] with source `R1`, field `preq_id` and target `P2`, read the exit status and the `preq_id` of `R1`, and look for `P1` in the write report. — [[2f710d05c1b4]], [[ec19b73ab3e1]], [[b18e8336febd]]
+- In the report's `obligations`, look for the completeness entry for `R1`, `requirement R1 (…) changed but component Comp1 content leaf unchanged`, and for the validator's `requirement_coverage` finding for `P1`, now derived by nothing. — [[0bee983505b3]], [[e29dcf19b5f5]]
+- Run [[d487fc9c4fa5]] with `--json`, and look for `R1` as `modified` alongside the `meta` change of `alpha`. — [[2f710d05c1b4]], [[373a7b2b77e7]], [[2a47376f20be]]
+- Then run [[b2f2dd8e0dfc]] with source `R1`, field `preq_id` and target `P2`, and read the tree, the entries of the error document and the `fix`. — [[f90ee89b7fbb]], [[27e18833c5a5]], [[054aad550ebf]]
+- By the parity oracle, delete `preq_id` by hand from the same entry, run [[528f91e5fb7d]] over the copy, and compare the `check` values and messages of its two entries with the command's. — [[fb87757ee8d2]], [[f90ee89b7fbb]]
 
-### N19: A required field's unset and the fix naming the field and its kind
+### N19: A required field unset
 
-- [[d7f19c21f7df]]
-- **When** `spex node set` is run with R1's id and `--unset type`. — [[d7f19c21f7df]], [[f93c9f0d7ea1]]
-- **Then** non-zero exit and no file changed. The error document carries the validator's `schema` entry for the required `type` missing from R1, its `fix` naming the field and its kind — an enumerated text, `functional` or `non_functional`. [[424df36c73ba]]: the same entry with `type` deleted by hand fails `spex validate` with the same `check` value and message. Unsetting the `preq_id` of R1 is refused too, by the reference-field refusal, as in N20. — [[4027cb8d7c04]], [[f73b0f244590]], [[424df36c73ba]], [[8d665c260787]], [[f93c9f0d7ea1]]
+- [[27e18833c5a5]]
+- Over the fixture, run [[1aaff8ac0ae3]] with the id of `R1` and `--unset type`, read the exit status, the tree and the error document's entry for `type`, and look in its `fix` for `type` and for an enumerated text, `functional` or `non_functional`. — [[4a489c670612]], [[27e18833c5a5]], [[bbc931ebce68]], [[054aad550ebf]]
+- By the parity oracle, delete `type` by hand from the same entry, and compare the `check` value and message that [[528f91e5fb7d]] gives for it with the command's. — [[fb87757ee8d2]]
+- Run [[1aaff8ac0ae3]] over `R1` with `--unset preq_id`, to which the rule that N20 checks applies before requiredness is ever considered, and read the `fix` and the entries of the error. — [[d0d2619812f1]], [[fc7b4799c575]]
 
-### N20: Ownership refusals, an undeclared field and a name given to both flags
+### N20: Fields another surface owns
 
-- [[3a55f92be6e0]]
-- [[a7b5c30e371b]]
-- **When** `spex node set` is run over Comp1 four times — `--field name=Core`, `--field id=000000000000`, `--field content=arch_other.md`, `--field implements=<R1's id>` — then over R1 with `--field preq_id=<P2's id>`, then over Comp1 with `--field colour=red`, then with `alpha`'s module id and `--field path=beta`. — [[3a55f92be6e0]], [[a7b5c30e371b]], [[2f0fdee8df51]], [[4c5269de6a55]], [[891720364479]], [[9018dfdd25d0]]
-- **Then** every run exits with the contract-refusal value, the same code a reporter refusal takes, with no file changed, and each `fix` names the surface that owns the field: `spex node rename` for `name`; for `id` and `content`, that the field is derived and nothing sets it; `spex edge add` and `spex edge remove` for `implements` and for `preq_id`; the fields the profile declares on `component` for `colour`, as the validator's `schema` entry for an undeclared property carries them; and for the module id, the hand edit — the `project.json` entry and the `module.json` — exactly as `spex node remove` and `spex node rename` refuse a module id. The refusal for `colour` is the one N4's oracle would find in a hand copy; the other refusals are ownership refusals, each asserted on its exit code and its `fix`. A run over Comp1 with `--field description=x --unset description` is refused likewise, the `fix` saying the name was given to both. — [[4027cb8d7c04]], [[3a55f92be6e0]], [[2f0fdee8df51]], [[4c5269de6a55]], [[891720364479]], [[f93c9f0d7ea1]], [[84233649342d]], [[8d665c260787]], [[54a58fe2e98b]], [[b255546912a7]], [[9018dfdd25d0]], [[a7b5c30e371b]]
+- Over the fixture, run [[1aaff8ac0ae3]] over `Comp1` four times, with `--field name=Core`, `--field id=000000000000`, `--field content=arch_other.md` and `--field implements=<R1's id>`, and then over `R1` with `--field preq_id=<P2's id>`. — [[fbda4f94b248]], [[196e08dee169]], [[d0d2619812f1]]
+- Then run it over `Comp1` with `--field colour=red`, and with the module id of `alpha` and `--field path=beta`. — [[4e52d0c7f8f3]], [[42ed3a9fa4c3]]
+- After every run, read the exit status, the tree and the `fix`. — [[fc7b4799c575]], [[bbc931ebce68]], [[054aad550ebf]]
+- By the parity oracle of N4, compare the refusal for `colour` with what [[528f91e5fb7d]] reports over a hand copy carrying the field; assert each of the others, the ownership refusals, on its exit code and its `fix`. — [[4e52d0c7f8f3]], [[fb87757ee8d2]], [[fc7b4799c575]]
+- Run [[1aaff8ac0ae3]] over `Comp1` with `--field description=x --unset description`, and read the exit status, the tree and the `fix`. — [[0a9bc7ff9c0d]], [[bbc931ebce68]], [[054aad550ebf]]
 
-### N21: A value already held and a canonical write
+### N21: The current value set, and a hand-formatted file
 
-- [[c370fb5ea816]]
-- **When** `spex node set` is run with R1's id and `--field description=D`, the value the entry already holds. — [[c370fb5ea816]]
-- **Then** exit 0, the report says the field already holds the value, `obligations` is empty, the tree is byte-identical and `spex diff --json` against the snapshot reports no change. Given instead the fixture with `alpha/module.json` rewritten by hand as one line with four-space indentation, as in N13, and a snapshot taken after that rewrite: `--field description=D2` exits 0, the file is read back as in N13, and `spex diff --json` reports R1 as `modified` beside the `meta` change of `alpha`, with the one Comp1 obligation of N16 in its `errors` and nothing else; the same set over a copy left hand-formatted produces a byte-identical file. — [[c370fb5ea816]]
+- Take a snapshot of the fixture, where the description of `R1` is D, and run [[1aaff8ac0ae3]] with the id of `R1` and `--field description=D`, the value the entry already holds. — [[9ecf11b254e2]]
+- Read the exit status, what the report says of the value, its `obligations`, which is empty, and the bytes of the tree, and look for any change in what [[d487fc9c4fa5]] with `--json` reports against the snapshot. — [[9ecf11b254e2]]
+- Start instead from the hand-formatted fixture of N13 and the snapshot taken there; run the set with `--field description=D2`, and read the exit status and the file's indent, key order and array order. — [[6d9415a5eec6]], [[b18e8336febd]]
+- Run [[d487fc9c4fa5]] with `--json`, and look for anything besides `R1` as `modified` with the one `Comp1` obligation of N16. — [[e31a02e5c89f]], [[0bee983505b3]]
+- Run the same set over a copy left hand-formatted, and compare the two files byte for byte. — [[6d9415a5eec6]], [[1e785de2f5b2]]

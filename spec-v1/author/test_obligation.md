@@ -2,70 +2,50 @@
 
 ## Setup
 
-- [[8d665c260787]]
-- [[c9713ac2a76e]]
-- [[30c5f075e0d7]]
-- [[a36daae68b92]]
-- [[8c0987543679]]
-- [[424df36c73ba]]
-- [[8d665c260787]]
-- [[8a7baf7f18ac]]
-- [[ad565c11dcbf]]
-- [[a4873a92517d]]
-- [[30c5f075e0d7]]
-- [[88f1aeb02776]]
-- [[4051a2bd2605]]
-- [[93fc3104f184]]
-- [[fda9c7a24d48]]
-- [[3df3bc8e36bf]]
-- [[833eb5524e7a]]
-- [[42ab76318f55]]
-- [[b01bafab8003]]
+- [[af41a6034b4c]]
+- [[2dc71b9dddcb]]
+- [[5b816249ce4c]]
+- [[3721f73f2082]]
+- [[85f3b3648e2c]]
+- [[76539e7265e2]]
 
 ## Scenarios
 
-### O1: Obligations of an accepted write and the suppressed sweep
+### O1: An added requirement
 
-- [[6b7687c3b3d8]]
-- [[a76cd0805988]]
-- **When** `spex node add` is run with type `requirement`, module `alpha`, name `R2`, type field `functional` and preq_id P1. — [[6b7687c3b3d8]], [[a76cd0805988]]
-- **Then** exit 0, and stdout carries an `obligations` array with one entry, the `incomplete_change` for `requirement R2 (…) added but not implemented by any component`; `spex diff --json` afterwards carries the same entry and no other error, and neither list names Comp1's or Comp2's leaf. — [[a4873a92517d]], [[a76cd0805988]]
+- Over the fixture, where `Comp1` implements `R1` and nothing implements anything else, run [[e4ce2bde9c43]] with type `requirement`, module `alpha`, name `R2`, type field `functional` and `preq_id` `P1`, and read the exit status and stdout. — [[b18e8336febd]], [[0bee983505b3]]
+- Look in the `obligations` array on stdout for one entry and no other, the `incomplete_change` for `requirement R2 (…) added but not implemented by any component`. — [[0bee983505b3]]
+- Run [[d487fc9c4fa5]] with `--json` afterwards, look for that same entry and for any other error, and read the change of the module's `meta` leaf too. — [[e0aa98972281]], [[2a47376f20be]]
 
-### O2: Every component obliged by a meta move
+### O2: An edge edit without a requirement change
 
-- [[8f9720237856]]
-- **When** `spex edge add` is run with source Comp2, field `implements`, target R1. — [[8f9720237856]], [[ac0b36ea879a]]
-- **Then** exit 0, and `obligations` names Comp1's and Comp2's leaves, every component in `alpha` (no requirement changed). `spex diff --json` reports the same two entries (one computation). — [[8f9720237856]], [[ac0b36ea879a]], [[a4873a92517d]]
+- Over the fixture, run [[b0aa34fa5593]] with source `Comp2`, field `implements` and target `R1`, and read the exit status and stdout. — [[b18e8336febd]], [[0bee983505b3]]
+- Look in the `obligations` array for the leaves of `Comp1` and `Comp2`, which are every component in `alpha`, and compare the two entries with those that [[d487fc9c4fa5]] with `--json` reports. — [[2a47376f20be]], [[e0aa98972281]]
 
-### O3: Obligations per pair and the suppressed sweep
+### O3: A second command without a fresh snapshot
 
-- [[cf1057b5bee0]]
-- **When** `spex edge add` is run with source Comp2, field `implements`, target R2. — [[cf1057b5bee0]], [[56ee888cef95]]
-- **Then** exit 0, and the command's `obligations` names Comp1's and Comp2's leaves, O2's shape (before-state on disk). `spex diff --json` against the snapshot from before O1 reports one entry — `requirement R2 (…) added but component Comp2 content leaf unchanged` — and not Comp1's (suppressed sweep). The two lists are compared and differ (per pair). — [[56ee888cef95]], [[88f1aeb02776]], [[a76cd0805988]], [[cf1057b5bee0]]
+- Over the fixture after O1, with no snapshot taken between, run [[b0aa34fa5593]] with source `Comp2`, field `implements` and target `R2`, and read the exit status and stdout. — [[b18e8336febd]], [[0bee983505b3]]
+- Look in the command's `obligations` array for the leaves of `Comp1` and `Comp2`, as in O2, because the before-state already holds `R2` from O1 and in this command's own diff only the module's `meta` leaf moved. — [[91c9675f6b59]], [[2a47376f20be]]
+- Run [[d487fc9c4fa5]] with `--json` against the snapshot from before O1, a cumulative diff in which `R2` is an added requirement, so that the whole-module sweep is suppressed and the requirement rules apply: it reports one entry, `requirement R2 (…) added but component Comp2 content leaf unchanged`; look for any entry for `Comp1`. — [[d2c89c95f8e7]]
+- Compare the two completeness lists, which part here, where a second command runs without a fresh snapshot, and look in both for the `not implemented` obligation of O1, which the edge from `Comp2` to `R2` closed. — [[d2c89c95f8e7]], [[e0aa98972281]]
 
-### O4: A refusal's entries and their fix
+### O4: A duplicate name
 
-- [[fb0ec042b15b]]
-- **When** `spex node add` is run with type `component`, module `alpha`, name `Comp1` — a duplicate. — [[fb0ec042b15b]], [[4027cb8d7c04]], [[a3a8db065920]]
-- **Then** non-zero exit, no file changed, and the error document carries the validator's `id` check message for the duplicate and a `fix` naming the existing node's id (duplicate refused). The parity copy, with the duplicate entry written by hand, is run through `spex validate` and its `check` and message are compared with the command's. — [[4027cb8d7c04]], [[8d665c260787]], [[a3a8db065920]]
+- Over the fixture, run [[e4ce2bde9c43]] with type `component`, module `alpha` and name `Comp1`, which is a duplicate; read the exit status, and compare the files of the tree with the fixture. — [[bbc931ebce68]], [[054aad550ebf]], [[7329da3c3ec3]]
+- Look in the error document for the message of the validator's `id` check for the duplicate, and read the `fix`. — [[fb87757ee8d2]], [[37c5deee1a78]], [[9992bba8a93f]]
+- Write the duplicate entry by hand into the parity copy, run [[528f91e5fb7d]] over it, and compare the `check` and message of its error with those of the command's refusal. — [[fb87757ee8d2]]
 
-### O5: No acceptable change refused and open findings
+### O5: A project requirement nothing derives from
 
-- [[c2bf89a34706]]
-- **When** `spex node add` is run with type `requirement`, no module, name `Unfulfilled`, type field `functional`, priority `1` — a project requirement nothing derives from. — [[c2bf89a34706]], [[30c5f075e0d7]]
-- **Then** exit 0 and the write lands; the `requirement_coverage` finding `spex validate` gives on the hand copy is looked for under `obligations` and found there (accepting direction). — [[30c5f075e0d7]], [[8a7baf7f18ac]]
+- Over the fixture, run [[e4ce2bde9c43]] with type `requirement`, no module, name `Unfulfilled`, type field `functional` and priority `1`, a project requirement that nothing derives from; read the exit status and the tree. — [[b18e8336febd]], [[b46fe1e14c79]]
+- Run [[528f91e5fb7d]] over the hand copy, and look for its `requirement_coverage` finding in the command's report and in the `errors` array of [[d487fc9c4fa5]] with `--json`. — [[e29dcf19b5f5]], [[bac47d760bd0]]
 
 ## Edge Cases
 
-### O6: A refusal writes nothing
+### O6: A valid and a rejected part in one change
 
-- [[3fa92d26022a]]
-- **When** the command runs. — [[3fa92d26022a]]
-- **Then** non-zero exit, and every file of the tree is compared byte for byte with the fixture and found identical. — [[4027cb8d7c04]], [[3fa92d26022a]]
+- Over the fixture, run [[e4ce2bde9c43]] so that it would both add a valid component and, through a second value on the same invocation, add an entry the schema rejects; read the exit status, and compare the tree with the fixture byte for byte. — [[bbc931ebce68]], [[054aad550ebf]]
 
-### O7: The stdout of [[574e8085f3c9]] and one document a run
+### O7: A read command
 
-- [[026efdba53c9]]
-- [[d7728bdb2455]]
-- **When** `spex profile show` is run. — [[026efdba53c9]], [[d7728bdb2455]]
-- **Then** stdout is read as the profile document alone, with no `obligations` key, and no file changed. — [[026efdba53c9]]
+- Over the fixture, run [[574e8085f3c9]]; read the whole of stdout and the keys of the document on it, and compare the files of the tree with the fixture. — [[59f5c9ed0e0d]], [[dc141cfe93d3]], [[738e732d8c9f]]
