@@ -1,6 +1,6 @@
 {
   "name": "plan",
-  "description": "The spex module that plans the task-action changeset of a run.",
+  "description": "The planner of a run's task-action changeset.",
   "requirements": [
     {
       "id": "6ffc29a566ce",
@@ -221,7 +221,7 @@
     {
       "id": "b5bbdc05f7ef",
       "name": "RefResolver",
-      "description": "The component that resolves an op's refs, parent and priority.",
+      "description": "The component behind the refs, the parent and the priority of an op.",
       "content": "arch_resolver.md",
       "implements": [
         "f68bda93df12",

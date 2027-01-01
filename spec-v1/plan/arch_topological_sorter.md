@@ -2,66 +2,64 @@
 
 ## Responsibilities
 
-- [[32659449120a]]
-- [[89c1b340f844]]
+- [[f5a28ea488e3]]
 
-### Ordering Rules
+### Layers of the create ops
 
-- [[431df0828490]]
-- [[12ecc2485c89]]
-- [[50a6d061241d]]
-- [[f430f6f23aa3]]
-- [[48567ebfba41]]
-- [[b70aed82892e]]
-- [[134e444069fa]]
-- [[c3e8eb5ba382]]
-- [[39e24800f042]]
-- [[983d10108d2d]]
-- [[fdf761c0c788]]
-- [[15a1c99062ae]]
-- [[3c22102087e1]]
+- [[0cb4d1c400cc]]
+- [[a2e8e2a28706]]
+- [[0224930d5dd8]]
+- [[eb10f0e3e2f6]]
+- [[9a925c7f9221]]
+- [[79f9a2c71dee]]
+- [[f044f14d66a7]]
+
+### Layer edges
+
+- [[cefc7239381c]]
+- [[da9a0bffabb2]]
+- [[de9e9af68b0a]]
+- [[b9bc9617fd5b]]
+- [[e8f5b8406bae]]
+- [[0612ae94e66d]]
+- [[9084834bfecc]]
+- [[de356ceea1d2]]
+
+### Retargets and closes
+
+- [[6bbf642238c6]]
+- [[4b6c1e7b056b]]
+- [[7f67fad1031a]]
 
 ### Algorithm
 
-- [[ff800b84f4c9]]
-- [[fb25e2e603ab]]
-- [[e4d1a5de7dcc]]
-- [[4f02fa90174e]]
-- [[9e3218e8c3ba]]
-- [[f67213ba74ee]]
-- [[0b5408279790]]
-- [[fe1c7604062f]]
-- [[7e8415932471]]
-- [[9125121885b6]]
-- [[4bf61ab6d93c]]
-- [[741bfa63c47b]]
-- [[7cb6babb37c0]]
-- [[29a7a7c8d204]]
+- [[b1ab8115e91d]]
+- [[9fd7d7a854d0]]
 
-### Why order is this module's to decide
+### Order and op ids
 
-- [[1d9bfb523ae8]]
-- [[62163ec00f80]]
-- [[b79bf9d58e34]]
-- [[5a6e6fd0a7c2]]
-- [[64ff7f8a5297]]
-- [[c4466be79a4a]]
+- [[f91f8031aa75]]
+- [[e742bb86e378]]
 
-### Cycle Handling
+### Order and the adapter
 
-- [[4931160bb544]]
-- [[a3887928e12b]]
-- [[10e04b30f570]]
-- [[1521a2e05526]]
+- [[f503628c6244]]
+- [[5fc270ea14fe]]
+
+### Cycle handling
+
+- [[48f83a954832]]
+- [[02dbc564d213]]
+- [[1867c9e11207]]
+- [[f051bfdff889]]
+- [[231c12682681]]
+- [[5e79e5134f2b]]
 
 ### Test surface
 
-- [[3fd883998626]]
-- [[ce00e23da65b]]
-- [[1b1da5c820ae]]
+- [[2f55faf524e3]]
 
 ## Interface
 
-- [[01a56ae34889]]
-- [[8eb6a957815c]]
-- [[33200ffc645a]]
+- [[fc4682bc64e1]]
+- [[551288612638]]

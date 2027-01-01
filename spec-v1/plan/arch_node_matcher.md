@@ -2,42 +2,41 @@
 
 ## Responsibilities
 
-- [[67f4bcd31544]]
-- [[9701d81cc229]]
-- [[18b0e6aa8f72]]
-- [[a765a694febd]]
-- [[2f46759eba0e]]
-- [[1d9a99791d40]]
-- [[643a5b1aff41]]
-- [[166641ef37fd]]
-- [[f9c0b4134aed]]
-- [[1ad83be03877]]
-- [[728875ae72bf]]
-- [[fe1fc0b778c9]]
-- [[545fe178edfa]]
-- [[c4184919f2c1]]
+- [[dd95ffaeb2f5]]
+- [[739786cff4ea]]
+- [[2c4ee84be702]]
 
-### Matching Logic
+### Pairings
 
-- [[9cc904da84e0]]
-- [[7dbb2e0989eb]]
-- [[7edd25587ab7]]
-- [[e41d17035896]]
-- [[4942f968ca8d]]
-- [[494496693c98]]
+- [[1f975889be8d]]
+- [[54cefb8a40ca]]
+- [[620482f4c00d]]
 
-#### Structural changes are skipped
+### Live status on pairings
 
-- [[0153926e0f5b]]
-- [[ca6238723dde]]
-- [[4fb3812bdd6d]]
-- [[4a2fee0c47b7]]
+- [[2115811359df]]
+- [[c78b37d783b4]]
+- [[c46693ccc50e]]
+- [[6589a8973c90]]
 
-### Why direct lookup matters
+### Structural and contract changes
 
-- [[179b1b5978f9]]
+- [[f224cc96077a]]
+- [[055c883710b6]]
+- [[0c62c87a7582]]
+- [[794c60c56c93]]
+- [[6a68e9ee563b]]
 
 ## Interface
 
-- [[f205c3c9c19a]]
-- [[2c2276508337]]
+- [[bcf168f29116]]
+- [[35f62b7cbbdd]]
+- [[44d9aef7de5c]]
+- [[5512bfc063c6]]
+- [[7596146b3cd8]]
+
+### Order of the lists
+
+- [[15e903b1733e]]
+- [[f6e4d1b5faf6]]
+- [[a52905bf4232]]
