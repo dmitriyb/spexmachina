@@ -2,63 +2,69 @@
 
 ## Responsibilities
 
-- [[b4bc322924da]]
-- [[a9433d269ec9]]
-- [[5d2ec91bc24b]]
-- [[348ddae43b60]]
-- [[0fa41082e01d]]
-- [[6f44de8c3c30]]
-- [[cd59ae5780a2]]
-- [[739d835ae6bb]]
-- [[c9017946654c]]
-- [[833e7ae272f0]]
-- [[f5cd7c943d9d]]
-- [[accafedb7d88]]
-- [[656788a3745b]]
-- [[42ea495f06b4]]
-- [[3d4a069bfd9c]]
+- [[a542a59b150e]]
+- [[8a494fbbc87b]]
+- [[0b60b244633f]]
+- [[da89c14bb51e]]
 
-### Ordering and recovery
+### Record in git
 
-- [[2181e7acc78e]]
-- [[3e0a390fc5f6]]
-- [[ad09c8c955f7]]
+- [[ef2d9d2f5fcd]]
+- [[45bb7c0a778f]]
+- [[2c2710bcb596]]
 
-### Section Validation
+### Type detection
 
-#### Project proposal (required sections)
+- [[9aab548dece2]]
+- [[8b4253ef4d22]]
+- [[0b36430c08b1]]
 
-- [[2fd8d1fa9b1e]]
-- [[e5fc9c75d9ef]]
-- [[102cd9d7d33b]]
-- [[dddf8049ae22]]
+### Required sections
 
-#### Change proposal (required sections)
-
-- [[0296fbed1ca3]]
-- [[de87285f0fac]]
-- [[b7a2988efb50]]
-
-### Detection
-
-- [[16ae74103f69]]
-- [[9c979e13b2ab]]
+- [[c832987e67a1]]
+- [[e1b5f6835f9e]]
+- [[123ad3d467e7]]
 
 ### Naming
 
-- [[61300e30c290]]
+- [[090344883a88]]
+- [[572251a63670]]
+
+### The registered event
+
+- [[ceb37d3bf92b]]
+- [[654158a7dcaf]]
+- [[b6d4c0633ee7]]
+- [[5ecd09126a7f]]
+- [[fdf2e6d0a43f]]
+
+### The proposal's epic
+
+- [[f435f3d6dbe9]]
+- [[addd8ad29549]]
+
+### Crash recovery
+
+- [[5956d5c6eb9a]]
 
 ## Interface
 
-- [[aa464af1395e]]
-- [[5e1c79d50a7b]]
-- [[20e3afb9c0de]]
-- [[1c2cd70e15b8]]
-- [[14480a8e3378]]
-- [[b36a47b19fcb]]
-- [[4f3de44c9145]]
-- [[c9d287dcd1ea]]
-- [[b1fea24ab391]]
-- [[54d272fc903d]]
-- [[80a60296c516]]
-- [[388051f844de]]
+- [[170405106d42]]
+
+### Result
+
+- [[3c5654691af6]]
+- [[c9e5b4814b98]]
+- [[b4796f597e17]]
+- [[ba8fc4ec93ea]]
+
+### Refusals
+
+- [[ea3f52aeeca9]]
+- [[45517e99fd46]]
+- [[df8c8ec7e30e]]
+- [[b8ecabebe176]]
+- [[98da4561c86f]]
+- [[b8feb77923c4]]
+- [[e3b62f7f63d9]]
+- [[657c0bb03139]]

@@ -1,6 +1,6 @@
 {
   "name": "proposal",
-  "description": "The spex module of change and project proposals.",
+  "description": "The spex module of project and change proposals.",
   "requirements": [
     {
       "id": "2b62ad5e8ef2",
@@ -42,7 +42,7 @@
     {
       "id": "24180f55c0b4",
       "name": "Registrar",
-      "description": "The worker behind [[ac3c6ca0b337]].",
+      "description": "The registration worker behind [[ac3c6ca0b337]].",
       "content": "arch_registrar.md",
       "implements": [
         "2b62ad5e8ef2",
@@ -71,7 +71,7 @@
     {
       "id": "21bc124a46c0",
       "name": "ProposalCommands",
-      "description": "The command component of the proposal module's CLI surfaces.",
+      "description": "The command component of the proposal module.",
       "content": "arch_proposal_commands.md",
       "implements": [
         "2b62ad5e8ef2",
