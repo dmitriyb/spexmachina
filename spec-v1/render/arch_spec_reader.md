@@ -2,69 +2,56 @@
 
 ## Responsibilities
 
-- [[13a4d3366adf]]
-- [[eeb701f4af48]]
-- [[bfa48f9e1a56]]
-- [[4f7eebe876c9]]
-- [[4252f5fdbcf1]]
-- [[21943865210a]]
-- [[ed2aeea5835c]]
-- [[976ab355cdf0]]
-- [[d52b331512a9]]
+- [[9935f7325ec9]]
+- [[2f6e39834a70]]
 
-### Shared Foundation
+### Authored spec only
 
-- [[61cf8768d4d5]]
-- [[658390f54f89]]
-- [[ec65dd320f8a]]
-- [[fabb7c9ef12a]]
-- [[6e655328e624]]
-- [[e6c66be1d618]]
+- [[877a36bdfb3a]]
+- [[28771fb7549a]]
 
-### Content Inlining
+### Shared foundation
 
-- [[7ffd1446a6bb]]
-- [[e71259b7a97f]]
+- [[c21242242316]]
 
-### Nodes Without Content
+### Content inlining
 
-- [[b2470a2cb388]]
-- [[9495b450fa6c]]
-- [[e925c244d5a4]]
-- [[04b2100d1c07]]
-- [[6a81887e0585]]
-- [[f188bb65d58e]]
-- [[3def0d664aaf]]
-- [[fd864900178d]]
-- [[9f42cf31210d]]
-- [[ce1a3831ce27]]
-- [[80571331460f]]
-- [[e41b7e8f8ef1]]
+- [[53eac50f0d71]]
+- [[b710bc1c9096]]
+
+### Nodes without content
+
+- [[7d67234a4f3a]]
+- [[9ce61d5e1d49]]
+- [[b3f3b1f0dd22]]
+- [[357d0b8ed103]]
+- [[a4d1b3e02c5b]]
+- [[c5bcf023a709]]
+- [[96b0a2d343d9]]
+- [[9f6d101522fe]]
+- [[5c1349455bc4]]
+- [[5d834797e8d0]]
 
 ### Units
 
-- [[0936f7341419]]
-- [[698c46cd24eb]]
-- [[028bdfde75ce]]
-- [[ab5b68ff5469]]
-- [[b7864fcae64a]]
-- [[f29cb8b0ff13]]
+- [[15a3d16ffc1d]]
+- [[692f8495565f]]
+- [[847124965055]]
+- [[a0eb769c9354]]
 
-### Sections Support
+### Sections
 
-- [[9f9ce52e07bc]]
-- [[1b026bddcfba]]
-- [[4337f39db6dd]]
-- [[95013e9201d9]]
-- [[6e64734c0385]]
+- [[7dcd11bdbb71]]
+- [[018d18a73dad]]
 
-### Error Handling
+### Errors
 
-- [[e5b82604783b]]
+- [[b7dd41da58e2]]
+- [[7e9be55aaef8]]
+- [[99f65372d03c]]
 
 ## Interface
 
-- [[53f8d68db949]]
-- [[ca0fe5b1a85f]]
-- [[d2a2c18f7eec]]
-- [[915ba11db4f3]]
+- [[48e4f614cbfa]]
+- [[9c21bfba7899]]
+- [[f8e2a701f672]]

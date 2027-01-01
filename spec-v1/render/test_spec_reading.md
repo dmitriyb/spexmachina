@@ -2,19 +2,17 @@
 
 ## Setup
 
-- [[4f7eebe876c9]]
-- [[fdb31e1df23e]]
-- [[822ecd77961f]]
+- [[129dc52adc39]]
+- [[b685756f72f5]]
 
 ## Edge Cases
 
-### S9: declared node types
+### S9: declared arrays read through the resolved profile
 
-- **When** `ReadSpec(specDir)` is called. — [[7d1150c19724]], [[4252f5fdbcf1]]
-- **Then:** the returned graph holds both endpoint nodes with their ids, names and loaded content, as it holds component nodes (declared node types, JSON node types, markdown node types); under the default profile the read set is compared with today's arrays. — [[4f7eebe876c9]], [[e4419d6caee9]], [[55b426380b2c]], [[4252f5fdbcf1]]
+- Resolve the profile of the S9 fixture first, then call `ReadSpec(specDir)` on its spec directory, look in the returned graph for both endpoint nodes with their ids, names and loaded content, and compare how they are held with how component nodes are held. — [[129dc52adc39]], [[2f6e39834a70]], [[b710bc1c9096]]
+- Under the default profile, compare the set of arrays that is read with the arrays that this profile declares. — [[2f6e39834a70]], [[599001276f20]]
 
-### S10: units attached to owners
+### S10: units read and attached to their owners
 
-- [[976ab355cdf0]]
-- **When** `spex render --format markdown` is run over it, and over a copy whose module `claims.json` is not valid JSON. — [[2c08890a5e56]], [[b7864fcae64a]]
-- **Then** the first exits 0 (success) with every unit's text beside its owner (units as text): the requirement's statement under its line (requirement units), the term's text under the module's description (module units), the component's statement in place of its leaf item (leaf items); the second exits 1 (failed read) with one message naming the units file and the module (units file error) and nothing on stdout (empty stdout). — [[1adbe2123102]], [[028bdfde75ce]], [[508e8e73a109]], [[a199a06da1b7]], [[ab5b68ff5469]], [[b7864fcae64a]], [[f29cb8b0ff13]], [[abc81ad1060d]]
+- Run `spex render --format markdown` over the S10 fixture, read the exit code, and look in the output for the place of every unit's text, that of the requirement's statement, of the term and of the component's statement among them. — [[b685756f72f5]], [[974ac585c2b0]], [[692f8495565f]], [[a0eb769c9354]], [[7add8ddc5a13]], [[99854b2a0693]]
+- Run `spex render --format markdown` also over a copy of the S10 fixture whose module `claims.json` is not valid JSON, and read the exit status, the message and stdout. — [[7e9be55aaef8]], [[99f65372d03c]], [[974ac585c2b0]], [[717e507024ad]]
