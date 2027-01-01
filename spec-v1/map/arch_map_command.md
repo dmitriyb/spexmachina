@@ -2,112 +2,75 @@
 
 ## Responsibilities
 
-- [[81707cffa975]]
-- [[46411a2a6fbd]]
-- [[039ddd78605f]]
-- [[46e78bececba]]
-- [[af3d688ba5b5]]
-- [[e782a979f6fd]]
-- [[cc01726a4c8b]]
-- [[11418d2285e4]]
-- [[30fe380c91ee]]
-- [[4aaa82e0b4de]]
-- [[fc8810626ef5]]
-- [[cf583a70b71e]]
+- [[c01377082c72]]
+- [[1a19ec78ed9e]]
+- [[5e7da143b283]]
+- [[8dc5bfad09c4]]
+- [[d6acfeb6f2ec]]
+- [[ea182bbe507f]]
+- [[21bf413cb1d4]]
+- [[f3344127c7d3]]
 
-### Subcommands
+### Keys
 
-#### [[38ddf587012f]] \<key\>
+- [[f78935c8bb85]]
+- [[c849023ae1ab]]
+- [[d833b9c3c794]]
 
-- [[43c57e040742]]
-- [[9b812f6d2ae8]]
-- [[7ccebbad7f8f]]
-- [[0be2749c5f2d]]
-- [[f0c47c7abc68]]
-- [[af6b80fad262]]
-- [[55f04c1ef7aa]]
-- [[43d0dd8646fa]]
-- [[c22b45eeb4c4]]
-- [[67c976e53d10]]
-- [[ad3888809957]]
+### Read-only by construction
 
-#### [[394ec2c8d669]]
+- [[b335abd0bbc0]]
+- [[8f7fc50f36fe]]
+- [[1751227bfa56]]
+- [[13f87fcf73bb]]
 
-- [[d4388f4135db]]
-- [[867e59b3793e]]
-- [[dc4e32549c81]]
-- [[ffb6c9aca0b7]]
-- [[52128f0dccec]]
+### Refusals of the lifecycle pre-flight
 
-#### [[3c8a43221ed2]] \<key\>
-
-- [[141d6a8085a8]]
-- [[b42c4703cdc0]]
-- [[61adbfe4456e]]
-- [[9617751acd7b]]
-- [[2385afba209a]]
-- [[983d0c908708]]
-- [[4424a3bb9891]]
-- [[2ec9f3ae19fa]]
-- [[9cf52be09db6]]
-- [[52154e63b9ce]]
-- [[86a18e91ae2b]]
-- [[bf6419792c3b]]
-- [[052d3745c727]]
-- [[5798f2408053]]
-- [[58f1c9982312]]
-- [[9d906d071051]]
-- [[b74956e57960]]
-- [[945a4c6c46b2]]
-- [[9d4662ebe393]]
-- [[2f00e14ddfb3]]
-- [[06134dfff3a2]]
-- [[9ee7b232689f]]
-- [[0c107a1ae7b0]]
-- [[c6ee3dd88c6b]]
-- [[6976de9e6b0f]]
-- [[d6768dd740cf]]
-- [[c10a0b788926]]
-- [[c422d3c501f1]]
-- [[ea626440fe0a]]
-- [[3f4edcf689f9]]
-
-### Declared surfaces
-
-- [[8d018de46679]]
-- [[8852837ae85f]]
-- [[dc4274bc73ba]]
-- [[76acdb8a4deb]]
-- [[93ba480f95b6]]
-- [[2b2002cc7b95]]
-- [[af97f594175e]]
-- [[95b7fbaa61f8]]
-- [[245ea32e63c5]]
-
-### Design Rationale
-
-#### Read-only by construction
-
-- [[536382e4ff4b]]
-- [[aa1fa150b14e]]
-- [[3e129fb164ae]]
-- [[81bd30fb9759]]
-- [[773e6c78d22b]]
-- [[97fb5d40f2fe]]
-
-#### A node is the only thing addressable
-
-- [[f2d381e337e7]]
-- [[3e8ec8055af8]]
-- [[5378826b27ac]]
-
-#### JSON-only output
-
-- [[c9a352d4ac94]]
-- [[1f602d6e6291]]
+- [[1be1281c0ccc]]
+- [[4b2b4c765a43]]
+- [[e1c9e3280140]]
+- [[80345e7fc4c7]]
 
 ## Interface
 
-- [[ed96da8dbdfe]]
-- [[1d15d35e47d5]]
-- [[9b1441af0d9c]]
+### [[1f1b7fdacbf3]]
+
+- [[b6f1f88d7c70]]
+
+### [[38ddf587012f]]
+
+- [[c5e1fcff491d]]
+- [[b5b1bc3c9a98]]
+- [[669cd11cecf7]]
+- [[7f4f163f4872]]
+- [[99dc6177d4cc]]
+
+### [[394ec2c8d669]]
+
+- [[dc3c3e4a1757]]
+- [[9cf325dd6edf]]
+- [[7d71b46c1187]]
+
+### [[3c8a43221ed2]]
+
+- [[db97b0277d9e]]
+- [[a7abc3d42403]]
+- [[e44643f36332]]
+
+### [[3c8a43221ed2]] with `--render`
+
+- [[afa222ddbe09]]
+- [[615abe6c5188]]
+- [[a59ef849e557]]
+- [[6565f46b0d7f]]
+- [[bd7b5012affb]]
+- [[cf132f777e56]]
+- [[583180345eb4]]
+
+### Declared api nodes
+
+- [[38b971f1e5cc]]
+- [[62aa864a8a0d]]
+- [[5a81b72733ce]]
+- [[1a3bdde3ff29]]
+- [[8a4d408aa1fb]]

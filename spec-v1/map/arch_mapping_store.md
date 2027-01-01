@@ -2,112 +2,96 @@
 
 ## Responsibilities
 
-- [[773e6c78d22b]]
-- [[3e129fb164ae]]
-- [[9b93392997d0]]
-- [[84afb67febbb]]
-- [[8c87bf52f309]]
-- [[c2f7e37b13d8]]
-- [[819b366ed0c1]]
-- [[10e87e8b5d5b]]
-- [[8bdfee57702c]]
-- [[867e59b3793e]]
-- [[b521176e5aaa]]
-- [[d46dc4d24431]]
-- [[43c57e040742]]
-- [[9b812f6d2ae8]]
-- [[7ccebbad7f8f]]
-- [[0be2749c5f2d]]
-- [[5798f2408053]]
-- [[9d906d071051]]
-- [[52154e63b9ce]]
-- [[58f1c9982312]]
-- [[b74956e57960]]
-- [[a1f4c8341a7e]]
-- [[810261adc7c2]]
-- [[edc864f92377]]
-- [[ffcec5c8fed4]]
-- [[7f7f2d225339]]
-- [[491e3d7b8f61]]
-- [[ce6272783160]]
-- [[c4fa6ebacd79]]
-- [[22bb1e66ffff]]
-- [[9e6f20bc1e14]]
-- [[52b83259eb32]]
+- [[2017eba57576]]
 
-### Event Format
+### Event log
 
-- [[70569a84815c]]
-- [[c8cb4175aec5]]
-- [[5985a3d54680]]
-- [[c9856c60af25]]
-- [[0ce4f5c87048]]
-- [[4c01b35883df]]
-- [[ebd1703d903e]]
-- [[7beaba2b7a4c]]
-- [[56aafc40e084]]
-- [[966869f66dab]]
-- [[358df83dc9fd]]
-- [[52e377c12ee7]]
-- [[a8ab17e51c1c]]
-- [[c9ab22a3853d]]
-- [[9d4662ebe393]]
-- [[fa80432e3612]]
-- [[0df733b30388]]
-- [[83b7876e9b25]]
-- [[b7004628708e]]
-- [[88fa7572df47]]
-- [[945a4c6c46b2]]
-- [[574d085ca59c]]
-- [[4d63aa5349a2]]
-- [[7ebab2a6caac]]
-- [[c0c1120dbf68]]
-- [[6c2b421bbb9b]]
-- [[0cd040fe57ee]]
-- [[9a83f6b6c34c]]
-- [[ec338cc72133]]
-- [[c22b45eeb4c4]]
-- [[67c976e53d10]]
-- [[1cfab332a6ee]]
-- [[6105b9c2e377]]
-- [[8932bbe450f6]]
-- [[ad3888809957]]
-- [[2cc837dfb624]]
-- [[bf6419792c3b]]
+- [[f3ce058ee299]]
+- [[1d1e5758f46d]]
+- [[66a703aa7d64]]
+- [[0cc06d5e6a15]]
+- [[2a21865e19da]]
+- [[574cedee72f7]]
+- [[e3f25e8a0745]]
+- [[496b4464fd34]]
+- [[158ebc924ae1]]
+- [[913a4bcdde2b]]
 
-### File Location
+### Fold
 
-- [[9b1441af0d9c]]
-- [[3469f6872862]]
-- [[149fa1609eb3]]
-- [[e1ab320cf1db]]
-- [[8246f7c755e3]]
+- [[a2ebbc501355]]
+- [[281302e37d99]]
+- [[974755a6ab0e]]
+- [[52fee7a868de]]
+- [[e66e62dc48f9]]
+- [[0a25f7fb57c7]]
 
-### Design Rationale
+### Retargeted tasks
 
-#### Why an event log instead of a record file?
+- [[b70353372996]]
+- [[512dddb0d988]]
 
-- [[f97d647bd711]]
+### Removed nodes
 
-#### Why no integer ids?
+- [[5a91489ff23f]]
+- [[7235acce54f8]]
+- [[9723227c4266]]
+- [[4ef74d735fa5]]
 
-- [[e8ab6a992598]]
-- [[7e26848d01c5]]
+### Appends
 
-#### Why a removed entry carries the cleanup task, not the one it had alive
+- [[6ab17faf3fc4]]
+- [[af1f379e677a]]
 
-- [[1f4651742ff3]]
+### Schema check
 
-#### Why one writer-owner?
+- [[ae62ef29d91e]]
+- [[fae7ac98de47]]
+- [[80345e7fc4c7]]
+- [[8a57f9b305f6]]
 
-- [[1187a2123434]]
+### File location
+
+- [[c10047563002]]
+- [[89225e1abdbd]]
+- [[ec72f6ef5b08]]
+- [[3e04dc189918]]
 
 ## Interface
 
-- [[536382e4ff4b]]
-- [[a99f3ef66859]]
-- [[3667d2335701]]
-- [[cc01726a4c8b]]
-- [[11418d2285e4]]
-- [[d4388f4135db]]
-- [[039ddd78605f]]
+### Requests
+
+- [[a79e6b8d8aef]]
+- [[d6cb87a99bf5]]
+- [[9449bfb6b8b4]]
+- [[cf395c6f3dbd]]
+- [[f78935c8bb85]]
+- [[4df4b95a0e66]]
+
+### Event format
+
+- [[230f4ae02ce4]]
+- [[591e921020b9]]
+- [[f87eabdaee76]]
+- [[f4fb4ff02f76]]
+- [[dc0b586ac79c]]
+
+### Event ids and labels
+
+- [[b86b5ad8b49e]]
+
+### Fields of change and registered events
+
+- [[e5293daf66cc]]
+- [[278998286b57]]
+- [[fa482c88d394]]
+- [[616d3382ccc3]]
+- [[84263d9b890e]]
+- [[7418c045e9ee]]
+
+### Fields of receipts
+
+- [[3599cf800aac]]
+- [[0c05c69c40bb]]
+- [[74ba2ee76af0]]
+- [[084a90a15532]]

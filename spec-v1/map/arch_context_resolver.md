@@ -2,81 +2,76 @@
 
 ## Responsibilities
 
-- [[141d6a8085a8]]
-- [[52154e63b9ce]]
-- [[43c57e040742]]
-- [[3997ea97151d]]
-- [[5798f2408053]]
-- [[86a18e91ae2b]]
-- [[9617751acd7b]]
-- [[9d906d071051]]
-- [[c6ee3dd88c6b]]
-- [[57260785b396]]
-- [[7ccebbad7f8f]]
-- [[247e1d952795]]
-- [[9b812f6d2ae8]]
-- [[0be2749c5f2d]]
-- [[2385afba209a]]
-- [[983d0c908708]]
-- [[4424a3bb9891]]
-- [[2ec9f3ae19fa]]
-- [[bf6419792c3b]]
-- [[052d3745c727]]
-- [[58f1c9982312]]
-- [[b1974fa76a7b]]
-- [[8b67b3973c5a]]
-- [[81bd30fb9759]]
-- [[c22b45eeb4c4]]
-- [[b74956e57960]]
-- [[cc01726a4c8b]]
-- [[ea626440fe0a]]
-- [[0c107a1ae7b0]]
-- [[11a00e637704]]
-- [[6976de9e6b0f]]
+- [[1fb2b2b9aa42]]
+- [[b2dd40e61461]]
 
-### Algorithm
+### Key
 
-- [[9cf52be09db6]]
-- [[5f404d9a261a]]
-- [[83de13ceae06]]
-- [[a8ab17e51c1c]]
-- [[c9ab22a3853d]]
-- [[30fe380c91ee]]
-- [[fba6838c13fb]]
+- [[f78935c8bb85]]
+- [[59b7819907ab]]
 
-### Error Handling
+### Files of a live node
 
-- [[292119b92fde]]
-- [[e23f5af5fd9a]]
+- [[bae1e1241993]]
+- [[3a137f5412bc]]
+- [[5cdbebde2040]]
+- [[65019546fcca]]
+- [[5683472cf887]]
+- [[8f7e65ee4f6e]]
+- [[39c8bc140955]]
+- [[7db59bec11e4]]
+- [[f8d449a5fb3b]]
 
-### Design Notes
+### Event bracket
 
-#### Pure function
+- [[cfff9cd88506]]
+- [[8f29e185f18b]]
+- [[8e9b72eb102a]]
+- [[80da7239abb2]]
 
-- [[94020f12eb0c]]
-- [[536382e4ff4b]]
-- [[58624775703f]]
+### Bracket of a retargeted task
 
-#### Why a separate component?
+- [[512dddb0d988]]
+- [[f26534a0a9e3]]
 
-- [[13f9b4ec73ca]]
-- [[7c55602f79d1]]
+### Removed node
 
-#### The result's shape follows the module, not any record
+- [[826978bb5f8b]]
+- [[eaf8a4332749]]
+- [[d5857f7645fe]]
 
-- [[5378826b27ac]]
+### Purity
 
-#### Resolution reads the spec graph and the TaskJournal, not the tracker
+- [[217cc0a7cd7b]]
+- [[1beaca142768]]
 
-- [[9e0d0e8e1789]]
+### Separate component
+
+- [[b8c8c3381a06]]
+- [[f24bac022b86]]
 
 ## Interface
 
-- [[06134dfff3a2]]
-- [[945a4c6c46b2]]
-- [[9d4662ebe393]]
-- [[109b5753f812]]
-- [[c10a0b788926]]
-- [[c422d3c501f1]]
-- [[5565ffe01b23]]
-- [[d6768dd740cf]]
+- [[0fa39fa643cf]]
+
+### Result keys
+
+- [[689bef55a615]]
+- [[da2dee93670b]]
+- [[05f272f2b52d]]
+
+### Rendered form
+
+- [[615abe6c5188]]
+- [[fa934c398f65]]
+- [[a59ef849e557]]
+- [[2d9bd96660ec]]
+- [[5faa14bc49b2]]
+
+### Errors and refusals
+
+- [[a00938302cca]]
+- [[5542051c556c]]
+- [[f1ffb30a3bf3]]
+- [[bd7b5012affb]]
+- [[6565f46b0d7f]]
