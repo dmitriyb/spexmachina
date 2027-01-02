@@ -45,7 +45,7 @@
 
 ### No-change spec
 
-- Call `runIngest("--mode", "refresh", ...)` on the fixture left byte-identical to the snapshot; in a separate scenario, on the fixture of the normal-mode run on the same kind of drift, with the drift reverted and no new component; and again immediately after a refresh run that completed successfully and appended events, without spec edits between the runs. For each, read the exit status, for the first two also stdout, and compare [[c2674677ac57]] and the snapshot byte for byte with those before the call. — [[d59c7b55bfa2]], [[6f3d5670f939]], [[64e9d17cc571]], [[05d421c88a16]]
+- Call `runIngest("--mode", "refresh", ...)` on the fixture left byte-identical to the snapshot; in a separate scenario, on the fixture of the normal-mode run on the same kind of drift, with the drift reverted and no new component; and again immediately after a refresh run that completed successfully and appended events, without spec edits between the runs. For each, read the exit status, for the first two also stdout, and compare [[c2674677ac57]] and the snapshot byte for byte with those before the call. — [[d59c7b55bfa2]], [[6f3d5670f939]], [[64e9d17cc571]]
 
 ### Normal-mode run on the same kind of drift
 

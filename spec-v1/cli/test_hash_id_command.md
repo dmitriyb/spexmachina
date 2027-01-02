@@ -14,7 +14,7 @@
 - For each of the types `milestone` and `scenario`, neither of which the default profile's type list carries, run `spex hash-id --type <type> --name x`, and read the exit code and the error. — [[ce551cbda3d7]], [[7d859529d8af]]
 - For all module-scoped types, run `spex hash-id --module alpha --type <type> --name Foo` for each type in `[component, data_flow, test_section, api]`, and compare stdout for equality with `schema.IdentityHash("alpha", "<type>", "Foo")`. — [[f97f21cdafc2]]
 - For the form of the output, run 8 different invocations of [[6c378662424f]] with varying inputs, and match every output line against `^[a-f0-9]{12}$`. — [[dff56cf24d87]]
-- For determinism, run `spex hash-id --module plan --type component --name NodeMatcher` twice, and compare the two outputs. — [[399fdf68699d]]
+- For determinism, run `spex hash-id --module plan --type component --name NodeMatcher` twice with the compiled `spex` binary, and compare the two outputs. — [[399fdf68699d]]
 
 ## Edge Cases
 

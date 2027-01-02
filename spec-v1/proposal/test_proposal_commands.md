@@ -2,7 +2,6 @@
 
 ## Setup
 
-- [[c71dec6b10d5]]
 - [[2fcde7bf851d]]
 - [[eb304e9aec33]]
 - [[43fe4f460d44]]
@@ -107,7 +106,7 @@
 ### E4: The shared default of the spec directory
 
 - [[4c66ae9dd943]]
-- In a working directory that contains `spec/proposals/` with existing proposals, run each of `spex register <path> --git-head cafe1234`, `spex log` and `spex template` without `--spec-dir`, giving `spex log` a task on stdin labelled `spec_proposal:<stem>` for the file just registered. Look at the directory each command uses, and compare the title in the history with the registered file. — [[4c66ae9dd943]]
+- In a working directory that contains `spec/proposals/` with existing proposals, run each of `spex register <path> --git-head cafe1234`, `spex log` and `spex template` without `--spec-dir`, giving `spex log` a task on stdin labelled `spec_proposal:<stem>` for the file just registered. Look at the directory each command uses, and compare the title in the history with the registered file. — [[4c66ae9dd943]], [[a542a59b150e]], [[643fc5a6a68f]]
 
 ### E5: Concurrent registrations of different proposals
 

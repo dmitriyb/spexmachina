@@ -1,6 +1,6 @@
 {
   "name": "cli",
-  "description": "The command-line infrastructure of spex.",
+  "description": "The cross-cutting command-line infrastructure of spex.",
   "requirements": [
     {
       "id": "0d7b10a39eb0",

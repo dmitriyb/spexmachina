@@ -467,7 +467,7 @@
       "name": "453258fef021",
       "owner": "2b6317fa1307",
       "kind": "statement",
-      "text": "Every cycle-checked field, `uses` and the frame's `requires_module` among them, must stay acyclic after an edge edit; otherwise the refusal is the validator's `dag` entry naming the cycle, and its fix is the cycle as that entry states it."
+      "text": "An edge edit must close no cycle in a cycle-checked field, `uses` and the frame's `requires_module` among them; otherwise the refusal is the validator's `dag` entry naming the cycle, and its fix is the cycle as that entry states it."
     },
     {
       "id": "451f462dddd9",
@@ -537,7 +537,7 @@
       "name": "56299fbcee83",
       "owner": "1631cb19fac3",
       "kind": "statement",
-      "text": "The skeleton is the structural half of a leaf: what a leaf of that type carries before any prose is written."
+      "text": "The skeleton is the structural half of a leaf, what a leaf of that type carries before any prose is written, and the prose is the creative half."
     },
     {
       "id": "f7404aae1f44",
@@ -558,7 +558,7 @@
       "name": "a98596309b55",
       "owner": "1631cb19fac3",
       "kind": "statement",
-      "text": "After the title heading, a skeleton holds one `##` heading per entry of the `leaf_sections` that the profile declares for the node's type, in declared order, and none at all for a type that declares none. These headings never come from the command, and [[b1a81efbd240]] names no section and no type: a project whose profile declares `endpoint` with sections `Contract` and `Errors` gets those two."
+      "text": "After the title heading, a skeleton holds one `##` heading per entry of the `leaf_sections` that the profile declares for the node's type, in declared order, and none at all for a type that declares none: under the default profile `Responsibilities` and `Interface` for a component, `Data Shapes` and `Steps` for a data flow, and `Setup`, `Scenarios` and `Edge Cases` for a test section. These headings never come from the command, and [[b1a81efbd240]] names no section and no type: a project whose profile declares `endpoint` with sections `Contract` and `Errors` gets those two."
     },
     {
       "id": "9410bf7e241d",
@@ -664,13 +664,6 @@
       "owner": "1631cb19fac3",
       "kind": "rationale",
       "text": "A written leaf is what discharges an obligation, never what incurs one. — [[c6b648095d3c]]"
-    },
-    {
-      "id": "40ac874859e5",
-      "name": "746e03c971db",
-      "owner": "1631cb19fac3",
-      "kind": "statement",
-      "text": "The prose is the creative half of a leaf, and nothing in [[b1a81efbd240]] generates a sentence."
     },
     {
       "id": "b734f4fdb3cc",
@@ -950,7 +943,7 @@
       "name": "0aae350c9080",
       "owner": "6ce5fdd9e930",
       "kind": "statement",
-      "text": "The one refusal that is not the validator's predicate is ownership: a field, a node or a leaf that another surface owns is refused before the checkers run, so that no field has two write paths, and the fix names that surface or the hand edit."
+      "text": "The one refusal that is not the validator's predicate is ownership: a field, a node or a leaf that another surface owns is refused before the checkers run, so that no field has two write paths, and the fix names that surface or the hand edit, or says of a derived field that nothing sets it."
     },
     {
       "id": "febbb756e937",
@@ -1104,21 +1097,21 @@
       "name": "771d71b62ed3",
       "owner": "6b69d1984dbe",
       "kind": "statement",
-      "text": "[[1aaff8ac0ae3]] refuses `name`, naming [[1035b507e2d9]], because the name is the identity."
+      "text": "[[1aaff8ac0ae3]] refuses `name`: for a node that is neither a module nor a unit the fix names [[1035b507e2d9]], because the name is the identity; for a unit the fix says that the name is a drawn token that never changes and that the text is edited with `spex node set --field text=<text>`."
     },
     {
       "id": "196e08dee169",
       "name": "8383af1e5d7c",
       "owner": "6b69d1984dbe",
       "kind": "statement",
-      "text": "[[1aaff8ac0ae3]] refuses `id` and `content`, saying that both are derived and that nothing sets them."
+      "text": "On a node other than a module, [[1aaff8ac0ae3]] refuses `id`, and `content` of a type that has a content file, saying of each that it is derived and that nothing sets it."
     },
     {
       "id": "d0d2619812f1",
       "name": "a6eac17c5b35",
       "owner": "6b69d1984dbe",
       "kind": "statement",
-      "text": "[[1aaff8ac0ae3]] refuses every reference field, naming [[b0aa34fa5593]] and [[b2f2dd8e0dfc]]."
+      "text": "On a node other than a module, [[1aaff8ac0ae3]] refuses every reference field, naming [[b0aa34fa5593]] and [[b2f2dd8e0dfc]]; only for the `owner` of a unit does the fix name adding the unit under the new owner and removing this one."
     },
     {
       "id": "48c28f8a53bf",
@@ -1503,7 +1496,7 @@
       "name": "51b4c13804d3",
       "owner": "1f9fec7c42f6",
       "kind": "rationale",
-      "text": "The report is the only prose-free channel that the authoring skills read, so a fact that a skill needs is a key in it rather than a sentence. A caller feeding the vocabulary sweep likewise reads the retired name from the document rather than from prose. — [[0bee983505b3]], [[5320fd149eff]]"
+      "text": "The report is a prose-free channel that the authoring skills read, so a fact that a skill needs, the retired name for the vocabulary sweep among them, is a key in it rather than a sentence. — [[0bee983505b3]], [[5320fd149eff]]"
     },
     {
       "id": "1e785de2f5b2",
@@ -1524,7 +1517,7 @@
       "name": "152089666aca",
       "owner": "f72baab0289d",
       "kind": "statement",
-      "text": "In the authoring flow a change proposal becomes a validated spec through the commands."
+      "text": "The authoring flow is the loop that the authoring skills run."
     },
     {
       "id": "d67c3148930d",

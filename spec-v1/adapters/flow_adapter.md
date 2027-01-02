@@ -28,7 +28,7 @@
 
 ### Export, before plan
 
-- In one step the export half reads the listing, filters it, projects each task that is left and wraps the result. — [[347c1795cfe0]], [[011b5c2f1dd6]], [[715097fc6e1a]], [[ed5eaab04853]], [[68f303eecc6f]], [[8436e3d5993f]], [[6ea6e8686d50]]
+- The export half produces `tasks.json` in one step. — [[347c1795cfe0]], [[011b5c2f1dd6]], [[715097fc6e1a]], [[ed5eaab04853]], [[68f303eecc6f]], [[8436e3d5993f]], [[6ea6e8686d50]]
 
 ### Apply, after plan
 

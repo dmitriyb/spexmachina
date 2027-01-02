@@ -23,10 +23,6 @@
 - [[ceb35f599f65]]
 - [[b0d1e12778ee]]
 
-### Nodes that can own a task
-
-- [[f4585882d2cd]]
-
 ### Retarget deps
 
 - [[68ebe051c0c3]]

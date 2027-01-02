@@ -54,4 +54,4 @@
 
 ### 7–8. Validate and loop
 
-- At step 7, after the prose is written, [[528f91e5fb7d]] runs over the tree and closes the loop; at step 8 each of its findings goes back to [[1f9fec7c42f6]] as the next command, until the report is green and [[d487fc9c4fa5]] reports `errors: []`. — [[e29dcf19b5f5]]
+- At step 7 [[528f91e5fb7d]] runs over the tree and closes the loop; at step 8 each of its findings becomes the next command of [[1f9fec7c42f6]], until the report is green and [[d487fc9c4fa5]] reports `errors: []`. — [[e29dcf19b5f5]]

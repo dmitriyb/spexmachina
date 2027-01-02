@@ -83,11 +83,13 @@
 ### Fields of change and registered events
 
 - [[e5293daf66cc]]
+- [[0175fa284ffd]]
 - [[278998286b57]]
 - [[fa482c88d394]]
 - [[616d3382ccc3]]
 - [[84263d9b890e]]
 - [[7418c045e9ee]]
+- [[b415dcc34c82]]
 
 ### Fields of receipts
 

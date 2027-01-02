@@ -166,7 +166,7 @@
 ### N15: A required field of cardinality one retargeted
 
 - Take a snapshot of the fixture, where the `preq_id` of `R1` holds `P1`, run [[b0aa34fa5593]] with source `R1`, field `preq_id` and target `P2`, read the exit status and the `preq_id` of `R1`, and look for `P1` in the write report. — [[2f710d05c1b4]], [[ec19b73ab3e1]], [[b18e8336febd]]
-- In the report's `obligations`, look for the completeness entry for `R1`, `requirement R1 (…) changed but component Comp1 content leaf unchanged`, and for the validator's `requirement_coverage` finding for `P1`, now derived by nothing. — [[0bee983505b3]], [[e29dcf19b5f5]]
+- In the report's `obligations`, look for the completeness entry for `R1`, `requirement R1 (…) changed but component Comp1 content leaf unchanged`, which arises because a module requirement's leaf hashes its `preq_id`, and for the validator's `requirement_coverage` finding for `P1`, now derived by nothing. — [[0bee983505b3]], [[e29dcf19b5f5]]
 - Run [[d487fc9c4fa5]] with `--json`, and look for `R1` as `modified` alongside the `meta` change of `alpha`. — [[2f710d05c1b4]], [[373a7b2b77e7]], [[2a47376f20be]]
 - Then run [[b2f2dd8e0dfc]] with source `R1`, field `preq_id` and target `P2`, and read the tree, the entries of the error document and the `fix`. — [[f90ee89b7fbb]], [[27e18833c5a5]], [[054aad550ebf]]
 - By the parity oracle, delete `preq_id` by hand from the same entry, run [[528f91e5fb7d]] over the copy, and compare the `check` values and messages of its two entries with the command's. — [[fb87757ee8d2]], [[f90ee89b7fbb]]

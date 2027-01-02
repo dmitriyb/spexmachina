@@ -12,8 +12,8 @@
 ### Root command to subcommand
 
 - [[bcd86422301b]]
-- [[974bd804b6d7]]
 - [[06924c16a4a0]]
+- [[4d8f6b1e6017]]
 - [[f60679eb0d53]]
 
 ### Exit contract of a subcommand

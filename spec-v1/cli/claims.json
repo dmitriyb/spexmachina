@@ -1,13 +1,6 @@
 {
   "units": [
     {
-      "id": "27a1926340ef",
-      "name": "b27fb9d647bb",
-      "owner": "0d7b10a39eb0",
-      "kind": "statement",
-      "text": "The cli module is cross-cutting CLI infrastructure: it provides the root command, the version subcommand and the subcommand registration framework, all using cobra."
-    },
-    {
       "id": "13e1f3cac0fe",
       "name": "2fe1f2e004cf",
       "owner": "0d7b10a39eb0",
@@ -47,14 +40,14 @@
       "name": "d1329f3d1591",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "[[b6758cdfabc4]] answers an unknown subcommand with exit code 1 and an error on stderr that names the unrecognised word: for `spex versio` it is `unknown command \"versio\" for \"spex\"`."
+      "text": "[[b6758cdfabc4]] answers an unknown subcommand, an unknown word directly after `spex`, with exit code 1 and an error on stderr that names the unrecognised word: for `spex versio` it is `unknown command \"versio\" for \"spex\"`. A word that matches nothing after a command that only groups others, such as `spex node foobar`, is not answered so: the help of the group is printed and the exit code is 0."
     },
     {
       "id": "e5966e7dc176",
       "name": "5421f79d38bc",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "Only when the unrecognised word is a near miss for a registered subcommand is the unknown-subcommand error followed by a `Did you mean this?` line, which for `spex versio` names `version`; `spex foobar` gets the error line and nothing else."
+      "text": "Only when the name of an available command is within two edits of the unrecognised word or begins with it, letter case ignored, is the unknown-subcommand error followed by a `Did you mean this?` line, which for `spex versio` names `version`; `spex foobar` gets the error line and nothing else."
     },
     {
       "id": "fc0af638aeef",
@@ -96,7 +89,7 @@
       "name": "16301967b400",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "The subcommands are attached in this order: `hash-id`, `diff`, `validate`, `plan`, `map`, `register`, `log`, `template`, `version`, `render`, `ingest`, `upgrade`, `init`, `doctor`, `node`, `edge`, `leaf`, `profile`, `migrate`."
+      "text": "The subcommands are attached in this order: `hash-id`, `diff`, `validate`, `plan`, `map`, `register`, `log`, `template`, `version`, `render`, `ingest`, `upgrade`, `init`, `doctor`, `profile`, `node`, `edge`, `leaf`, `migrate`."
     },
     {
       "id": "4f35bae11796",
@@ -124,7 +117,7 @@
       "name": "0e29b7cac73c",
       "owner": "0d7b10a39eb0",
       "kind": "statement",
-      "text": "The global flag `--spec-dir` is a string, the path to the spec directory; it locates the authored spec tree and nothing else."
+      "text": "The global flag `--spec-dir` is a string, the path to the spec directory; it locates the authored spec tree and, through the parent directory of that tree, the `.spex/` of the project, which is the one layout of the derived state."
     },
     {
       "id": "902e63bb2ca7",
@@ -180,7 +173,7 @@
       "name": "69c384f3cace",
       "owner": "e15f238e9534",
       "kind": "statement",
-      "text": "The value on the `go:` line is the version of the toolchain that compiled the binary: it is read from the toolchain, has no default, is not injectable and cannot be overridden at all."
+      "text": "The value on the `go:` line is the version of the toolchain that compiled the binary: it is read from the Go runtime and not from a variable of spex, so it has no default in spex, and the release build injects nothing for it."
     },
     {
       "id": "c9a07a2e90e5",
@@ -257,7 +250,7 @@
       "name": "ae1357c53370",
       "owner": "0c395440d59f",
       "kind": "statement",
-      "text": "The `module` type is not the profile's to declare, and its identity string does not fit the generic pattern `<module>/<type>/<name>`, because a module is an interior node of the merkle tree: frame, not vocabulary."
+      "text": "The `module` type is not the profile's to declare, because its identity string `module/<name>` does not fit the generic pattern `<module>/<type>/<name>`; it does not fit because a module is an interior node of the merkle tree: frame, not vocabulary."
     },
     {
       "id": "bab57cbbb364",
@@ -271,7 +264,7 @@
       "name": "62a1e24eb418",
       "owner": "0c395440d59f",
       "kind": "statement",
-      "text": "`--module` is not required for `--type module`, the one type that ignores it: a supplied flag is silently ignored, because its value is not part of the identity string of a module."
+      "text": "`--module` is not required for `--type module` or for a type that the resolved profile declares for the project scope alone, and for these a supplied flag is silently ignored, because its value is not part of their identity string."
     },
     {
       "id": "52fc1946e6af",
@@ -621,21 +614,14 @@
       "name": "345e6003c2ff",
       "owner": "8aae44eabf47",
       "kind": "statement",
-      "text": "[[b6758cdfabc4]] hands the subcommand its parsed local flags, the root's persistent flags and the leftover positional arguments; no spec state and no shared object crosses with them."
-    },
-    {
-      "id": "974bd804b6d7",
-      "name": "1fabfafdf83a",
-      "owner": "8aae44eabf47",
-      "kind": "statement",
-      "text": "A subcommand opens the spec directory itself if it needs one."
+      "text": "[[b6758cdfabc4]] hands the subcommand its parsed local flags, the root's persistent flags and the leftover positional arguments; no spec state and no shared object crosses with them, and the subcommand opens the spec directory itself if it needs one."
     },
     {
       "id": "06924c16a4a0",
       "name": "05d03a52fcb0",
       "owner": "8aae44eabf47",
       "kind": "statement",
-      "text": "The process's standard input crosses to the subcommand too."
+      "text": "The process's standard input crosses to the subcommand too. For two subcommands, [[ca0f477fdded]] and [[44a9d44c7eec]], it is where the payload arrives rather than an incidental channel."
     },
     {
       "id": "f60679eb0d53",
@@ -665,6 +651,13 @@
       "kind": "data",
       "text": "spex completion bash > /etc/bash_completion.d/spex\nspex completion zsh > \"${fpath[1]}/_spex\"\nspex completion fish > ~/.config/fish/completions/spex.fish\nspex completion powershell > spex.ps1",
       "lang": "sh"
+    },
+    {
+      "id": "4d8f6b1e6017",
+      "name": "22e71f59ccc6",
+      "owner": "8aae44eabf47",
+      "kind": "statement",
+      "text": "[[44a9d44c7eec]] declares no flag to read the task JSON from a file."
     },
     {
       "id": "799218ee816b",
@@ -727,7 +720,7 @@
       "name": "af3b72403208",
       "owner": "379d1bf22453",
       "kind": "statement",
-      "text": "The hash ID command tests invoke the compiled `spex` binary, or the cobra command directly via Go test, with various flag combinations. Each scenario runs on the built-in default profile, with no `spec/profile.json` under the spec directory; the one exception is the scenario of a type declared by the profile, which places a profile file."
+      "text": "The hash ID command tests invoke the compiled `spex` binary, or the cobra command directly via Go test, with various flag combinations. Each scenario is given the compiled `spex` binary and runs on the built-in default profile, with no `spec/profile.json` under the spec directory; the one exception is the scenario of a type declared by the profile, which places a profile file."
     },
     {
       "id": "ea73abd01436",

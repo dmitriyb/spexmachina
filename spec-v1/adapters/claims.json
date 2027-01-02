@@ -138,14 +138,14 @@
       "name": "9d239764377e",
       "owner": "a2645b77b8bc",
       "kind": "statement",
-      "text": "For each op the adapter resolves every ref field, `parent`, `deps` and `target`, the target of a retarget like any other, to a concrete task id."
+      "text": "For each op, except a create op that the create-idempotency check matches and whose refs are never resolved, the adapter resolves every ref field, `parent`, `deps` and `target`, the target of a retarget like any other, to a concrete task id."
     },
     {
       "id": "92c870aba627",
       "name": "d4a04933c6fb",
       "owner": "a2645b77b8bc",
       "kind": "statement",
-      "text": "A task ref, `{\"ref\":\"task\",\"task_id\":\"<id>\"}`, resolves as it is, to its literal task id."
+      "text": "A ref is resolved by its shape: a task ref, `{\"ref\":\"task\",\"task_id\":\"<id>\"}`, resolves as it is, to its literal task id."
     },
     {
       "id": "bd78a00ee32d",
@@ -257,7 +257,7 @@
       "name": "3b06a1ab7286",
       "owner": "7bad082a34b6",
       "kind": "statement",
-      "text": "No `br update` of any kind is made on the path of a close; the `status` of the closed task is the whole record of the close."
+      "text": "No `br update` of any kind is made on the path of a close, because close ops carry no labels; the `status` of the closed task is the whole record of the close."
     },
     {
       "id": "1bc055445f43",
@@ -398,7 +398,7 @@
       "name": "27cbacf3f7df",
       "owner": "3486b44f4f64",
       "kind": "statement",
-      "text": "The status values of the receipts align with the transition table that [[3589714e50f8]] expects; [[3589714e50f8]] trusts this alignment, the one entry per op and the order of the ops, and a violation makes it exit 1 with pre-flight errors."
+      "text": "The status values of the receipts align with the transition table that [[3589714e50f8]] expects. Outside its refresh mode [[3589714e50f8]] exits 1 with pre-flight errors when an op of the changeset has no receipt or a receipt names an op that the changeset does not have, and exits 2, before [[c2674677ac57]] is written, when an op has two receipts or a receipt has a status other than `ok`, `skipped` or `error`; it pairs the receipts with the ops by `op_id` and does not check their order."
     },
     {
       "id": "bba010d1fb25",
@@ -412,7 +412,7 @@
       "name": "68b3c8a724e3",
       "owner": "970260050e3e",
       "kind": "statement",
-      "text": "The integration test is gated on `br` being present on PATH, is skipped as a whole when `br` is absent, and is excluded from the Go test suite."
+      "text": "The cases of the integration test are gated on `br` being present on PATH, and the test is excluded from the Go test suite."
     },
     {
       "id": "6f8e4bfc4d38",
@@ -510,7 +510,7 @@
       "name": "933119057828",
       "owner": "7c2fea6b1963",
       "kind": "statement",
-      "text": "Every adapter has two halves: an export half, which derives from the tracker the task-state artifact that [[ca0f477fdded]] reads, and an apply half, which consumes `changeset.json`, executes the tool-specific subcommands against the tracker and writes `receipts.json`, its only output artifact and the only input of [[3589714e50f8]] from it."
+      "text": "Every adapter has two halves: an export half, which derives from the tracker the task-state artifact that [[ca0f477fdded]] reads, and an apply half, which consumes `changeset.json`, executes the tool-specific subcommands against the tracker and writes `receipts.json`."
     },
     {
       "id": "e0a635c5e1f6",
@@ -573,7 +573,7 @@
       "name": "437aeead701b",
       "owner": "fcb32354630e",
       "kind": "statement",
-      "text": "The receipt of a retarget records `op_id`, `status`, which is `ok` for a retarget that was applied, on a first run and on a re-run alike, and the target `task_id`."
+      "text": "The receipt of a retarget records `op_id`, `status`, which is `ok` for a retarget that was applied, on a first run and on a re-run alike, and the target `task_id`; that `ok` receipt has no `was_existing` field."
     },
     {
       "id": "32cf56880f02",
@@ -674,25 +674,18 @@
       "text": "The shape hole is a gap in [[7f2e76cecab3]] rather than in the adapter contract: a production adapter guards the bare reads and turns each failure into an `error` receipt."
     },
     {
-      "id": "357f2bdc6a0e",
-      "name": "6632f7c4cfc2",
-      "owner": "7f2e76cecab3",
-      "kind": "statement",
-      "text": "Two nearby reads look like the shape hole and are not: the create path's later reads of `title`, `body`, `spec_node_kind` and `priority`, and the `.ref` read of ref resolution."
-    },
-    {
       "id": "63cf5919b28a",
       "name": "9f486416b104",
       "owner": "7f2e76cecab3",
       "kind": "rationale",
-      "text": "The create path's later reads of `title`, `body`, `spec_node_kind` and `priority` run on an op the loop has already read `.op_id` and `.type` off, so any shape that would break them has already taken the script down at those earlier reads. — [[357f2bdc6a0e]]"
+      "text": "The create path's later reads of `title`, `body`, `spec_node_kind` and `priority` run on an op the loop has already read `.op_id` and `.type` off, so any shape that would break them has already taken the script down at those earlier reads. — [[761d5452b8c7]]"
     },
     {
       "id": "bf27e4ebd476",
       "name": "84f6c15670be",
       "owner": "7f2e76cecab3",
       "kind": "rationale",
-      "text": "The `.ref` read is equally unguarded, but it is made inside the ref-resolution code that the call sites invoke; this code runs on past the failed read to write its unknown-kind sentinel, and the call site sees that write, not the failed read, which therefore never becomes the exit status of the run. — [[357f2bdc6a0e]], [[97d6b4a9256e]]"
+      "text": "The `.ref` read is equally unguarded, but it is made inside the ref-resolution code that the call sites invoke; this code runs on past the failed read to write its unknown-kind sentinel, and the call site sees that write, not the failed read, which therefore never becomes the exit status of the run. — [[97d6b4a9256e]]"
     },
     {
       "id": "97d6b4a9256e",
@@ -886,6 +879,13 @@
       "lang": "bash"
     },
     {
+      "id": "17a834f53e4a",
+      "name": "b2130dca9196",
+      "owner": "7f2e76cecab3",
+      "kind": "statement",
+      "text": "`receipts.json` is the only output artifact of the apply half of [[7f2e76cecab3]] and the only input of [[3589714e50f8]] from it."
+    },
+    {
       "id": "54eb069e9b8e",
       "name": "6111fd198a19",
       "owner": "703128d3ebd6",
@@ -975,7 +975,7 @@
       "name": "27dc6e86b6f5",
       "owner": "99a021074f54",
       "kind": "data",
-      "text": "#!/usr/bin/env bash\nset -euo pipefail\nMOCK_BR=scripts/testdata/mock_br.sh\nfor case in scripts/testdata/idempotency/*/; do\n    seed_mock_state \"$case/state_before.json\"      # the mock's state, never a real tracker\n    actual=$(BR_BIN=\"$MOCK_BR\" scripts/apply-br.sh \"$case/changeset.json\")\n    expected=$(cat \"$case/expected_receipts.json\")\n    diff <(jq -S . <<< \"$actual\") <(jq -S . <<< \"$expected\")\ndone\nfor case in scripts/testdata/export/*/; do\n    seed_mock_state \"$case/state_before.json\"\n    diff <(BR_BIN=\"$MOCK_BR\" scripts/export-br.sh | jq -S .) <(jq -S . \"$case/expected_tasks.json\")\ndone",
+      "text": "#!/usr/bin/env bash\nset -uo pipefail\nFAIL=0\nMOCK_BR=scripts/testdata/mock_br.sh\nfor case in scripts/testdata/idempotency/*/; do\n    seed_mock_state \"$case/state_before.json\"      # the mock's state, never a real tracker\n    runs=1\n    [[ -f \"$case/runs.txt\" ]] && runs=$(cat \"$case/runs.txt\")\n    for ((r=1; r<=runs; r++)); do\n        want=\"$case/expected_receipts.json\"\n        [[ \"$runs\" -gt 1 ]] && want=\"$case/expected_receipts_run$r.json\"\n        actual=$(BR_BIN=\"$MOCK_BR\" scripts/apply-br.sh \"$case/changeset.json\")\n        diff <(jq -S . <<< \"$actual\") <(jq -S . \"$want\") || { FAIL=$((FAIL+1)); break; }\n    done\ndone\nfor case in scripts/testdata/export/*/; do\n    seed_mock_state \"$case/state_before.json\"\n    diff <(BR_BIN=\"$MOCK_BR\" scripts/export-br.sh | jq -S .) <(jq -S . \"$case/expected_tasks.json\") || FAIL=$((FAIL+1))\ndone\n[[ \"$FAIL\" -eq 0 ]] || exit 1",
       "lang": "bash"
     },
     {
@@ -983,7 +983,7 @@
       "name": "e39ada9a9d72",
       "owner": "99a021074f54",
       "kind": "statement",
-      "text": "The mock-mode suite, which is the idempotency and substitution cases, exercises the same paths as the scenarios of the integration test, against the stand-in `br`."
+      "text": "The idempotency and substitution cases of the mock-mode suites exercise the same paths as the scenarios of the integration test, against the stand-in `br`."
     },
     {
       "id": "041487033970",
@@ -1026,7 +1026,7 @@
       "name": "24644fccd71d",
       "owner": "e62fbe481413",
       "kind": "data",
-      "text": "#!/usr/bin/env bash\nset -euo pipefail\n\n# Gate\nif ! command -v br >/dev/null; then\n    echo \"br not on PATH — skipping\"\n    exit 0\nfi\n\nSCRIPTS=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nTESTS_DIR=\"$SCRIPTS/testdata/integration\"\nfor case in \"$TESTS_DIR\"/*/; do\n    name=$(basename \"$case\")\n    echo \"--- $name ---\"\n    SANDBOX=$(mktemp -d)\n    trap \"rm -rf $SANDBOX\" EXIT\n    cd \"$SANDBOX\"\n    cp -r \"$case\"/* .\n    br init >/dev/null 2>&1\n\n    if [[ -f seed.sh ]]; then\n        ./seed.sh    # may write the ids it created into changeset.json\n    fi\n\n    if [[ -f changeset.json ]]; then\n        \"$SCRIPTS/apply-br.sh\" changeset.json > receipts.json\n        # br assigns task ids the fixture cannot predict: compare with\n        # every non-empty task_id masked to the __ANY__ the expectation carries.\n        diff <(jq -S '.ops |= map(.task_id |= (if . == \"\" then . else \"__ANY__\" end))' receipts.json) \\\n             <(jq -S . expected_receipts.json)\n    else\n        # No changeset: an export-half case. The argument form writes\n        # tasks.json for verify.sh; the ids are the seed's, never a fixture's.\n        \"$SCRIPTS/export-br.sh\" tasks.json\n    fi\n\n    if [[ -f verify.sh ]]; then\n        ./verify.sh\n    fi\n    cd -\ndone\n\necho \"ok\"",
+      "text": "#!/usr/bin/env bash\nset -uo pipefail\n\nSCRIPTS=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nexport SPEX_ADAPTER_SCRIPT=\"$SCRIPTS/apply-br.sh\"    # a seed.sh may run the adapter itself\nTESTS_DIR=\"$SCRIPTS/testdata/integration\"\nPASS=0\nFAIL=0\nFAILURES=()\n\nif ! command -v jq >/dev/null 2>&1; then\n    echo \"jq not on PATH\" >&2\n    exit 1\nfi\n\ncount() {    # <status> <name>: a failed case is counted, and the run goes on\n    if [[ \"$1\" -eq 0 ]]; then\n        echo \"  [ok]   $2\"\n        PASS=$((PASS+1))\n    else\n        echo \"  [FAIL] $2\"\n        FAIL=$((FAIL+1))\n        FAILURES+=(\"$2\")\n    fi\n}\n\nrun_integration_case() {\n    if [[ -f seed.sh ]]; then\n        bash seed.sh || return 1    # may write the ids it created into changeset.json\n    fi\n\n    if [[ -f changeset.json ]]; then\n        \"$SCRIPTS/apply-br.sh\" changeset.json > receipts.json || return 1\n        # br assigns task ids the fixture cannot predict: compare with\n        # every non-empty task_id masked to the __ANY__ the expectation carries.\n        # an error receipt is cut on both sides to \"<command> exited N: <code>\"\n        diff <(norm_error receipts.json | jq -S '.ops |= map(.task_id |= (if . == \"\" then . else \"__ANY__\" end))') \\\n             <(norm_error expected_receipts.json | jq -S .) || return 1\n    else\n        # No changeset: an export-half case. The argument form writes\n        # tasks.json for verify.sh; the ids are the seed's, never a fixture's.\n        \"$SCRIPTS/export-br.sh\" tasks.json || return 1\n    fi\n\n    if [[ -f verify.sh ]]; then\n        bash verify.sh || return 1\n    fi\n}\n\nfor suite in idempotency substitution export reject export_reject; do\n    run_mock_suite \"$suite\"    # counts each of its cases\ndone\n\nif command -v br >/dev/null 2>&1; then\n    echo \"== integration (real br) ==\"\n    for case in \"$TESTS_DIR\"/*/; do\n        name=$(basename \"$case\")\n        SANDBOX=$(mktemp -d)\n        cd \"$SANDBOX\"\n        cp -r \"$case\"/* .\n        br init >/dev/null 2>&1\n        run_integration_case\n        count $? \"$name\"\n        cd - >/dev/null\n        rm -rf \"$SANDBOX\"\n    done\nelse\n    echo \"== integration: SKIPPED (br not on PATH) ==\"\nfi\n\necho \"passed: $PASS  failed: $FAIL\"\nif [[ \"$FAIL\" -gt 0 ]]; then\n    printf '  - %s\\n' \"${FAILURES[@]}\"\n    exit 1\nfi",
       "lang": "bash"
     },
     {
@@ -1084,6 +1084,20 @@
       "owner": "e62fbe481413",
       "kind": "statement",
       "text": "The integration test does not stress-test concurrent adapter runs, because the adapter is assumed to be single-instance per pipeline run."
+    },
+    {
+      "id": "7d9c47bdbb4b",
+      "name": "8281e5606cc6",
+      "owner": "e62fbe481413",
+      "kind": "statement",
+      "text": "`scripts/apply-br_test.sh` checks with `command -v br` whether `br` is on PATH."
+    },
+    {
+      "id": "22eb3985c763",
+      "name": "c81642b84a39",
+      "owner": "e62fbe481413",
+      "kind": "statement",
+      "text": "When `br` is not on PATH, `scripts/apply-br_test.sh` prints `== integration: SKIPPED (br not on PATH) ==` after its mock-mode suites and skips only the integration cases; it then prints its summary and exits 1 if a mock-mode case failed, else 0."
     }
   ]
 }

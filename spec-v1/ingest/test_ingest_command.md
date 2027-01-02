@@ -42,7 +42,7 @@
 
 ### Re-run
 
-- Run ingest, then run it again with the same inputs; read the second exit status, compare the counts of the two summaries, and compare [[c2674677ac57]] and the snapshot before and after the second run. — [[47f12946e259]], [[6f3d5670f939]]
+- Run ingest, then run it again with the same inputs; read the second exit status, compare `ok`, `skipped` and `errors` of the two summaries, read `events_appended` and `receipts_appended` of the second, and compare [[c2674677ac57]] byte for byte, and the snapshot with its `created_at` left out, before and after the second run. — [[47f12946e259]], [[6f3d5670f939]]
 
 ### Pre-flight refusal in both modes
 

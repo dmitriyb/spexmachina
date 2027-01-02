@@ -26,7 +26,7 @@
       "name": "5d1c38c57274",
       "owner": "8828685278e9",
       "kind": "statement",
-      "text": "[[b4b4eba6b551]] generates a single collated markdown document in UTF-8 from the parsed spec, with all spec content inlined from the markdown files, each node's own markdown where the node sits."
+      "text": "[[b4b4eba6b551]] generates a single collated markdown document in UTF-8 from the parsed spec, with all spec content inlined from the markdown files, each node's own markdown where the node sits. It opens no files of its own, because every byte that it inlines was already read into the graph that it is handed."
     },
     {
       "id": "dab185b6a75f",
@@ -420,7 +420,7 @@
       "name": "e5fe17658cb9",
       "owner": "1078c088e0c6",
       "kind": "statement",
-      "text": "Each unit is a node of type `claim` in the JSON graph that carries its `kind`, its `text` and its kind fields, with one edge to its owner, so that the statements of a migrated module reach the graph as data."
+      "text": "Under the default profile each unit is a node of type `claim` in the JSON graph that carries its `kind`, its `text` and its kind fields, with one edge to its owner, so that the statements of a migrated module reach the graph as data."
     },
     {
       "id": "b5d82cfb3cb7",
@@ -637,7 +637,7 @@
       "name": "862db60dc325",
       "owner": "8d441659a190",
       "kind": "rationale",
-      "text": "Splitting the formats into three api nodes would assert an independence that they do not have. — [[201deb086530]]"
+      "text": "Splitting the formats into three api nodes would assert an independence that they do not have, because all three read the same graph from [[7d1150c19724]]. — [[201deb086530]]"
     },
     {
       "id": "74762d138403",
@@ -907,6 +907,13 @@
       "text": "The error of a failed read names the file that [[7d1150c19724]] was reading, be it a units file or any other: a module that will not load is reported by module name as well as by path, a units file of a module that is not valid JSON in one message that names the units file and the module, and a missing content file by path together with the module that referenced it and, when a component referenced it, that component."
     },
     {
+      "id": "997c87ee1a1c",
+      "name": "0a598e7c2c2c",
+      "owner": "7d1150c19724",
+      "kind": "statement",
+      "text": "[[7d1150c19724]] reads a spec with no units file exactly as before units existed."
+    },
+    {
       "id": "a2e12d243bac",
       "name": "c2a40e7ba332",
       "owner": "b4b4eba6b551",
@@ -1090,11 +1097,11 @@
       "text": "The parsed graph has no by-id index over the declarations: a renderer that needs the target of an edge scans the declarations that it already holds. Units are the one exception, indexed by id, because a leaf item names a unit by its id alone."
     },
     {
-      "id": "40a389be8aa4",
-      "name": "94e99c99e073",
+      "id": "3eee06aeeb8e",
+      "name": "aa1ee2a1123d",
       "owner": "8fa7d21ec7f0",
       "kind": "statement",
-      "text": "Nothing is read from disk after the parsed graph is handed to a renderer, so a renderer can inline only what [[7d1150c19724]] put in the graph."
+      "text": "The fields of the parsed graph are the contract that all renderers share: when a field is renamed, added or removed there, every renderer changes with it."
     },
     {
       "id": "129dc52adc39",

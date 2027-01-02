@@ -142,6 +142,13 @@
       "text": "In `project.json`, `depends_on` is an edge from a requirement to a requirement, within the project-level requirements."
     },
     {
+      "id": "bac3c2099c55",
+      "name": "83d219d4bafc",
+      "owner": "f471f2764ab8",
+      "kind": "statement",
+      "text": "The schema bounds a project requirement's `priority` to an integer from 0 to 4."
+    },
+    {
       "id": "3777423cdb0a",
       "name": "180987216b89",
       "owner": "eed2cf85d5c3",
@@ -262,6 +269,13 @@
       "text": "File references stay local and relocatable. — [[5532a557aee5]]"
     },
     {
+      "id": "feaa3b5e6245",
+      "name": "49bb5f0759d0",
+      "owner": "eed2cf85d5c3",
+      "kind": "statement",
+      "text": "In `module.json`, `depends_on` is an edge from a requirement to a requirement, within the module requirements."
+    },
+    {
       "id": "943da851fe50",
       "name": "f8eef5e2f857",
       "owner": "b7c3bccd7c64",
@@ -336,7 +350,7 @@
       "name": "5cc2c229d576",
       "owner": "237fd8ffb610",
       "kind": "statement",
-      "text": "The identity string is built deterministically from the node's position in the spec graph, out of the values of fields the node already carries, its name deliberately among them: it is `project/requirement/<name>` for a project requirement, `module/<name>` for a module, `<module>/requirement/<name>` for a module requirement, `<module>/component/<name>` for a component, `<module>/data_flow/<name>` for a data flow, `<module>/test_section/<name>` for a test section, `<module>/api/<name>` for an api, and `<module>/<type>/<name>` for a node of a profile-declared type, with the declared type name, just a string segment, as the middle part."
+      "text": "The identity string is built deterministically from the node's position in the spec graph, out of the values of fields the node already carries, its name deliberately among them: it is `project/requirement/<name>` for a project requirement, `module/<name>` for a module, `<module>/requirement/<name>` for a module requirement, `<module>/component/<name>` for a component, `<module>/data_flow/<name>` for a data flow, `<module>/test_section/<name>` for a test section, `<module>/api/<name>` for an api, and `<module>/<type>/<name>`, or `project/<type>/<name>` at project level, for a node of a profile-declared type, with the declared type name, just a string segment, as the middle part."
     },
     {
       "id": "8686b22aee95",
@@ -563,11 +577,11 @@
       "text": "A [[c2674677ac57]] line that fails [[65013bcc73e6]] stops every command that folds the [[c2674677ac57]]: [[394ec2c8d669]] and [[ca0f477fdded]] each exit with [[836438792f06]] before reading the store, name [[c318df455dcc]] on stderr and produce no output document."
     },
     {
-      "id": "dd0131dbbad4",
-      "name": "f34c6922ad2d",
+      "id": "b1156e1405c1",
+      "name": "525db02b5873",
       "owner": "43e38a51a7e0",
       "kind": "statement",
-      "text": "Retiring a kind of spec content that never owned an event is no migration of the [[c2674677ac57]]: no line named such a kind, so no line has to be rewritten."
+      "text": "From the event id that a tracker label carries as `spex:<eid>`, spex reads nothing."
     },
     {
       "id": "6ff52c4d7074",
@@ -588,7 +602,7 @@
       "name": "32d3f9f59622",
       "owner": "54f935712fd1",
       "kind": "statement",
-      "text": "The task-state document is spex's own, versioned like the changeset and the receipts, so the tracker's listing format never crosses into the binary."
+      "text": "The task-state document is spex's own, versioned like the changeset and the receipts, so the tracker's listing format never reaches [[ca0f477fdded]], and a change to the tracker's output touches the adapter and never [[ca0f477fdded]]. The one command that reads the tracker's listing is [[44a9d44c7eec]]."
     },
     {
       "id": "84138eca82c9",
@@ -862,7 +876,7 @@
       "name": "c56f439a1688",
       "owner": "5392cca550c4",
       "kind": "statement",
-      "text": "The default profile declares exactly this ontology, each type with its role flags and field declarations: the five node types `requirement`, `component`, `data_flow`, `test_section` and `api` that this repository's spec is built from, and, from profile format version 3, one unit type, `claim`, for the units of the spec, at both scopes."
+      "text": "The default profile declares exactly this ontology, each type with its role flags and field declarations: the five node types `requirement`, `component`, `data_flow`, `test_section` and `api` that this repository's spec is built from, and, from profile format version 3, one unit type, `claim`, for the units of the spec, at both scopes and with the impact level `structural`."
     },
     {
       "id": "7e54fcae8f2b",
@@ -876,7 +890,7 @@
       "name": "6dce9073c01e",
       "owner": "5392cca550c4",
       "kind": "statement",
-      "text": "The default profile declares the reference kinds `preq_id`, `implements`, `uses`, `provided_by`, `describes` and `depends_on` on their source types, and omits the `cyclic` flag on every one of them."
+      "text": "The default profile declares the reference kinds `preq_id`, `implements`, `uses`, `provided_by`, `describes` and `depends_on` on their source types, and omits the `cyclic` flag on every one of them; `preq_id` is the one of cardinality one among them."
     },
     {
       "id": "edd599857519",
@@ -1058,7 +1072,7 @@
       "name": "6e074ac8161e",
       "owner": "91270a8a2b57",
       "kind": "statement",
-      "text": "The default profile is the golden record of the policy: the single document in which the whole policy can be read."
+      "text": "The default profile is the golden record of the policy: the single document in which the whole policy can be read. It declares the three coverage links, the plan-relevant list, the impact levels and the absorbable directions."
     },
     {
       "id": "404f20841d47",
@@ -1157,7 +1171,7 @@
       "name": "4734954635fb",
       "owner": "cdc9c58ba097",
       "kind": "statement",
-      "text": "The validator and [[6c378662424f]] derive ids, deliberately apart from the callers that carry them: they reconstruct an identity string from a node's position and check it against the stored `id`, so they call `IdentityHash` directly."
+      "text": "The validator and [[6c378662424f]] derive ids, deliberately apart from the callers that carry them, so they call `IdentityHash` directly: the validator reconstructs an identity string from a node's position and checks its hash against the stored `id`, and [[6c378662424f]] builds the identity string from its flags and prints the hash, without a look at any stored `id`."
     },
     {
       "id": "2ab4d7db17f0",
@@ -1262,7 +1276,7 @@
       "name": "3938033fbdf6",
       "owner": "b1baa51bd7a9",
       "kind": "statement",
-      "text": "Profile validation checks the `profile_version` too: for one outside the range the binary supports, the error names the file, its version and the supported range and is the only output."
+      "text": "Profile validation checks the `profile_version` too: for one outside the range the binary supports, the error names the file, its version and the supported range and is the only output: it is the signal to migrate before using this spex, in place of a cascade of conformance errors."
     },
     {
       "id": "9c1861a019f0",

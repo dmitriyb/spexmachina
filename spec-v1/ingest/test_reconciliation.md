@@ -55,7 +55,7 @@
 
 - [[c2674677ac57]] initially holds a `registered` event for the proposal, with `eid: "beef0001:2026-04-29-decouple-contract-gaps"`, and the spec graph is empty. — [[ab4aa4a7bd20]], [[a83aa3ce2dcf]]
 - The changeset holds one create op with `spec_node_kind: "proposal_epic"`, the proposal stem as `spec_node_id: "2026-04-29-decouple-contract-gaps"`, and the registered eid in `idempotency.label: "spex:beef0001:2026-04-29-decouple-contract-gaps"`; its receipt has `status: "ok"`, `task_id: "br-epic"` and `was_existing: false`. — [[a836c37ded05]]
-- Reconcile the pair, read the `for` of the appended `task_created`, and look for an appended change event, for a receipt keyed by `proposal` and for a failed lookup in the spec graph. — [[ab4aa4a7bd20]], [[82f3ff0e5444]], [[a83aa3ce2dcf]]
+- Reconcile the pair, read the `for` of the appended `task_created`, and look for an appended change event, for a receipt keyed by `proposal` and for a failed lookup in the spec graph. — [[ab4aa4a7bd20]], [[a83aa3ce2dcf]]
 
 ### Epic create without a registered event
 

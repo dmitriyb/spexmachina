@@ -32,7 +32,6 @@
 ### Module requirement to component
 
 - [[83bdfc328ad0]]
-- [[03ddd22b6d81]]
 - [[509b0f723675]]
 
 ### Error message were `168ae8fde8e2` uncovered

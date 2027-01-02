@@ -24,6 +24,7 @@
 
 - [[719a68940e96]]
 - [[9b318be15c93]]
+- [[b1156e1405c1]]
 
 ### Node types
 
@@ -34,7 +35,6 @@
 - [[d73fc01c07ed]]
 - [[d8ceea8ded3f]]
 - [[1f76e9ddd155]]
-- [[dd0131dbbad4]]
 - [[3564e63cee34]]
 
 ### Registered event

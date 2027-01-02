@@ -12,7 +12,7 @@
       "name": "7de7089ca90b",
       "owner": "6c556c0db942",
       "kind": "statement",
-      "text": "The content leaf of an ordered owner, such as a component, a `data_flow` or a `test_section`, is the `composed_leaf_hash` of the bytes of its content file and the leaf hashes of the units it carries, those that the unit items of the file name, the node's own and those it references from elsewhere."
+      "text": "The content leaf of an ordered owner, such as a component, a `data_flow` or a `test_section`, is the `composed_leaf_hash` of the bytes of its content file and the leaf hashes of the units it carries, those that the unit items of the file name, the node's own and those it references from elsewhere; a unit linked inside a sentence is never carried."
     },
     {
       "id": "56b6e6ff09ec",
@@ -76,7 +76,7 @@
       "name": "1532dd897ed3",
       "owner": "6c556c0db942",
       "kind": "statement",
-      "text": "The leaf of a node of a content-bearing type the profile declares is hashed from the file its `content` field names, and a content file is hashed only when it is so named: [[dfe1467b7a4b]] never lists a directory."
+      "text": "The leaf of a node of a content-bearing type the profile declares is hashed from the file its `content` field names, from its bytes alone where the profile does not mark the type `ordered`, and a content file is hashed only when it is so named: [[dfe1467b7a4b]] never lists a directory."
     },
     {
       "id": "583fd581a55e",
@@ -104,7 +104,7 @@
       "name": "8b226430894c",
       "owner": "6c556c0db942",
       "kind": "statement",
-      "text": "`module.schema.json` sets `minLength: 1` for `content` on all three content-bearing node types."
+      "text": "`module.schema.json` requires `content` and sets `minLength: 1` for it on all three content-bearing node types."
     },
     {
       "id": "b50e04a9b674",
@@ -245,7 +245,7 @@
       "name": "3c5dec982da0",
       "owner": "e99a846810df",
       "kind": "statement",
-      "text": "Snapshot reads are kept inside [[d487fc9c4fa5]] and [[3589714e50f8]] with `--mode refresh`, and every snapshot write is kept inside [[3589714e50f8]], except the seed that [[063aeb01cdfe]] writes."
+      "text": "The snapshot is read by [[a9aa93774cc2]], the lifecycle pre-flight of every command that runs it, by [[c318df455dcc]], by [[d487fc9c4fa5]] and by [[3589714e50f8]] with `--mode refresh`, and every snapshot write is kept inside [[3589714e50f8]], except the seed that [[063aeb01cdfe]] writes."
     },
     {
       "id": "d745d91868e6",
@@ -351,7 +351,7 @@
       "name": "0ab4b4713d75",
       "owner": "e99a846810df",
       "kind": "statement",
-      "text": "The snapshot and the [[c2674677ac57]] move together: [[3589714e50f8]] enforces this invariant by committing both files atomically, in mode `normal` on complete receipts and in mode `refresh` always."
+      "text": "The snapshot and the [[c2674677ac57]] move together, an invariant that [[3589714e50f8]] enforces. In mode `normal` it appends to the [[c2674677ac57]] first and then, only on complete receipts, replaces the snapshot, so a snapshot write that fails leaves the appended lines in place, and a re-run writes the snapshot. In mode `refresh`, and only when the spec differs from the snapshot, it commits both files or neither."
     },
     {
       "id": "f54e21132557",
@@ -372,7 +372,7 @@
       "name": "b75ad494c27b",
       "owner": "e99a846810df",
       "kind": "statement",
-      "text": "Because callers reach `Load` with a location that the lifecycle pre-flight resolved, and the canonical empty tree is produced only as the seed of a new project, an absent snapshot at read time means that the project is uninitialised or broken, not that nothing has changed yet; the lifecycle pre-flight, [[a9aa93774cc2]], and not [[b2fcd9457a28]], refuses the project and reports this to the user, and it is not the hash computation flow's to repair."
+      "text": "Callers reach `Load` with a location that the lifecycle pre-flight resolved, or with the file that `--snapshot` names. Because the canonical empty tree is produced only as the seed of a new project, a snapshot absent at the resolved location means that the project is uninitialised or broken, not that nothing has changed yet; the lifecycle pre-flight, [[a9aa93774cc2]], and not [[b2fcd9457a28]], refuses the project and reports this to the user, and it is not the hash computation flow's to repair."
     },
     {
       "id": "899e509b9a8e",
@@ -421,7 +421,7 @@
       "name": "4d221d24143a",
       "owner": "f223179a540a",
       "kind": "statement",
-      "text": "[[d487fc9c4fa5]] always loads the snapshot and has no path that skips the load, nor one that checks whether the file is there and falls back."
+      "text": "[[d487fc9c4fa5]] always loads the snapshot, before it builds the current tree, and has no path that skips the load, nor one that checks whether the file is there and falls back."
     },
     {
       "id": "9e9b0faddd0a",
@@ -708,14 +708,14 @@
       "name": "9aac4f5271b0",
       "owner": "425146f32e96",
       "kind": "statement",
-      "text": "[[d487fc9c4fa5]] with `--json` carries seven fields per change, the last three of which are dropped from the object when they are empty: in `path` the identity hash of the changed spec node, which is the merkle key and not a file path, in `type` the change type, in `impact` the impact level, in `module` the module name, in `node_type` the node type, and then the previous content hash of the leaf and its new content hash."
+      "text": "[[d487fc9c4fa5]] with `--json` carries seven fields per change, the last three of which are dropped from the object when they are empty: in `path` the merkle key of the change, which is the identity hash of the changed spec node or the `meta/` key of an envelope and not a file path, in `type` the change type, in `impact` the impact level, in `module` the module, by name where the name map covers it, in `node_type` the node type, and then the previous content hash of the leaf and its new content hash."
     },
     {
       "id": "b9eb3c23e761",
       "name": "662c3d5a8e27",
       "owner": "425146f32e96",
       "kind": "statement",
-      "text": "The text output of [[d487fc9c4fa5]] prints one line per change with four of the seven fields of the JSON format, in the column order change type, impact level, module name, identity hash."
+      "text": "The text output of [[d487fc9c4fa5]] prints one line per change with four of the seven fields of the JSON format, in the column order change type, impact level, module, merkle key."
     },
     {
       "id": "01de5dcd36be",
@@ -1009,7 +1009,7 @@
       "name": "e775b5ef9da8",
       "owner": "325f48728e04",
       "kind": "statement",
-      "text": "[[d487fc9c4fa5]] has [[dfe1467b7a4b]] build the current tree from the current spec once per invocation and hands it to [[cb262b280963]], together with the previous tree, which [[b2fcd9457a28]] loaded from the snapshot at its resolved location."
+      "text": "[[d487fc9c4fa5]] has [[dfe1467b7a4b]] build the current tree from the current spec once per invocation and hands it to [[cb262b280963]], together with the previous tree, which [[b2fcd9457a28]] loaded from the snapshot at the resolved location or from the file that `--snapshot` names."
     },
     {
       "id": "0ff37ea8f652",
@@ -1044,7 +1044,7 @@
       "name": "af66970bfeed",
       "owner": "325f48728e04",
       "kind": "rationale",
-      "text": "A separate CLI step that built and persisted the tree on demand would either write a snapshot matching the current content, so that the next [[d487fc9c4fa5]] stalls, reporting no changes, and the pipeline with it, or desync the snapshot from the [[c2674677ac57]], which breaks the atomicity invariant of the two. Building the tree on demand and confining the reads and the writes of the snapshot avoids both failures. — [[acd70ce93b32]], [[3139c36ebf58]]"
+      "text": "A separate CLI step that built and persisted the tree on demand would either write a snapshot matching the current content, so that the next [[d487fc9c4fa5]] stalls, reporting no changes, and the pipeline with it, or desync the snapshot from the [[c2674677ac57]], which breaks the atomicity invariant of the two. Building the tree on demand and confining the writes of the snapshot avoids both failures and holds that invariant in place. — [[acd70ce93b32]], [[3139c36ebf58]]"
     },
     {
       "id": "342a67de2363",
@@ -1226,7 +1226,7 @@
       "name": "0ed19baf2550",
       "owner": "cb262b280963",
       "kind": "statement",
-      "text": "The comparison of [[cb262b280963]] has no failure mode and no notion of a missing baseline: two trees always compare."
+      "text": "The comparison of [[cb262b280963]] has no failure mode: two trees always compare, and where it is handed no stored tree every current leaf comes back as `added`."
     },
     {
       "id": "db820a3c12a5",
@@ -1368,13 +1368,6 @@
       "kind": "data",
       "text": "digraph hash_computation {\n    \"spec directory\"      [style=dashed];\n    \"snapshot (.spex/)\"   [style=dashed];\n    \"dfe1467b7a4b\"        [label=\"TreeBuilder\\ndfe1467b\"];\n    \"325f48728e04\"        [label=\"Hasher\\n325f4872\"];\n    \"b2fcd9457a28\"        [label=\"SnapshotStore\\nb2fcd945\"];\n\n    \"spec directory\"      -> \"dfe1467b7a4b\" [label=\"project.json, module.json, content files\"];\n    \"dfe1467b7a4b\"        -> \"325f48728e04\" [label=\"a file path or serialized JSON fields per leaf; child digests per interior node\"];\n    \"325f48728e04\"        -> \"dfe1467b7a4b\" [label=\"leaf and interior digests\"];\n    \"dfe1467b7a4b\"        -> \"snapshot (.spex/)\" [label=\"finished tree, serialized and written\"];\n    \"snapshot (.spex/)\"   -> \"b2fcd9457a28\" [label=\"read\"];\n}",
       "lang": "dot"
-    },
-    {
-      "id": "619fb0dac5a6",
-      "name": "27ded5c9c46e",
-      "owner": "35f39388bc76",
-      "kind": "statement",
-      "text": "A change to any field of the data shapes that pass between [[325f48728e04]], [[dfe1467b7a4b]] and [[b2fcd9457a28]] is a contract change."
     },
     {
       "id": "c257b8544596",
@@ -1634,7 +1627,7 @@
       "name": "0866b441428e",
       "owner": "d487fc9c4fa5",
       "kind": "statement",
-      "text": "[[d487fc9c4fa5]] exits 1, [[813f527ff75e]], on an IO or parse failure: a missing `project.json`, with an error message about it on stderr; a file that a `content` field names and that is not on disk; a corrupted snapshot; or malformed JSON.",
+      "text": "[[d487fc9c4fa5]] exits 1, [[813f527ff75e]], on an IO or parse failure: a missing `project.json`, with an error message about it on stderr; a file that a `content` field names and that is not on disk; an absent or corrupted file that `--snapshot` names; or malformed JSON. What the lifecycle pre-flight refuses, a corrupted snapshot of the project itself included, exits with [[836438792f06]] instead.",
       "slot": "exit_codes"
     },
     {

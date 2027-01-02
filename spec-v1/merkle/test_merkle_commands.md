@@ -84,7 +84,7 @@
 ### E2: A corrupted snapshot
 
 - [[9e6e3104778a]]
-- On an initialised project whose snapshot file contains invalid JSON, call `runDiff(tmpdir)` and read the exit status and stderr. — [[d1c39b1f4acf]], [[9e6e3104778a]]
+- On an initialised project whose own snapshot file contains invalid JSON, call `runDiff(tmpdir)` and read stderr and the exit status, which is that of the pre-flight's refusal and not 1. — [[7d02ac7b8f1d]], [[9e6e3104778a]]
 
 ### E2b: A malformed profile
 
@@ -116,4 +116,4 @@
 
 - [[fd87f176e325]]
 - [[c834dc9f4bc5]]
-- On a fixture directory that was never initialised, with no `.spex/`, call `runDiff(tmpdir)` and read the exit status, the command that stderr names, and whether any leaf is listed. — [[7d02ac7b8f1d]], [[fd87f176e325]], [[34a54cb78fa1]]
+- On a fixture directory that was never initialised, with no `.spex/`, call `runDiff(tmpdir)` and read the exit status, the command that stderr names, and whether any leaf is listed; this check can actually fail. — [[7d02ac7b8f1d]], [[fd87f176e325]], [[34a54cb78fa1]]

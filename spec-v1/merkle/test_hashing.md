@@ -27,7 +27,7 @@
 
 - As the acceptance criterion that no existing hash moves, call `BuildTree` on the fixture directory once under the default profile and once under a `spec/profile.json` byte-identical to the default declaration. — [[83ece0c749e3]]
 - Compare every leaf hash and the root across the two trees: they are identical. — [[83ece0c749e3]]
-- Build this repository's own spec under the default profile and compare it with the snapshot: every identity hash and every leaf hash that the snapshot records is reproduced. — [[83ece0c749e3]], [[8b6d50fb07e7]]
+- Build this repository's own spec under the default profile and compare it with the snapshot: every identity hash that the snapshot records is reproduced, and, where the title-to-name adoption rename is refreshed into the snapshot, every leaf hash as well. — [[83ece0c749e3]], [[8b6d50fb07e7]]
 - Because the hash inputs, the identity strings and the declaration-derived field sets, are unchanged under the default profile, read a moved hash as the sign of an implementation that derives either of them from the profile incorrectly. — [[83ece0c749e3]], [[8b6d50fb07e7]]
 
 ### S11: A profile-declared `endpoint` type with a content file

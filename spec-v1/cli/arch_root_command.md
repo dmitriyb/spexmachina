@@ -2,7 +2,6 @@
 
 ## Responsibilities
 
-- [[27a1926340ef]]
 - [[a9b8570ab423]]
 - [[9eafb412b636]]
 - [[fea40d42fc70]]

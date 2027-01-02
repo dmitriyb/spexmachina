@@ -2,7 +2,6 @@
 
 ## Setup
 
-- [[b4826d4470a1]]
 - [[75bbbc46e608]]
 - [[aa4acfdc55b5]]
 - [[38febebedd76]]
@@ -17,7 +16,6 @@
 - Call `Register("input/valid-project.md", "spec")`. — [[a542a59b150e]]
 - Look for the copy in `spec/proposals/`, and compare its name with the current date and the proposal's H1 heading. — [[a542a59b150e]], [[090344883a88]], [[572251a63670]]
 - Compare the bytes of the copy with those of the source. — [[8a494fbbc87b]]
-- No test asserts the 0644 file permissions on the copy. — [[0b60b244633f]]
 - Count the lines added to the [[c2674677ac57]], and compare the `eid`, `proposal` and `git_head` of the event with its stated form, filled in with the head `cafe1234` and the `<slug>`. — [[45bb7c0a778f]], [[654158a7dcaf]], [[b6d4c0633ee7]]
 - Read the error value that the function returns. — [[3c5654691af6]]
 

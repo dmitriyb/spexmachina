@@ -38,7 +38,3 @@
 - [[e784fd52e2bc]]
 - [[c6b648095d3c]]
 - [[408320d2f1ba]]
-
-### Skeleton and prose
-
-- [[40ac874859e5]]

@@ -467,7 +467,7 @@
       "name": "fe85edf78b35",
       "owner": "608f8ca2e1b0",
       "kind": "statement",
-      "text": "The `schema_path` of a validation entry is the JSON Schema path that was violated: it is set only by the two checks that judge a document against a JSON Schema, the `schema` check, whose paths point into the document composed from the resolved profile and not into a committed file, and, only on a content violation, the `coupled_section` check, which gives the path of the section-schema rule that rejected the content. Every other check leaves it empty, and an entry of these two checks that reports a file the check could not read or parse carries no `schema_path` either."
+      "text": "The `schema_path` of a validation entry is the JSON Schema path that was violated: it is set only by the two checks that judge a document against a JSON Schema, the `schema` check, whose paths point into the document composed from the resolved profile and not into a committed file, and, only on a content violation, the `coupled_section` check, which gives the path of the section-schema rule that rejected the content. Every other check leaves it empty, and an entry of these two checks that reports a file the check could not read or parse carries no `schema_path` either, nor does an entry of the `schema` check that reports a profile that does not resolve, a schema that does not compile or a `project.json` from which the module paths cannot be taken. An empty `schema_path` is left out of the JSON."
     },
     {
       "id": "2b6e8d0c12e9",
@@ -516,7 +516,7 @@
       "name": "b2d3d883464c",
       "owner": "608f8ca2e1b0",
       "kind": "data",
-      "text": "{\n  \"valid\": false,\n  \"error_count\": 3,\n  \"warning_count\": 0,\n  \"errors\": [\n    {\n      \"check\": \"schema\",\n      \"severity\": \"error\",\n      \"path\": \"project.json:/modules/0/name\",\n      \"message\": \"required field missing\"\n    }\n  ]\n}",
+      "text": "{\n  \"valid\": false,\n  \"error_count\": 2,\n  \"warning_count\": 0,\n  \"errors\": [\n    {\n      \"check\": \"name_consistency\",\n      \"severity\": \"error\",\n      \"path\": \"alpha/module.json\",\n      \"message\": \"name conflict: project.json has \\\"\\\", module.json has \\\"alpha\\\"\"\n    },\n    {\n      \"check\": \"schema\",\n      \"severity\": \"error\",\n      \"path\": \"project.json:/modules/0\",\n      \"message\": \"missing required property 'name'\",\n      \"schema_path\": \"/properties/modules/items/$ref/required\"\n    }\n  ]\n}",
       "lang": "json"
     },
     {
@@ -679,7 +679,7 @@
       "name": "34d3f2cf8e9e",
       "owner": "a88e6fb4463d",
       "kind": "statement",
-      "text": "Every component in each module must be described by at least one `test_section`: a component whose id is in the `describes` array of no `test_section` of its own module is uncovered, and [[ed7a40b68995]] reports each uncovered component as one validation error."
+      "text": "Every component in each module must be described by at least one `test_section`: a component whose id is in the `describes` array of no `test_section` of its own module is uncovered, and [[ed7a40b68995]] reports each uncovered component as one validation error, and none for a module with no components, because there is nothing to cover."
     },
     {
       "id": "ce82035e90df",
@@ -703,11 +703,11 @@
       "text": "A `test_section` with an empty `describes` is valid but covers no components."
     },
     {
-      "id": "1a6e4271713d",
-      "name": "d6d809246069",
+      "id": "590874aef704",
+      "name": "8f179ff76cbe",
       "owner": "a88e6fb4463d",
-      "kind": "statement",
-      "text": "[[ed7a40b68995]] raises no error for a module with no components, because there is nothing to cover."
+      "kind": "rationale",
+      "text": "`describes` is an edge local to a module. — [[a9d72308506c]]"
     },
     {
       "id": "66ea823b64ea",
@@ -788,13 +788,6 @@
       "kind": "data",
       "text": "project requirement a65bbd37c7ec \"Coupled sections\" declares derivation pending and is not derived into any module requirement",
       "lang": "text"
-    },
-    {
-      "id": "03ddd22b6d81",
-      "name": "9000ca484ebd",
-      "owner": "168ae8fde8e2",
-      "kind": "statement",
-      "text": "The link from module requirement to component admits no pending state."
     },
     {
       "id": "311f70fbcd3d",
@@ -1214,7 +1207,7 @@
       "name": "8adcc65f8648",
       "owner": "46a3e6b9087d",
       "kind": "statement",
-      "text": "The rule `fields` refuses a unit owned by an api without `slot` or with a slot that the api type does not declare."
+      "text": "The rule `fields` pairs `slot` with an owner whose type declares slots, which under the default profile is the api type alone: it refuses a unit of such an owner without `slot` or with a slot that the type does not declare. A `slot` on a unit of any other owner is not refused."
     },
     {
       "id": "74bd565042d6",

@@ -68,7 +68,7 @@
       "name": "d55fe6896953",
       "owner": "934d627f0e90",
       "kind": "statement",
-      "text": "An identity hash and a task id are interchangeable keys to reach one node: [[38ddf587012f]] and [[3c8a43221ed2]] alike give identical output for both. The shape of the key, never a flag, tells them apart: twelve lowercase hex characters, 12-hex, is the identity hash itself, and anything else is tried as a task id, which the fold of the [[c2674677ac57]] maps to the identity hash of its node, after which the derivation from the spec runs unchanged."
+      "text": "An identity hash and a task id are interchangeable keys to reach one node: [[38ddf587012f]] and [[3c8a43221ed2]] alike give identical output for both. The shape of the key, never a flag, tells them apart: twelve lowercase hex characters, 12-hex, is the identity hash itself, and anything else is tried as a task id, which the fold of the [[c2674677ac57]] maps to the identity hash of its node, after which the derivation from the spec runs unchanged. So a proposal epic, whose key in the fold is a slug, is reachable only through its task id, and only by [[38ddf587012f]]."
     },
     {
       "id": "5a91489ff23f",
@@ -159,7 +159,7 @@
       "name": "d3edb9aeebac",
       "owner": "934d627f0e90",
       "kind": "statement",
-      "text": "A change event carries the optional field `path`, the node's content-leaf path relative to the spec directory, when the node has a content leaf."
+      "text": "A change event carries the optional field `path` when the node is a component, a data flow or a test section with a content leaf: the path of that leaf as `spec/<module path>/<file>`, whatever the spec directory is called. A `removed` event takes it from an earlier event of the node in the [[c2674677ac57]] and has none when there is no such event or that event has none; requirement and api events carry none."
     },
     {
       "id": "84263d9b890e",
@@ -236,7 +236,7 @@
       "name": "a6f66bc87e1b",
       "owner": "934d627f0e90",
       "kind": "statement",
-      "text": "`--spec-dir` does not determine the location of the [[c2674677ac57]] at all."
+      "text": "`--spec-dir` determines the location of the [[c2674677ac57]] only through the project root: the lifecycle pre-flight looks for `.spex/` in the parent directory of the spec directory that the flag names."
     },
     {
       "id": "ec72f6ef5b08",
@@ -272,6 +272,20 @@
       "owner": "934d627f0e90",
       "kind": "statement",
       "text": "On a change event, `name`, `node_type` and `module` hold the node's declared identity at event time."
+    },
+    {
+      "id": "0175fa284ffd",
+      "name": "135cf6ec9ee6",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "The `node` of a change event is byte-identical to the key of the node in the merkle tree, so every pipeline stage joins on it with no translation."
+    },
+    {
+      "id": "b415dcc34c82",
+      "name": "24789d43dd63",
+      "owner": "934d627f0e90",
+      "kind": "statement",
+      "text": "A registered event has no `node`, because registration precedes any spec change."
     },
     {
       "id": "c01377082c72",
@@ -516,7 +530,7 @@
       "name": "f55c0342e603",
       "owner": "40a3d3155131",
       "kind": "statement",
-      "text": "The bracket of a live node comes from the fold of the [[c2674677ac57]] and follows the latest event of the lineage: `eid` and `event` are those of the node's latest task-bearing event, `after_head` is that event's `git_head`, and `before_head` is the `git_head` of the node's preceding change event. A successor task starts a bracket of its own, whose `before_head` is the predecessor's last state, because that is the change event preceding the successor's, and no tracker edge is needed to find it."
+      "text": "The bracket of a live node comes from the fold of the [[c2674677ac57]] and follows the latest event of the lineage: `eid` and `event` are those of the node's latest task-bearing event, `after_head` is that event's `git_head`, and `before_head` is the `git_head` of the node's preceding change event, which for a successor task is the last state of its predecessor."
     },
     {
       "id": "8e9b72eb102a",
@@ -565,7 +579,7 @@
       "name": "4245ebb2183d",
       "owner": "40a3d3155131",
       "kind": "statement",
-      "text": "For a live node the keys a caller parses are, besides the event bracket, `arch_file`, `test_files`, `flow_files` and `module_file`."
+      "text": "Because [[3c8a43221ed2]] prints the result of [[6b79188dff4c]], the keys a caller parses are that result under another name. For a live node they are, besides the event bracket, `arch_file`, `test_files`, `flow_files` and `module_file`."
     },
     {
       "id": "da2dee93670b",
@@ -757,7 +771,7 @@
       "name": "1d9e7946bba0",
       "owner": "6b79188dff4c",
       "kind": "statement",
-      "text": "[[6b79188dff4c]] takes a spec directory and one key as the whole of its input, reads files, and returns all of what it resolves as one structured result."
+      "text": "[[6b79188dff4c]] takes a spec directory, the resolved path of the [[c2674677ac57]] and one key as the whole of its input, reads files, and returns all of what it resolves as one structured result."
     },
     {
       "id": "5cdbebde2040",
@@ -877,7 +891,7 @@
       "name": "c574f7196df7",
       "owner": "ef335db5e961",
       "kind": "statement",
-      "text": "For a create, the adapter runs `br create --labels spex:<eid> --type <br-type> …`, where `<br-type>` is `spec_node_kind` mapped through the adapter's fixed table."
+      "text": "For a create, the adapter runs `br create --labels spex:<eid> --type <br-type> …`, where `<br-type>` is `spec_node_kind` mapped through the adapter's fixed table, which maps everything task-shaped other than `component` to `task`."
     },
     {
       "id": "7b516012256f",
@@ -929,6 +943,13 @@
       "text": "A retarget op carries its `spex:<eid>` label in `labels` instead of in `idempotency.label`, because an update needs no probe."
     },
     {
+      "id": "104c7c0ab1d8",
+      "name": "9e2412de379a",
+      "owner": "ef335db5e961",
+      "kind": "statement",
+      "text": "For a retarget, the adapter runs `br update` against the target task to add the new event label, and adds any deps that the task does not already carry."
+    },
+    {
       "id": "543ee2d3a48b",
       "name": "5593b3340d15",
       "owner": "571971ee44d6",
@@ -961,7 +982,7 @@
       "name": "21a1ed45e802",
       "owner": "571971ee44d6",
       "kind": "statement",
-      "text": "For each baseline module, one component has a golden file beside it that holds its rendered markdown bundle."
+      "text": "For each baseline module, one component has a golden file beside it that holds its rendered markdown bundle, which lets a task's agent be handed rendered text rather than leaf paths alone."
     },
     {
       "id": "929885eb2bf9",
@@ -1038,7 +1059,7 @@
       "name": "27f972c3b3ff",
       "owner": "38ddf587012f",
       "kind": "statement",
-      "text": "[[38ddf587012f]] fails with an error that names the key when neither the fold of the [[c2674677ac57]] nor the spec knows the key.",
+      "text": "[[38ddf587012f]] fails with an error that names the key when the fold of the [[c2674677ac57]] has no entry for the key; it does not ask the spec.",
       "slot": "output"
     },
     {

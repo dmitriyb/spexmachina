@@ -579,14 +579,14 @@
       "name": "28dad750a7d8",
       "owner": "d051819c3224",
       "kind": "statement",
-      "text": "The check flag is there for reporting the comparison of the resolved version with the current one, not for gating, so it exits 0 even on the rollback anomaly."
+      "text": "The check flag changes nothing: it is there for reporting the comparison of the resolved version with the current one, not for gating, so it exits 0 even on the rollback anomaly."
     },
     {
       "id": "938bb0127e9f",
       "name": "fce880e5014b",
       "owner": "d051819c3224",
       "kind": "statement",
-      "text": "An already-up-to-date run changes nothing on disk."
+      "text": "A dry-run and an already-up-to-date run change nothing on disk."
     },
     {
       "id": "44a34854853b",

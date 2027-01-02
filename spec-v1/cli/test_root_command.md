@@ -18,7 +18,7 @@
 
 ### Unknown subcommand
 
-- With the compiled `spex` binary, run `spex valdate`, a typo that matches nothing registered; read the exit status and the error on stderr. The `Did you mean` suggestion is not asserted by any test. — [[03f4cf59f3b2]], [[e5966e7dc176]]
+- With the compiled `spex` binary, run `spex valdate`, a typo that matches nothing registered; read the exit status and the error on stderr. No test asserts the `Did you mean` suggestion. — [[03f4cf59f3b2]], [[e5966e7dc176]]
 
 ### Inherited `--spec-dir`
 

@@ -611,7 +611,7 @@
       "name": "626aca63382a",
       "owner": "76c339aebbcd",
       "kind": "rationale",
-      "text": "Naming both providers is no redundancy: the `uses` edges of [[21bc124a46c0]] cannot record which worker realises which surface, because they are the same three edges whichever of the surfaces is invoked. — [[bf81ab00d059]]"
+      "text": "Naming both providers is no redundancy: the `uses` edges of [[21bc124a46c0]] cannot record which worker realises which surface, because cobra enters the module through [[21bc124a46c0]] whichever of the surfaces is invoked, and the edges are then the same three. — [[bf81ab00d059]]"
     },
     {
       "id": "404b1d6e8bcf",
@@ -660,14 +660,14 @@
       "name": "f8ed6edff1b0",
       "owner": "76c339aebbcd",
       "kind": "statement",
-      "text": "[[ac3c6ca0b337]], [[44a9d44c7eec]] and [[2fcadf69c5c3]] share one default: without `--spec-dir` the spec directory is `spec/` relative to the current working directory. The file registered with [[ac3c6ca0b337]] is then the one from which [[44a9d44c7eec]] reads the title for that stem."
+      "text": "[[ac3c6ca0b337]], [[44a9d44c7eec]] and [[2fcadf69c5c3]] share one default: without `--spec-dir` the spec directory is `spec/` relative to the current working directory."
     },
     {
       "id": "0b60b244633f",
       "name": "1ee547bb8a79",
       "owner": "24180f55c0b4",
       "kind": "statement",
-      "text": "`copyFile` opens the copy of the proposal with mode 0644, so the copy is readable and never executable."
+      "text": "`copyFile` opens the copy of the proposal with mode 0644, so the copy is readable and never executable; no test asserts the mode."
     },
     {
       "id": "da89c14bb51e",
@@ -849,13 +849,6 @@
       "text": "The run's registration, from which the `eid` in the idempotency label of the op that creates the proposal epic is read, is the parsed `registered` event and not the fold."
     },
     {
-      "id": "b4826d4470a1",
-      "name": "e714883a3781",
-      "owner": "7885ad439bb9",
-      "kind": "statement",
-      "text": "The registration tests cover the proposal file copying, section validation, naming conventions and git-native constraints of [[24180f55c0b4]]."
-    },
-    {
       "id": "75bbbc46e608",
       "name": "b69852a2f791",
       "owner": "7885ad439bb9",
@@ -890,13 +883,6 @@
       "owner": "7885ad439bb9",
       "kind": "statement",
       "text": "The temporary project of a registration test starts freshly initialised, with an empty [[c2674677ac57]]."
-    },
-    {
-      "id": "c71dec6b10d5",
-      "name": "6599b9c2803d",
-      "owner": "a20cc3f7f6f1",
-      "kind": "statement",
-      "text": "The proposal command tests cover the CLI entry points of [[21bc124a46c0]], [[ac3c6ca0b337]], [[44a9d44c7eec]] and [[2fcadf69c5c3]], and their wiring to [[24180f55c0b4]], [[97f73ced5a02]] and [[cc8adc823719]]."
     },
     {
       "id": "2fcde7bf851d",
@@ -997,7 +983,7 @@
       "name": "2bf53afa34d6",
       "owner": "2fcadf69c5c3",
       "kind": "statement",
-      "text": "[[cc8adc823719]] writes the chosen template to stdout whole and with nothing wrapped around it, no banner, no trailing summary, no progress messages, no prompts, nothing but the template's own bytes, so the output is pipeable and `spex template change > my-proposal.md` is the intended way to start a proposal.",
+      "text": "[[cc8adc823719]] writes the chosen template to stdout whole and with nothing wrapped around it, no banner, no trailing summary, no progress messages, no prompts, nothing but the template's own bytes, so the output is pipeable and `spex template change > my-proposal.md` is the intended way to start a proposal. Informational messages of the command, if any, go to stderr.",
       "slot": "output"
     },
     {

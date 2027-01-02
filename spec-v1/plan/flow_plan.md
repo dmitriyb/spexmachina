@@ -37,7 +37,6 @@
 ### Node-type gate on unmatched changes
 
 - [[b7b3ec935f6a]]
-- [[72f7bb5aa6b4]]
 - [[7fa540082c4a]]
 - [[2f1d3b28b2f4]]
 - [[99d971955d71]]
@@ -81,12 +80,10 @@
 
 - [[c9c5425f7e24]]
 - [[091ce0b6b1df]]
-- [[c4046355fb0b]]
 - [[12bbc90c407d]]
 - [[efd0a1ea1692]]
 - [[d26a92fa324d]]
 - [[6728d60ef5e4]]
-- [[66bf9b0e8886]]
 - [[c10d6224fa8c]]
 
 ### Plan internals

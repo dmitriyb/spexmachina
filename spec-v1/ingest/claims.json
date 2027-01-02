@@ -68,7 +68,7 @@
       "name": "7ba698e34ea7",
       "owner": "539030e8c5a4",
       "kind": "statement",
-      "text": "A create op carries no change type: it says only which node it is for and nothing about the node's past, and the same op is emitted for a brand-new node and for a node whose earlier task finished, so [[3c0569749972]] derives the change type from the node's latest change event in the fold of [[c2674677ac57]]."
+      "text": "A create op carries no change type: it says only which node it is for and nothing about the node's past, and the same op is emitted for a brand-new node and for a node whose earlier task finished, so [[3c0569749972]] derives the change type from the node's latest change event in [[c2674677ac57]]."
     },
     {
       "id": "e2cc0f6554fc",
@@ -162,13 +162,6 @@
       "text": "An epic op for a proposal with no `registered` event in [[c2674677ac57]] is an invariant failure; its arrival marks a malformed changeset, because [[ca0f477fdded]] refuses to build such an op."
     },
     {
-      "id": "82f3ff0e5444",
-      "name": "08f49e91edb4",
-      "owner": "539030e8c5a4",
-      "kind": "statement",
-      "text": "Legacy epic receipts, which are `task_created` lines that carry `proposal: <stem>` and no `for`, exist only as lines already on disk: they are read as inert history behind the fold's read-only legacy branch, and none is ever constructed or appended anew."
-    },
-    {
       "id": "9c47c761ab2a",
       "name": "f3c223efb8d0",
       "owner": "539030e8c5a4",
@@ -180,7 +173,7 @@
       "name": "8c6af8774c01",
       "owner": "539030e8c5a4",
       "kind": "statement",
-      "text": "When the latest change event of a cleanup op's node is not a `removed` one, the cleanup mints the removal itself: one `removed` change event, with its `before` taken from the latest event's `after`, followed by the `task_created` that names it."
+      "text": "When the latest change event of a cleanup op's node is not a `removed` one, the cleanup mints the removal itself: one `removed` change event, with its `before` taken from the `after` of the change event that the node's fold entry rests on, followed by the `task_created` that names it."
     },
     {
       "id": "a2d66b0b9369",
@@ -271,7 +264,7 @@
       "name": "dc95e9304724",
       "owner": "cf47671793fa",
       "kind": "statement",
-      "text": "A refresh over an already-current spec, one that finds no diff entry of any kind and so nothing to absorb, succeeds, indicates on stdout that nothing was absorbed, reports `snapshot_saved` false, appends nothing to [[c2674677ac57]], not even an empty `refresh` receipt, and leaves both files, [[c2674677ac57]] and the snapshot, unwritten, untouched and byte-identical."
+      "text": "A refresh over an already-current spec, one that finds no diff entry of any kind and so nothing to absorb, succeeds, indicates on stdout that nothing was absorbed, reports `snapshot_saved` false, appends nothing to [[c2674677ac57]], not even an empty `refresh` receipt, and leaves both files, [[c2674677ac57]] and the snapshot, unwritten, untouched and byte-identical, so that a second refresh over an unchanged tree leaves `git status` clean."
     },
     {
       "id": "b72acf7a45a2",
@@ -334,7 +327,7 @@
       "name": "1755f56f9a83",
       "owner": "ee28b5d190ae",
       "kind": "statement",
-      "text": "Invariant 1 for retargets: after [[3589714e50f8]] runs, every ok retarget has exactly one pair: the node's `modified` change event, which takes the node's identity hash and the event's hashes from the op, and one `task_retargeted` receipt whose `for` is the eid of that event."
+      "text": "Invariant 1 for retargets: after [[3589714e50f8]] runs, every ok retarget has exactly one pair: the node's `modified` change event, which takes the node's identity hash and its new content hash from the op and its earlier one from the node's latest change event, and one `task_retargeted` receipt whose `for` is the eid of that event."
     },
     {
       "id": "7ec58c8febe6",
@@ -355,7 +348,7 @@
       "name": "1b634add2d65",
       "owner": "ee28b5d190ae",
       "kind": "statement",
-      "text": "Invariant 3: [[3589714e50f8]] is replayable, because the eids of op-born and of absorb-born events alike are deterministic and no line is keyed off tracker state, which may have moved underneath: a second run against the same pair of changeset and receipts derives the same eids, constructs the same lines, finds every event and receipt already present and appends nothing; it reports success with the same summary counts, and leaves the same final state, with [[c2674677ac57]] byte-identical and the snapshot, already written, unchanged."
+      "text": "Invariant 3: [[3589714e50f8]] is replayable, because the eids of op-born and of absorb-born events alike are deterministic and no line is keyed off tracker state, which may have moved underneath: a second run against the same pair of changeset and receipts derives the same eids, finds every event and receipt already present, constructs none of them again and appends nothing; it reports success with the same counts `ok`, `skipped` and `errors` and with `events_appended` and `receipts_appended` at 0, and leaves the same final state, with [[c2674677ac57]] byte-identical and the snapshot holding the same tree, its `created_at` aside."
     },
     {
       "id": "f41a401d676d",
@@ -467,7 +460,7 @@
       "name": "8ea8aadfc0a6",
       "owner": "fd6f08ef34fa",
       "kind": "statement",
-      "text": "Every line dedups by its derived event id, the receipt of an epic op by the `registered` event it references: [[3c0569749972]], and not the loop of [[2b5158af774b]], drops any line whose derived eid the eid predicate already answers for, also in the run that recovers a partial one, so that what lands is the batch minus the lines already present; this is what makes the batch idempotent."
+      "text": "Every line dedups by its derived event id, except the receipt of an epic op, which dedups by its proposal's stem, carried by the `registered` event it references, and the receipt of a cleanup op whose node [[c2674677ac57]] already shows as removed, which dedups by the task already paired with that removal: [[3c0569749972]], and not the loop of [[2b5158af774b]], leaves out any line whose derived eid the eid predicate already answers for, and either of these receipts when [[c2674677ac57]] already holds its pairing, also in the run that recovers a partial one, so that what lands is the batch minus the lines already present; this is what makes the batch idempotent."
     },
     {
       "id": "fbc4c35f9959",
@@ -481,7 +474,7 @@
       "name": "ae28e28cab34",
       "owner": "fd6f08ef34fa",
       "kind": "statement",
-      "text": "On the adapter's side, re-run idempotency is the receipts, which map `op_id` to `task_id`. Only an adapter that implements the optional label probe can produce a receipt with `was_existing = true`, and the probe merely narrows how often a crashed run's task gets a duplicate."
+      "text": "On the adapter's side, re-run idempotency is the receipts, which map `op_id` to `task_id`, with or without the label probe, and for that reason [[2b5158af774b]] asks no questions whether or not the adapter reports `was_existing = true`. Only an adapter that implements the optional label probe can produce a receipt with `was_existing = true`, and the probe merely narrows how often a crashed run's task gets a duplicate."
     },
     {
       "id": "c46d854d1cee",
@@ -722,13 +715,6 @@
       "text": "Whenever anything moved at all, a successful refresh rewrites the snapshot to match the current spec state, through the atomic writer that [[f9033352c13f]] shares with [[f85bd2f94aeb]], the same write path that [[f85bd2f94aeb]] uses for complete-status runs."
     },
     {
-      "id": "05d421c88a16",
-      "name": "fa3f2194cd64",
-      "owner": "e68653819f38",
-      "kind": "rationale",
-      "text": "A second refresh over an unchanged tree, which finds no drift against the freshly written snapshot, then leaves `git status` clean. — [[e16bd17170ae]], [[d59c7b55bfa2]]"
-    },
-    {
       "id": "64e9d17cc571",
       "name": "9b53817d9b5b",
       "owner": "e68653819f38",
@@ -817,7 +803,7 @@
       "name": "22acc1afce0a",
       "owner": "e68653819f38",
       "kind": "rationale",
-      "text": "The contract of refresh is stricter than that of normal mode because the refreshed snapshot is the next run's diff baseline: after a half-committed refresh the next normal-mode run would compute against a stale baseline while [[c2674677ac57]] had already moved forward. — [[947267488562]], [[7a3ee8b18772]]"
+      "text": "The refreshed snapshot is the next run's diff baseline: after a half-committed refresh the next normal-mode run would compute against a stale baseline while [[c2674677ac57]] had already moved forward. — [[947267488562]], [[7a3ee8b18772]]"
     },
     {
       "id": "131a802abbc9",
@@ -978,7 +964,7 @@
       "name": "4d51a2d0b2bb",
       "owner": "2b5158af774b",
       "kind": "statement",
-      "text": "[[2b5158af774b]] learns what happened solely from the `(changeset, receipts)` pair, which is why a receipt's `task_id`, the field from which it reads the tracker id, and `was_existing` are load-bearing rather than advisory, and why an op with an `error` receipt constructs nothing rather than triggering a status query."
+      "text": "[[2b5158af774b]] learns what happened solely from the `(changeset, receipts)` pair, which is why a receipt's `task_id`, the field from which it reads the tracker id, is load-bearing rather than advisory, and why an op with an `error` receipt constructs nothing rather than triggering a status query. It does not read `was_existing`."
     },
     {
       "id": "766ea316ab65",
@@ -1020,7 +1006,7 @@
       "name": "37a70b1aea7c",
       "owner": "3c0569749972",
       "kind": "statement",
-      "text": "The fold of [[c2674677ac57]] holds the live pairings, the epic tasks keyed by their slug and each node's latest change event; an epic's slug is carried by the `registered` event or by the legacy receipt itself, and by it a re-run recognises an epic that already exists."
+      "text": "The fold of [[c2674677ac57]] holds the live pairings and the epic tasks keyed by their slug. Each node's latest change event, whoever wrote it, comes to [[3c0569749972]] beside the fold, which has no entry for a node that has only `added` or `modified` events and never had a task. An epic's slug is carried by the `registered` event or by the legacy receipt itself, a `task_created` line with `proposal: <stem>` and no `for`, which the fold reads as inert history behind its read-only legacy branch, and by the slug a re-run recognises an epic that already exists."
     },
     {
       "id": "9032dd3f5237",
@@ -1097,7 +1083,7 @@
       "name": "fe6eb06ac5b6",
       "owner": "5fd9613616e1",
       "kind": "statement",
-      "text": "[[5fd9613616e1]], whose scope is the batch of [[c2674677ac57]] lines, has no check of its own for invariants 3, 4 and 5, because their enforcement lives elsewhere: invariant 3 holds by construction in the eid predicate of [[3c0569749972]], invariant 4 is the completeness gate of [[f85bd2f94aeb]], and invariant 5 is the schema gate of [[6ce1df0a456b]]."
+      "text": "[[5fd9613616e1]], whose scope is the batch of [[c2674677ac57]] lines, has no check of its own for invariants 3, 4 and 5, because their enforcement lives elsewhere: invariant 3 holds by construction in [[3c0569749972]], in its eid predicate and its fold, invariant 4 is the completeness gate of [[f85bd2f94aeb]], and invariant 5 is the schema gate of [[6ce1df0a456b]]."
     },
     {
       "id": "0d08de1ab3ab",
@@ -1125,7 +1111,7 @@
       "name": "9f3f8e5bc9b1",
       "owner": "6ce1df0a456b",
       "kind": "statement",
-      "text": "[[6ce1df0a456b]] takes one constructed event or task receipt from the batch and turns it into its serialized line as it will appear in the file of [[c2674677ac57]]; it is deliberately the whole serialization surface of these lines in one place, where the boundary between ingest, which encodes the lines, and the map module, which owns the file, is visible, so that moving line encoding would be moving one component, not hunting helpers."
+      "text": "[[6ce1df0a456b]] takes one constructed event or task receipt from the batch and turns it into its serialized line as it will appear in the file of [[c2674677ac57]]; it is deliberately the whole serialization surface of these lines in one place, where the boundary between ingest, which encodes the lines, and the map module, which owns the file, is visible, so that moving line encoding would be moving one component, not hunting helpers. Whether line encoding should eventually move to the module that owns [[c2674677ac57]] is a real question, which the component makes askable."
     },
     {
       "id": "f7eb5f91d309",
@@ -1149,18 +1135,11 @@
       "text": "The schema gate of [[6ce1df0a456b]] stands in one component, rather than in helpers at the bottom of a larger file or in each caller, so that any pathway that appends, normal-mode reconciliation and refresh-mode absorption alike, inherits the gate rather than re-implementing it."
     },
     {
-      "id": "42ecc95ba66d",
-      "name": "d85b71e54fe6",
-      "owner": "6ce1df0a456b",
-      "kind": "statement",
-      "text": "[[65013bcc73e6]] admits a `task_created` whether or not an earlier pairing for the same node was ever closed, so [[6ce1df0a456b]] passes a completed task's successor exactly as it passes a first task."
-    },
-    {
       "id": "bd19272b617b",
       "name": "5aff3ea6090e",
       "owner": "6ce1df0a456b",
       "kind": "statement",
-      "text": "[[6ce1df0a456b]] answers only whether each line is well-formed; what a sequence of lines may mean is the question of [[5fd9613616e1]]."
+      "text": "[[6ce1df0a456b]] answers only whether each line is well-formed; what a sequence of lines may mean is the question of [[5fd9613616e1]]. Because [[65013bcc73e6]] is per-line, knows no lifecycle and admits a `task_created` whether or not an earlier pairing for the same node was ever closed, [[6ce1df0a456b]] passes a completed task's successor exactly as it passes a first task."
     },
     {
       "id": "a77b77a4b42f",
@@ -1296,13 +1275,6 @@
       "text": "[[db90eb607bcb]] runs neither [[ca0f477fdded]] nor the adapter: in normal mode it assumes that both have run, and in refresh mode that the author has chosen refresh mode, which needs no adapter."
     },
     {
-      "id": "fccf12bf5126",
-      "name": "61c02a256564",
-      "owner": "db90eb607bcb",
-      "kind": "statement",
-      "text": "[[db90eb607bcb]] does not retry failed ops."
-    },
-    {
       "id": "981e224c0ae5",
       "name": "3ab8fced2df5",
       "owner": "f9033352c13f",
@@ -1349,7 +1321,7 @@
       "name": "4cd9a6d9a4a8",
       "owner": "f9033352c13f",
       "kind": "statement",
-      "text": "[[f9033352c13f]] is separated from [[2b5158af774b]] and does not extend it, so that the task-lifecycle rules and the drift-absorption rules live in distinct components with distinct test surfaces, and so that an external caller can inspect the run-mode dispatch by looking at `IngestCommand.uses` rather than chasing a flag through the internals of [[2b5158af774b]]."
+      "text": "[[f9033352c13f]] is separated from [[2b5158af774b]] and does not extend it, so that the task-lifecycle rules and the drift-absorption rules live in distinct components with distinct test surfaces, and so that `IngestCommand.uses` shows an external caller the run-mode dispatch, with no flag to chase through the internals of [[2b5158af774b]]."
     },
     {
       "id": "b149ff681b08",
@@ -1535,7 +1507,7 @@
       "name": "57816ec33738",
       "owner": "a483524c406c",
       "kind": "statement",
-      "text": "Per-method unit tests for the internal helpers of [[f9033352c13f]] belong in `ingest/refresh_test.go`."
+      "text": "Per-method unit tests for the internal helpers of [[f9033352c13f]] belong in `ingest/refresh_test.go` and are bundled with the implementation task of this component."
     },
     {
       "id": "58613094844d",
