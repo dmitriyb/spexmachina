@@ -2,124 +2,98 @@
 
 ## Setup
 
-- [[1d56877b192f]]
-- [[70a31e395649]]
-- [[c056e851ecf4]]
-- [[d5b28002960a]]
-- [[56dbc8de8118]]
-- [[c87b077281a8]]
-- [[ff804a915293]]
-- [[a7d7da12ceb9]]
-- [[a7b189369870]]
-- [[9e5ab75fac4c]]
-- [[7564776b13e3]]
-- [[9971f8292d31]]
-- [[3ca24710bec9]]
-- [[e57c88250ac5]]
-- [[96e7e19e90e1]]
-- [[d05c145d9221]]
-- [[1aa8e0e25ccd]]
+- [[0fd494841b8f]]
+- [[4efc99dcb2d5]]
+- [[0ef49e6a750b]]
 
-### Build Preconditions
+### Build preconditions
 
-- [[8b36261bf852]]
-- [[abd406909d25]]
+- [[943da851fe50]]
+- [[62dfa8d996fa]]
+- [[7335f793413e]]
+
+### Profile scenarios
+
+- [[27cc28d3bc63]]
 
 ## Scenarios
 
-- [[f84e2325014c]]
+### P2: Composed schemas and the shipped static documents
 
-### IdentityHash Scenarios
+- Resolve the built-in default profile, compose the project and module schemas from it, and compare each against its shipped static schema document, which stands as the golden record. — [[fe98d5a1ca77]], [[0cf4589a9962]]
 
-- [[189a4da11768]]
+### P4: A declared custom type
 
-### [[cd726f8b088b]] Scenarios
+- Place a valid `spec/profile.json` declaring a module-scoped `endpoint` type with plural key `endpoints`, a required content leaf, a text field carrying an enumeration and a reference field targeting `component`. — [[d632620c2f33]], [[2179aee9471a]]
+- Resolve the profile, compose the module schema, and read the `endpoints` array in its `properties`, and on the entry definition of that array the envelope, the enumeration of the text field and the array items of the reference field. — [[b41e66eea94d]], [[656a3bb0cc7c]], [[1bf69c192049]]
+- Validate against the composed schema a document with an array the profile does not declare, and one with a field the type does not declare. — [[c4df44029dfb]], [[58b6eb71a04a]]
 
-#### P2: Default-profile composition against the shipped documents
+### P5: One profile resolved twice
 
-- [[c4f0db132bd9]]
-- [[c87b077281a8]]
-- [[bb39d1ad8b8f]]
-- **Steps:** Resolve the default profile, compose the project and module schemas from it, and compare each against its shipped static document as JSON values. — [[bb39d1ad8b8f]]
-- **Expected:** The comparison finds no difference for either document. It does not exercise spec format version 1's rename. — [[d6c7fdb2982d]]
+- [[780af581e259]]
+- Take one profile in both forms, the built-in default and a file-backed `spec/profile.json`, resolve each form twice, and compare the bytes of the resolved profiles and of the composed schemas across the runs. — [[780af581e259]]
 
-#### P4: A declared custom type with a reference field
+### P6: A new reference field on a built-in type
 
-- [[76c31e10f03a]]
-- [[cb935b06e44b]]
-- **Steps:** Resolve and compose the module schema. — [[76c31e10f03a]], [[78883b84c32d]]
-- **Expected:** The composed module schema's `properties` holds an `endpoints` array with the envelope constraints, and its entry definition carries one property per declared field — enum-constrained for the text field, an array of identity hashes for the reference field; a document with an array the profile does not declare, or a field the type does not, is rejected. — [[76c31e10f03a]], [[fabb6d516f26]], [[cb935b06e44b]]
+- Place a `spec/profile.json` declaring the default ontology plus an `audits` reference field, one the built-in shape never carried, on the built-in `component` type, targeting `component`; then resolve the profile and compose the module schema. — [[94d59d852845]]
+- Read the outcome of the resolution, and on the composed component definition the array items of `audits` and the built-in fields beside it. — [[94d59d852845]], [[1bf69c192049]]
 
-#### P5: Resolving one profile twice
+### P7: Conventions of a version 2 and a version 1 profile
 
-- **Steps:** Resolve the same profile (default and file-backed) twice. — [[27548cc05a37]]
-- **Expected:** The two runs give byte-identical resolved profiles and byte-identical composed schemas. — [[27548cc05a37]]
+- Set up two fixture specs, each valid: the first with a `spec/profile.json` at `profile_version` 2 declaring the default types plus `content_prefix` `ep_` and `leaf_sections` `Contract`, `Errors` on a module-scoped content-bearing `endpoint` type; the second with a `spec/profile.json` at `profile_version` 1 declaring the default types and neither `content_prefix` nor `leaf_sections`. — [[4e4e1f6705ca]], [[895578b07dff]]
+- Run [[528f91e5fb7d]] and then [[574e8085f3c9]] over each; both runs of [[528f91e5fb7d]] exit 0. — [[4e4e1f6705ca]]
+- Read what [[574e8085f3c9]] prints over the first: the version 2 profile's conventions resolve, so `endpoint` carries `ep_` and the two headings `Contract` and `Errors`, in that order; then compare the prefixes and headings of the built-in content-bearing types with the default ones. — [[4e4e1f6705ca]], [[edd599857519]], [[042785352ea4]]
+- Read what [[574e8085f3c9]] prints over the second, and compare the prefixes and headings of the built-in content-bearing types with those printed over the first. — [[4e4e1f6705ca]]
+- Write the document printed over the second back as `spec/profile.json`, resolve it on the next run, and compare the two documents for equality. — [[4e4e1f6705ca]]
 
-#### P6: A new reference field on a built-in type
+### P8: A version 4 profile and a profile with misplaced and unknown keys
 
-- [[381eea512a43]]
-- [[c35eb3969c39]]
-- **Steps:** Resolve the profile and compose the module schema. — [[381eea512a43]], [[c35eb3969c39]]
-- **Expected:** Resolution succeeds and the composed component definition carries an `audits` array-of-identity-hash property beside the built-in fields. — [[fabb6d516f26]]
+- [[68d5dbaa7e05]]
+- [[3efdf0fbaa9b]]
+- Set up two fixture specs, each otherwise valid: the first whose `spec/profile.json` declares `profile_version` 4; the second whose profile is at version 2 and carries a `leaf_sections` on the built-in `api` type and a top-level key the format does not declare. — [[9c1861a019f0]], [[d64131f0d0a2]], [[9f59ee8a60a2]], [[e5760cde5257]]
+- Run [[528f91e5fb7d]], [[d487fc9c4fa5]], [[574e8085f3c9]] and [[e4ce2bde9c43]] over each, and read the exit status, stdout and stderr of every run. — [[68d5dbaa7e05]], [[3efdf0fbaa9b]], [[8aa19bfd1cd7]]
+- Over the second, look in the message of each command for the file and for either of the two keys, the `leaf_sections` of `api` or the undeclared one. — [[68d5dbaa7e05]], [[d64131f0d0a2]], [[9f59ee8a60a2]]
 
-#### P7: A version 2 profile and a version 1 profile
+### P9: Unit declarations across profile versions
 
-- [[15d728853c9c]]
-- [[29ac5230bf6f]]
-- [[e961c022d443]]
-- [[a3c991f25750]]
-- **When** `spex validate` and then `spex profile show` are run over each. — [[15d728853c9c]], [[29ac5230bf6f]], [[e961c022d443]], [[a3c991f25750]]
-- **Then** both validate runs exit 0. Over the first, `spex profile show` prints `ep_` and the two headings, in that order, on `endpoint`, and `arch_`, `flow_`, `test_` with the default headings on the built-in content-bearing types. Over the second it prints the same built-in conventions, and the document it prints, written back as `spec/profile.json`, resolves to an equal document on the next run. — [[e961c022d443]]
+- Set up five fixture specs, each valid and holding no units file: the first with no `spec/profile.json`; the second whose `spec/profile.json` is the default profile written at `profile_version` 2; the third whose `spec/profile.json` is at `profile_version` 3 and declares the default types with `ordered` on `component`, `step_sections` `Steps` on `data_flow`, `slots` `usage` and `output` on `api`, the units file name `units.json` and a similarity threshold of 0.6; the fourth at `profile_version` 3 declaring the default types and neither `units_file` nor `similarity_threshold`; the fifth at `profile_version` 2 declaring a type of its own named `claim`. — [[43e303b08cf2]], [[ef0d7d4dd494]], [[2d073721c1fd]]
+- Run [[528f91e5fb7d]] and then [[574e8085f3c9]] over each; every run of [[528f91e5fb7d]] exits 0. — [[43e303b08cf2]]
+- In what [[574e8085f3c9]] prints over the first two, read the `claim` type and its scopes, the `ordered`, `step_sections` and `slots` declarations, the units file name and the threshold, and compare the document printed over the second with the one over the first for equality. — [[ef0d7d4dd494]], [[c44fa960855d]], [[22bfdcbd85fa]], [[f8175e470b82]]
+- Over the third, compare the printed file name and threshold with the declared ones; the printed marks are exactly the declared ones. — [[3b59a45a18d8]]
+- Over the fourth, look in the printed document for a units file, and compare the printed threshold with the one in the default profile document. — [[2d073721c1fd]]
+- Over the fifth, compare the printed `claim` type with the declared one, and look for a units file that names it. — [[ef0d7d4dd494]]
 
-#### P8: A version 4 profile, and a profile with undeclared keys
+### P10: A version 3 key in an earlier version and misplaced unit declarations
 
-- [[e7855b0d9d96]]
-- [[e3f180ffe2eb]]
-- [[2454ade2da8d]]
-- **When** `spex validate`, `spex diff`, `spex profile show` and `spex node add` are run over each. — [[e7855b0d9d96]], [[e3f180ffe2eb]], [[2454ade2da8d]]
-- **Then** over the first, every command exits 1 with one message on stderr naming the file, version 4 and the supported range 1 to 3, and no other output. Over the second, every command exits 1 with one message naming the file and the defective declaration — the key on a type that carries no content leaf, or the undeclared key — and no conformance error follows it. — [[2454ade2da8d]], [[e3f180ffe2eb]], [[090628338297]], [[e7855b0d9d96]]
+- [[3646d27527da]]
+- Set up five fixture specs, each otherwise valid: the first at `profile_version` 2 whose `component` carries `ordered`; the second at version 3 whose `api` carries `ordered`; the third at version 3 whose `data_flow` names a step section absent from its `leaf_sections`; the fourth at version 3 whose `component` carries `slots`; the fifth at version 3 whose `units_file` names the file `sub/claims.json`. — [[3646d27527da]], [[d64131f0d0a2]], [[ff296a648451]], [[a2fed9f9052e]], [[0ad785e06ccc]]
+- Run [[528f91e5fb7d]] and [[574e8085f3c9]] over each, read the exit status, and look in stderr for the number of messages, the file and the declaration named, and any conformance error; over the first, the message names with the key the version 3 that introduced it. — [[68d5dbaa7e05]], [[8aa19bfd1cd7]], [[3646d27527da]]
 
-#### P9: Five valid profiles across versions
+### V1: Three declarations of the spec format version
 
-- [[ec3d3a4715a9]]
-- **When** `spex validate` and then `spex profile show` are run over each. — [[ec3d3a4715a9]], [[3656653c42d1]]
-- **Then** every validate run exits 0. Over the first two, `spex profile show` prints the claim type at both scopes, the `ordered`, `step_sections` and `slots` declarations, `claims.json` and the default threshold, and over the second it prints the same document as over the first. Over the third it prints the declared file name, the declared threshold and exactly the declared marks. Over the fourth it prints no units file and the threshold the default profile document declares. Over the fifth it prints the declared `claim` type as declared, an ordinary type with no units file naming it. — [[3656653c42d1]], [[29ac5230bf6f]], [[ec3d3a4715a9]]
+- [[b217bd074701]]
+- [[e1c81bb9e222]]
+- Set up three fixture specs, each otherwise valid: the first whose `project.json` declares `spec_version` 3; the second declaring `spec_version` 1 with a `claims.json` beside one module's `module.json`; the third the same spec as the second, declaring `spec_version` 2. — [[b217bd074701]], [[e1c81bb9e222]]
+- Run [[528f91e5fb7d]] and [[2c08890a5e56]] with `--format json` over each, and read the exit status, stdout and stderr; over the third, [[528f91e5fb7d]] exits 0. — [[b217bd074701]], [[e1c81bb9e222]]
 
-#### P10: Five misplaced declarations
+### J1: A line that fails the schema
 
-- **When** `spex validate` and `spex profile show` are run over each. — [[e7855b0d9d96]]
-- **Then** each exits 1 with one message on stderr naming `spec/profile.json` and the defective declaration — for the first, the key and the version 3 that introduced it — and no conformance error follows. — [[2454ade2da8d]], [[e7855b0d9d96]]
+- [[794ba17dd69a]]
+- Set up an initialised project whose `.spex/history.jsonl` carries, as its third line, a well-formed JSON object that violates [[65013bcc73e6]]: its `event` is outside the declared set. — [[794ba17dd69a]], [[0717994ad0dc]]
+- Run [[394ec2c8d669]] and then [[ca0f477fdded]] over it, read the exit status, stdout and stderr of each, and look in the stderr of [[394ec2c8d669]] for the offending line as well. — [[794ba17dd69a]]
+- Give the same line, as valid JSON, a declared `event` and run both commands again: both accept it. — [[0717994ad0dc]]
 
-#### V1: Three spec_version declarations
+### T1: A task-state document that fails the schema
 
-- [[1cbfb5001c0b]]
-- [[d8dbe073605c]]
-- **When** `spex validate` and `spex render --format json` are run over each. — [[1cbfb5001c0b]], [[d8dbe073605c]]
-- **Then** over the first, both exit 1 with one message on stderr naming `project.json`, version 3 and the supported range 1 to 2, and no other output; over the second, both refuse with one message naming `project.json` and the version 2 a units file requires, before any conformance check; over the third, `spex validate` exits 0. — [[1cbfb5001c0b]], [[d8dbe073605c]]
-
-### [[65013bcc73e6]] Scenarios
-
-#### J1: An undeclared event on the third line of `.spex/history.jsonl`
-
-- **When** `spex map list` and then `spex plan` are executed over it. — [[65013bcc73e6]]
-- **Then** each exits with the not-a-spex-project code before reading the store, stderr naming `spex doctor` (for `spex map list`, the offending line as well), and no output document is produced. The same line as valid JSON with a declared `event` is accepted by both. — [[65013bcc73e6]]
-
-### [[b9ef2bb77f63]] Scenarios
-
-#### T1: Three `--tasks` files that violate the schema
-
-- [[41f5c6efbd7a]]
-- [[ac29b1bd0669]]
-- [[71b6e03dcd87]]
-- [[8a7d66e7d960]]
-- **When** `spex plan --diff <diff> --tasks <file>` is executed. — [[41f5c6efbd7a]]
-- **Then** exit code is 1 and stderr names the input that failed — the `--tasks` file; no changeset is written. The same file with `version: 1` and only `open` / `in_progress` statuses is accepted. — [[ac29b1bd0669]]
+- [[95f64ad8c7b6]]
+- Write a `--tasks` file that is valid JSON but violates [[b9ef2bb77f63]] in one of three ways: an entry with `status: "closed"`, an envelope with `version: 2`, or the tracker's raw listing shape instead of `{version, tasks}`. — [[577c9d9d942a]], [[84138eca82c9]], [[2202954c09dc]]
+- Run [[ca0f477fdded]] with `--diff <diff> --tasks <file>`, read the exit status, look in stderr for the input that failed, the `--tasks` file, and look for a changeset. — [[95f64ad8c7b6]]
+- Run it again on the same file with `version: 1` and only `open` and `in_progress` statuses, and read whether the file is accepted. — [[84138eca82c9]], [[577c9d9d942a]]
 
 ## Edge Cases
 
-### E3: Two builds of the same source
+### E3: Schema content across two builds
 
-- [[27548cc05a37]]
-- Build the binary, call `ProjectSchema()`, store the SHA-256 hash. — [[27548cc05a37]]
-- Build again (same source), call `ProjectSchema()`, compute hash. — [[27548cc05a37]]
-- **Expected:** Hashes are identical. — [[27548cc05a37]]
+- [[913586a527f7]]
+- [[cebf69b0667b]]
+- With no runtime file system access, build the binary from the `schema` package source, call `ProjectSchema()` and store the SHA-256 hash of the result; build again from the same source, call `ProjectSchema()`, compute the hash, and compare the two hashes. — [[913586a527f7]]

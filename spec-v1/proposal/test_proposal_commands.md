@@ -2,255 +2,129 @@
 
 ## Setup
 
-- [[e67b0c0e807a]]
-- [[985221e2a143]]
-- [[1d412e594d6e]]
-- [[0bca4316b81a]]
-- [[73997597134a]]
-- [[b3094d86d801]]
-- [[778bac1af65a]]
-- [[00c7f7333a58]]
-- [[fb0e6be1f54a]]
-- [[cd9491bd66f8]]
-- [[1247fd9c0ac8]]
-- [[88cb19d6f97e]]
-- [[134d006d364e]]
-- [[e53181249875]]
-- [[0009641083ac]]
-- [[5366df6147ee]]
-- [[5d1926da201e]]
-- [[3807e2899977]]
-- [[a5e8bbafaa3d]]
-- [[778bac1af65a]]
-- [[3874ee7cc6b6]]
-- [[f7a0efc27655]]
-- [[6bef5bd11d3a]]
-- [[4015bd61a70f]]
-- [[c755f7f3347e]]
-- [[beebc0c8fa90]]
-- [[2fbff44db784]]
-- [[a338efcace19]]
-- [[8227bd639e3f]]
-- [[249df793d779]]
-- [[7581998928f2]]
+- [[2fcde7bf851d]]
+- [[eb304e9aec33]]
+- [[43fe4f460d44]]
+- [[a000ffeecd0f]]
 
 ## Scenarios
 
-### [[ac3c6ca0b337]]
+### S1: A valid proposal
 
-#### S1
+- To test the registration of a valid proposal via the CLI, run `spex register input/new-change.md --git-head cafe1234` in `tmpdir/`. Read the exit status, stdout and the name of the new file in `spec/proposals/`, and look in the [[c2674677ac57]] for the new `registered` event and compare its `eid` with the head `cafe1234` that the flag gave. — [[8293f5dc79d3]], [[0f9c517d8ab4]], [[090344883a88]], [[572251a63670]], [[45bb7c0a778f]], [[170405106d42]], [[654158a7dcaf]], [[eb304e9aec33]]
 
-- [[b1fea24ab391]]
-- [[656788a3745b]]
-- [[accafedb7d88]]
-- [[4f3de44c9145]]
-- **When** `spex register input/new-change.md --git-head cafe1234` is executed in `tmpdir/`. — [[ac3c6ca0b337]]
-- Exit code is 0. — [[ac3c6ca0b337]]
-- `spec/proposals/` holds one new file, named with today's date and a slug of the proposal's H1 heading. — [[b4bc322924da]], [[348ddae43b60]], [[42ea495f06b4]], [[b1fea24ab391]]
-- The [[c2674677ac57]] gains one `registered` event whose eid is `cafe1234:<stem>`, `<stem>` being the new file's stem. — [[5d2ec91bc24b]], [[348ddae43b60]], [[656788a3745b]]
-- Stdout reports the registered filename (e.g., `registered: spec/proposals/2026-03-10-new-change.md`). — [[4f3de44c9145]]
+### S2: An explicit spec directory
 
-#### S2
+- [[90abba6aa47a]]
+- To test the registration with an explicit spec directory, take a spec directory at the non-default location `/tmp/myspec/`, and run `spex register --spec-dir /tmp/myspec input/new-change.md --git-head cafe1234`. Read the exit status, `/tmp/myspec/proposals/` and the [[c2674677ac57]] of that project. — [[8293f5dc79d3]], [[a542a59b150e]], [[90abba6aa47a]], [[eb304e9aec33]]
 
-- **When** `spex register --spec-dir /tmp/myspec input/new-change.md --git-head cafe1234` is executed. — [[ac3c6ca0b337]]
-- The proposal is copied to `/tmp/myspec/proposals/`. — [[348ddae43b60]]
-- That project's [[c2674677ac57]], at the location the lifecycle pre-flight resolves for it, gains the `registered` event. — [[5d2ec91bc24b]], [[348ddae43b60]]
-- Exit code is 0. — [[ac3c6ca0b337]]
+### S3: A validation failure
 
-#### S3
+- To test the registration with a validation failure, run `spex register input/invalid-proposal.md --git-head cafe1234`, where `invalid-proposal.md` has the headings `## Background` and `## Plan`, from which neither the project nor the change type is detectable. Read the exit status and stderr, and compare `spec/proposals/` and the [[c2674677ac57]] with their state before the run. — [[8293f5dc79d3]], [[45517e99fd46]], [[3f20afd80f38]], [[657c0bb03139]]
 
-- [[5e1c79d50a7b]]
-- [[b36a47b19fcb]]
-- **When** `spex register input/invalid-proposal.md --git-head cafe1234` is executed. — [[ac3c6ca0b337]], [[5e1c79d50a7b]]
-- Exit code is 1. — [[5e1c79d50a7b]]
-- [[5e1c79d50a7b]]
-- No file is created in `spec/proposals/`, and the [[c2674677ac57]] gains no line. — [[b36a47b19fcb]]
+### S4: A missing file argument
 
-#### S4
+- To test the registration with a missing file argument, run `spex register` with no arguments after `register`, so with no proposal path and no `--git-head` either. Read the exit status, and read on stderr which of the two absent inputs the message is about. — [[8293f5dc79d3]], [[f380c6bf586c]]
 
-- [[10c551ca3b02]]
-- [[626d6a4c8c1b]]
-- **When** `spex register` is executed (no proposal path, and no `--git-head` either). — [[626d6a4c8c1b]], [[10c551ca3b02]]
-- Exit code is 1. — [[10c551ca3b02]]
-- Stderr contains a usage message naming the missing proposal file path, not the missing `--git-head` (E7 has the flag's own message). — [[10c551ca3b02]]
+### S5: A nonexistent file
 
-#### S5
+- To test the registration of a nonexistent file, run `spex register input/ghost.md --git-head cafe1234`, where the path `input/ghost.md` does not exist; read the exit status and stderr. — [[8293f5dc79d3]], [[ea3f52aeeca9]], [[3f20afd80f38]]
 
-- [[f5cd7c943d9d]]
-- **When** `spex register input/ghost.md --git-head cafe1234` is executed. — [[ac3c6ca0b337]], [[f5cd7c943d9d]]
-- Exit code is 1. — [[f5cd7c943d9d]]
-- Stderr contains a file-not-found error. — [[f5cd7c943d9d]]
+### S6: The history in human-readable format
 
-### [[44a9d44c7eec]]
+- [[6850ab37d1ce]]
+- [[5523fe105b75]]
+- To test the human-readable format, run `spex log` with task JSON on stdin that carries tasks labelled `spec_proposal:2026-02-23-spex-machina`, while `spec/proposals/` contains `2026-02-23-spex-machina.md`. Read the exit status and compare stdout with the example. — [[e55ba727ce83]], [[6850ab37d1ce]], [[5523fe105b75]]
 
-#### S6
+### S7: The history in JSON format
 
-- [[43af06c0ae20]]
-- **When** `spex log` is executed with that JSON on stdin. — [[44a9d44c7eec]]
-- Exit code is 0. — [[44a9d44c7eec]]
-- Stdout contains the proposal filename and its task actions, one line each: action, id, status in parentheses, a tab, the title: — [[43af06c0ae20]]
-- [[8115e8c246f8]]
+- To test the JSON format, run `spex log --json` in the state of S6 and with its stdin. Read the exit status, parse stdout as JSON with `jq` or `json.Unmarshal`, and compare its structure with the JSON envelope. — [[e55ba727ce83]], [[fe923dcf69ad]], [[3ae0db99abe6]]
 
-#### S7
+### S8: No labelled task
 
-- [[4b5f10906275]]
-- [[218da5b0558e]]
-- **When** `spex log --json` is executed. — [[44a9d44c7eec]], [[4b5f10906275]]
-- Exit code is 0. — [[44a9d44c7eec]]
-- Stdout parses with `jq` and with `json.Unmarshal`. — [[4b5f10906275]]
-- Its structure is `{"proposals": [{"filename", "title", "date", "tasks": [{"id", "status", "action", "summary"}]}]}`. — [[218da5b0558e]]
+- [[854412d10824]]
+- [[77f676700ae5]]
+- To test [[44a9d44c7eec]] with an empty proposals directory, and with any other content of `spec/proposals/`, run `spex log` in human-readable and in JSON mode with a non-empty task listing on stdin in which no task carries a `spec_proposal:` label. Read the exit status, stdout and stderr. — [[e55ba727ce83]], [[854412d10824]], [[77f676700ae5]]
 
-#### S8
+### S9: The history with an explicit spec directory
 
-- [[5d1926da201e]]
-- [[09db29fe11e1]]
-- **When** `spex log` is executed with that JSON on stdin. — [[44a9d44c7eec]], [[5d1926da201e]]
-- Exit code is 0. — [[44a9d44c7eec]]
-- Stdout is empty (human-readable) or `{"proposals":[]}` (JSON mode). — [[5d1926da201e]], [[09db29fe11e1]]
-- Stderr is empty. (Empty stdin is S10.) — [[44a9d44c7eec]]
+- To test [[44a9d44c7eec]] with an explicit spec directory, take a proposal file at `/tmp/otherspec/proposals/<stem>.md` and task JSON with a task labelled `spec_proposal:<stem>`, and run `spex log --spec-dir /tmp/otherspec` with that JSON on stdin. Read the exit status and the title and type of the proposal. — [[e55ba727ce83]], [[85046e81a4ee]]
+- Run `spex log` with the same stdin and no `--spec-dir`, and read how the entry of the proposal is rendered. — [[4c66ae9dd943]], [[d0314867e700]], [[fab4ce0db892]]
 
-#### S9
+### S10: Empty stdin
 
-- [[f89d4861b14e]]
-- [[335c21e22fb4]]
-- **When** `spex log --spec-dir /tmp/otherspec` is executed with that JSON on stdin. — [[44a9d44c7eec]], [[f89d4861b14e]]
-- The proposal's title and type come from `/tmp/otherspec/proposals/<stem>.md`; the same stdin with no `--spec-dir` renders the entry as "proposal file missing". — [[696ab3ebfd38]], [[df18e76a922a]], [[335c21e22fb4]]
-- Exit code is 0. — [[44a9d44c7eec]]
+- To test [[44a9d44c7eec]] with empty stdin, run `spex log` with no data on stdin, for example `spex log < /dev/null`; read the exit status and stderr. — [[e55ba727ce83]], [[2cddd3edd2f2]]
 
-#### S10
+### S11: The project template
 
-- [[68f700d27406]]
-- [[b592724ed5f6]]
-- **When** `spex log` is executed with no data on stdin (e.g., `spex log < /dev/null`). — [[44a9d44c7eec]], [[68f700d27406]]
-- Exit code is 1. — [[68f700d27406]]
-- Stderr contains `spex log: no task data on stdin; pipe 'br list --json' or equivalent`. — [[b592724ed5f6]]
+- To test the output of the project template, run `spex template project` with no preconditions; read the exit status, and compare the first line, the headings and the whole of stdout with the template. — [[cbfa64e4ac38]], [[6b132d7f697c]], [[b7614973bca1]], [[31e23a4ee936]]
 
-### [[2fcadf69c5c3]]
+### S12: The change template
 
-#### S11
+- To test the output of the change template, run `spex template change` with no preconditions; read the exit status, and compare the first line, the headings and the whole of stdout with the template. — [[cbfa64e4ac38]], [[6b132d7f697c]], [[b7614973bca1]], [[a69ff2cce664]]
 
-- [[bd581f1c9ad5]]
-- [[72f69023731a]]
-- **When** `spex template project` is executed. — [[2fcadf69c5c3]], [[bd581f1c9ad5]]
-- Exit code is 0. — [[2fcadf69c5c3]]
-- Stdout starts with `# Project Proposal: <Project Name>`. — [[bd581f1c9ad5]]
-- Stdout contains the `## Vision`, `## Modules`, `## Key requirements` and `## Design decisions` headings. — [[72f69023731a]]
+### S13: An invalid template type
 
-#### S12
+- To test an invalid template type argument, run `spex template unknown` with no preconditions; read the exit status and stderr. — [[cbfa64e4ac38]], [[37733f817916]]
 
-- [[cd2fb8df7d9b]]
-- [[d6857ed36348]]
-- **When** `spex template change` is executed. — [[2fcadf69c5c3]], [[cd2fb8df7d9b]]
-- Exit code is 0. — [[2fcadf69c5c3]]
-- Stdout starts with `# Change Proposal: <Title>`. — [[cd2fb8df7d9b]]
-- Stdout contains the `## Context`, `## Proposed change` and `## Impact expectation` headings. — [[d6857ed36348]]
+### S14: A missing template type
 
-#### S13
+- To test a missing template type argument, run `spex template` with no type argument and with no preconditions; read the exit status and stderr. — [[cbfa64e4ac38]], [[e6a78b016414]]
 
-- [[e1fb5bd5e5d9]]
-- **When** `spex template unknown` is executed. — [[2fcadf69c5c3]], [[e1fb5bd5e5d9]]
-- Exit code is 1. — [[e1fb5bd5e5d9]]
-- Stderr contains: `proposal: unknown template type: "unknown"`. — [[e1fb5bd5e5d9]]
+### S15: Template output in a pipe
 
-#### S14
+- To test the case of redirected output, run the command of S11 with no preconditions and with stdout redirected to a file, `spex template project > /tmp/my-proposal.md`; search `/tmp/my-proposal.md` for anything missing from the template or standing around it. — [[b7614973bca1]], [[31e23a4ee936]]
 
-- [[163e642e078e]]
-- **When** `spex template` is executed (no type argument). — [[2fcadf69c5c3]], [[163e642e078e]]
-- Exit code is 1. — [[163e642e078e]]
-- Stderr contains a usage message asking for a template type (project or change). — [[163e642e078e]]
+### S16: End-to-end round trip from register to log
 
-#### S15
+- Start from an empty `spec/proposals/` directory, and generate the template with `spex template change > /tmp/new-proposal.md`. — [[6b132d7f697c]], [[b7614973bca1]]
+- Fill in the required sections in `/tmp/new-proposal.md` with real content. — [[e1b5f6835f9e]]
+- Register the filled-in proposal with `spex register /tmp/new-proposal.md --git-head cafe1234`; read the exit status and the reported filename. — [[8293f5dc79d3]], [[0f9c517d8ab4]]
+- View the history with `spex log --json`, with one task record on stdin whose `labels` carry `spec_proposal:<stem>`, the stem being that of the filename the registration reported. Look in the JSON array for the newly registered proposal, the tasks under it and its `title`. Run the same command with empty stdin and read the exit status. — [[854412d10824]], [[e8c59afe6e56]], [[f086a9af20c9]], [[643fc5a6a68f]], [[e55ba727ce83]]
 
-- [[df72a5ea835a]]
-- **When** `spex template project > /tmp/my-proposal.md` is executed (stdout redirected to file). — [[2fcadf69c5c3]], [[df72a5ea835a]]
-- `/tmp/my-proposal.md` holds the project template and nothing else: no progress messages, no prompts. — [[bd581f1c9ad5]], [[df72a5ea835a]]
-- Informational messages, if any, are on stderr. — [[df72a5ea835a]]
+### S17: The composability contract
 
-### End-to-end pipeline
-
-#### S16
-
-- [[be8aa5ffff89]]
-- `spex template change > /tmp/new-proposal.md` (generate template). — [[2fcadf69c5c3]], [[cd2fb8df7d9b]]
-- Fill in required sections in `/tmp/new-proposal.md` with real content. — [[0296fbed1ca3]], [[de87285f0fac]], [[b7a2988efb50]]
-- `spex register /tmp/new-proposal.md --git-head cafe1234` (register the filled-in proposal). — [[ac3c6ca0b337]]
-- `spex log --json` with one task record on stdin whose `labels` carry `spec_proposal:<stem>`, the stem being the filename step 3 reported without `.md` (view history). — [[44a9d44c7eec]], [[4b5f10906275]]
-- Step 3 exits 0. — [[ac3c6ca0b337]]
-- Step 4's output holds the registered proposal, with that one task under it and `title` equal to the registered file's H1. — [[696ab3ebfd38]]
-- Step 4 run without the tagged record does not list the proposal; with empty stdin it exits 1, as in S10. — [[5d1926da201e]], [[68f700d27406]]
-
-#### S17
-
-- **When** `spex register input/new-change.md --git-head cafe1234` is executed. — [[ac3c6ca0b337]]
-- The command reads a file, writes its copy under `spec/proposals/` and no other file, and exits 0 or 1. — [[f5cd7c943d9d]], [[b4bc322924da]], [[348ddae43b60]]
-- No interactive prompts. No network calls. Outside the spec directory only the `registered` event appears, in the [[c2674677ac57]] the lifecycle pre-flight resolves (see S2). — [[348ddae43b60]], [[5d2ec91bc24b]]
-- It runs unattended from a shell script and in a CI pipeline. — [[ac3c6ca0b337]]
+- [[bd0df8a98583]]
+- To test the composability contract, run `spex register input/new-change.md --git-head cafe1234`. Watch the run for prompts and network calls, read the exit status, and compare the files inside and outside the spec directory with their state before the run. — [[bd0df8a98583]], [[45bb7c0a778f]], [[da89c14bb51e]], [[a542a59b150e]], [[90abba6aa47a]], [[8293f5dc79d3]], [[eb304e9aec33]]
 
 ## Edge Cases
 
-### E1
+### E1: A symlinked proposals directory
 
-- **When** `spex register input/new-change.md --git-head cafe1234` is executed. — [[ac3c6ca0b337]]
-- The file appears in `/tmp/shared-proposals/`. — [[b4bc322924da]]
-- Exit code is 0. — [[ac3c6ca0b337]]
+- [[e3b52ffb67bb]]
+- Make `spec/proposals` a symlink to `/tmp/shared-proposals/` and run `spex register input/new-change.md --git-head cafe1234`; read the exit status and list `/tmp/shared-proposals/`. — [[e3b52ffb67bb]], [[8293f5dc79d3]]
 
-### E2
+### E2: A read-only proposals directory
 
-- [[14480a8e3378]]
-- **When** `spex register input/new-change.md --git-head cafe1234` is executed. — [[ac3c6ca0b337]], [[14480a8e3378]]
-- Exit code is 1. — [[14480a8e3378]]
-- Stderr contains a permission-denied error. — [[14480a8e3378]]
-- The source proposal file's bytes are unchanged. — [[f5cd7c943d9d]]
+- Give the existing `spec/proposals/` the permissions 0555, read and execute only, and run `spex register input/new-change.md --git-head cafe1234`; read the exit status and stderr, and compare the original proposal file with its bytes before the run. — [[e3b62f7f63d9]], [[3f20afd80f38]], [[8293f5dc79d3]]
 
-### E3
+### E3: Log output in a pipe
 
-- [[78ec2dc80278]]
-- **When** `spex log | cat` is executed. — [[44a9d44c7eec]]
-- Output contains no ANSI escape sequences. — [[44a9d44c7eec]]
-- Output parses as plain text. — [[44a9d44c7eec]]
+- [[23d91dc08bdd]]
+- Run `spex log | cat`, so that stdout is piped to another process and is not a terminal; search the output for ANSI escape sequences and parse it as plain text. — [[23d91dc08bdd]]
 
-### E4
+### E4: The shared default of the spec directory
 
-- **When** `spex register <path> --git-head cafe1234`, `spex log` (with a task on stdin labelled `spec_proposal:<stem>` for the file just registered), and `spex template` are each run without `--spec-dir`. — [[ac3c6ca0b337]], [[44a9d44c7eec]], [[2fcadf69c5c3]]
-- Each of the three uses `spec/` under the working directory as its spec directory. — [[21bc124a46c0]]
-- The title [[44a9d44c7eec]] renders for that stem is the H1 of the file [[ac3c6ca0b337]] wrote. — [[696ab3ebfd38]]
+- [[4c66ae9dd943]]
+- In a working directory that contains `spec/proposals/` with existing proposals, run each of `spex register <path> --git-head cafe1234`, `spex log` and `spex template` without `--spec-dir`, giving `spex log` a task on stdin labelled `spec_proposal:<stem>` for the file just registered. Look at the directory each command uses, and compare the title in the history with the registered file. — [[4c66ae9dd943]], [[a542a59b150e]], [[643fc5a6a68f]]
 
-### E5
+### E5: Concurrent registrations of different proposals
 
-- **When** `spex register a.md --git-head cafe1234` and `spex register b.md --git-head cafe1234` are executed concurrently. — [[ac3c6ca0b337]]
-- Both exit 0. — [[ac3c6ca0b337]]
-- `spec/proposals/` contains both registered files. — [[b4bc322924da]]
-- Neither run fails on directory creation or on the other's write (the files have distinct names). — [[b4bc322924da]]
+- [[7308ac5f85b5]]
+- Take two valid proposal files `a.md` and `b.md`, and run `spex register a.md --git-head cafe1234` and `spex register b.md --git-head cafe1234` concurrently; read both exit statuses and list `spec/proposals/`. — [[7308ac5f85b5]], [[8293f5dc79d3]]
 
-### E6
+### E6: A second registration of the same proposal
 
-- [[20e3afb9c0de]]
-- **When** `spex register input/new-change.md --git-head cafe1234` is executed a second time on the same day. — [[ac3c6ca0b337]], [[20e3afb9c0de]]
-- Exit code is 1 (target file already exists). — [[20e3afb9c0de]]
-- [[20e3afb9c0de]]
-- The registered file's bytes are unchanged. — [[20e3afb9c0de]]
+- To check the idempotency of the registration, take a valid proposal that has already been registered and run `spex register input/new-change.md --git-head cafe1234` a second time on the same day; read the exit status and stderr, and compare the registered file with its bytes before the second run. — [[98da4561c86f]], [[3f20afd80f38]], [[8293f5dc79d3]]
 
-### E7
+### E7: No git head
 
-- [[954d2fd146fd]]
-- [[75b11241c327]]
-- **When** `spex register input/new-change.md` is executed with the flag omitted entirely. — [[ac3c6ca0b337]], [[75b11241c327]]
-- Exit code is 1. — [[75b11241c327]]
-- [[75b11241c327]]
-- no `":<stem>"` eid appears. — [[b36a47b19fcb]]
+- Run `spex register input/new-change.md` with the flag `--git-head` omitted entirely; read the exit status and stderr, and compare `spec/proposals/` and the [[c2674677ac57]] with their state before the run. — [[4a33408a7b01]], [[c26716dc3ba3]], [[657c0bb03139]], [[8293f5dc79d3]], [[eb304e9aec33]]
 
-### E8
+### E8: A malformed git head
 
-- [[7e10d986a408]]
-- **When** `spex register input/new-change.md --git-head zznothex` is executed (also: an empty value, and a value shorter than 7 characters). — [[ac3c6ca0b337]], [[954d2fd146fd]]
-- Exit code is 1. — [[954d2fd146fd]]
-- Stderr carries the pre-flight message naming the expected form, the one `spex plan` gives for the same flag. — [[7e10d986a408]]
-- No file is created in `spec/proposals/`, and the [[c2674677ac57]] gains no line. — [[b36a47b19fcb]]
+- Run `spex register input/new-change.md --git-head zznothex`, then run it with an empty value of `--git-head` and with a value shorter than 7 characters. For each run read the exit status and stderr, and compare `spec/proposals/` and the [[c2674677ac57]] with their state before the run. — [[4a33408a7b01]], [[c26716dc3ba3]], [[657c0bb03139]], [[8293f5dc79d3]], [[eb304e9aec33]]
 
-### E9
+### E9: Malformed task JSON on stdin
 
-- [[7f6ddc8984d9]]
-- **When** `spex log` is executed. — [[44a9d44c7eec]], [[7f6ddc8984d9]]
-- Exit code is 1. — [[7f6ddc8984d9]]
-- Stderr carries `spex log: parse task JSON: <detail>`, not the message of S10. — [[7f6ddc8984d9]]
-- Stdout is empty. — [[7f6ddc8984d9]]
+- Run `spex log` with non-whitespace data on stdin that is not task JSON, for example a truncated `br list --json` payload; read the exit status, stderr and stdout, and compare the message with that of S10. — [[742fd2aaef51]], [[2cddd3edd2f2]], [[e55ba727ce83]]

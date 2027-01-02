@@ -2,40 +2,32 @@
 
 ## Responsibilities
 
-- [[abd406909d25]]
-- [[41f5c6efbd7a]]
-- [[7c32239f2ae4]]
-- [[fb2167a38537]]
-- [[16c876c673e2]]
-- [[bba6a68f1fa4]]
-- [[f7ddd5075f5d]]
-- [[4047a247a3df]]
+- [[6ff52c4d7074]]
+- [[1c9e509cc4e2]]
+- [[88fd2ea14e15]]
 
-### Scope
+### Work in progress, not history
 
-- [[71b6e03dcd87]]
-- [[8b945df6ff39]]
-- [[ac29b1bd0669]]
-- [[8a7d66e7d960]]
-- [[ddc8d73af19d]]
-- [[6c3f98b8ac00]]
-- [[de6cfd4f414e]]
-- [[e7fbe69d5578]]
-- [[cd45f688fde8]]
-- [[f9b033c672a5]]
+- [[c5e868722c89]]
+- [[c7d6e9f81c30]]
+- [[c3c8365a1925]]
+- [[888fde8396b2]]
 
-### Design Notes
+## Interface
 
-#### Why no closed status
+### Envelope and entries
 
-- [[a799c919f049]]
-- [[b9a8ebad52ca]]
+- [[5fb143cdec44]]
+- [[84138eca82c9]]
+- [[9e0ed06b0f0f]]
+- [[577c9d9d942a]]
 
-#### Versioned and refused, not tolerated
+### Tracker fields
 
-- [[958557fea962]]
-- [[8b31fcb4d907]]
+- [[2202954c09dc]]
+- [[c62d6cb2826e]]
+- [[938340072aaf]]
 
-#### Closed against the tracker's fields
+### Unknown versions
 
-- [[35dd7eb191ce]]
+- [[71263dc298b3]]

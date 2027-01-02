@@ -2,52 +2,34 @@
 
 ## Setup
 
-- [[9cb62121bc46]]
-- [[1aa5da61c066]]
-- [[ca21cafac56d]]
+- [[65faa7ef6933]]
+- [[fab32a285516]]
+- [[59fefb253302]]
+- [[5f859a790ad1]]
+- [[28cd1737f4d0]]
+- [[d399eb63c057]]
 
-### Cases — trigger tiers
+## Scenarios
 
-- [[96e932cdee68]]
-- [[97c25975c80a]]
-- [[cde15f18e9fa]]
-- [[63889abfaf10]]
-- [[dd302da3ab0f]]
-- [[cd39b6965eca]]
-- [[4681d965bda3]]
-- [[69f6d115e59c]]
-- [[a79c4981cb8b]]
-- [[01f753831e4f]]
-- [[62f40fc01773]]
-- [[16acfbb43cb9]]
-- [[6b72f9261b10]]
-- [[10d436a65e2f]]
-- [[c6cf53c604c5]]
+### Trigger tiers
 
-### Cases — gate verdicts
+- Open the pull request and read the job list of its run, the race detector included in the search. — [[59e0af21097c]], [[34ef128fecb7]]
+- Merge the pull request and read the jobs and the race step of the run on main. — [[34ef128fecb7]]
+- After the nightly schedule has fired, compare the fuzz targets that the log of the fuzz workflow shows with the fuzz functions in the tree and with the workflow file. — [[7865cbdfe244]], [[17052af5a66d]]
+- Add a new fuzz function to any package, run the unedited fuzz workflow again and search its log for the new target. — [[17052af5a66d]]
+- Push the README-only branch and look for a runner on either workflow, that of the pull-request tier and that of the main tier. — [[2c0624873cd3]]
+- Push a second commit to the open pull request while jobs of its first run are in progress, and read the state of those jobs. — [[9f2dda293ea4]]
 
-- [[eae78dcb9c5d]]
-- [[b794d077085f]]
-- [[13153920ab27]]
-- [[9f1726264b52]]
-- [[74e4514def81]]
-- [[3d458395ab60]]
-- [[28e94695da74]]
-- [[e504769c2614]]
-- [[edd4aa819f75]]
-- [[6a3e3b2d4e28]]
-- [[be4b7755b857]]
-- [[1a2981c39a04]]
-- [[25dc0d05adb8]]
-- [[03d0a81def78]]
-- [[fa3f72b2942b]]
-- [[68d6de2b1acd]]
-- [[a34440070f70]]
-- [[5d87d931c8c0]]
-- [[8be28a775f5a]]
+### Spec gate verdicts
+
+- Read the steps of the gate job in their order, and how the job takes the output and the exit status of [[d487fc9c4fa5]]. — [[d399eb63c057]], [[74645376539d]], [[ce18e7e108d0]], [[49152cc40645]]
+- Open a pull request whose spec tree is clean, on which [[528f91e5fb7d]] passes, and read the exit status of [[d487fc9c4fa5]] and the colour of the check. — [[ba53ac15f3d0]], [[c9dc0bf41e07]]
+- Open a pull request that introduces a completeness error, for example a requirement added with no implementing component, and read the exit status of [[d487fc9c4fa5]], the job log and the colour of the check. — [[6767994f19f2]]
+- Open a pull request that breaks the tree itself with an unparseable `module.json`, and read the exit status of [[d487fc9c4fa5]], its stdout, the message of the job and the colour of the check. — [[ca07eb445089]], [[fd235481aa23]]
+- With the branch-protection rule in place, try to merge each pull request whose check is red from the `github` UI and from the API. — [[2d961702c177]]
 
 ## Edge Cases
 
-- a pull request changing only a file under `spec/`; find the gate job in its run. — [[6cd392aed699]]
-- a pull request whose structural pass reports `valid` with a non-zero finding count; read the job's result. — [[274df7ab19d3]]
-- a pull request whose spec declares a `derivation: pending` requirement; find the `pending_derivation` note in the job log and read the check's colour. — [[ed46df30f62a]]
+- Open a pull request that changes only the spec, with no Go change, and look for the gate job in its run. — [[054a3ecc20f4]], [[59e0af21097c]]
+- Let [[528f91e5fb7d]] report `valid` with a non-zero finding count, and read the result of the gate job. — [[c9dc0bf41e07]], [[2a03de482d33]]
+- Open a pull request whose spec declares a `derivation: pending` requirement, search the job log for the `pending_derivation` note and read the colour of the check. — [[e654d6f53908]], [[d66206cb3a63]]

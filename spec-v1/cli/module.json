@@ -1,6 +1,6 @@
 {
   "name": "cli",
-  "description": "The command-line infrastructure module of spex.",
+  "description": "The cross-cutting command-line infrastructure of spex.",
   "requirements": [
     {
       "id": "0d7b10a39eb0",
@@ -42,7 +42,7 @@
     {
       "id": "b6758cdfabc4",
       "name": "RootCommand",
-      "description": "The top-level command of spex.",
+      "description": "The top-level command of the `spex` binary.",
       "content": "arch_root_command.md",
       "implements": [
         "0d7b10a39eb0",

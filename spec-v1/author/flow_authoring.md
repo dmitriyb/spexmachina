@@ -2,47 +2,56 @@
 
 ## Data Shapes
 
-- [[8224908ce38a]]
+### Into a worker
+
+- [[ff90437d6a56]]
+- [[4eaaef155dfe]]
+- [[d67c3148930d]]
+- [[c8d388ece038]]
+- [[0a9bc7ff9c0d]]
+- [[6bd44f3451a1]]
+- [[ad3567cfded6]]
+- [[ead506728583]]
+- [[dffca53a96a5]]
+
+### Out of the reporter
+
+- [[37c5deee1a78]]
+- [[0bee983505b3]]
 
 ## Steps
 
-- [[e3b2b7a798e5]]
-- [[a6644cb933dd]]
-- [[0a51f14c53d3]]
+- [[02028bb0c29c]]
 
-### The steps
+### 0. Migrate, adopters only
 
-- **0. Migrate, adopters only.** A spec from an earlier format version goes through [[b9b80a158949]] before anything else: the rename, the removal of undeclared arrays, the version stamp. Its output is a tree the validator accepts as far as format age goes, plus the orphaned files by path. A current spec skips this step by running it: the command reports the spec current and writes nothing. — [[f890a822527b]], [[3a1842e4bed0]], [[0e4cae84f478]], [[3fafc3bb9509]], [[fac1acbdbf0d]], [[ae00e0b4da53]], [[2aad91715d52]], [[f7df66d9ba09]]
-- **1–2. Read the profile.** The agent reads the proposal, then runs spex profile show. [[62468f3bab3c]] hands back the resolved profile as one JSON document: the types, fields and chains and each content-bearing type's conventions. This is the only place a skill learns a type's name from. — [[a6644cb933dd]], [[026efdba53c9]], [[d7728bdb2455]], [[10c6b35ec5ec]], [[fe10bb53513b]], [[49762a15df13]]
-- **3. Declare nodes.** Each node in the proposal's impact table becomes one [[e4ce2bde9c43]], and [[1f9fec7c42f6]] hands the values its caller names to node editor, which decides file, array, id and content path from the profile; a unit's add carries its kind, owner and text instead. A changed value on a node that exists — a requirement's description, a priority, a pending mark removed — is a spex node set to the same worker, whose report carries what the change obliges at this step rather than at step 7. A retired node is a spex node remove; a renamed one goes to node renamer as one transaction and comes back with a retired name for the vocabulary sweep. — [[0de0aac882d6]], [[b46e7b9f1107]], [[8fc4c4cf460a]], [[9ae7bc083ac1]], [[2ba2d9adcab2]], [[1fc744f3facc]], [[0e145f35de3d]], [[6b7687c3b3d8]], [[c7e3ef4acb6a]], [[97c65bd4074c]], [[3d8d27f95583]], [[cfd497568ace]], [[1cd3f7172325]]
-- **4. Wire edges.** Each reference field entry is one edge add through edge editor (spex edge add), refused when it would make a cycle-checked field cyclic. — [[a1e3e16e6128]], [[c1dcccbdde38]], [[a6a2d6643fc1]], [[1a60e64b702b]], [[eec1498d8587]]
-- **5. Scaffold leaves.** Every content-bearing node added in step 3 already has its skeleton from [[b1a81efbd240]]; a node whose leaf was deleted, or an adopter's node that never had one, gets it from spex leaf scaffold. The skeleton carries the profile's headings and one placeholder link per owed edge, or the headings alone for an ordered type in a module that carries a units file. — [[5626ae2c794a]], [[5c7093fbc289]], [[8a6bb9655856]], [[3a4b2e7e77c4]], [[27e4ee8dfc3d]]
-- **Every write, steps 0 and 3 to 5.** The worker applies the change to an in-memory copy and hands the before-and-after pair to [[b9e7b96f6aa7]], which runs the validator's checkers over the after-state. The reporter either refuses, with nothing on disk, or accepts and returns the leaves the change now obliges, after which the worker writes its after-state to disk. AuthorCommands prints the report; the agent reads the fix or the obligations and issues the next command. — [[4c4e371e2b65]], [[eced39987bed]], [[36f1d900d907]], [[c2bf89a34706]], [[fbe7b172420e]], [[fb0ec042b15b]], [[3fa92d26022a]], [[6b7687c3b3d8]], [[059a82f0fad5]], [[56ee888cef95]]
-- **6. Write prose.** The agent writes into the scaffolded leaves by hand, replacing each placeholder link and filling the declared sections. In a module that carries a units file it adds each statement as a unit with [[e4ce2bde9c43]], which writes the leaf item, and writes by hand only steps and subheadings. — [[e14b0d2fa7cf]], [[da595dc9fe70]], [[0489cd744f2b]]
-- **7–8. Validate and loop.** spex validate over the tree. It can find only what the prose step or an open obligation left; each finding becomes the next command, until the report is green and `spex diff` reports `errors: []`. — [[fa96d1e8c822]], [[18a461209115]]
-- [[e2cb8b5c2786]]
-- [[2b7d98d54768]]
-- [[25eb70c9108e]]
-- [[ca75bf7ac8e6]]
-- [[5ee3c78197a8]]
-- [[88f1aeb02776]]
-- [[8d665c260787]]
-- [[8d7b259f723e]]
-- [[c9713ac2a76e]]
-- [[30c5f075e0d7]]
-- [[db4d165b2c05]]
-- [[4bfcf38eb2b2]]
-- [[238bca8a43bf]]
-- [[3e1b44f1e3cc]]
+- For adopters only, a spec from an earlier format version goes through [[e205f67eb446]] before anything else. — [[ab32a4120b93]], [[9df4450e7b6d]], [[6a189d288802]]
 
-### Error paths
+### 1–2. Read the profile
 
-- [[4027cb8d7c04]]
-- [[2383c8e91339]]
-- [[8c0e52ae58b8]]
-- [[1aadbc081add]]
-- [[40d979305f97]]
-- [[009e7b75adeb]]
-- [[3b89fa606202]]
-- [[a88ef9c45759]]
-- [[f39f0ea03710]]
+- [[1f9fec7c42f6]] gets the resolved profile from [[62468f3bab3c]] before the first node is declared. — [[6a189d288802]], [[b734f4fdb3cc]], [[59f5c9ed0e0d]], [[738e732d8c9f]]
+
+### 3. Declare nodes
+
+- Each node in the proposal's impact table becomes one [[e4ce2bde9c43]]. — [[ff90437d6a56]], [[6a189d288802]], [[a3e6ca4581a2]]
+- At this step too, a changed value on a node that exists, as a requirement's description, a priority or a pending mark removed, goes through [[1aaff8ac0ae3]], a retired node through [[d0f7520b4171]] and a renamed node through [[1035b507e2d9]]. — [[2dd363160994]], [[6a189d288802]], [[386553cb27cd]], [[d7ee136bfe1c]], [[5320fd149eff]]
+
+### 4. Wire edges
+
+- After the nodes are declared, edges are wired with [[b0aa34fa5593]] and removed with [[b2f2dd8e0dfc]]. — [[6a189d288802]], [[32a1f53e0cb8]], [[7ae01c66a21b]], [[546b5103bee3]], [[665241732927]], [[b04567147268]], [[fe9569aedbbc]]
+
+### 5. Scaffold leaves
+
+- After the edges are wired, [[eecc2fb02918]] serves a node whose leaf was deleted, or an adopter's node that never had one. — [[ead506728583]], [[1ae688b57831]], [[6a189d288802]]
+
+### Every write, steps 0 and 3 to 5
+
+- The worker, be it [[cb8ef2b70999]], [[14b673e2a502]], [[e26d5ac76610]], [[b1a81efbd240]] or [[b9b80a158949]], hands [[b9e7b96f6aa7]] the before-and-after pair and the resolved profile, [[b9e7b96f6aa7]] answers [[1f9fec7c42f6]] with a refusal or an acceptance, and on an acceptance the worker writes its after-state to `spec/` on disk. — [[27c6719a46d6]], [[ad145d23a017]], [[91c9675f6b59]], [[37c5deee1a78]], [[0bee983505b3]], [[054aad550ebf]]
+
+### 6. Write prose
+
+- In a module that carries a units file, each statement of the prose goes in as a unit through [[e4ce2bde9c43]] with `--type claim`. — [[5212367753e5]], [[2417f45a6091]]
+
+### 7–8. Validate and loop
+
+- At step 7 [[528f91e5fb7d]] runs over the tree and closes the loop; at step 8 each of its findings becomes the next command of [[1f9fec7c42f6]], until the report is green and [[d487fc9c4fa5]] reports `errors: []`. — [[e29dcf19b5f5]]

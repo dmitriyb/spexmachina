@@ -60,7 +60,7 @@
     {
       "id": "08909d62930b",
       "name": "MapCommand",
-      "description": "The CLI entry point of [[1f1b7fdacbf3]].",
+      "description": "The CLI entry point for [[1f1b7fdacbf3]] and its subcommands.",
       "content": "arch_map_command.md",
       "implements": [
         "27c046dde129",
@@ -74,7 +74,7 @@
     {
       "id": "6b79188dff4c",
       "name": "ContextResolver",
-      "description": "The worker behind [[3c8a43221ed2]].",
+      "description": "The context resolution behind [[3c8a43221ed2]].",
       "content": "arch_context_resolver.md",
       "implements": [
         "40a3d3155131",

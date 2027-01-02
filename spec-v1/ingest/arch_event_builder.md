@@ -2,106 +2,89 @@
 
 ## Responsibilities
 
-- [[5705df1f2ce4]]
-- [[f68edb74575f]]
-- [[7dd8bd2f4716]]
-- [[57d817dc2694]]
-- [[74dc0a13f677]]
-- [[68503693049a]]
-- [[f11bf00281e7]]
-- [[7b48e297f935]]
-- [[4ee057c5bdbd]]
-- [[ff762c98c906]]
-- [[a0ab097ba606]]
-- [[d30a5075e663]]
-- [[16590fea3307]]
-- [[5cdf10559ce8]]
-- [[92bd94665416]]
-- [[00a8aedee016]]
-- [[830223908dde]]
-- [[7d03461a12df]]
+- [[766ea316ab65]]
+- [[e2fb76c03ec5]]
+- [[615e0f4543b4]]
+- [[efc3d08dba36]]
 
-### Per-Run State
+### Per-run state
 
-- [[6627e3c975c0]]
-- [[ab56812b200b]]
-- [[ed0a35de22fb]]
-- [[77a90f703ce8]]
-- [[cf088165d91c]]
-- [[27ddb12805eb]]
-- [[1946f405e5be]]
-- [[52c217d46f26]]
-- [[59ce64658966]]
-- [[a6115e6d6c14]]
-- [[df18be29814f]]
+- [[0881c1dca85f]]
+- [[4a11dc1adfc6]]
+- [[02109488b524]]
+- [[9032dd3f5237]]
 
-### Per-Op Construction Table
+### Event ids and re-runs
 
-- [[f327151fa676]]
-- [[5d37246db8a9]]
-- [[c19e4477f6a5]]
-- [[ee851b8f2976]]
-- [[3ec87ff9f943]]
+- [[fbc4c35f9959]]
+- [[a70bd19cc8e0]]
+- [[47f12946e259]]
+- [[b9056864516e]]
 
-### Node-Bearing Creates
+### Receipt status and event fields
 
-- [[8747360e6348]]
-- [[d813ee826a37]]
-- [[cd2de02531dd]]
-- [[0222fba457c7]]
-- [[3a60af2f0f58]]
-- [[f204eb8b8374]]
-- [[a5bde142689d]]
-- [[a230e9f0bd58]]
-- [[0e431593facf]]
+- [[74549cc07088]]
+- [[8f828cac59f8]]
+- [[8aa67f4b13b1]]
 
-### Fold-Back Closes
+### Node-bearing creates
 
-- [[3629ce3704ba]]
-- [[0a3e5b9d8314]]
-- [[b4a9f53cea62]]
+- [[592ce726a395]]
+- [[168789e6fa91]]
+- [[e2cc0f6554fc]]
+- [[0d02bb240d58]]
+- [[ec31c1d9a863]]
+- [[7a4d7d057f80]]
+- [[8443f921a605]]
+- [[fd36b9fcd9f8]]
+- [[16819aaf54ae]]
 
-### Retarget Ops
+### Closes
 
-- [[30e7d57dd635]]
-- [[ba2cf485d302]]
-- [[57705a092f80]]
-- [[c13516919221]]
-- [[224e619cd82c]]
+- [[c0d68ae0c12b]]
+- [[d1cc8aeed660]]
+- [[50e9d9ccf60a]]
+- [[c2fe4e7c0af6]]
+- [[5824acc4671e]]
+- [[4017605af372]]
+- [[30abac6de3dd]]
 
-### Absorbed Entries
+### Retarget ops
 
-- [[f4a20f0e9984]]
-- [[e518aeb9ecf1]]
-- [[ec05b23701ab]]
-- [[f1a9f6f20582]]
-- [[ae675040e4f4]]
-- [[cdf9f3022191]]
+- [[25905bdd12ae]]
+- [[0118a4c352ed]]
+- [[6e0689570a45]]
 
-### Proposal-Epic Ops
+### Absorbed entries
 
-- [[31e849ed1202]]
-- [[d78e2af4301a]]
-- [[d94b22e72bf5]]
-- [[c980f5771cb1]]
-- [[cb8719da6caa]]
-- [[0d3da43d7d08]]
-- [[89e712d0b005]]
-- [[73b29adf20c5]]
-- [[2baddf282859]]
+- [[bb6ba62e79e8]]
+- [[5572b8d56dff]]
+- [[b1bc0f07e4f2]]
+- [[7ec58c8febe6]]
+- [[fcebe1a9b20f]]
+- [[d3134d8f4f72]]
+- [[881a8e00d0dd]]
+- [[741f52f95499]]
 
-### Cleanup-Create Ops
+### Proposal-epic ops
 
-- [[940dc54669a1]]
-- [[e24931c095b0]]
-- [[67cd03576285]]
-- [[bb40153c8c23]]
-- [[6aee889469f7]]
-- [[aec3d90cf6cb]]
-- [[04f438c59f55]]
+- [[a836c37ded05]]
+- [[47f59bef5671]]
+- [[a83aa3ce2dcf]]
+- [[5c232206f2bb]]
+- [[ab4aa4a7bd20]]
+- [[bc6e6ec73bae]]
+- [[56d05c7c6d2d]]
 
-### Error Surface
+### Cleanup ops
 
-- [[5e8f0d30a611]]
-- [[efc9a16391f2]]
-- [[6a8676257e8a]]
+- [[519240456edf]]
+- [[9c47c761ab2a]]
+- [[388f496db4d5]]
+- [[a2d66b0b9369]]
+- [[9415073de7dc]]
+
+### Construction errors
+
+- [[01d3a5d77277]]
+- [[6d552b85bf8b]]

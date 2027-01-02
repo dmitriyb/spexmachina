@@ -2,158 +2,119 @@
 
 ## Setup
 
-- [[384a0e19e8be]]
-- [[6f6e46f1e902]]
-- [[ce823918cf9d]]
-- [[24190c422170]]
-- [[2c1c189a7588]]
-- [[51380a7e7f1c]]
-- [[5f0f7e01b281]]
-- [[39cfce46766d]]
-- [[e817c1018b0e]]
-- [[f513bf8e93ce]]
-- [[d3fb87424a32]]
-- [[4684c4c7240d]]
-- [[7bba9bd1809b]]
-- [[56e9e87478db]]
-- [[6dc09ecb1643]]
-- [[29fe3e3af539]]
-- [[64e1cd11d9dc]]
-- [[8964cfa4500c]]
-- [[35d76e014f91]]
-- [[8245cf5c01dd]]
-- [[e28c43e7562c]]
-- [[9bd8bdd490a8]]
-- [[f90a0807c06b]]
-- [[4936f6cd0587]]
-- [[326b1a696973]]
-- [[0885e5bd9e8e]]
-- [[6c3470191144]]
-- [[95647708dc07]]
-- [[9fc8d10829e2]]
-- [[e2d5ad6c9eef]]
-- [[726c40b8cd65]]
-- [[c9ba0065a089]]
-- [[993b7c25a752]]
-- [[d65c25c71289]]
-- [[2f02a63ecbe6]]
-- [[f937af1f3e2e]]
-- [[e7d679fcb2b5]]
+- [[36781c2be309]]
+- [[ad64ebb12183]]
+- [[518a5d97d723]]
+- [[b83e4f7fc602]]
+- [[faecae34db5e]]
+- [[800a1f663bbf]]
+- [[469001c96f3d]]
+- [[0bb5bde003a4]]
+- [[b658c850fbb3]]
 
 ## Scenarios
 
 ### S1: A diff file to a changeset on stdout
 
-- [[5a775da01f8a]]
-- [[7e035f4d746b]]
-- Capture stdout. Parse the output as JSON. Assert `"version": 4`, `git_head` as given, the proposal ref, and an `ops` array with the epic first and creates, then retargets, then closes. Assert exit code 0. — [[d74c862ebaff]], [[2d59a6d77833]], [[509015f449f3]], [[431df0828490]], [[39e24800f042]], [[fb0399741915]]
+- To test the full pipeline from a diff file to a changeset on stdout, take Setup's spec tree, [[c2674677ac57]], diff file `diff.json` and all-open task-state file `tasks.json`, and run `spex plan --proposal <ref> --git-head deadbeef --diff diff.json --tasks tasks.json`. — [[518a5d97d723]], [[faecae34db5e]], [[b83e4f7fc602]], [[0bb5bde003a4]]
+- Capture stdout and parse it as JSON; read the `version`, the `git_head`, the proposal ref, the place of the epic and the order of creates and closes in the `ops` array, and the exit status. — [[283886bf2b34]], [[0cb4d1c400cc]], [[6bbf642238c6]], [[5bdeb4f987b2]]
 
-### S2: The diff from stdin or by path
+### S2: The diff from stdin
 
-- `cat diff.json | spex plan --proposal <ref> --git-head <sha> --tasks tasks.json`, and the same with `--diff -`. Assert output identical to S1 in both forms. — [[2c1c189a7588]]
+- To test the diff input through a pipe, take S1's inputs with `diff.json` arriving on stdin rather than as a file path; run `cat diff.json | spex plan --proposal <ref> --git-head <sha> --tasks tasks.json`, and the same piped command with `--diff -`, and compare the output of both forms with that of S1 for identity. — [[96ff7959d1c5]], [[0e4cf248432e]]
 
-### S3: spex diff piped into [[ca0f477fdded]]
+### S3: The diff command piped into the plan command
 
-- [[e41d17035896]]
-- [[3dd452bddaa1]]
-- Assert the output is a valid changeset, per no intermediate document. — [[e41d17035896]]
+- To test the composition of the pipeline, take S1's inputs with `snapshot.json` and `./spec` in place of the fixture diff file, so that [[d487fc9c4fa5]] produces the diff on stdin; run `spex diff --snapshot snapshot.json --spec-dir ./spec | spex plan --proposal <ref> --git-head <sha> --tasks tasks.json`, and check that the output is a valid changeset. — [[769a35bc757d]]
 
-### S4: An empty diff, with an epic create or an existing epic task
+### S4: An empty diff
 
-- [[b9ea0b55f0d4]]
-- [[f711cad68d81]]
-- Assert exit 0 in both runs, and a changeset carrying the proposal epic op when the fold pairs none, otherwise an empty op list. — [[b9ea0b55f0d4]]
+- [[1a3f370ca6d7]]
+- Take S1's inputs with a diff of `{"changes": [], "errors": []}`; run once with the fold pairing an epic task and once with the fold pairing none, and read the exit status and the `ops` array of each run. — [[1a3f370ca6d7]]
 
-### S5: A diff carrying errors
+### S5: A diff that carries errors
 
-- [[17639ba08417]]
-- Assert exit 1 and stdout empty, per the refusal's exit; stderr carrying both entries, per every entry printed; and no matching, classification or composition run, per the refusal's place. — [[805988b14892]], [[b4072613ebbb]], [[17639ba08417]]
+- Take S1's inputs with a diff JSON whose `errors` array carries two entries, an `incomplete_change` and a `surviving_name`, with their paths and related as identity hashes; read the exit status, stdout and stderr, and check whether matching, classification or composition ran. Two entries are what makes the assertion mean anything: a fixture with a single entry is satisfied by a command that prints one error and stops. — [[978742bcdc19]], [[98f5e5957bcd]], [[1033d7adf03d]]
 
 ### S6: Both decisions from the task-state file
 
-- [[60ff46cefeff]]
-- Unlisted variant: assert the modified node yields one plain create with no close beside it, and the removed node a cleanup create with reason `Code cleanup: <module>/<node>` and no close. — [[8eb6a957815c]], [[12ff59a8d207]], [[81ffac40e597]], [[fafe85a66c0d]], [[8c5f403d518f]]
-- All-open variant over the same diff: assert the modified node yields a retarget, the removed node a close, and no cleanup. — [[87e3c894b772]], [[990882839188]]
-- Empty variant: assert the same output as the unlisted run, per an empty artifact and its legality. — [[11b6849de8a8]], [[758e8e872eb3]]
-- [[c0db8b8745d9]]
+- Take S1's inputs over one diff that modifies one tracked node and removes another, and run it against the one-unlisted, all-open and empty task-state variants in turn. The three runs differ in nothing but the task-state file, and the point of that is that the file is the whole of the tracker's contribution. — [[d42c4ef94a81]], [[0bb5bde003a4]]
+- One-unlisted variant, with the unlisted task's node modified in the diff and the node of a second unlisted task removed: read the ops for the modified node, and the ops for the removed node with their reason. — [[aa4b018d0474]], [[c89dc67446d2]], [[28ca6feffebc]], [[9a925c7f9221]], [[af4643f53f57]]
+- All-open variant, over the same diff: read the ops for the modified node and for the removed node, and look for a cleanup. — [[d26dfe3a8733]], [[af4643f53f57]]
+- Empty variant, over the same diff: compare the output with that of the one-unlisted run. It is the same output, extended to every pairing. — [[c6ec3f872baa]], [[9d11aac25809]]
 
-### S7: A claimed task's changed node and a claimed task's removed node
+### S7: A claimed task
 
-- [[29ac67a0d123]]
-- [[042794c20ad6]]
-- Run S1 against the claimed variant. Assert: — [[29ac67a0d123]], [[042794c20ad6]]
-- Exit code 2, per the refusal's exit. — [[5c5ffdbd5a18]]
-- stderr names both claimed tasks, per every claimed task named. — [[c5665195194d]]
-- stdout is empty and no changeset is written, `--out` included, per no partial changeset. — [[249cd37778e3]]
-- Repeat with the claimed tasks' nodes *removed* rather than modified and assert the same refusal. — [[042794c20ad6]], [[5c5ffdbd5a18]]
+- Take S1's inputs with the one-in_progress task-state variant, which here has two claimed tasks, so that the list on stderr is proved complete, and with the nodes of both pairings modified in the diff; run S1, also with `--out`, and read the exit status, stderr, stdout and the `--out` path. — [[e0228c872c15]], [[1033d7adf03d]]
+- Repeat the run with the claimed task's node removed rather than modified, and make the same assertions. — [[e0228c872c15]]
 
 ### S8: Changes marked in the absorb file
 
-- [[3a61720f57a1]]
-- Assert the changeset's `ops` carry nothing for that node, per a marked node's ops, and the top-level `absorbed` array carries its entry, per the absorbed array and the entry's fields. — [[3c61ec5cdd04]], [[6be251807cbc]], [[c205cc8b163c]], [[7355a7f6edc9]]
-- Mark a node the diff reports `added`, then one it reports `removed`, then one absent from the diff: assert each run exits 2 naming the node with stdout empty, per the mark's refusal and its exit. — [[995edb29d230]], [[833b65733008]]
-- Mark a node with an open pairing: assert it is absorbed with no retarget op. — [[c6701b4ddc25]], [[3c61ec5cdd04]]
-- Mark a node with an `in_progress` pairing: assert it is absorbed with exit 0, per a marked node's path; run the same fixture without the mark and assert exit 2. — [[c6701b4ddc25]], [[29ac67a0d123]]
+- Run S1 with S1's inputs plus an absorb file that marks one modified node, one with an open pairing; look for the node in the changeset's `ops`, for a retarget op too, and read its entry in the top-level `absorbed` array. — [[c02a5ef417fc]], [[383d8eb257ab]]
+- Mark a node that the diff reports `added`, then one that it reports `removed`, then one that is absent from the diff; read the exit status, stderr and stdout of each run. — [[d5ccbcd57d5a]], [[1033d7adf03d]]
+- Mark a node with an `in_progress` pairing; read the exit status, and look for a refusal and for the node's entry in the `absorbed` array. Then run the same fixture without the mark and read the exit status, which proves that the mark is what makes the difference. — [[c02a5ef417fc]], [[383d8eb257ab]], [[5bdeb4f987b2]], [[e0228c872c15]]
 
 ### S9: The required flags
 
-- [[319182d89736]]
-- Assert each run exits 1 with stderr naming the flag, per malformed input, the git HEAD check and a run without --tasks, and writes no output, per no partial changeset. The `--tasks` arm checks no default for a missing artifact. — [[66eb42802d00]], [[05ec64c58734]], [[4867eedc7870]], [[871ca3d870f1]], [[249cd37778e3]]
+- [[4a5bf5ec6da8]]
+- Take S1's inputs with one required flag omitted per run: without `--proposal`, separately without `--git-head` or with a malformed SHA for it, and separately without `--tasks`, the run that pins this flag as required; read the exit status, stderr and the output of each run. — [[33d503c7cc78]], [[1396a52e17ec]], [[f4eb326d1248]], [[f3f3df3ba0ff]], [[0fba9ef0dddd]], [[1033d7adf03d]]
 
-### S10: The atomic --out write
+### S10: The atomic write to a file
 
-- [[c3505d7908b7]]
-- Assert the file is written and stdout left empty, per the output sink. Kill the process mid-write (or simulate the failure) and assert the target path holds the previous run's changeset, or nothing where there was none, per no splice and no partial changeset. — [[7d28790eb3ec]], [[c3505d7908b7]], [[6de6fa940292]], [[249cd37778e3]]
+- Take S1's inputs with `--out changeset.json`, where the path either holds a previous run's changeset or does not exist; read the file and stdout. — [[6faa5537c0cb]], [[f5d357eace70]]
+- Kill the process mid-write, or simulate the failure, and compare the target path with what it held before the run, the previous run's changeset or nothing. — [[dede8faa99e0]]
 
-### S11: Byte-identical output
+### S11: Output across runs
 
-- [[c4466be79a4a]]
-- Run S1 five times. Assert all five stdout captures are byte-for-byte identical. — [[c4466be79a4a]]
+- Hold S1's inputs fixed, the same diff, task-state file, [[c2674677ac57]] and `--git-head`; run S1 five times and compare all five stdout captures byte for byte. — [[0e4cf248432e]]
 
-### S12: Valid inputs, malformed inputs, contract refusals, an empty plan-relevant list and an uninitialised or broken project
+### S12: Exit codes
 
-- [[c5e4af44a494]]
-- [[a0b62fd98afe]]
-- assert exit 0. — [[fb0399741915]]
-- Unreadable or malformed inputs (a missing diff file, malformed JSON, a missing, unreadable or schema-invalid `--tasks`): assert exit 1 with stderr naming the input, per malformed input, an unreadable --tasks file and a schema-invalid --tasks file. — [[66eb42802d00]], [[05ec64c58734]], [[dc1e98297f44]]
-- Contract refusals (a claimed task's node changed or removed, an invalid absorb entry, an unresolvable dep, a dep cycle, a create whose kind the profile's plan-relevant list does not place, a dep pointing at a later layer's op): assert exit 2 with stderr naming the spec_node_ids, kinds or tasks implicated, per a claimed task's refusal, an invalid absorb entry, an unresolvable dep, a dep cycle, a kind not placed, a later layer's dep and the refusal's stderr. — [[29ac67a0d123]], [[042794c20ad6]], [[a706d16040c6]], [[eab5b8cfea0f]], [[3739e631e841]], [[01a56ae34889]], [[c5665195194d]], [[5c5ffdbd5a18]], [[d5121d0704c7]], [[42ae5ab1bf28]], [[a3887928e12b]], [[33200ffc645a]], [[f67213ba74ee]], [[07a7dd662531]]
-- A resolved profile whose plan-relevant list is empty: assert exit 0 with the changeset written, per the empty list, no create for any node kind while the proposal epic and any cleanup create remain, per the layers left, and one stderr warning, per the warning. Over a matched modified node whose earlier task is finished, assert exit 2 naming that node's kind, per the owed create, with the warning still emitted. — [[c5e4af44a494]], [[59b2e08c5056]], [[e33a75c8fac2]], [[33200ffc645a]], [[8eb6a957815c]]
-- assert the not-a-spex-project code with stderr naming `spex init`, per the fix named. A present but unloadable Snapshot, and separately a malformed [[c2674677ac57]] line: assert the same code with stderr naming `spex doctor`, never exit 1, per no exit 1 and the pre-flight's place; for the malformed line, assert stderr also names its line number. — [[a0b62fd98afe]], [[f2621ab8f083]], [[3acdae0328e5]], [[6c3a67401e43]]
+- Vary S1's inputs per case: valid, unreadable or malformed, contract-refusing, an empty plan-relevant list, and no project state at the resolved location. Run the valid inputs and read the exit status. — [[5bdeb4f987b2]]
+- Unreadable or malformed inputs: run, one case at a time, with a missing diff file, with malformed JSON, and with a `--tasks` file that is missing, unreadable or schema-invalid; read the exit status and stderr. — [[f3f3df3ba0ff]], [[0fba9ef0dddd]]
+- Run, one case at a time, with a claimed task whose node changed or was removed, an invalid absorb entry, an unresolvable dep, a dep cycle, a create whose kind the profile's plan-relevant list does not place, and a dep that points at a later layer's op; read the exit status and stderr. — [[85fd9da13609]], [[e0228c872c15]], [[d5ccbcd57d5a]], [[aff076ae4d8e]]
+- A resolved profile whose plan-relevant list is empty: read the exit status, the create ops of the changeset and stderr. Run the same profile over a matched modified node whose earlier task is finished, and read the exit status and the order of the lines on stderr. — [[795ad558a81d]], [[0224930d5dd8]], [[79f9a2c71dee]], [[85fd9da13609]]
+- No project state at the resolved location, where no snapshot was ever seeded: read the exit status and stderr. Repeat with a snapshot that is present but unloadable, and with a malformed line in the [[c2674677ac57]], and look on the stderr of both runs for the name of [[c318df455dcc]]. — [[0b28b369099d]], [[3c5cd63e6f2e]]
 
 ### S13: A malformed or empty diff document
 
-- [[37b33b46cac2]]
-- `{"changes": [` in the diff file: assert exit 1, stderr naming the diff as the input that failed, stdout empty. — [[66eb42802d00]], [[05ec64c58734]]
-- A bare array (`[{…}]`) in the diff file: assert exit 1, per the diff document's shape. — [[66eb42802d00]], [[51380a7e7f1c]]
-- A zero-length diff file, and separately zero bytes piped on stdin: assert exit 1; the empty diff, `{"changes": [], "errors": []}`, is S4's. — [[66eb42802d00]]
-- In every case assert nothing is written, `--out` included, per no partial changeset and no changeset on a build error. — [[249cd37778e3]]
+- [[9590ab4a97ca]]
+- [[351d212bd8ba]]
+- To test a diff document that is itself malformed or empty, take S1's inputs with the diff replaced per case by a diff file holding `{"changes": [`, a diff file holding a bare array, `[{…}]`, a zero-length diff file, and zero bytes piped on stdin; read the exit status, stderr, stdout and the `--out` path. The first case is the malformed JSON of S12 aimed at the diff specifically, the one input that arrives on stdin and so has no filename to blame: read there what stderr names. — [[f3f3df3ba0ff]], [[0fba9ef0dddd]], [[9590ab4a97ca]], [[351d212bd8ba]], [[1033d7adf03d]], [[96ff7959d1c5]]
 
-### S14: A removed node's tombstone
+### S14: The tombstone of a removed node
 
-- [[fb842267a1fe]]
-- [[43db6300d5d0]]
-- **Re-added under the same name.** Seed a node's `added` + `task_created`, then its `removed` + `task_closed`; the diff reports that same identity hash as `added` again, per a re-add's hash. Assert the changeset carries exactly one plain create for it, with no close against the earlier task and no dep naming it, per a re-add as new work, no close and no dep on the finished task. — [[5ba072553803]], [[2766cf5a80ae]], [[74d7adbd6577]], [[12ff59a8d207]], [[a7a0de572d6f]]
-- **A dead epic.** Seed a `registered` event and its epic `task_created`, then a `removed` event whose entry would collide with the epic's key in the lookup. Assert the run resolves its epic, per a same-run epic or an existing epic task as the fold state calls for, and that no op is parented at a finished task id. — [[6ddcd3b2ead2]], [[abc3289a64de]], [[f711cad68d81]]
+- [[26e488f9dcc1]]
+- [[2029350f5978]]
+- Re-added under the same name: take S1's inputs with the [[c2674677ac57]] seeded with a node's `added` and `task_created`, then its `removed` and `task_closed`, and with a diff that reports that same identity hash as `added` again; read every op for the node, and the closes and deps of the changeset. — [[26e488f9dcc1]], [[c89dc67446d2]], [[65dbebc2d4ec]]
+- A dead epic: take S1's inputs with the [[c2674677ac57]] seeded with a `registered` event and its epic `task_created`, then a `removed` event whose entry would collide with the epic's key in the lookup; read the epic op and the parent refs of the ops. With the tombstone in the lookup of [[b5bbdc05f7ef]] the run still exits with [[f5ad8c13d9d8]], so only an assertion on the parent refs catches it. — [[2029350f5978]], [[65dbebc2d4ec]]
 
 ## Edge Cases
 
-### E1: A --tasks file that cannot be read
+### E1: A task-state file that cannot be read
 
-- Assert exit 1, stderr beginning `plan: read tasks:` and wrapping the underlying file error, per the failure's prefix, and stdout empty. — [[66eb42802d00]], [[d40cf69f9734]]
+- [[5ac0f8d67749]]
+- Run with S1's inputs and `--tasks` naming a path that does not exist, and one that cannot be read; read the exit status, stderr and stdout. — [[5ac0f8d67749]], [[f3f3df3ba0ff]], [[1033d7adf03d]]
 
-### E2: A task-state file naming no task the fold knows and a schema-invalid one
+### E2: A task-state file without a known task, and one that fails its schema
 
-- Assert the first run exits 0 with the output of S6's empty-variant run, per an empty artifact. Assert each schema-failing file exits 1 naming the violated constraint, per a status outside the enum, a version other than 1 and the tracker's raw listing. — [[11b6849de8a8]], [[66eb42802d00]], [[dc1e98297f44]], [[56e57d856a7a]], [[bef384de98ba]], [[e59572c68b9f]]
+- [[c6ec3f872baa]]
+- Run with S1's inputs and a valid task-state file that lists no task the fold knows; read the exit status and compare the run with the empty-variant run of S6. — [[c6ec3f872baa]]
+- In a second run, give a task-state file with a `closed` status, then one with an unknown version, then the raw tracker listing; read the exit status and stderr. — [[c8c8dd055758]], [[26b529bd920e]], [[752f29517d11]], [[f3f3df3ba0ff]]
 
 ### E3: A malformed absorb file
 
-- Assert `{"broken":` exits 1 with a parse error naming the file, per malformed input; assert the entry whose `node` is not a 12-hex string exits 2 naming that node, per an invalid entry's exit and the node named. — [[66eb42802d00]], [[05ec64c58734]], [[3739e631e841]], [[eab5b8cfea0f]], [[d5121d0704c7]]
+- [[48dd37e45c46]]
+- To test a malformed absorb file, run with S1's inputs and an absorb file holding `{"broken":`, and in a second run with an absorb file one of whose entries has a `node` that is not a 12-hex string; read the exit status and stderr of each run. — [[f3f3df3ba0ff]], [[0fba9ef0dddd]], [[48dd37e45c46]]
 
 ### E4: Concurrent invocations
 
-- [[b8bbe2d981a5]]
-- Assert both runs exit 0 with identical output, per identical inputs, identical output. — [[c4466be79a4a]]
+- [[07af687384cd]]
+- Start two simultaneous runs that share one spec directory, one [[c2674677ac57]] and one set of inputs; read both exit statuses and compare the two outputs. — [[07af687384cd]]
 
 ### E5: A large diff
 
-- Assert the run completes in under 5 seconds with valid JSON, correct op counts and exit 0. This is a smoke test on a realistic shape, not a performance contract: no leaf promises a complexity bound, and it fails only when something has become pathological. — [[92ae9dab6d6d]], [[c37476ae7236]]
+- [[ffa820980ad2]]
+- [[1d6d174939f6]]
+- [[99cef259e76f]]
+- To test a large diff, run over a diff of 500 changed nodes across 20 modules and a task-state file listing 300 tasks. The run completes in under 5 seconds with valid JSON and correct op counts, and exits with [[f5ad8c13d9d8]]. — [[ffa820980ad2]], [[99cef259e76f]]

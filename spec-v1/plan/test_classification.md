@@ -2,43 +2,47 @@
 
 ## Setup
 
-- [[d1c9f0ed624c]]
-- [[e2c0d4c23104]]
-- [[60ff46cefeff]]
-- [[b79bf9d58e34]]
-- [[5f2417058b9d]]
-- [[a16213088be5]]
-- [[6a5d55a7992e]]
-- [[56579ea87d0d]]
-- [[fa82a6eb4d3e]]
-- [[457046ab7d4c]]
-- [[b23ebdbede24]]
+- [[bf9d4f1e2e73]]
+- [[243f76b66297]]
+- [[c4cd805ba317]]
+- [[2cbae0581ad8]]
+- [[95aa7b53475b]]
+- [[78386fc6ba07]]
+
+### Dependency collection
+
+- [[685897957421]]
+- [[8dfe7f37d182]]
+- [[c65cc5b6c0c5]]
 
 ## Scenarios
 
-### S6: A retarget's recomputed deps, applied add-only
+### S6: Recomputed deps of a retarget
 
-- [[53d76dc6b91a]]
-- Assert the retarget op's `deps` carries `{"ref":"op","op_id":"<Y op>"}` and `{"ref":"task","task_id":"<Z's task>"}`, per an in-batch dep, its precedence over a fold pairing, a live fold pairing and the two ref shapes. — [[a16213088be5]], [[d5a14d633be9]], [[480e65455489]], [[bedcee517e80]], [[861100c4e231]]
-- Add a dep whose fold pairing names a task absent from the artifact; assert the op carries no ref for it, per a dep on an unlisted task. — [[96f049f7bd95]]
-- Add a dep neither in the batch nor in the fold; assert the plan error naming its spec_node_id, per a dep with no pairing and the error naming it. — [[42ae5ab1bf28]], [[2361be2aa3b5]]
-- Assert nothing in the op removes a dep, per no dep removal. — [[4d347998bb0d]]
+- Take a retarget action for component X whose `uses` now names Y, an in-batch create, and Z, a task that the artifact lists as `open`. Look in the op's `deps` for `{"ref":"op","op_id":"<Y op>"}` and `{"ref":"task","task_id":"<Z's task>"}`. — [[5db3235c0c39]], [[647d8d77b349]], [[935f6a6b8cbe]]
+- Give X a dep whose fold pairing names a task absent from the artifact, and search the op's `deps` for it. — [[5db3235c0c39]]
+- Give X a dep that is neither in the batch nor in the fold, and read the error of the run. — [[5db3235c0c39]]
+- Search the retarget op for anything that expresses the removal of a dep that the task already carries in the tracker and no longer needs. — [[68ebe051c0c3]]
 
-### S7: A retarget's modified-event label
+### S7: Modified-event label of a retarget
 
-- [[309b991dce89]]
-- Assert each retarget op's `labels` array holds exactly one entry, per the label's place and its derivation, and that the two ops' labels differ, per distinct labels. — [[5c1474d430e2]], [[309b991dce89]], [[9948beb9f2be]]
+- Take a batch that carries two retarget actions for the same run's `git_head`. Count the entries of each retarget op's `labels` array, read the eid of the label beside the op's `op_id`, and compare the labels of the two ops. — [[4f448db0f150]], [[6e9e4caa9c42]]
 
-### S8: A retarget's absent parent, priority and body
+### S8: Priority and parent beside a retarget
 
-- [[eeeb10b91184]]
-- Assert `parent`, `priority` and `body` are absent from the retarget op, and that the create ops in the same batch carry the parent and the priority of the priority walk, its minimum and its fallback. — [[eeeb10b91184]], [[2bd276dbc1a5]], [[73b5c28822ef]], [[4ed3f64d9f37]]
+- Take a batch that carries one retarget action alongside create ops whose `implements → preq_id → priority` chain resolves, and look for the fields `parent` and `priority` in the retarget op. — [[3df35167b575]]
+- Read `parent` and `priority` on the create ops of the same batch, and assert that they still resolve exactly as in a batch without a retarget. — [[15b65957eb8c]], [[806f87442fcb]], [[da181f286870]], [[c344c64fb85f]], [[a9fc14dbd10a]]
 
-### S10: The four fates of a described component's hash
+### S10: Precedence over the `describes` deps of a test task
 
-- [[cefc0fcc35ed]]
-- **In-batch create**: test_section T describes components X and Y, all three fresh creates in one batch. Assert T's create op carries `{"ref":"op"}` deps on X's and Y's ops and that both component ops precede T's, per a test task waiting for its components and the sorter's order. — [[f1e5db816e2e]], [[32659449120a]]
-- **Live fold pairing**: Y instead has a task the artifact lists as open. Assert T's dep on Y is `ref:task`, per a live paired task. — [[bedcee517e80]]
-- **Pairing absent from the artifact**: Y's task is not listed. Assert T's op carries no ref for Y and the run reports no error, per a dep on an unlisted task. — [[96f049f7bd95]]
-- **No pairing at all**: Y has never been tracked. Assert the plan error naming Y's spec_node_id, not a silent drop, per a dep with no pairing and the error naming it. — [[42ae5ab1bf28]], [[2361be2aa3b5]]
-- Retarget T in a batch that re-mints a described component and assert T's op gains a `ref:op` dep on the successor, per describes as deps, a retarget's recomputed deps and add-only application. — [[a16213088be5]], [[f4b4be01b894]], [[6b1d6a2c5831]], [[53d76dc6b91a]]
+- [[5583fc946199]]
+- Take a test section T that describes the components X and Y, and vary the fate of Y's hash over its four fates, one fixture arm each: an in-batch create, a task that the artifact lists as `open`, a pairing whose task the artifact does not list, and no pairing at all. — [[5db3235c0c39]]
+- In-batch create: X, Y and T are all three fresh creates in one batch. Look in the `deps` of T's create op for `{"ref":"op"}` deps on X's and Y's ops, and compare the place at which [[659abe167891]] emits T's op with the places of both component ops. — [[5db3235c0c39]], [[f5a28ea488e3]], [[6b30ee8a7518]]
+- Live fold pairing: Y instead has a task that the artifact lists as `open`. Read the shape of the ref, `ref:task` or `ref:op`, that T's dep on Y resolves to. — [[5db3235c0c39]]
+- Pairing absent from the artifact: Y's task is not listed. Search T's op for a ref for Y, and read the errors of the run. — [[5db3235c0c39]]
+- No pairing at all: Y has never been tracked by any event of the [[c2674677ac57]]. Assert the error itself, not a silent drop of the dep. — [[5db3235c0c39]]
+- Retarget T in a batch that re-mints a component that T describes, and compare the refs in the `deps` of T's op with the `op_id` of the component's successor. — [[c1c48ac91a2c]], [[685897957421]], [[5db3235c0c39]], [[68ebe051c0c3]]
+
+## Edge Cases
+
+- [[8c836af24976]]

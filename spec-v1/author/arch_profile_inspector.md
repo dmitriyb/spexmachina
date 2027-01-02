@@ -2,28 +2,23 @@
 
 ## Responsibilities
 
-- [[026efdba53c9]]
-- [[3d509d5d2033]]
+- [[4f7b3268fba4]]
 
-### Why a printer
+### The printed document
 
-- [[fe10bb53513b]]
-- [[a6644cb933dd]]
-- [[10c6b35ec5ec]]
+- [[59f5c9ed0e0d]]
+- [[b734f4fdb3cc]]
+- [[bdbbc8af0ce6]]
 
-### What it prints
+### Resolution and validation
 
-- [[238bca8a43bf]]
-- [[d7728bdb2455]]
-- [[8c0e52ae58b8]]
-- [[1aadbc081add]]
-- [[b0a040cde1da]]
-- [[cb7a94b66f52]]
-- [[d66f733d3f19]]
+- [[55f4d4f8ea34]]
 
-### What it does not do
+### Round trip
 
-- [[aa2630d67a07]]
-- [[e0f021c4fbee]]
-- [[009e7b75adeb]]
-- [[a417cec4fea0]]
+- [[05904cb6389d]]
+- [[02491b9a0766]]
+
+### Limits
+
+- [[dc141cfe93d3]]

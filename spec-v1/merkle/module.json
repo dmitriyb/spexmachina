@@ -1,6 +1,6 @@
 {
   "name": "merkle",
-  "description": "The merkle hash tree over the spec.",
+  "description": "The merkle hash tree over the spec: its leaf hashes, interior hashes, snapshots, diff and impact classification.",
   "requirements": [
     {
       "id": "6c556c0db942",
@@ -78,7 +78,7 @@
     {
       "id": "325f48728e04",
       "name": "Hasher",
-      "description": "The merkle module's hashing component.",
+      "description": "The hashing component of the merkle tree.",
       "content": "arch_hasher.md",
       "implements": [
         "6c556c0db942",
@@ -88,7 +88,7 @@
     {
       "id": "dfe1467b7a4b",
       "name": "TreeBuilder",
-      "description": "The merkle module's tree-building component.",
+      "description": "The tree-building component of the merkle module.",
       "content": "arch_tree_builder.md",
       "implements": [
         "97cc591528f9",
@@ -101,7 +101,7 @@
     {
       "id": "b2fcd9457a28",
       "name": "SnapshotStore",
-      "description": "The component that reads and writes the snapshot.",
+      "description": "The reader and writer of the project's snapshot file.",
       "content": "arch_snapshot_store.md",
       "implements": [
         "e99a846810df"
@@ -110,7 +110,7 @@
     {
       "id": "cb262b280963",
       "name": "DiffEngine",
-      "description": "The component that compares the current tree with the stored snapshot tree.",
+      "description": "The comparison engine for the current hash tree and the snapshot tree.",
       "content": "arch_diff_engine.md",
       "implements": [
         "f223179a540a"
@@ -123,7 +123,7 @@
     {
       "id": "f1a672216ce9",
       "name": "ImpactClassifier",
-      "description": "The component that attaches an impact level to each change.",
+      "description": "The impact classifier for the changes of a diff.",
       "content": "arch_impact_classifier.md",
       "implements": [
         "425146f32e96"
@@ -152,7 +152,7 @@
     {
       "id": "de3309dfbd3c",
       "name": "CompletenessChecker",
-      "description": "The component that checks spec edits for completeness.",
+      "description": "The component for the completeness of spec edits.",
       "content": "arch_completeness_checker.md",
       "implements": [
         "6f8284df92a2"

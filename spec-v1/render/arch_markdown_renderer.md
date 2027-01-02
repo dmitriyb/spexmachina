@@ -2,55 +2,60 @@
 
 ## Responsibilities
 
-- [[41c5eed6ad31]]
-- [[7c15c79457ed]]
-- [[028bdfde75ce]]
-- [[ab5b68ff5469]]
-- [[3f5cc1520375]]
-- [[558e35253d16]]
-- [[cd84ca4edafe]]
+- [[f56b5326e7ff]]
+- [[dab185b6a75f]]
 
-### Document Structure
+### Document structure
 
-- [[3cfb2f023e8e]]
-- [[8d2316af717b]]
-- [[7987425e0db4]]
-- [[55b426380b2c]]
-- [[d2a2c18f7eec]]
-- [[339ea0c18d56]]
-- [[ac420849571c]]
+- [[bc37fc8a8edf]]
+- [[06924d509d4d]]
+- [[26cead3429c2]]
+- [[949c263e2ac7]]
+- [[9247dd69164c]]
+- [[89cdf5038d4c]]
+- [[5010509f4375]]
+- [[8f0f85d6f046]]
+- [[104664b8532a]]
+- [[189b40790fdb]]
+- [[9f6d101522fe]]
 
 ### Units
 
-- [[a199a06da1b7]]
-- [[908ea9fca1bc]]
-- [[9758bcf86562]]
-- [[99ff78d1dc96]]
-- [[94e9447ed92c]]
-- [[42bbd057ee06]]
+- [[a0eb769c9354]]
+- [[99854b2a0693]]
+- [[6e8401267506]]
+- [[53788bb2d38b]]
+- [[bfc175d6a41f]]
+- [[2fee600a489a]]
+- [[251074bea4f5]]
+- [[7b14b3ff3527]]
+- [[1aee04bc159d]]
 
-### Sections Rendering
+### Sections of the project
 
-- [[2ce1d6baa17b]]
-- [[b375b4313308]]
-- [[9afed018cead]]
-- [[6937a00538d4]]
-- [[1eaaae2c9e1c]]
-- [[fc49c4b4d86b]]
-- [[7935f685b4cc]]
-- [[1c5d4f9e349b]]
-- [[b612ab2179b3]]
-- [[e466c690c2c5]]
+- [[aab773ffa91a]]
+- [[8dc7e3f56eaf]]
+- [[a71df71993bc]]
+- [[18c7a57dc7d6]]
+- [[9ffdfc0357b7]]
+- [[9539c27603ec]]
+- [[ede093ce16eb]]
+- [[d80f5ad0bbe5]]
+- [[a78285497c0a]]
 
-### Content Inlining
+### Content inlining
 
-- [[754bdb81e6f8]]
-- [[946bc67ec27f]]
+- [[888d43b2b17a]]
+- [[d4832d308c6e]]
+- [[b33ffc1b7009]]
+- [[307095b5718b]]
 
 ## Interface
 
-- [[1a4aaadc2e5b]]
-- [[374faad9e20d]]
-- [[508e8e73a109]]
-- [[32715442bcf5]]
-- [[0936f7341419]]
+- [[a2e12d243bac]]
+
+### Bundle of one node
+
+- [[30d45c129388]]
+- [[83232295825f]]
+- [[7add8ddc5a13]]

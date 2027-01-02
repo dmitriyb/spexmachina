@@ -2,73 +2,65 @@
 
 ## Responsibilities
 
-- [[32bbee7c1af8]]
-- [[ec7590d82318]]
-- [[292949e5bdb9]]
-- [[827b8fe4c69a]]
-- [[715486dc9f05]]
-- [[20258e4ce41d]]
-- [[bf63c1a68236]]
-- [[3732fc52fb35]]
-- [[80bdb8e66264]]
+- [[899e509b9a8e]]
 
-### Snapshot Location
+### Snapshot location
 
-- [[111c435c55a7]]
-- [[2b1ae32729ee]]
+- [[065d1565b68e]]
+- [[d77c1c7d9234]]
+- [[1a804f589ec6]]
+- [[a366c6a7af28]]
 
-### File Format
+### File format
 
-- [[5009d34312d6]]
-- [[33bfc9bb224c]]
-- [[b2910cbdd964]]
-- [[4af915ea01be]]
-- [[38b970640ff8]]
-- [[22588d49fa5e]]
-- [[a9745af99fbd]]
-- [[81b179cce91f]]
-- [[28f4672fc4d2]]
-- [[5d10a41acc02]]
-- [[50665cdf50cd]]
-- [[d2593c9f2989]]
-- [[cb701fa2abfd]]
+- [[4c14a6679a03]]
+- [[2f71a44fc878]]
+- [[b190cdf2ce69]]
+- [[3694bb2379f6]]
+- [[ea0d245f6e04]]
+- [[d745d91868e6]]
+- [[188255884a60]]
+- [[388690104d5e]]
+- [[f86a8808f0c6]]
+- [[a049864ff28a]]
+- [[1bfbe96e7b35]]
 
-### Design Rationale
+### Keys of the node map
 
-#### Single snapshot file
+- [[58982d69e8a7]]
 
-- [[b0affc668664]]
-- [[4b4138b10a7b]]
-- [[39bb772c54c2]]
+### Read and write call sites
 
-#### ID-keyed, not path-keyed
+- [[3139c36ebf58]]
+- [[ef26c54057d3]]
+- [[8a160a805323]]
+- [[c00c26c76081]]
+- [[774c5f5f64d0]]
+- [[06813a68d29d]]
 
-- [[7bada0f55a5b]]
-- [[92f00028c2ab]]
+### The empty tree
 
-### Read vs. write call sites
-
-- [[0edc1d4f24c9]]
-- [[3cd28c146563]]
-- [[d9b943bc7efc]]
-- [[baf80293c3a1]]
-- [[dd7c3104f092]]
-- [[01dd945a7ab9]]
-- [[04edea14fb5f]]
-- [[c92e83830270]]
-- [[24da6737def9]]
-- [[23207690774f]]
-- [[aa9f91ced4e6]]
-- [[c2d7c4aca884]]
-- [[442abec4f984]]
+- [[f54e21132557]]
 
 ## Interface
 
-- [[e7522bf8a6b1]]
-- [[597bb8077829]]
-- [[77b41099fe17]]
-- [[f288c651b3a7]]
-- [[5ec102ae9bf8]]
-- [[a09c4f50319c]]
-- [[0e26137f1adc]]
-- [[5896dafb62d6]]
+- [[112516984986]]
+
+### Encode
+
+- [[42f117bf02db]]
+- [[c999baeb1f29]]
+- [[45ec01a7397d]]
+- [[874f7cf41e60]]
+
+### Save
+
+- [[f7d7de5df161]]
+- [[f3c426c6c1b9]]
+- [[994ef7246fab]]
+
+### Load
+
+- [[598ef00c060f]]
+- [[a0b34454c425]]
+- [[a24ff43f6f6f]]

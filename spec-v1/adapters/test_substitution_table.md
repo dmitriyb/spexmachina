@@ -2,75 +2,43 @@
 
 ## Setup
 
-- [[8e047c9a4235]]
-- [[8ef73d96f558]]
-- [[2ed8b87a6de0]]
-- [[7a8814e2cb3b]]
-- [[9cebd27a427f]]
-- [[3ac125d2234e]]
-- [[7511a27c2d02]]
-- [[8b88c178ab79]]
-- [[9cebd27a427f]]
-- [[0010ee3be917]]
-- [[7e12cec3fa80]]
-- [[9cebd27a427f]]
-- [[3e57b38b63c1]]
-- [[2486eeea48e8]]
-- [[52c205d6b957]]
-- [[2d7173cc15fc]]
-- [[6762e95c48a3]]
-- [[45eb6af8fe24]]
-- [[56cb78c0068b]]
-- [[cbb1d466606c]]
-- [[8f6602fd972f]]
-- [[0eacfb35db1c]]
-
-### Helpers
-
-- [[e507d72e5116]]
-- [[7511a27c2d02]]
-- [[f068aeaa5a65]]
-- [[d835d15dcdf8]]
-- [[b82ff012c910]]
+- [[3f6ac0ad2a2e]]
 
 ### Fixtures
 
-- [[583d5d8fbb09]]
-- [[9a07f615c146]]
-- [[1667a94c24cf]]
-- [[5cddb1fb8f7d]]
-- [[5f35e79e570b]]
-- [[df806c48e459]]
+- [[041487033970]]
+- [[0a3516d9c286]]
 
 ## Scenarios
 
 ### Linear chain: A → B → C
 
-- [[69add078ddbf]]
-- Expected: br invocations: — [[cd86b48e4d76]], [[19de279d7e1e]], [[8ef73d96f558]]
-- [[103cb5f249af]]
+- [[70952a6880c3]]
+- Run the `linear_chain` changeset against the mock `br`, whose simulated creates produce the task ids A=`br-100`, B=`br-101`, C=`br-102`. — [[70952a6880c3]], [[14037a966d09]]
+- Compare the `br` invocations with `br create ...` with no deps flag for A, `br create ... --deps blocked-by:br-100` for B, resolved from `op-component-a1b2c3d4e5f6`, and `br create ... --deps blocked-by:br-101` for C, resolved from `op-component-b2c3d4e5f6a1`. — [[bd78a00ee32d]], [[1654124454e4]]
 
 ### Parent ref:op
 
-- [[cc9dd85977be]]
-- Expected: the component's `br create` carries `--parent br-50`. — [[3fdec4e2fa02]]
+- Run the `parent_ref` changeset against the mock `br`: `op-proposal_epic-2026-04-18-decouple-spex-from-br` creates a proposal epic, simulated to produce task `br-50`, and `op-component-a1b2c3d4e5f6` creates a component whose parent is `{ref:op,op_id:op-proposal_epic-2026-04-18-decouple-spex-from-br}`; compare the parent flag of the component's `br create` with `--parent br-50`. — [[bd78a00ee32d]], [[2aeb7ceb3818]]
 
-### Mixed refs in one op's deps
+### Mixed refs in the deps of one op
 
-- Expected: `br create ... --deps blocked-by:br-200 --deps blocked-by:br-77`. — [[19de279d7e1e]], [[e79544f9db74]]
+- Run an op whose deps are `[{ref:op,op_id:op-component-c3d4e5f6a1b2}, {ref:task,task_id:br-77}]`, with `op-component-c3d4e5f6a1b2` simulated to resolve to `br-200`; compare the invocation with `br create ... --deps blocked-by:br-200 --deps blocked-by:br-77`. — [[92c870aba627]], [[bd78a00ee32d]], [[1654124454e4]]
 
-### Errored dependency
+### Ref to an errored op
 
-- Expected: op-component-e5f6a1b2c3d4's receipt reads `status=error` and `"dependency op-component-d4e5f6a1b2c3 errored; cannot resolve op ref"`, and the mock's log holds no `br create` for it. — [[fe7f2be46f08]], [[60fa5d240bcc]], [[55453201d709]]
+- Run `op-component-e5f6a1b2c3d4`, which depends on `op-component-d4e5f6a1b2c3` by `ref:op`, with `op-component-d4e5f6a1b2c3` errored; read the status and the error message in its receipt, and look in the invocation log for calls made for it. — [[913a153e9df1]], [[795c70e6d79f]], [[5131f38781f7]]
 
-### Dependency on an idempotent re-match
+### Ref to an idempotent re-match
 
-- Expected: op-component-e5f6a1b2c3d4's `br create` carries `--deps blocked-by:br-10`. — [[19de279d7e1e]], [[5f0c24bd7579]], [[8ef73d96f558]]
+- Run `op-component-e5f6a1b2c3d4`, which depends on `op-component-c3d4e5f6a1b2`, a create whose label matched an existing task and which is receipted `ok` with `was_existing=true` and `task_id=br-10`; compare the task id that the deps of `op-component-e5f6a1b2c3d4` resolve to with `br-10`, and look whether execution proceeds normally. — [[14037a966d09]], [[bd78a00ee32d]]
 
 ### Forward ref before the table has an entry
 
-- Expected: op-component-b2c3d4e5f6a1's receipt reads `status=error` and `"dep ref: dependency op-component-a1b2c3d4e5f6 not yet resolved"`; no fixture exercises this case. — [[177fd20c36ad]], [[60fa5d240bcc]], [[d76b5585de96]]
+- Take a programmer error, a malformed changeset in which `op-component-b2c3d4e5f6a1` references `op-component-a1b2c3d4e5f6`, which has not been executed yet or does not exist; compare the error at `op-component-b2c3d4e5f6a1` with `dep ref: dependency op-component-a1b2c3d4e5f6 not yet resolved`. — [[913a153e9df1]]
+- [[737864a33975]]
 
 ### A v3 ref shape
 
-- Expected: op-component-b2c3d4e5f6a1's receipt reads `status=error` and `unknown ref kind: <the v3 discriminator>`, and the mock's log holds no call for it. — [[3b225b0514a4]], [[233c4ac23100]], [[60fa5d240bcc]], [[55453201d709]]
+- [[060081db23cb]]
+- Run `op-component-b2c3d4e5f6a1` with a dep written in the v3 task-ref spelling, the retired discriminator and its id key, as `scripts/testdata/substitution/legacy_ref/changeset.json` fixes them; read the status and the reason in its receipt, and look in the invocation log for calls made for it: nothing is executed against `br` for this op. — [[795c70e6d79f]], [[5131f38781f7]], [[060081db23cb]]

@@ -1,767 +1,823 @@
 {
   "units": [
     {
-      "id": "5e9e40eb981d",
-      "name": "4aaa19a8d0cf",
+      "id": "e7bd0768062d",
+      "name": "15f0e5e4de2d",
       "owner": "68f38bb4cc74",
       "kind": "statement",
-      "text": "spex's delivery includes CI workflows on the hosting platform's Actions service, tiered by trigger."
+      "text": "[[1c2de3dbfe1c]] is a set of `github` Actions workflows tiered by trigger cost."
     },
     {
-      "id": "447c6a71a70c",
-      "name": "19a34c175b2c",
+      "id": "4a8ff31f8ef1",
+      "name": "603e436f1a04",
       "owner": "68f38bb4cc74",
       "kind": "statement",
-      "text": "Each tier of [[1c2de3dbfe1c]] runs the jobs its trigger justifies in cost."
+      "text": "Every CI tier exists because its trigger justifies its cost."
     },
     {
-      "id": "97c25975c80a",
-      "name": "e13edda986d5",
+      "id": "59e0af21097c",
+      "name": "a69a13017e6b",
       "owner": "68f38bb4cc74",
       "kind": "statement",
-      "text": "The pull-request tier runs build, vet and test."
+      "text": "Every pull request that the paths filter lets through runs the fast gate, which is the pull-request tier: the jobs build, vet, test and [[4153dbd38133]]."
     },
     {
-      "id": "cde15f18e9fa",
-      "name": "cc77d8b82f6a",
+      "id": "f7c49bedb510",
+      "name": "6493f8a5147f",
+      "owner": "68f38bb4cc74",
+      "kind": "rationale",
+      "text": "The pull-request tier is the fast feedback loop and holds everything a merge decision needs. — [[59e0af21097c]]"
+    },
+    {
+      "id": "34ef128fecb7",
+      "name": "6503c1426850",
       "owner": "68f38bb4cc74",
       "kind": "statement",
-      "text": "Every pull request touching Go code or the spec runs the fast gate."
+      "text": "A push to main, which a merge is, runs the same jobs as the fast gate plus the race detector, which runs once there and not when a pull request is opened or pushed to."
     },
     {
-      "id": "cd39b6965eca",
-      "name": "72e85be23485",
+      "id": "dc5de87c5442",
+      "name": "4a6e31e693d1",
+      "owner": "68f38bb4cc74",
+      "kind": "rationale",
+      "text": "Race detection roughly doubles wall time; merged commits get its guarantee this way without slowing every push to a pull request. — [[34ef128fecb7]]"
+    },
+    {
+      "id": "7865cbdfe244",
+      "name": "f3bcbfe31427",
       "owner": "68f38bb4cc74",
       "kind": "statement",
-      "text": "A push to main runs the same gate as a pull request plus the race detector."
+      "text": "The nightly tier runs the fuzz workflow; a nightly schedule, off the top of the hour, or a manual dispatch starts it."
     },
     {
-      "id": "6b72f9261b10",
-      "name": "b42766100391",
+      "id": "38de309f982d",
+      "name": "748789eaaa8c",
+      "owner": "68f38bb4cc74",
+      "kind": "rationale",
+      "text": "The nightly run fuzzes beyond what the test step of every push covers. — [[7865cbdfe244]]"
+    },
+    {
+      "id": "2c0624873cd3",
+      "name": "aa14f40b3f1f",
       "owner": "68f38bb4cc74",
       "kind": "statement",
-      "text": "A change touching neither Go code nor the spec triggers no runner in the pull-request and main tiers."
+      "text": "A change that touches neither Go code nor the spec triggers no runner in the pull-request tier and in the main tier."
     },
     {
-      "id": "6cd392aed699",
-      "name": "617d8e5304bb",
+      "id": "054a3ecc20f4",
+      "name": "9e0d82d8e5cf",
       "owner": "68f38bb4cc74",
       "kind": "statement",
-      "text": "The CI paths filter never excludes `spec/`, so a spec-only change still runs [[4153dbd38133]]."
+      "text": "The paths filter of the pull-request and main tiers never excludes `spec/`."
     },
     {
-      "id": "c6cf53c604c5",
-      "name": "fd0bd056e84f",
+      "id": "0bba6193e8d7",
+      "name": "04eb3d1f0baf",
+      "owner": "68f38bb4cc74",
+      "kind": "rationale",
+      "text": "[[4153dbd38133]] exists precisely to judge spec changes. — [[054a3ecc20f4]]"
+    },
+    {
+      "id": "9f2dda293ea4",
+      "name": "12464f52e02a",
       "owner": "68f38bb4cc74",
       "kind": "statement",
-      "text": "Each CI workflow cancels its own superseded runs instead of queuing behind them."
+      "text": "Each workflow declares a per-ref concurrency group with cancellation, so that its own superseded run, in-progress jobs included, is cancelled rather than queued behind."
     },
     {
-      "id": "5a40043fb476",
-      "name": "8dfe93ae4fc5",
+      "id": "17052af5a66d",
+      "name": "3076831f9659",
       "owner": "68f38bb4cc74",
       "kind": "statement",
-      "text": "[[1c2de3dbfe1c]] provides the seat for [[4153dbd38133]], and the verdict logic belongs to [[4153dbd38133]]."
+      "text": "The nightly tier discovers its fuzz targets at run time by scanning the tree for fuzz functions, so that a new fuzz function added to any package is picked up with no workflow edit, and does not take them from the rejected alternative, a hardcoded list of function names in workflow YAML."
     },
     {
-      "id": "69f6d115e59c",
-      "name": "236cc220c1dc",
+      "id": "07c30d62ad17",
+      "name": "982bad749018",
+      "owner": "68f38bb4cc74",
+      "kind": "rationale",
+      "text": "A hardcoded list goes stale the moment a target is added or renamed, and its failure mode is silent: a listed name that matches nothing fuzzes nothing and stays green. — [[17052af5a66d]], [[a9a4afce7438]]"
+    },
+    {
+      "id": "a9a4afce7438",
+      "name": "e3f3cc61f1a1",
       "owner": "68f38bb4cc74",
       "kind": "statement",
-      "text": "A nightly schedule runs a fuzz workflow over fuzz targets discovered by scanning the tree at run time."
+      "text": "An empty discovery of fuzz targets is a loud failure."
     },
     {
-      "id": "a79c4981cb8b",
-      "name": "e04754c10415",
-      "owner": "68f38bb4cc74",
-      "kind": "statement",
-      "text": "The nightly fuzz run does not take its targets from a hardcoded list in the workflow file."
-    },
-    {
-      "id": "62f40fc01773",
-      "name": "faa285a54695",
-      "owner": "68f38bb4cc74",
-      "kind": "statement",
-      "text": "A newly added fuzz function is picked up by the nightly fuzz run with no workflow edit."
-    },
-    {
-      "id": "28710887f012",
-      "name": "025a1c742de3",
+      "id": "d399eb63c057",
+      "name": "f8a61c9f6a9a",
       "owner": "07bbd73df14f",
+      "kind": "statement",
+      "text": "Before its structural pass, [[4153dbd38133]] builds the spex binary from the pull request's own tree, in the workflow's own build step, and never downloads a spex release."
+    },
+    {
+      "id": "74645376539d",
+      "name": "d5a8932617ea",
+      "owner": "07bbd73df14f",
+      "kind": "statement",
+      "text": "On every pull request that the fast gate runs on, [[4153dbd38133]] runs [[528f91e5fb7d]] as the structural pass and then [[d487fc9c4fa5]] as the completeness pass."
+    },
+    {
+      "id": "fbc5361556f0",
+      "name": "c295a73b54ee",
+      "owner": "07bbd73df14f",
+      "kind": "rationale",
+      "text": "The completeness pass is the one that matters: the structural pass succeeds on a tree whose spec edit silently broke the graph it claims to describe, because incomplete-change findings surface only in the diff and never in validation, so without the diff assertion the job is decorative. — [[74645376539d]], [[6767994f19f2]]"
+    },
+    {
+      "id": "c9dc0bf41e07",
+      "name": "b6d0f7c453cb",
+      "owner": "07bbd73df14f",
+      "kind": "statement",
+      "text": "The structural pass must report a valid tree with zero findings: a report of `valid` with a non-zero finding count anywhere fails the job."
+    },
+    {
+      "id": "2a03de482d33",
+      "name": "0ad6b4159833",
+      "owner": "07bbd73df14f",
+      "kind": "statement",
+      "text": "For the structural pass [[4153dbd38133]] asserts on the JSON verdict of [[528f91e5fb7d]], not on the exit status alone."
+    },
+    {
+      "id": "ba53ac15f3d0",
+      "name": "222c07b59e0e",
+      "owner": "07bbd73df14f",
+      "kind": "statement",
+      "text": "Exit code 0 of [[d487fc9c4fa5]] means clean, that is, the tree built and the errors array is empty, and [[4153dbd38133]] is green."
+    },
+    {
+      "id": "6767994f19f2",
+      "name": "1cd29b1a0203",
+      "owner": "07bbd73df14f",
+      "kind": "statement",
+      "text": "On exit code 2 of [[d487fc9c4fa5]], [[ddd39addaec1]], [[4153dbd38133]] surfaces each captured completeness error into the job log verbatim and is red."
+    },
+    {
+      "id": "ca07eb445089",
+      "name": "66a982fb651f",
+      "owner": "07bbd73df14f",
+      "kind": "statement",
+      "text": "On exit code 1 of [[d487fc9c4fa5]], [[813f527ff75e]], [[4153dbd38133]] distinctly reports a build failure, that is, that the tree did not build at all, rather than a JSON parse error, and is red."
+    },
+    {
+      "id": "fd235481aa23",
+      "name": "64328d0cc1c0",
+      "owner": "07bbd73df14f",
+      "kind": "statement",
+      "text": "When the tree does not build, [[d487fc9c4fa5]] writes nothing to stdout."
+    },
+    {
+      "id": "2d961702c177",
+      "name": "ecaebf0816c8",
+      "owner": "07bbd73df14f",
+      "kind": "statement",
+      "text": "The job name of [[4153dbd38133]] is the status check that a branch-protection rule, which the workflow cannot declare, marks required for merge, so that a pull request whose check is red cannot be merged from the `github` UI or API."
+    },
+    {
+      "id": "53688791b93a",
+      "name": "4b9eef90da74",
+      "owner": "07bbd73df14f",
+      "kind": "rationale",
+      "text": "Without the branch-protection rule, a red gate is advisory. — [[2d961702c177]]"
+    },
+    {
+      "id": "d66206cb3a63",
+      "name": "69bf5f07ccc8",
+      "owner": "07bbd73df14f",
+      "kind": "statement",
+      "text": "Notes are disclosures, not violations: for both passes, they never gate the verdict, and only entries in the errors array fail [[4153dbd38133]]."
+    },
+    {
+      "id": "e654d6f53908",
+      "name": "1aa1bde4370d",
+      "owner": "07bbd73df14f",
+      "kind": "statement",
+      "text": "[[4153dbd38133]] prints the notes of each pass into the job log the same way; for the structural pass these are the entries of the `notes` array of the validate report, such as the `pending_derivation` note for a requirement that declares `derivation: pending`."
+    },
+    {
+      "id": "ccb82121d430",
+      "name": "e2e8f4ebd80f",
+      "owner": "1a614dd66ebb",
+      "kind": "statement",
+      "text": "A version tag triggers [[649f5268a2b2]], a `goreleaser` build that turns the tag into exactly one `github` Release and publishes the release archives in it."
+    },
+    {
+      "id": "e699eb2f1029",
+      "name": "c96f59c78cbb",
+      "owner": "1a614dd66ebb",
+      "kind": "statement",
+      "text": "The release build cross-compiles linux and darwin, each on amd64 and arm64, and publishes the result as four archives."
+    },
+    {
+      "id": "948dd4d85782",
+      "name": "c9defc47a9f3",
+      "owner": "1a614dd66ebb",
+      "kind": "statement",
+      "text": "The archive naming convention names each release archive by tool, version, os and arch."
+    },
+    {
+      "id": "d5e1f2a70d08",
+      "name": "f01c964cdb43",
+      "owner": "1a614dd66ebb",
+      "kind": "statement",
+      "text": "Beyond the archives, each release carries [[5f9a7e641c09]] as the manifest generator produced it, and the canonical install script with its signature."
+    },
+    {
+      "id": "63a6dc375ac4",
+      "name": "e9f2ff7de2bf",
+      "owner": "1a614dd66ebb",
+      "kind": "statement",
+      "text": "A tag that carries a semver pre-release suffix, such as `v0.1.0-rc.1`, publishes a `github` pre-release: the release configuration declares `release.prerelease: auto`, which derives the pre-release mark from the tag itself, so that there is no release-time input for the mark."
+    },
+    {
+      "id": "9cd5c7f40d8a",
+      "name": "49cebe9ecb10",
+      "owner": "1a614dd66ebb",
+      "kind": "rationale",
+      "text": "The pre-release mark is what keeps a candidate out of everyone's upgrade path. — [[63a6dc375ac4]]"
+    },
+    {
+      "id": "a2902aaa2dd8",
+      "name": "e2d1cdbd9231",
+      "owner": "1cbfffdeb281",
+      "kind": "statement",
+      "text": "The signature, the checksums and the attestation with which a release archive is published are three independent ways to trust a downloaded binary."
+    },
+    {
+      "id": "14e9a8e500d5",
+      "name": "4c796dbf1522",
+      "owner": "1cbfffdeb281",
+      "kind": "statement",
+      "text": "Each release archive is published with an SSHSIG signature, which is made with the shared Ed25519 release key and verifies against the release-signing public key with the standard file-namespace check."
+    },
+    {
+      "id": "564dfb927d7f",
+      "name": "85cc3cdc1a69",
+      "owner": "1cbfffdeb281",
+      "kind": "statement",
+      "text": "The shared Ed25519 release key is one and the same key for the releases of faber, portitor and spex, and all three publish it."
+    },
+    {
+      "id": "e797c5ca9973",
+      "name": "a40de06c236f",
+      "owner": "1cbfffdeb281",
+      "kind": "statement",
+      "text": "A release publishes the sha256 checksums of its archives in one file consolidated for the release and, in addition, in a checksum file of its own for each archive."
+    },
+    {
+      "id": "df23402d94dc",
+      "name": "d38d2007a4fb",
+      "owner": "1cbfffdeb281",
+      "kind": "rationale",
+      "text": "With a per-artifact checksum file, one target verifies without downloading the other three. — [[e797c5ca9973]]"
+    },
+    {
+      "id": "5b3c54140e96",
+      "name": "e9249863a1d2",
+      "owner": "1cbfffdeb281",
+      "kind": "statement",
+      "text": "Each release archive is published with a SLSA build-provenance attestation, which binds it to the repository and to the commit of the tag."
+    },
+    {
+      "id": "d942c8fc3115",
+      "name": "b8e54eed0af2",
+      "owner": "1cbfffdeb281",
+      "kind": "statement",
+      "text": "A failed signing step aborts the release rather than publishing unsigned archives."
+    },
+    {
+      "id": "01debaf1f8bd",
+      "name": "3c5ec6897595",
+      "owner": "1cbfffdeb281",
+      "kind": "statement",
+      "text": "The canonical install script with its signature is the verified download path that the README documents."
+    },
+    {
+      "id": "f258071eda39",
+      "name": "08763468bc66",
+      "owner": "99127d3a1b95",
+      "kind": "statement",
+      "text": "[[5f9a7e641c09]] is `manifest.json`, one JSON document that describes a release in machine-readable form."
+    },
+    {
+      "id": "87226e51e91b",
+      "name": "f2d4ac29c983",
+      "owner": "99127d3a1b95",
+      "kind": "statement",
+      "text": "[[5f9a7e641c09]] exists so that a downstream consumer can, from it alone and programmatically, resolve a single target, pin its checksum and verify that one archive, without scraping the release page and without downloading the other three archives."
+    },
+    {
+      "id": "995ceb7c8c83",
+      "name": "f85f26ad299d",
+      "owner": "99127d3a1b95",
+      "kind": "statement",
+      "text": "[[5f9a7e641c09]] is self-verifying: for each published archive its generator recomputes the sha256 and the size directly from the bytes on disk, and deliberately does not trust the checksum bookkeeping in the artifact and metadata records of `goreleaser` for them, so that the manifest says what the artifacts actually hash to, not what those records claim."
+    },
+    {
+      "id": "b4fa6c8f6e40",
+      "name": "fb255d279775",
+      "owner": "99127d3a1b95",
+      "kind": "rationale",
+      "text": "The manifest survives a future `goreleaser` upgrade that changes the internal fields of `goreleaser`. — [[995ceb7c8c83]]"
+    },
+    {
+      "id": "9bf79730b006",
+      "name": "340fdc5eecff",
+      "owner": "99127d3a1b95",
+      "kind": "statement",
+      "text": "A disagreement between what the artifacts actually hash to and what the internal records of the build tool claim is a release-blocking failure."
+    },
+    {
+      "id": "8fbdb09e828b",
+      "name": "88497ad4531d",
+      "owner": "99127d3a1b95",
+      "kind": "statement",
+      "text": "[[5f9a7e641c09]] names the tool, the tag-derived version, the commit, the build date, a release status and a schema version."
+    },
+    {
+      "id": "25ee1d1ef02b",
+      "name": "a9c33bec59df",
+      "owner": "99127d3a1b95",
+      "kind": "statement",
+      "text": "The schema version in [[5f9a7e641c09]] pins the shape of the manifest itself and is independent of the version of the tool that the manifest describes."
+    },
+    {
+      "id": "b88fe47888d3",
+      "name": "3ef5e01279ee",
+      "owner": "99127d3a1b95",
+      "kind": "statement",
+      "text": "The `status` in [[5f9a7e641c09]] is derived from the tag-derived version, independently of the pre-release mark on `github`, and is the prerelease status for a pre-release tag, so that a consumer reading the manifest alone sees the distinction between a pre-release and a release too."
+    },
+    {
+      "id": "dafc6fee34c7",
+      "name": "7fb458762f77",
+      "owner": "99127d3a1b95",
+      "kind": "statement",
+      "text": "[[5f9a7e641c09]] holds one entry for each published archive, and its entries cover exactly the published archives: the intermediate per-target directories and the metadata records of `goreleaser` are filtered out."
+    },
+    {
+      "id": "82e897c52801",
+      "name": "c9403f6f57ad",
+      "owner": "99127d3a1b95",
+      "kind": "statement",
+      "text": "Each archive entry in [[5f9a7e641c09]] holds the target, the filename, the sha256 and the size, where the target is the os and the architecture, matching the archive naming convention."
+    },
+    {
+      "id": "feba08023e8c",
+      "name": "8ade392f5f8d",
+      "owner": "6956c1a875ae",
+      "kind": "statement",
+      "text": "Version, commit and date are injected into a release build only through ldflags, into the variables that [[283080bfd0cd]] already declares."
+    },
+    {
+      "id": "dcc2c9f00696",
+      "name": "939781b49785",
+      "owner": "6956c1a875ae",
+      "kind": "statement",
+      "text": "Release builds have CGO disabled and paths trimmed."
+    },
+    {
+      "id": "2615032ecb41",
+      "name": "f438cc151f97",
+      "owner": "6956c1a875ae",
+      "kind": "rationale",
+      "text": "The reproducibility of release builds and the authority of the stamped version rest on these build settings. — [[feba08023e8c]], [[dcc2c9f00696]]"
+    },
+    {
+      "id": "f65933ad46a3",
+      "name": "cca45cc6d802",
+      "owner": "6956c1a875ae",
+      "kind": "statement",
+      "text": "Release builds are reproducible: a given tag yields byte-stable binaries, byte-identical from one build to the next, with no timestamp leakage outside the stamped date."
+    },
+    {
+      "id": "90b555fe14f6",
+      "name": "4b7d085faba9",
+      "owner": "6956c1a875ae",
+      "kind": "statement",
+      "text": "Through [[283080bfd0cd]], the binary of each release archive reports the version of the tag, the release commit and the build date, not the `dev` defaults."
+    },
+    {
+      "id": "55b574ccffc8",
+      "name": "1901b44e2734",
+      "owner": "6956c1a875ae",
+      "kind": "statement",
+      "text": "The stamped version is the authoritative input to the forward-only guard of [[a1e437df5c01]]."
+    },
+    {
+      "id": "b4bf6f4fae1c",
+      "name": "9a6b97dc4e89",
+      "owner": "6956c1a875ae",
+      "kind": "rationale",
+      "text": "The compiled-in stamp exists so that the upgrade path never has to re-execute the binary that is about to be replaced to learn what version it is. — [[55b574ccffc8]]"
+    },
+    {
+      "id": "0a35ae74b69e",
+      "name": "80803987464e",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "[[a1e437df5c01]] is the upgrade mode that the verified install script embedded in the binary carries."
+    },
+    {
+      "id": "f0d191d114ef",
+      "name": "7ecbea362b06",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "With no flags the install script is in first-install mode: it resolves the latest release, downloads it, verifies it and installs it into the install directory."
+    },
+    {
+      "id": "68dac51b5f0b",
+      "name": "d6f3123de0d6",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "Upgrade mode is opt-in and changes two things against first-install mode: the destination, which is the exact path of the currently running binary, resolved by the Go side with symlinks evaluated, and the replacement, which is not a copy over the target."
+    },
+    {
+      "id": "fc29ca5b4339",
+      "name": "3ae4b09a945f",
+      "owner": "d051819c3224",
+      "kind": "rationale",
+      "text": "Overwriting a running binary in place is unsafe; renaming over it is not, because the running process keeps its inode and the next invocation gets the new file. — [[68dac51b5f0b]], [[3aaecc46aec9]]"
+    },
+    {
+      "id": "264d9dee9745",
+      "name": "bcd16302a149",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "One install script, with one copy of the release-signing key, serves both surfaces, the first-time install and the upgrade, as one implementation: the two modes share the resolve, download and signature-verification logic, and upgrade mode adds decisions around it, never a second verifier."
+    },
+    {
+      "id": "192dd4f799b5",
+      "name": "64e9da6a5e6e",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "The version that the install script resolves, on both first install and `--upgrade`, comes from the latest-release endpoint of `github`."
+    },
+    {
+      "id": "ee15875e9a4a",
+      "name": "10ec8f5c4eb7",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "The latest-release endpoint of `github` returns the most recent release that is neither a pre-release nor a draft."
+    },
+    {
+      "id": "43796df17058",
+      "name": "099985559f99",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "The install script is fail-closed end to end: on a failed download or a signature that does not verify, it exits non-zero having changed nothing on disk."
+    },
+    {
+      "id": "3aaecc46aec9",
+      "name": "1bcfab5e0aca",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "Upgrade mode stages the verified new binary in the target's own directory, which is on the same filesystem, so that the final swap is one atomic rename; it moves the running binary aside as a backup, which is kept as a file next to the target, and then renames the new binary into place."
+    },
+    {
+      "id": "0f747886e9d5",
+      "name": "1edece4d71c6",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "On any failure during the swap, the install script restores the backup before it exits."
+    },
+    {
+      "id": "4a7897188de6",
+      "name": "07bddc54207f",
+      "owner": "d051819c3224",
+      "kind": "rationale",
+      "text": "The on-disk binary is thus never missing or half-updated. — [[0f747886e9d5]]"
+    },
+    {
+      "id": "922ebedc2e71",
+      "name": "8f30a297514c",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "On the rollback flag, the install script runs the same restore of the kept backup as on a failure during the swap, with an atomic rename, and then exits."
+    },
+    {
+      "id": "a1d14175010a",
+      "name": "10f22e2862a4",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "If the target directory is not writable, the install script in upgrade mode reports re-run-elevated and stops."
+    },
+    {
+      "id": "d5be3c71d102",
+      "name": "94e5d4a9b9d9",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "Upgrade mode never invokes `sudo` itself, while first-install mode may."
+    },
+    {
+      "id": "763527b5aca7",
+      "name": "d7e1100a139e",
+      "owner": "d051819c3224",
+      "kind": "rationale",
+      "text": "A silent privileged self-replace is a surprise. — [[d5be3c71d102]]"
+    },
+    {
+      "id": "781d800710a2",
+      "name": "e1e714f2cbe4",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "On the latest path the version guard is forward-only and non-overridable: it hard-refuses a resolved release older than the current version as a rollback anomaly, the install script has no force flag and rejects a stray one as an unknown option, and in both cases nothing moves."
+    },
+    {
+      "id": "cad1a924704d",
+      "name": "e1387248da70",
+      "owner": "d051819c3224",
+      "kind": "rationale",
+      "text": "A signature proves authenticity, not freshness: a compromised origin can serve a genuine but older signed release as the latest. — [[781d800710a2]]"
+    },
+    {
+      "id": "c3376194478c",
+      "name": "11e6d60e9da0",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "When the install script installs an explicitly pinned version, it prints an as-explicitly-requested notice."
+    },
+    {
+      "id": "e9eb7086eaf5",
+      "name": "edf987459b10",
+      "owner": "d051819c3224",
+      "kind": "rationale",
+      "text": "With an explicit pin there is no untrusted latest in the loop. — [[781d800710a2]]"
+    },
+    {
+      "id": "571134f55803",
+      "name": "513e6f147803",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "With a `dev` or unstamped current version, the latest path warns and proceeds."
+    },
+    {
+      "id": "e3e2eb426207",
+      "name": "610da5f5677b",
+      "owner": "d051819c3224",
+      "kind": "rationale",
+      "text": "A `dev` or unstamped version cannot be ordered. — [[571134f55803]]"
+    },
+    {
+      "id": "99e0026818a2",
+      "name": "3e579ef5e451",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "The artifact is signature-verified whether or not the current version can be ordered."
+    },
+    {
+      "id": "fb5f1d7db366",
+      "name": "43414dd0ceac",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "When the caller supplies no current version at all, the install script falls back to probing the target binary for one."
+    },
+    {
+      "id": "e87953891aa4",
+      "name": "28dad750a7d8",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "The check flag changes nothing: it is there for reporting the comparison of the resolved version with the current one, not for gating, so it exits 0 even on the rollback anomaly."
+    },
+    {
+      "id": "938bb0127e9f",
+      "name": "fce880e5014b",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "A dry-run and an already-up-to-date run change nothing on disk."
+    },
+    {
+      "id": "44a34854853b",
+      "name": "38cdb900cbd2",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "The test-only origin variables are not trust-sensitive: whatever origin serves the download, the archive must still verify against the embedded signing key."
+    },
+    {
+      "id": "39c4cb7598e3",
+      "name": "48e6184bf913",
+      "owner": "d051819c3224",
+      "kind": "statement",
+      "text": "The trust anchor itself, the signing key embedded in the install script, is deliberately not overridable."
+    },
+    {
+      "id": "e0c9269a986f",
+      "name": "5bd768dc6e21",
+      "owner": "5b33ea62c4e3",
+      "kind": "statement",
+      "text": "The install script embedded in the binary is byte-for-byte the canonical one, the released installer that a first-time user downloads, verifies and runs, and a test fails the build on a divergence of one byte, so that the binary can never ship an installer that drifted from the published, signed one."
+    },
+    {
+      "id": "ddb44828a748",
+      "name": "22c6f5100c35",
+      "owner": "5b33ea62c4e3",
+      "kind": "statement",
+      "text": "The canonical install script, which is the released copy, lives at the repository root."
+    },
+    {
+      "id": "d80a9a2f2ed9",
+      "name": "50441103f866",
+      "owner": "5b33ea62c4e3",
+      "kind": "rationale",
+      "text": "The embedded install script is already inside the trusted, signed binary, so that at upgrade time there is no installer to fetch. — [[0a35ae74b69e]]"
+    },
+    {
+      "id": "0aa650f66aec",
+      "name": "0cca64d4d58a",
+      "owner": "5b33ea62c4e3",
+      "kind": "rationale",
+      "text": "The byte identity is the security argument for skipping fetch-and-verify of the installer at upgrade time: the embedded copy is provably the same audited, signed installer that a user runs by hand. — [[e0c9269a986f]]"
+    },
+    {
+      "id": "268c47ec722a",
+      "name": "8afb04deb0ef",
+      "owner": "1c2de3dbfe1c",
+      "kind": "statement",
+      "text": "Each CI tier lives in its own workflow file."
+    },
+    {
+      "id": "18417231e81a",
+      "name": "fd0bacc3de91",
+      "owner": "1c2de3dbfe1c",
+      "kind": "rationale",
+      "text": "A trigger change in one tier never risks the others. — [[268c47ec722a]]"
+    },
+    {
+      "id": "e7c94c09bd62",
+      "name": "f0175484a3a2",
+      "owner": "1c2de3dbfe1c",
+      "kind": "statement",
+      "text": "[[1c2de3dbfe1c]] provides the seat of [[4153dbd38133]]: the checkout, the Go toolchain and the job name."
+    },
+    {
+      "id": "ffc51d6eedd2",
+      "name": "c357df47748c",
+      "owner": "1c2de3dbfe1c",
+      "kind": "statement",
+      "text": "The fast gate delegates spec judgement to [[4153dbd38133]]: the verdict logic is the contract of [[4153dbd38133]], not of [[1c2de3dbfe1c]]."
+    },
+    {
+      "id": "2c0e7f4b766c",
+      "name": "552c7c2403ce",
+      "owner": "4153dbd38133",
       "kind": "statement",
       "text": "[[4153dbd38133]] is the CI job that makes spex self-hosting rather than merely tested."
     },
     {
-      "id": "63889abfaf10",
-      "name": "54c610f26bb7",
-      "owner": "07bbd73df14f",
-      "kind": "statement",
-      "text": "[[4153dbd38133]] runs as a job in the pull-request tier, on every pull request that tier runs for."
-    },
-    {
-      "id": "b794d077085f",
-      "name": "46cde658f00a",
-      "owner": "07bbd73df14f",
-      "kind": "statement",
-      "text": "[[4153dbd38133]] builds the spex binary from the pull request's own tree."
-    },
-    {
-      "id": "13153920ab27",
-      "name": "b472cce705ae",
-      "owner": "07bbd73df14f",
-      "kind": "statement",
-      "text": "[[4153dbd38133]] checks nothing until the spex binary is built."
-    },
-    {
-      "id": "74e4514def81",
-      "name": "89a34bd1b02e",
-      "owner": "07bbd73df14f",
-      "kind": "statement",
-      "text": "[[4153dbd38133]] runs [[528f91e5fb7d]] as the structural pass and then [[d487fc9c4fa5]] as the completeness pass, and asserts on both passes."
-    },
-    {
-      "id": "274df7ab19d3",
-      "name": "a36182f12161",
-      "owner": "07bbd73df14f",
-      "kind": "statement",
-      "text": "[[4153dbd38133]] requires the structural pass to report a valid tree with zero findings, read from the JSON verdict rather than the exit status alone."
-    },
-    {
-      "id": "be4b7755b857",
-      "name": "a40d1a18b661",
-      "owner": "07bbd73df14f",
-      "kind": "statement",
-      "text": "[[4153dbd38133]] is red when [[d487fc9c4fa5]] reports completeness errors."
-    },
-    {
-      "id": "1a2981c39a04",
-      "name": "e67fe9e69bd4",
-      "owner": "07bbd73df14f",
-      "kind": "statement",
-      "text": "[[d487fc9c4fa5]] exits with code 2 when it reports completeness errors."
-    },
-    {
-      "id": "68d6de2b1acd",
-      "name": "ff9f7f23b7bf",
-      "owner": "07bbd73df14f",
-      "kind": "statement",
-      "text": "[[4153dbd38133]] distinguishes all three exit codes of [[d487fc9c4fa5]]."
-    },
-    {
-      "id": "edd4aa819f75",
-      "name": "7d492e41ab2c",
-      "owner": "07bbd73df14f",
-      "kind": "statement",
-      "text": "When [[d487fc9c4fa5]] exits 0, [[4153dbd38133]] is green."
-    },
-    {
-      "id": "03d0a81def78",
-      "name": "ee77acd61076",
-      "owner": "07bbd73df14f",
-      "kind": "statement",
-      "text": "Exit code 1 of [[d487fc9c4fa5]] means the tree did not build, which [[4153dbd38133]] reports distinctly as a red build failure."
-    },
-    {
-      "id": "28e94695da74",
-      "name": "1dce7b1ae652",
-      "owner": "07bbd73df14f",
-      "kind": "statement",
-      "text": "[[4153dbd38133]] never pipes the output of [[d487fc9c4fa5]] into a JSON filter."
-    },
-    {
-      "id": "fa3f72b2942b",
-      "name": "7589fd809a9b",
-      "owner": "07bbd73df14f",
-      "kind": "statement",
-      "text": "On a tree build failure [[d487fc9c4fa5]] writes nothing to stdout, so a JSON filter would fail with an opaque parse error."
-    },
-    {
-      "id": "3d458395ab60",
-      "name": "bebe864ab3c9",
-      "owner": "07bbd73df14f",
+      "id": "ce18e7e108d0",
+      "name": "bf846548c305",
+      "owner": "4153dbd38133",
       "kind": "statement",
       "text": "[[4153dbd38133]] captures the output of [[d487fc9c4fa5]] to a file and preserves its exit status."
     },
     {
-      "id": "ed46df30f62a",
-      "name": "90e9e416e0ef",
-      "owner": "07bbd73df14f",
+      "id": "49152cc40645",
+      "name": "d1e31accbbde",
+      "owner": "4153dbd38133",
       "kind": "statement",
-      "text": "Notes from either pass are printed in the job log and never fail [[4153dbd38133]]."
+      "text": "[[4153dbd38133]] never pipes [[d487fc9c4fa5]] into a JSON filter."
     },
     {
-      "id": "5d87d931c8c0",
-      "name": "d6a931d74699",
-      "owner": "07bbd73df14f",
-      "kind": "statement",
-      "text": "A branch-protection rule, not the workflow, makes [[4153dbd38133]] required for merge by marking the gate's job name as a required status check."
-    },
-    {
-      "id": "8be28a775f5a",
-      "name": "3ee5636e81d3",
-      "owner": "07bbd73df14f",
-      "kind": "statement",
-      "text": "A pull request with a red [[4153dbd38133]] cannot be merged."
-    },
-    {
-      "id": "9a6c8a4a9d0b",
-      "name": "f6059db55816",
-      "owner": "1a614dd66ebb",
-      "kind": "statement",
-      "text": "The release build tool's configuration and the release workflow are the source of truth for how a release is built."
-    },
-    {
-      "id": "988ca85c61a8",
-      "name": "d9199b8af26b",
-      "owner": "1a614dd66ebb",
-      "kind": "statement",
-      "text": "A version tag triggers a release build that publishes a release on the hosting platform."
-    },
-    {
-      "id": "309684526044",
-      "name": "36efe4f34f6d",
-      "owner": "1a614dd66ebb",
-      "kind": "statement",
-      "text": "The release build cross-compiles linux and darwin on amd64 and arm64 into four archives named by tool, version, os and arch, which the release publishes."
-    },
-    {
-      "id": "e3740d244270",
-      "name": "eb3fef81b30d",
-      "owner": "1a614dd66ebb",
-      "kind": "statement",
-      "text": "A tag with a semver pre-release suffix publishes a pre-release on the hosting platform, marked automatically from the tag."
-    },
-    {
-      "id": "5b05ec17ab22",
-      "name": "3cada3dce609",
-      "owner": "1cbfffdeb281",
-      "kind": "statement",
-      "text": "A release provides three independent ways to trust a downloaded binary."
-    },
-    {
-      "id": "cef646af676f",
-      "name": "af5bc41269c2",
-      "owner": "1cbfffdeb281",
-      "kind": "statement",
-      "text": "Every spex release archive is signed with the shared Ed25519 release key that faber and portitor also use."
-    },
-    {
-      "id": "5b68c278e1e3",
-      "name": "72a8c7a1bab8",
-      "owner": "1cbfffdeb281",
-      "kind": "statement",
-      "text": "A release signature is in SSHSIG format and is checked in the file namespace."
-    },
-    {
-      "id": "4b9e08907016",
-      "name": "699498e997f3",
-      "owner": "1cbfffdeb281",
-      "kind": "statement",
-      "text": "A failed signing step aborts the release."
-    },
-    {
-      "id": "b879a680787e",
-      "name": "61de4d990368",
-      "owner": "1cbfffdeb281",
-      "kind": "statement",
-      "text": "A release publishes beside its archives a consolidated sha256 checksum file and a per-artifact sha256 checksum file for each archive."
-    },
-    {
-      "id": "292fd81a7de2",
-      "name": "482e15fa668a",
-      "owner": "1cbfffdeb281",
-      "kind": "statement",
-      "text": "One target's release archive can be verified without downloading the other three."
-    },
-    {
-      "id": "f66d9072b949",
-      "name": "5000b23802e5",
-      "owner": "1cbfffdeb281",
-      "kind": "statement",
-      "text": "Each release archive has a SLSA build-provenance attestation binding it to the repository and the tag's commit."
-    },
-    {
-      "id": "4f013f1c62cd",
-      "name": "89e02a015043",
-      "owner": "99127d3a1b95",
-      "kind": "statement",
-      "text": "[[5f9a7e641c09]] is generated from the release build tool's output."
-    },
-    {
-      "id": "00d3df95eeab",
-      "name": "7c0933aad532",
-      "owner": "99127d3a1b95",
-      "kind": "statement",
-      "text": "The sha256 and size [[5f9a7e641c09]] gives each archive are recomputed from the archive bytes rather than taken from the release build tool's checksum bookkeeping."
-    },
-    {
-      "id": "9c7d9185a87f",
-      "name": "f43cb5dc1168",
-      "owner": "99127d3a1b95",
-      "kind": "statement",
-      "text": "[[5f9a7e641c09]] has one entry for each published archive and none for the release build tool's intermediate directories or metadata."
-    },
-    {
-      "id": "1b15a1805af3",
-      "name": "2647e22053fe",
-      "owner": "99127d3a1b95",
-      "kind": "statement",
-      "text": "[[5f9a7e641c09]] names the tool, the tag-derived version, the commit and the build date."
-    },
-    {
-      "id": "7e441b76b872",
-      "name": "05b855561c5e",
-      "owner": "99127d3a1b95",
-      "kind": "statement",
-      "text": "[[5f9a7e641c09]] carries a schema version pinning its own shape."
-    },
-    {
-      "id": "8c235147ebfa",
-      "name": "7af97a25fc24",
-      "owner": "99127d3a1b95",
-      "kind": "statement",
-      "text": "[[5f9a7e641c09]] derives its release status from the tag-derived version, recording the prerelease status for a pre-release tag."
-    },
-    {
-      "id": "465010daa8a7",
-      "name": "23eb2f2ba308",
-      "owner": "99127d3a1b95",
-      "kind": "statement",
-      "text": "A consumer resolves a single target and its checksum from [[5f9a7e641c09]] alone."
-    },
-    {
-      "id": "6b61b3de841f",
-      "name": "96a9e90c063c",
-      "owner": "6956c1a875ae",
-      "kind": "statement",
-      "text": "Release builds inject version, commit and date through ldflags."
-    },
-    {
-      "id": "f7676a87bcba",
-      "name": "26834cc6b211",
-      "owner": "6956c1a875ae",
-      "kind": "statement",
-      "text": "Release builds disable CGO and trim paths."
-    },
-    {
-      "id": "c8003fcac93b",
-      "name": "ec248678b3ef",
-      "owner": "6956c1a875ae",
-      "kind": "statement",
-      "text": "Building the same tag yields byte-identical binaries."
-    },
-    {
-      "id": "8264ca06c23e",
-      "name": "10a62f79420d",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "The install script embedded in the binary has an upgrade mode."
-    },
-    {
-      "id": "a9e732cef44f",
-      "name": "ad5349a50368",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "[[766b86a25cc2]] drives the embedded install script's upgrade mode."
-    },
-    {
-      "id": "addbcb278cdc",
-      "name": "3b374c63f8de",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "With no flags the install script runs first-install mode, which downloads, verifies and installs the latest release."
-    },
-    {
-      "id": "88a905ab5326",
-      "name": "a6cebac834e4",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "The install script resolves the latest release through the hosting platform's latest-release endpoint."
-    },
-    {
-      "id": "8dd487a96162",
-      "name": "af5da2502725",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "First-install and upgrade modes share the same resolve, download and signature-verification logic."
-    },
-    {
-      "id": "329fcbf7c8bc",
-      "name": "6d5edc921da0",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "Upgrade mode installs to the exact path of the currently running binary."
-    },
-    {
-      "id": "890ab2d72bf0",
-      "name": "1251a3fdd4a4",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "Upgrade mode replaces the binary by a staged atomic rename rather than a copy over the target."
-    },
-    {
-      "id": "58d62677aceb",
-      "name": "29739b676ce4",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "On any failure during the swap the install script restores the backup before exiting."
-    },
-    {
-      "id": "cf9c2b8fc01e",
-      "name": "16f805a99ab4",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "The rollback flag restores the kept backup by an atomic rename."
-    },
-    {
-      "id": "b8251522b8ca",
-      "name": "e29bf8919c68",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "If the target directory is not writable, upgrade mode reports re-run-elevated and stops without invoking sudo."
-    },
-    {
-      "id": "149c66ad050d",
-      "name": "49a14b43fad3",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "Upgrade mode compares the resolved version with the current one and treats them differently by how the target was named."
-    },
-    {
-      "id": "83d0cbfb71ab",
-      "name": "bfaab7a01dfc",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "On the latest path an older resolved release is refused with no way to override it."
-    },
-    {
-      "id": "a0e56bfef535",
-      "name": "2dbd300dfc52",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "An explicitly pinned version installs in any direction with an as-explicitly-requested notice."
-    },
-    {
-      "id": "da057b07b9a6",
-      "name": "1597c2e5da47",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "When the current version is dev or unstamped, the latest path warns and proceeds with the artifact still signature-verified."
-    },
-    {
-      "id": "12f9d39dfe9a",
-      "name": "3043cc5a8d13",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "When no current version is supplied, the install script probes the target binary for one."
-    },
-    {
-      "id": "bb46c0d48eb4",
-      "name": "d12efcff0e96",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "The check flag reports the version comparison, changes nothing and exits 0 even on an anomaly."
-    },
-    {
-      "id": "fdf8c6369032",
-      "name": "dbe99cbfa2e7",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "The install script reads test-only origin variables that default to the production endpoints, so a fake-origin harness can redirect it."
-    },
-    {
-      "id": "a73fa20bc116",
-      "name": "84c034277f3a",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "The install script's signing key cannot be overridden, so the harness bakes a throwaway key into its own copy of the script."
-    },
-    {
-      "id": "2d9c85ac1610",
-      "name": "ddc9111b8f7b",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "The install script requires an archive to verify against the embedded signing key whatever origin serves the download."
-    },
-    {
-      "id": "21bddc7fe768",
-      "name": "a25139f4910e",
-      "owner": "d051819c3224",
-      "kind": "statement",
-      "text": "A failed download or an unverified signature makes the install script exit non-zero with nothing changed on disk."
-    },
-    {
-      "id": "d6f9a36c4790",
-      "name": "8b030555b948",
-      "owner": "5b33ea62c4e3",
-      "kind": "statement",
-      "text": "The install script embedded in the binary is byte-identical to the released installer."
-    },
-    {
-      "id": "6b925013e24c",
-      "name": "67908caf3648",
-      "owner": "5b33ea62c4e3",
-      "kind": "statement",
-      "text": "The released install script is the signed installer users run by hand."
-    },
-    {
-      "id": "5a2b2d016ed1",
-      "name": "79166fcf519b",
-      "owner": "5b33ea62c4e3",
-      "kind": "statement",
-      "text": "The canonical install script lives at the repository root and ships with each release."
-    },
-    {
-      "id": "8d4faf81895a",
-      "name": "02bd4c501b41",
-      "owner": "5b33ea62c4e3",
-      "kind": "statement",
-      "text": "Upgrading fetches no installer because the install script is already embedded in the signed binary."
-    },
-    {
-      "id": "883a0f94dbfb",
-      "name": "6d5dc1c45037",
-      "owner": "07bbd73df14f",
+      "id": "51258b71ccb3",
+      "name": "6e6f509d89bd",
+      "owner": "4153dbd38133",
       "kind": "rationale",
-      "text": "Without the completeness assertion the gate would be decorative. — [[28710887f012]], [[63889abfaf10]], [[b794d077085f]], [[13153920ab27]], [[74e4514def81]], [[274df7ab19d3]], [[be4b7755b857]], [[1a2981c39a04]], [[68d6de2b1acd]], [[edd4aa819f75]], [[03d0a81def78]], [[28e94695da74]], [[fa3f72b2942b]], [[3d458395ab60]], [[ed46df30f62a]], [[5d87d931c8c0]], [[8be28a775f5a]]"
+      "text": "A pipe discards the diff's own exit status: on a build failure the filter dies with an opaque parse error naming no file, while a hypothetical clean-but-broken run would pass. — [[49152cc40645]], [[ce18e7e108d0]]"
     },
     {
-      "id": "a57f397eb165",
-      "name": "95e500eaeb14",
-      "owner": "1a614dd66ebb",
+      "id": "406372e99b45",
+      "name": "074358f32c33",
+      "owner": "649f5268a2b2",
+      "kind": "statement",
+      "text": "The `goreleaser` configuration and the release workflow are the source of truth for how a release is built, and they must keep the contract that the spec of [[649f5268a2b2]] states."
+    },
+    {
+      "id": "7279a4deb341",
+      "name": "2e6706ab3f37",
+      "owner": "649f5268a2b2",
+      "kind": "statement",
+      "text": "[[649f5268a2b2]] is adopted from the releases of faber and portitor and has the same shape as they have."
+    },
+    {
+      "id": "f13db103e9e6",
+      "name": "a1a7a8efea50",
+      "owner": "649f5268a2b2",
       "kind": "rationale",
-      "text": "The hosting platform's latest-release endpoint skips pre-releases, so the pre-release mark keeps a candidate out of the install script's upgrades. — [[88a905ab5326]]"
+      "text": "The three tools, faber, portitor and spex, stay in lockstep this way. — [[7279a4deb341]], [[564dfb927d7f]]"
     },
     {
-      "id": "7911812d77dd",
-      "name": "39e2205a361d",
-      "owner": "d051819c3224",
+      "id": "7e951e48e41d",
+      "name": "738ea98342c8",
+      "owner": "5f9a7e641c09",
+      "kind": "statement",
+      "text": "The manifest generator derives [[5f9a7e641c09]] from the output of [[649f5268a2b2]]: it runs after that output is produced and reads the artifact and metadata records of `goreleaser` itself."
+    },
+    {
+      "id": "1bba86415618",
+      "name": "da77ffbd67e4",
+      "owner": "a1e437df5c01",
+      "kind": "statement",
+      "text": "The install script reads test-only origin variables, which default to the production endpoints, so that a fake-origin harness can drive the real script against a throwaway release."
+    },
+    {
+      "id": "65faa7ef6933",
+      "name": "35e0f21cc04e",
+      "owner": "191f87d4981b",
+      "kind": "statement",
+      "text": "These tests are the acceptance coverage for [[1c2de3dbfe1c]] and [[4153dbd38133]] together: the trigger tiers fire the right jobs, and [[4153dbd38133]] inside the fast gate holds the completeness line."
+    },
+    {
+      "id": "fab32a285516",
+      "name": "181886d77806",
+      "owner": "191f87d4981b",
+      "kind": "statement",
+      "text": "The tests are workflow-level checks exercised against a throwaway branch and pull request on the real repository, or in `act`-style local runs where noted."
+    },
+    {
+      "id": "59fefb253302",
+      "name": "51ba7855b086",
+      "owner": "191f87d4981b",
       "kind": "rationale",
-      "text": "Overwriting a running binary in place is unsafe while renaming over it is safe, because the running process keeps its inode. A signature proves authenticity but not freshness, so a compromised origin can serve an older signed release as latest. — [[8264ca06c23e]], [[a9e732cef44f]], [[addbcb278cdc]], [[88a905ab5326]], [[8dd487a96162]], [[329fcbf7c8bc]], [[890ab2d72bf0]], [[58d62677aceb]], [[cf9c2b8fc01e]], [[b8251522b8ca]], [[149c66ad050d]], [[83d0cbfb71ab]], [[a0e56bfef535]], [[da057b07b9a6]], [[12f9d39dfe9a]], [[bb46c0d48eb4]], [[fdf8c6369032]], [[a73fa20bc116]], [[2d9c85ac1610]], [[21bddc7fe768]]"
+      "text": "Go unit tests do not apply to workflow YAML. — [[fab32a285516]]"
     },
     {
-      "id": "9cb62121bc46",
-      "name": "9398f5677a7e",
+      "id": "5f859a790ad1",
+      "name": "f4505c1081ce",
       "owner": "191f87d4981b",
       "kind": "statement",
-      "text": "These are workflow-level checks exercised against a throwaway branch and pull request on the real repository (or `act`-style local runs where noted); Go unit tests do not apply to workflow YAML."
+      "text": "A branch off main carries one trivial Go change, which touches a `.go` file, and one spec change, which touches a file under `spec/`, and is pushed as a pull request."
     },
     {
-      "id": "1aa5da61c066",
-      "name": "724656c67469",
+      "id": "28cd1737f4d0",
+      "name": "3282bad4a0fb",
       "owner": "191f87d4981b",
       "kind": "statement",
-      "text": "A branch off main carrying one trivial change to a `.go` file and one change to a file under `spec/`, pushed as a pull request."
+      "text": "A second branch carries only a README edit, with no Go change and no spec change."
     },
     {
-      "id": "ca21cafac56d",
-      "name": "098c80538c4e",
-      "owner": "191f87d4981b",
-      "kind": "statement",
-      "text": "A second branch carrying only a README edit."
-    },
-    {
-      "id": "96e932cdee68",
-      "name": "45f351cd8798",
-      "owner": "191f87d4981b",
-      "kind": "statement",
-      "text": "PR tier jobs, fast gate, gate in the PR tier: open the pull request and read the run's job list."
-    },
-    {
-      "id": "dd302da3ab0f",
-      "name": "964481dc5746",
-      "owner": "191f87d4981b",
-      "kind": "statement",
-      "text": "race on main: read the open pull request's job list for a race step and find none, then merge it and find the race step in the main run."
-    },
-    {
-      "id": "4681d965bda3",
-      "name": "a5b1d27dd7a0",
-      "owner": "191f87d4981b",
-      "kind": "statement",
-      "text": "discovered fuzz targets, no hardcoded list: dispatch the nightly workflow by hand and compare the targets in its log with the fuzz functions in the tree and with the workflow file."
-    },
-    {
-      "id": "01f753831e4f",
-      "name": "5fd9cf5b649d",
-      "owner": "191f87d4981b",
-      "kind": "statement",
-      "text": "new target picked up: add a fuzz function to any package, re-run the unedited workflow and find the new target in its log."
-    },
-    {
-      "id": "16acfbb43cb9",
-      "name": "0496a21532bb",
-      "owner": "191f87d4981b",
-      "kind": "statement",
-      "text": "no runner: push the README-only branch as a pull request, merge it, and find no run on either workflow."
-    },
-    {
-      "id": "10d436a65e2f",
-      "name": "d9153c72cfa4",
-      "owner": "191f87d4981b",
-      "kind": "statement",
-      "text": "cancellation: push a second commit to the open pull request while its first run is in progress and read the first run's jobs as cancelled."
-    },
-    {
-      "id": "eae78dcb9c5d",
-      "name": "bee64fe1d262",
-      "owner": "191f87d4981b",
-      "kind": "statement",
-      "text": "build from the PR tree, passes after the build: read the gate job's steps in order; the build from the checked-out tree comes before both passes and no step downloads a spex release."
-    },
-    {
-      "id": "9f1726264b52",
-      "name": "c08fadc3b5de",
-      "owner": "191f87d4981b",
-      "kind": "statement",
-      "text": "both passes, captured output, no pipe: read the gate job's step definitions and its log."
-    },
-    {
-      "id": "e504769c2614",
-      "name": "d2208d93c240",
-      "owner": "191f87d4981b",
-      "kind": "statement",
-      "text": "green on 0: a pull request whose spec tree is clean; read the diff exit status and the check's colour."
-    },
-    {
-      "id": "6a3e3b2d4e28",
-      "name": "a61843617c06",
-      "owner": "191f87d4981b",
-      "kind": "statement",
-      "text": "red on errors, exit 2: a pull request adding a requirement with no implementing component; read the exit status, the captured errors in the job log and the check's colour."
-    },
-    {
-      "id": "25dc0d05adb8",
-      "name": "4f91c7a04255",
-      "owner": "191f87d4981b",
-      "kind": "statement",
-      "text": "build failure, empty stdout, three exits: a pull request making a `module.json` unparseable; read the exit status, the empty captured output, the job's message and the check's colour."
-    },
-    {
-      "id": "a34440070f70",
-      "name": "6e7cb01fc485",
-      "owner": "191f87d4981b",
-      "kind": "statement",
-      "text": "required check, blocked merge: with the branch-protection rule naming the gate's job, try to merge each red-check pull request from the UI and from the API."
-    },
-    {
-      "id": "9557fdcccca9",
-      "name": "3af2126d73fa",
+      "id": "8e29582a70e7",
+      "name": "94660fbcf6b9",
       "owner": "4270d42b13af",
       "kind": "statement",
-      "text": "Exercised against a pre-release tag on the real repository, or a local snapshot build of the release build tool where a real tag is not warranted."
+      "text": "These tests are the acceptance coverage for [[649f5268a2b2]] and [[5f9a7e641c09]] together: a tag becomes a trustworthy, machine-consumable release."
     },
     {
-      "id": "b419ee32c71d",
-      "name": "89e15917ed4d",
+      "id": "88b388dc7c21",
+      "name": "3354bd3fc53e",
       "owner": "4270d42b13af",
       "kind": "statement",
-      "text": "A signed pre-release tag pushed to the repository."
+      "text": "The tests are exercised against a signed pre-release tag pushed to the real repository, or against a local `goreleaser` snapshot build where a real tag is not warranted."
     },
     {
-      "id": "063b5c36aa26",
-      "name": "222b3873037f",
+      "id": "1a9494a2995c",
+      "name": "38ade7693739",
       "owner": "4270d42b13af",
       "kind": "statement",
-      "text": "The release-signing public key obtained out of band."
+      "text": "The release-signing public key is available out of band for verification."
     },
     {
-      "id": "74400ae7a795",
-      "name": "a0e99c262ebc",
-      "owner": "4270d42b13af",
-      "kind": "statement",
-      "text": "tag to release, four archives: push the tag; count the releases it produced and list the archive names."
-    },
-    {
-      "id": "750a2d48b0be",
-      "name": "fcc61f265817",
-      "owner": "4270d42b13af",
-      "kind": "statement",
-      "text": "stamp: run [[283080bfd0cd]] from each archive's binary and compare its output with the tag, the release commit and the build date."
-    },
-    {
-      "id": "2d6a6395d755",
-      "name": "6c21d8fb868a",
-      "owner": "4270d42b13af",
-      "kind": "statement",
-      "text": "byte-identical, CGO off, trimmed: build the same tag twice and compare the binaries byte for byte."
-    },
-    {
-      "id": "8a98314dfd9e",
-      "name": "7061fe030d80",
-      "owner": "4270d42b13af",
-      "kind": "statement",
-      "text": "shared key, file-namespace check: verify each archive against the out-of-band key with the file-namespace check; flip a byte in one archive and run the same check again, expecting it to fail."
-    },
-    {
-      "id": "5448b0df832d",
-      "name": "d386ab13a375",
-      "owner": "4270d42b13af",
-      "kind": "statement",
-      "text": "checksum files, one target alone: recompute each archive's sha256 and compare it with the consolidated file; verify one archive with its own per-artifact file and nothing else downloaded."
-    },
-    {
-      "id": "e98324b8a4d2",
-      "name": "14c3263b7a61",
-      "owner": "4270d42b13af",
-      "kind": "statement",
-      "text": "attestation: verify each archive's attestation against the repository and the tag's commit."
-    },
-    {
-      "id": "e534afcebce9",
-      "name": "62bb3bf98776",
-      "owner": "4270d42b13af",
-      "kind": "statement",
-      "text": "three ways: the three cases above, each run on its own."
-    },
-    {
-      "id": "974ebdb31cb7",
-      "name": "7f406c1b3f32",
-      "owner": "4270d42b13af",
-      "kind": "statement",
-      "text": "one entry per archive: compare the manifest's entries with the list of published archives."
-    },
-    {
-      "id": "317cb9f2cf7a",
-      "name": "09d3d0d4d719",
-      "owner": "4270d42b13af",
-      "kind": "statement",
-      "text": "recomputed, from the build output: recompute each entry's sha256 and size from the downloaded archive bytes; a disagreement fails the test even when the release build tool's own records agree with the manifest."
-    },
-    {
-      "id": "0b7ff0ef243f",
-      "name": "895527bbcefc",
-      "owner": "4270d42b13af",
-      "kind": "statement",
-      "text": "names, schema version: read the manifest's top-level fields against the tag, the commit and the build date."
-    },
-    {
-      "id": "23b905bc76a3",
-      "name": "61c665ef108e",
-      "owner": "4270d42b13af",
-      "kind": "statement",
-      "text": "single target: resolve darwin/arm64 from the manifest alone and verify that one archive with the checksum it gives."
-    },
-    {
-      "id": "22f60d3b3b87",
-      "name": "5017796fb1bc",
+      "id": "1ecd5607c732",
+      "name": "ad1893e4a9b5",
       "owner": "24a49bd622f7",
       "kind": "statement",
-      "text": "Driven end to end by a fake-origin harness under the ordinary Go test gate, as regression coverage. The harness runs a copy of the real script under test-only origins and a baked throwaway key against a local server shaped like the release endpoints."
+      "text": "These tests are the acceptance coverage for [[a1e437df5c01]], and they are regression coverage, not a one-time proof."
     },
     {
-      "id": "6273d04762c6",
-      "name": "a83ad09cced5",
+      "id": "3d891bc29f53",
+      "name": "fc603e6d29cb",
       "owner": "24a49bd622f7",
       "kind": "statement",
-      "text": "A local HTTP server serving a fabricated newer release: archive, signature by the throwaway key, checksums."
+      "text": "A fake-origin harness drives the upgrade mode end to end under the ordinary Go test gate."
     },
     {
-      "id": "7a70515f5175",
-      "name": "9a5348d7d199",
+      "id": "d8d010a1927e",
+      "name": "44d70fa283ca",
       "owner": "24a49bd622f7",
       "kind": "statement",
-      "text": "An installed older binary at a writable target path, stamped with a comparable version."
+      "text": "The harness runs the real install script, in a copy of its own in which only the signing public key is swapped for a throwaway test key, baked in exactly as a release bakes the real one into the script."
+    },
+    {
+      "id": "71b58823ad3d",
+      "name": "0173fdf66622",
+      "owner": "24a49bd622f7",
+      "kind": "statement",
+      "text": "For the harness, the test-only origin variables of the install script point to a local server shaped like the release endpoints."
+    },
+    {
+      "id": "ca55ed6a6841",
+      "name": "7c86aa595f8d",
+      "owner": "24a49bd622f7",
+      "kind": "statement",
+      "text": "A local HTTP server serves a fabricated newer release: an archive, an SSHSIG signature made by the throwaway key, and checksums."
+    },
+    {
+      "id": "77b39cad53bb",
+      "name": "c87bb4a2ac87",
+      "owner": "24a49bd622f7",
+      "kind": "statement",
+      "text": "An older binary, stamped with a comparable version, is installed at a writable target path."
     }
   ]
 }

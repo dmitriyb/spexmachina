@@ -2,120 +2,99 @@
 
 ## Responsibilities
 
-- [[caf6156d8faa]]
-- [[80bdb8e66264]]
-- [[b2910cbdd964]]
-- [[dd3d4d04d541]]
-- [[86e1c3cd4dbf]]
-- [[40225e20d0b1]]
-- [[ea2932bf1ea0]]
-- [[202c049c5da9]]
-- [[84985034bebe]]
+- [[a34d0c5c0ba6]]
+- [[94119e1aa5da]]
 
-### Tree Structure
+### Tree structure
 
-- [[93a8245cc0fd]]
-- [[7bada0f55a5b]]
-- [[92f00028c2ab]]
-- [[dbe7508297c4]]
-- [[b9307f38a3a6]]
-- [[7f327e2bea4e]]
-- [[a73eb1c36b9b]]
-- [[22588d49fa5e]]
-- [[449dc1d48d25]]
-- [[20eed80b1109]]
-- [[899d8e5d024c]]
-- [[076e8fea6c98]]
-- [[5460b4f6c1ae]]
-- [[af38ae01cab6]]
-- [[28f4672fc4d2]]
-- [[6bdbec2dcb9b]]
-- [[4017cbb82903]]
-- [[caa7d9b96bd3]]
-- [[965264f3b651]]
-- [[c5be00e93cd3]]
+- [[391f7374b753]]
+- [[a2638641a2a7]]
+- [[8a2c4f296709]]
+- [[f8a485efe68f]]
+- [[3341fa9324c7]]
+- [[662b4bbdd7b1]]
 
-### Algorithm
+### Keys
 
-- [[5e09f73e072d]]
-- [[445d7a54eedb]]
-- [[230b50c070a4]]
-- [[122e1f019217]]
-- [[3fb8b5c345a6]]
+- [[8b6d50fb07e7]]
+- [[9aa1e4a69927]]
+- [[365916e6bb79]]
+- [[846e57649fb3]]
+- [[4e7ba1e006a4]]
+- [[58982d69e8a7]]
+- [[36ef27b443ef]]
 
-### Empty content is not a node
+### Order of hashing
 
-- [[b30b4d3a47a0]]
-- [[f3f5b3079b4e]]
-- [[e7bfba5f23eb]]
-- [[eb64cf611146]]
-- [[7c5d4587ce91]]
-- [[cba4dbdd2a29]]
+- [[3205e9f72e3f]]
+- [[0919b6240202]]
+- [[67a746059113]]
+- [[bd6317f39b86]]
 
-### Requirement Leaf Hashing
+### Content leaves
 
-- [[076da76285b7]]
-- [[796d812ec21f]]
-- [[b9f843f594f7]]
-- [[80b9474e79d8]]
-- [[40cd2ec4a11a]]
-- [[499763fe5411]]
-- [[758618df3910]]
-- [[e13a96f931d4]]
-- [[2aaeff453d5c]]
-- [[94595f673d0e]]
-- [[609474849db9]]
-- [[ba4ebd8ba396]]
-- [[804091ba9582]]
-- [[08a0629535ed]]
-- [[9c0513b5313f]]
-- [[5b2fcb516578]]
+- [[4164cf13da80]]
+- [[7b9e8a719f3b]]
+- [[a70c7a4f8ed8]]
+- [[583fd581a55e]]
 
-### API Leaf Hashing
+### Empty content
 
-- [[624fdfe8d94d]]
-- [[d0ef7da9157b]]
-- [[0660448ade43]]
+- [[8aacd395bdbb]]
+- [[35b2c6228cc6]]
+- [[943c3efb5df0]]
+- [[b50e04a9b674]]
+- [[2db928c0acea]]
 
-### Unit Leaf Keying
+### Envelope leaves
 
-- [[38ef3d55c1d0]]
-- [[ced15729cd49]]
-- [[182c24844595]]
+- [[4b5511db7a38]]
+- [[69ab3eb5e3d2]]
+- [[e9b694af55fe]]
+
+### Serialised leaves
+
+- [[56b6e6ff09ec]]
+- [[335abb810364]]
+- [[5b4af7255914]]
+- [[76b44fc9a994]]
+- [[83ece0c749e3]]
+
+### Requirement leaves
+
+- [[394683f42334]]
+- [[f653d1ee34dc]]
+
+### Graduation of a requirement
+
+- [[a2bca39ed7a8]]
+- [[8ee6c9048e1d]]
+- [[8420c2f5b180]]
+- [[63126d3ab362]]
+- [[fb9ec1e3d178]]
+- [[dcf3e55ac275]]
+
+### Leaves of apis
+
+- [[95d1c98361c3]]
 
 ### Call sites
 
-- [[aa9f91ced4e6]]
-- [[ba9d3541c797]]
-- [[827b8fe4c69a]]
-- [[32bbee7c1af8]]
-- [[20258e4ce41d]]
-- [[04edea14fb5f]]
-- [[24da6737def9]]
-- [[bf63c1a68236]]
-- [[d9b943bc7efc]]
-- [[a2a4015c5373]]
-- [[798d2037f319]]
-- [[baf80293c3a1]]
-- [[292949e5bdb9]]
-- [[01dd945a7ab9]]
-- [[dd7c3104f092]]
-- [[5896dafb62d6]]
+- [[34a54cb78fa1]]
+- [[f5341b908c15]]
+- [[a24ff43f6f6f]]
 
 ## Interface
 
-- [[26e2b537e37c]]
-- [[02310674a6a7]]
-- [[1cca7e7640c6]]
-- [[0edc1d4f24c9]]
-- [[bc977a4a18b5]]
-- [[5d10a41acc02]]
-- [[8fc031d10092]]
-- [[91835ec450cd]]
-- [[ef6f03e13dc9]]
-- [[fd84ee9ec484]]
-- [[38b970640ff8]]
-- [[ec7590d82318]]
-- [[3cd28c146563]]
-- [[858366d72464]]
-- [[c82263a4f0e1]]
+### Building the tree
+
+- [[55f3a49c0fe1]]
+- [[9d1dd0aa897e]]
+- [[fb1e8a6091bd]]
+- [[c34426248cef]]
+- [[d745d91868e6]]
+
+### Module name map
+
+- [[567c7c4977a4]]
+- [[e9009bfba565]]

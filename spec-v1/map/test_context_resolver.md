@@ -2,80 +2,62 @@
 
 ## Setup
 
-- [[2391af32cb78]]
-- [[f537d3a69e8a]]
-- [[2e43267e1c22]]
-- [[b24a661c195e]]
-- [[478de3be60af]]
-- [[bbc1b0238951]]
-- [[3389e80dcc3b]]
-- [[acd96c6b6472]]
-- [[efc2b04a4f45]]
-- [[17e2e8bcd2d7]]
-- [[96ab8aa89111]]
-- [[4d2e2b1c8776]]
-- [[f184dde7e487]]
+- [[929885eb2bf9]]
 
 ### Fixture structure
 
-- [[b812fcbd2bfb]]
+- [[528a5e8f7b36]]
+
+### Fixture events
+
+- [[75d1d5395ae1]]
+- [[abd67552848d]]
 
 ## Scenarios
 
-### S1
+### S1: Live component by identity hash
 
-- [[983d0c908708]]
-- [[9cf52be09db6]]
-- [[4424a3bb9891]]
-- [[2ec9f3ae19fa]]
-- [[052d3745c727]]
-- [[86a18e91ae2b]]
-- **When** `ResolveContext(specDir, "aabbccddeeff")` is called. — [[6b79188dff4c]], [[9617751acd7b]]
-- `ContextResult.ArchFile` is `"spec/alpha/arch_parser.md"` — [[983d0c908708]]
-- `ContextResult.TestFiles` contains `"spec/alpha/test_components.md"` — [[4424a3bb9891]]
-- `ContextResult.FlowFiles` contains `"spec/alpha/flow_pipeline.md"` — [[2ec9f3ae19fa]]
-- `ContextResult.ModuleFile` is `"spec/alpha/module.json"` — [[052d3745c727]]
-- `Eid` and `Event` (`added`) are Parser's `added` event's, `AfterHead` is `beef0001`, and `BeforeHead` is null — [[86a18e91ae2b]]
+- On the fixture spec and [[c2674677ac57]], call `ResolveContext(specDir, journalPath, "aabbccddeeff")` with the identity hash of a live component. — [[1fb2b2b9aa42]], [[0fa39fa643cf]]
+- `ContextResult.ArchFile` is `"spec/alpha/arch_parser.md"`. — [[65019546fcca]]
+- `ContextResult.TestFiles` contains `"spec/alpha/test_components.md"`. — [[5683472cf887]], [[8f7e65ee4f6e]], [[528a5e8f7b36]]
+- `ContextResult.FlowFiles` contains `"spec/alpha/flow_pipeline.md"`. — [[5683472cf887]], [[8f7e65ee4f6e]], [[528a5e8f7b36]]
+- Read `ContextResult.ModuleFile` against `"spec/alpha/module.json"`. — [[39c8bc140955]]
+- Read `Eid`, `Event`, `AfterHead` and `BeforeHead` against Parser's `added` event with `git_head` `beef0001`. — [[8f29e185f18b]], [[8e9b72eb102a]]
 
-### S1b
+### S1b: Latest event of the lineage
 
-- [[bf6419792c3b]]
-- **When** `ResolveContext(specDir, "aabbccddeeff")` is called. — [[6b79188dff4c]], [[bf6419792c3b]]
-- **Then:** the file set equals S1's; `Event` is `modified`, `AfterHead` is `cafe9999` and `BeforeHead` is `beef0001`, so `git diff beef0001 cafe9999 -- spec/alpha/arch_parser.md` runs on them. — [[bf6419792c3b]], [[86a18e91ae2b]]
+- Extend the fixture [[c2674677ac57]] with a `modified` event for Parser (`git_head` `cafe9999`) and its `task_created` receipt, and call `ResolveContext(specDir, journalPath, "aabbccddeeff")`. — [[8f29e185f18b]]
+- Compare the file set with that of S1. — [[bae1e1241993]]
+- Read `Eid`, `Event` and `AfterHead` against the `modified` event with `git_head` `cafe9999`, and `BeforeHead` against the `added` event with `git_head` `beef0001`. — [[8f29e185f18b]]
 
-### S1d
+### S1d: Retargeted task
 
-- [[b1974fa76a7b]]
-- **When** `ResolveContext(specDir, "aabbccddeeff")` — or `"abc-123"` — is called. — [[6b79188dff4c]], [[b1974fa76a7b]], [[7ccebbad7f8f]]
-- **Then:** the file set equals S1's; `BeforeHead` is null, `AfterHead` is `feed0002`, and `Eid` and `Event` are the second `modified` event's, not the `cafe9999`→`feed0002` increment. — [[b1974fa76a7b]], [[86a18e91ae2b]]
+- Extend the fixture [[c2674677ac57]] with a `modified` event for Parser (`git_head` `cafe9999`) and a `task_retargeted` receipt naming task `abc-123`, then with a second `modified` event (`git_head` `feed0002`) and another `task_retargeted` receipt for the same task. — [[512dddb0d988]]
+- Call `ResolveContext(specDir, journalPath, "aabbccddeeff")`, or `ResolveContext(specDir, journalPath, "abc-123")`, and read the result. — [[512dddb0d988]], [[f78935c8bb85]]
+- Compare the file set with that of S1. — [[bae1e1241993]]
+- Read `BeforeHead`; the change event preceding the original `task_created` of `abc-123` is an `added`. — [[f26534a0a9e3]]
+- Read `AfterHead`, `Eid` and `Event` against the second retarget, whose `modified` event has `git_head` `feed0002`. — [[512dddb0d988]], [[8f29e185f18b]]
+- Compare the bracket with the `cafe9999`→`feed0002` increment of the second retarget. — [[512dddb0d988]]
 
-### S1c
+### S1c: Live node without a task-bearing event
 
-- [[5f404d9a261a]]
-- [[83de13ceae06]]
-- **When** `ResolveContext(specDir, "ffeeddccbbaa")` is called. — [[6b79188dff4c]], [[83de13ceae06]]
-- **Then:** the file set holds Builder's files as S1 holds Parser's; `Eid`, `Event`, `BeforeHead` and `AfterHead` are all null. — [[5f404d9a261a]]
+- On the fixture spec and [[c2674677ac57]], call `ResolveContext(specDir, journalPath, "ffeeddccbbaa")` with the identity hash of Builder. — [[80da7239abb2]]
+- Compare the file set with the declarations of the spec, as in S1. — [[bae1e1241993]]
+- Read `Eid`, `Event`, `BeforeHead` and `AfterHead` of the result. — [[80da7239abb2]]
 
-### S2
+### S2: Same node by task id
 
-- [[0be2749c5f2d]]
-- **When** `ResolveContext(specDir, "abc-123")` is called. — [[6b79188dff4c]], [[7ccebbad7f8f]]
-- **Then:** the result is identical to S1's. — [[0be2749c5f2d]]
+- On the fixture spec and [[c2674677ac57]], call `ResolveContext(specDir, journalPath, "abc-123")` with the task id of Parser, and compare the whole result with that of S1. — [[f78935c8bb85]]
 
-### S5
+### S5: Removed node
 
-- [[5798f2408053]]
-- [[58f1c9982312]]
-- [[9d4662ebe393]]
-- [[141d6a8085a8]]
-- **When** `ResolveContext(specDir, "999999999999")` is called. — [[6b79188dff4c]], [[141d6a8085a8]]
-- **Then:** the result carries no spec file paths and reports name `Widget`, node_type `component`, module `alpha`, proposal `2026-08-01-task-journal`, last task `abc-777`, the `removed` event's `eid` and `event`, `after_head` `cafe1234` and `before_head` `beef0001`; no error is returned. — [[5798f2408053]], [[52154e63b9ce]], [[141d6a8085a8]]
+- With the removed node `999999999999` of the fixture [[c2674677ac57]], call `ResolveContext(specDir, journalPath, "999999999999")`, and read whether it returns an error and whether the result has file paths. — [[826978bb5f8b]], [[da2dee93670b]]
+- Read `name` against `Widget`, `node_type` against `component`, `module` against `alpha`, `proposal` against `2026-08-01-task-journal` and `task_id` against `abc-777`. — [[da2dee93670b]]
+- Read `eid`, `event` and `after_head` of the bracket against the `removed` event with `git_head` `cafe1234`, and `before_head` against the `added` event with `git_head` `beef0001`. — [[eaf8a4332749]]
 
 ## Edge Cases
 
-### E2
+### E2: Key unknown everywhere
 
-- [[5565ffe01b23]]
-- [[fba6838c13fb]]
-- **When** `ResolveContext(specDir, "deadbeefdead")` is called. — [[6b79188dff4c]], [[5565ffe01b23]]
-- **Then:** a not-found error naming `deadbeefdead` is returned, unlike S5's result. — [[5565ffe01b23]]
+- With a hash that appears in no `module.json` and in no event of the [[c2674677ac57]], call `ResolveContext(specDir, journalPath, "deadbeefdead")` and read the error. — [[a00938302cca]]
+- Compare what E2 returns with what S5 returns for its removed node. — [[826978bb5f8b]], [[a00938302cca]]

@@ -2,67 +2,59 @@
 
 ## Responsibilities
 
-- [[90ffa98a923e]]
-- [[66313dabff05]]
-- [[d3b876f9afaa]]
+- [[2cad403ab1ad]]
+- [[4af0a4e397d3]]
+- [[0717994ad0dc]]
 
-### Scope
+### Per-line validation
 
-- [[c62019a99609]]
-- [[c68391c2703b]]
-- [[cc8142e962ea]]
-- [[d29fa2ae2f79]]
-- [[0eb3046ae676]]
-- [[2e7f6b3b3699]]
-- [[44a3f2db81cb]]
-- [[9005fa9489bc]]
-- [[56aef328a3d4]]
-- [[933d52bf235a]]
-- [[8ebb8a6a5344]]
-- [[0303fa4c8682]]
-- [[1c69f8ff749d]]
-- [[0ec1b562fe78]]
-- [[5c8ec2eddde7]]
-- [[c0f6c61d9044]]
-- [[4d29b6f690df]]
-- [[da8b8daba7b4]]
-- [[8ac2fa0bd87a]]
-- [[0fe068f49138]]
-- [[ee933984de5e]]
-- [[8158724b928b]]
-- [[8b03f425a237]]
+- [[b6335c8a90fe]]
+- [[93d9f9c24984]]
+- [[e61069757a0c]]
 
-### Design Notes
+### Boundary with the task-state document
 
-#### Single key format across the pipeline
+- [[4e4eec035c16]]
 
-- [[bb50a187ccdd]]
-- [[57c48c52d8f4]]
+## Interface
 
-#### `node_type` names a declared kind, and the schema does not enumerate them
+- [[b6221e7e9751]]
 
-- [[26551628f169]]
-- [[95aac4a9faec]]
-- [[75aabe949819]]
-- [[e3a57e3407ca]]
-- [[49491952cbc1]]
-- [[e0eb9a1f8b6a]]
+### Change events
 
-#### The TaskJournal records what the pipeline did, never completion
+- [[719a68940e96]]
+- [[9b318be15c93]]
+- [[b1156e1405c1]]
 
-- [[edffabd29805]]
-- [[b68778c5ef73]]
-- [[a0b8f1ea06d9]]
-- [[cf2699059614]]
+### Node types
 
-#### No cross-line constraints in schema
+- [[8100af1eb029]]
+- [[2ba4129fe46b]]
+- [[a45f1b34ed1e]]
+- [[cd8d0ccebd5d]]
+- [[d73fc01c07ed]]
+- [[d8ceea8ded3f]]
+- [[1f76e9ddd155]]
+- [[3564e63cee34]]
 
-- [[5ffddb980e41]]
-- [[acb61a1629f5]]
+### Registered event
 
-#### A sibling contract for the other direction
+- [[9f67be0d678d]]
+- [[cffe663e3c2e]]
+- [[2360294f2b7d]]
 
-- [[9f272dc65c80]]
-- [[41f5c6efbd7a]]
-- [[ddc8d73af19d]]
-- [[6c3f98b8ac00]]
+### Task receipts
+
+- [[8542fe94883d]]
+- [[d333854cdb9c]]
+- [[23bf7a2d8e20]]
+- [[a03399a16f19]]
+- [[ccefec9ee285]]
+
+### Line format version
+
+- [[a3acf89ff86a]]
+- [[97499a6c4161]]
+- [[74f378c9ddf4]]
+- [[4acc0d28d753]]
+- [[6b465fe9cc1b]]

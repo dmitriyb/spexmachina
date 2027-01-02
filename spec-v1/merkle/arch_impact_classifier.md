@@ -2,47 +2,46 @@
 
 ## Responsibilities
 
-- [[8fc031d10092]]
-- [[8f7aa56f50e0]]
-- [[150ebde6f75b]]
-- [[a9745af99fbd]]
-- [[be52d53be15a]]
-- [[2abd12986fa1]]
-- [[af90e8718730]]
-- [[63f57e2c62c1]]
-- [[6b5ac61105f0]]
+- [[db820a3c12a5]]
+- [[9e7099ae1627]]
+- [[01de5dcd36be]]
 
-### Impact Levels
+### Impact levels
 
-- [[058878c0beb8]]
-- [[215b877b9aec]]
-- [[6e2490f5f53a]]
-- [[4cf5d791643c]]
-- [[c986698804e3]]
-- [[08a0629535ed]]
-- [[4117b51352cf]]
-- [[a8fcab260d2c]]
-- [[41f62c2c59e2]]
-- [[9c0513b5313f]]
-- [[bbc4814cc001]]
+- [[f2ed10a0bec7]]
+- [[0c40d3906e2b]]
+- [[39cd56122f86]]
+- [[6a0fceb29a55]]
+- [[6da4e2ffd5e5]]
+- [[e2757d34e66a]]
+- [[2faf61908128]]
+- [[88f1c9785482]]
 
-### Rules
+### The contract level
 
-- [[e68197dfeacc]]
-- [[38a2ae227ff3]]
+- [[453d47707285]]
+- [[7f3976ab9ca7]]
+
+### Undeclared node types
+
+- [[8d3c1f92dd63]]
+- [[f2eafa885d11]]
+- [[19b7cf042a62]]
+- [[730ec3d865bc]]
 
 ### Call site
 
-- [[70cabf369f77]]
-- [[dfc5cde2b5e6]]
-- [[20258e4ce41d]]
+- [[f979d495d435]]
+- [[c1548311bfe9]]
+- [[80b4615c80ed]]
+- [[41fe8e73b516]]
 
 ## Interface
 
-- [[60e3f0065b32]]
-- [[d2a6416345e0]]
-- [[f14aafd51fa2]]
-- [[5d10a41acc02]]
-- [[3733d6496f2a]]
-- [[1d04ad7d6a50]]
-- [[28f4672fc4d2]]
+- [[d66a5edeb30b]]
+- [[b6d6fa785c24]]
+- [[f5c07b1c7b38]]
+- [[004b481ac063]]
+- [[3b2e66a8acfe]]
+- [[f66f4bb4b6f3]]
+- [[e830d8f64d37]]

@@ -1,6 +1,6 @@
 {
   "name": "lifecycle",
-  "description": "Project identity and lifecycle: the [[f60a07953185]], the [[063aeb01cdfe]] and [[c318df455dcc]] commands over it, and the [[a9aa93774cc2]] pre-flight.",
+  "description": "The identity and lifecycle of a spex project, with the on-disk contract of what a spex project is.",
   "requirements": [
     {
       "id": "d1a5d91264e1",
@@ -44,7 +44,7 @@
     {
       "id": "a9aa93774cc2",
       "name": "ProjectResolver",
-      "description": "The pre-flight of the lifecycle module.",
+      "description": "The pre-flight for project state.",
       "content": "arch_project_resolver.md",
       "implements": [
         "d1a5d91264e1",
@@ -57,7 +57,7 @@
     {
       "id": "f64995aaeb56",
       "name": "InitCommand",
-      "description": "The CLI entry point of [[063aeb01cdfe]].",
+      "description": "The command component of [[063aeb01cdfe]].",
       "content": "arch_init_command.md",
       "implements": [
         "ac57844f66a6"

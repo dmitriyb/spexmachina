@@ -2,55 +2,51 @@
 
 ## Responsibilities
 
-- [[3b3e5a3ac62c]]
-- [[e7ddb7eba959]]
-- [[6d6e66adec69]]
-- [[80dc47d089db]]
-- [[3549891f278f]]
-- [[b4e71e3e7097]]
-- [[01f4d29d86a5]]
+- [[b3fcf5e855f4]]
+- [[2aa5c7910f31]]
+- [[d74ee854c51c]]
+- [[353f20b6d907]]
 
-### Node Mapping
+### Node mapping
 
-- [[24c4b94fa1a4]]
-- [[a2b1388e9e5a]]
-- [[25773e13fbad]]
-- [[9ccc2b01d829]]
-- [[1d151a32a110]]
-- [[7dda1b2924c6]]
-- [[da88eb64ec0d]]
-- [[ec65dd320f8a]]
-- [[fabb7c9ef12a]]
-- [[6e655328e624]]
-- [[fbecc770148c]]
-- [[ea1556146503]]
-- [[3def0d664aaf]]
+- [[c601ad5b600b]]
+- [[6562951e260a]]
+- [[3db31c3a3a38]]
+- [[93587e518550]]
+- [[675728cae14f]]
+- [[504b9cb29588]]
+- [[70a8b6547aca]]
+- [[e36278552792]]
+- [[6156c08134fa]]
+- [[b7318e2f80e9]]
+- [[91abbc5918c4]]
+- [[96b0a2d343d9]]
+- [[8b8d7cc09278]]
 
-### Edge Mapping
+### Edge mapping
 
-- [[272e15f5e7e2]]
-- [[af9f924e0868]]
-- [[9c348e42419a]]
-- [[d3de775a16cb]]
-- [[9e5e24ae5d6a]]
-- [[92c8d1827d0d]]
+- [[e5ca56cbb11b]]
+- [[fc76df22007d]]
+- [[9c2c3cbd5729]]
+- [[6867a8b4e4fd]]
+- [[1cf62c2546eb]]
+- [[fdf679919a93]]
 
-### Sections
+### Sections of the project
 
-- [[5af56b06fa9c]]
-- [[e0bbc01dac01]]
-- [[67004a2f83b0]]
-- [[003728bd4ce8]]
-- [[6cace4b62cd4]]
+- [[dcbec660d2a2]]
+- [[51a65bafd1c6]]
+- [[e61cf9159126]]
 
 ### Subgraphs
 
-- [[827c48bf5e92]]
-- [[08c36697971c]]
-- [[55f99ce9c597]]
-- [[9677cb7eaadd]]
-- [[f4499c77c3b8]]
+- [[46f03d498db0]]
+- [[3b57a0daa3ea]]
+- [[688418ab2db3]]
+- [[5fe0a84a69cd]]
+- [[57de9755a05d]]
+- [[18891a6a4bf4]]
 
 ## Interface
 
-- [[558e35253d16]]
+- [[675a441fd44d]]

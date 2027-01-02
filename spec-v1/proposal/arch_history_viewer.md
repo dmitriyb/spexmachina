@@ -2,64 +2,64 @@
 
 ## Responsibilities
 
-- [[43af06c0ae20]]
-- [[fad9073a496c]]
-- [[02d8328b7ec9]]
-- [[23162fdab64d]]
-- [[f3090aed1518]]
-- [[b3094d86d801]]
-- [[778bac1af65a]]
-- [[73997597134a]]
-- [[f3ad28bca0d6]]
-- [[5d1926da201e]]
-- [[696ab3ebfd38]]
-- [[f89d4861b14e]]
-- [[be8aa5ffff89]]
+- [[9573083801a0]]
+- [[4f58ec70f387]]
+- [[aa752ef4e167]]
+- [[3db04a10c846]]
 
-### Why Accept Parsed Data
+### Grouping by label
 
-- [[93d889ed7ff9]]
-- [[acf6b6517035]]
+- [[e8c59afe6e56]]
+- [[b0bd46ad84c7]]
+- [[e75e8f6484e3]]
+- [[6023ab3338d8]]
 
-### Output Format
+### Proposal files
 
-- [[4fc027542080]]
-- [[14e3a56500a8]]
-- [[5becfa633b17]]
-- [[84f8e395e07e]]
+- [[643fc5a6a68f]]
+- [[d0314867e700]]
+- [[fab4ce0db892]]
+- [[1d3d1776e333]]
 
-### Label Parsing
+### Order of the output
 
-- [[09db29fe11e1]]
-- [[8462370ea263]]
-
-### Missing Proposal Files
-
-- [[335c21e22fb4]]
-- [[ce9b60bda029]]
-- [[033267b8f99e]]
-- [[df18e76a922a]]
-
-### JSON Output Mode
-
-- [[4b5f10906275]]
-- [[f23c77ed32cb]]
-- [[a4f7386acd3f]]
-- [[218da5b0558e]]
-- [[74c77ee8cf7f]]
-- [[532f9e152ddc]]
-
-### Non-Responsibilities
-
-- [[33d613038bfe]]
-- [[b4bc322924da]]
+- [[26b0c49485e8]]
+- [[334fd7b258af]]
 
 ## Interface
 
-- [[78ec2dc80278]]
-- [[91dcf84835f6]]
-- [[ade3a4d77a7b]]
-- [[170474de9e53]]
-- [[c315cb644a3e]]
-- [[ccdbff6f578f]]
-- [[e67b0c0e807a]]
+- [[9ba5ddca6b81]]
+- [[fe923dcf69ad]]
+- [[b6b969f8dd34]]
+
+### Text output
+
+- [[a8f977caf394]]
+- [[defdffc622a7]]
+
+### JSON envelope
+
+- [[3ae0db99abe6]]
+- [[f086a9af20c9]]
+- [[e225c0bae4e4]]
+- [[c18fc88bbcc8]]
+
+### Task data
+
+- [[077e6c656161]]
+- [[e4a9602e588b]]
+- [[401f0f892430]]
+- [[59d7bd871149]]
+- [[42596a22f835]]
+- [[d53755eef39f]]
+
+### Parsed data as the contract
+
+- [[8b34f454db8e]]
+- [[553668b64493]]
+
+### Providers of the surfaces
+
+- [[bf81ab00d059]]
+- [[5a81fc3526aa]]
+- [[4c94dde1be7f]]

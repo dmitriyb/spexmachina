@@ -2,55 +2,50 @@
 
 ## Responsibilities
 
-- [[73f6d1bb69b3]]
-- [[80b24fbec5f3]]
-- [[74142f784808]]
-- [[558e35253d16]]
-- [[e4a26f49a97b]]
+- [[fbaa42119089]]
+- [[e6eedb5b080d]]
 
-### Output Format
+### Full graph
 
-- [[5b3a40b86054]]
-- [[ddcc4d058735]]
-- [[4f7eebe876c9]]
-- [[e4419d6caee9]]
-- [[55b426380b2c]]
-- [[4048b3a86574]]
-- [[fb8b9a92b07b]]
-- [[b15f76ec1156]]
-- [[b81df5799e49]]
-- [[f9dd60dbf16c]]
-- [[d8132934f818]]
-- [[fd864900178d]]
-- [[10174815da98]]
-- [[a7be9e9b4c8e]]
-- [[7e2ba46bc3d1]]
+- [[26a6dd133059]]
+- [[da98b1e60df7]]
+- [[453b4ee13558]]
+- [[3815b4d8ec8a]]
+- [[987eb8a25522]]
+- [[00e4005f74ab]]
+- [[56fbffa69906]]
+- [[a4d1b3e02c5b]]
+- [[dee39181c766]]
+- [[b5d82cfb3cb7]]
+- [[34c3a444acb0]]
+- [[599001276f20]]
 
-### Node IDs
+### Node ids
 
-- [[1d1a9342139c]]
-- [[353e78d1ad04]]
-- [[c3cbb74b41b3]]
-- [[517972f87381]]
-- [[d2f744d7f3d1]]
-- [[7888b597984d]]
+- [[ecdba236cbc4]]
+- [[37c898d9a42b]]
+- [[998ddb01ace0]]
 
-### Sections
+### Slim node list
 
-- [[fbc1cbe12933]]
-- [[3e30aac23cc7]]
-- [[57a41089fcce]]
-- [[b03857dab1dd]]
-- [[0c0c2a881a0c]]
-- [[90f19f12d31f]]
-- [[c7eb8c7da951]]
+- [[6947bacd78b0]]
+- [[c5bcf023a709]]
+- [[f7e7cc08bb9a]]
+- [[0379b99892cd]]
+- [[10ea0daec18f]]
+- [[78683edf5109]]
+- [[aaba762bfa81]]
+- [[7a84ff5994a0]]
+- [[ed135a7c67fc]]
+- [[d273f484d339]]
 
-### Composability
+### Sections of the project
 
-- [[88056076c015]]
+- [[0c16b5f09a8a]]
+- [[d281f47f12a9]]
+- [[a49025e5cc3d]]
+- [[fb9fd7d78fb4]]
 
 ## Interface
 
-- [[1a4aaadc2e5b]]
-- [[7307ef8ca5a3]]
-- [[9a4e4977d9bb]]
+- [[4e19e1c3b9f2]]

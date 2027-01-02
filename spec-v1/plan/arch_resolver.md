@@ -2,106 +2,70 @@
 
 ## Responsibilities
 
-- [[b79bf9d58e34]]
-- [[2b73fa27a4d8]]
-- [[45e6ed00f138]]
-- [[861100c4e231]]
-- [[62163ec00f80]]
-- [[b70aed82892e]]
-- [[2bd276dbc1a5]]
-- [[cbf485ca2010]]
+- [[e256b9585953]]
+- [[1b12a66cc6aa]]
+- [[d986bb572f5c]]
+- [[ec8185cba63b]]
 
-### The Two Ref Shapes
+### The two ref shapes
 
-- [[0efc94d7d7d4]]
-- [[d5a14d633be9]]
-- [[bedcee517e80]]
-- [[1d9a99791d40]]
-- [[494496693c98]]
-- [[480e65455489]]
-- [[96f049f7bd95]]
-- [[cd32765e5e5f]]
-- [[c4184919f2c1]]
-- [[42ae5ab1bf28]]
-- [[2361be2aa3b5]]
-- [[a1438915294d]]
-- [[99f702ffc897]]
-- [[b724352b3ad9]]
-- [[4deded27581e]]
-- [[e1ee34a827a1]]
-- [[ecc085166f41]]
+- [[647d8d77b349]]
+- [[f4cfc8ff3e5e]]
+- [[0705874bc441]]
+- [[1dce24a348a2]]
 
-### Why These Shapes
+### Classification of a dep
 
-- [[ef21e88d8f20]]
-- [[8caadc29e78d]]
-- [[d4ff99074da6]]
-- [[25bab7ffda4f]]
-- [[f6dbbc92847c]]
-- [[39a3212e7dcc]]
-- [[fa30b6c7ad4b]]
-- [[3ceb9ffd64e2]]
+- [[5db3235c0c39]]
+- [[e4b687a58d85]]
+- [[9374537aeebf]]
+- [[c65cc5b6c0c5]]
+- [[ceb35f599f65]]
+- [[b0d1e12778ee]]
 
 ### Retarget deps
 
-- [[a16213088be5]]
-- [[53d76dc6b91a]]
-- [[4d347998bb0d]]
-- [[bf8ee6e365b4]]
-- [[eeeb10b91184]]
+- [[68ebe051c0c3]]
+- [[a45fed70a9cd]]
+- [[3df35167b575]]
+- [[6185744b03c7]]
 
-### Parent Resolution
+### Parent resolution
 
-- [[8e4d28cb2187]]
-- [[4ff5b9666326]]
-- [[a1f655c3a65b]]
-- [[2202f77f9d64]]
-- [[bc1b8683d798]]
-- [[13ab547dfc5c]]
-- [[5b2b585a0d42]]
-- [[db746504753f]]
-- [[e8a450bc9994]]
-- [[f711cad68d81]]
-- [[80b79be88788]]
-- [[b9ea0b55f0d4]]
-- [[431df0828490]]
-- [[f430f6f23aa3]]
-- [[dd43e49665b6]]
-- [[abc3289a64de]]
-- [[191964a8e3f8]]
-- [[a46b23f14a62]]
-- [[04085c7ec757]]
+- [[db3dbdf7e188]]
+- [[3fe38b76b253]]
+- [[38672ff4ada0]]
+- [[ecf55e60c1a5]]
+- [[404bced9bff9]]
+- [[34bb34f64474]]
+- [[c344c64fb85f]]
+- [[e7cf42d6887c]]
+- [[c9f8efe18d57]]
+- [[6048c8566be8]]
+- [[a9fc14dbd10a]]
+- [[9f0b73b67e1e]]
+- [[c6091c21bd33]]
+- [[f08bd5bba29e]]
 
 ### Priority
 
-- [[73b5c28822ef]]
-- [[2e1c20cdbdce]]
-- [[4ed3f64d9f37]]
-- [[54a1d8256f8d]]
-- [[7e5761122566]]
-
-### Every ref names a node that can own a task
-
-- [[01a56ae34889]]
-- [[b9db00324e65]]
-- [[116a3fb0c9bd]]
-
-### Determinism
-
-- [[1ff339eeab1c]]
-- [[c29f31bc69e9]]
-- [[8c12ccc595d3]]
+- [[b5b5c9f5e4c6]]
+- [[15b65957eb8c]]
+- [[806f87442fcb]]
+- [[da181f286870]]
+- [[6332dd6a602c]]
+- [[83fb949ee628]]
 
 ### Test surface
 
-- [[3fd883998626]]
+- [[1adfc991a9cf]]
 
 ## Interface
 
-- [[fe1fc0b778c9]]
-- [[c697fcb19996]]
-- [[bf91b14e0239]]
-- [[caf4eb7fb3cd]]
-- [[1d9bfb523ae8]]
-- [[7e8415932471]]
-- [[32659449120a]]
+- [[df8362e9e0b9]]
+- [[f09e60f023f5]]
+- [[8715e784e555]]
+- [[15b053d6980a]]
+- [[1395a18d0ae8]]
+- [[e995151245df]]
+- [[638c770892d2]]

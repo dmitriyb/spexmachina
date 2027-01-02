@@ -2,75 +2,66 @@
 
 ## Setup
 
-- [[5626ae2c794a]]
-- [[8a6bb9655856]]
-- [[3083380bdd61]]
-- [[0c8bb6c64061]]
-- [[8112e04ee98e]]
-- [[f789a037c8fb]]
-- [[0c7e57e79157]]
-- [[e1d174e01f90]]
-- [[d4876c76362c]]
-- [[dd494eaff97d]]
-- [[af409a7fb1da]]
-- [[dd3e20574f7c]]
-- [[57a8acb457bd]]
+- [[91390c9f943e]]
+- [[52fc810d83ee]]
+- [[35a8cc6d8c2a]]
+- [[cff73c7aa2bc]]
+- [[89b6d84b7088]]
 
 ## Scenarios
 
-### L1: The profile's headings and one placeholder per owed link
+### L1: Headings and placeholders of a skeleton
 
-- [[3a4b2e7e77c4]]
-- **When** `spex leaf scaffold` is run with Comp2's id. — [[3a4b2e7e77c4]], [[8a6bb9655856]]
-- **Then** exit 0. `arch_comp2.md` exists, opens with `# Comp2`, carries in order the `##` headings the default profile declares under `leaf_sections` for `component`, and carries one placeholder line holding a typed link to Comp1 for the one `uses` edge Comp2 declares. `spex validate` is green, and `scripts/link-check.sh tmp/spec diff.json` passes over the diff the write produced. — [[8a6bb9655856]], [[3a4b2e7e77c4]]
+- Take `tmp/spec/` with `arch_comp2.md` deleted and `alpha/module.json` unchanged, so that `Comp2` is a declared component whose leaf is missing. — [[ead506728583]]
+- Run [[eecc2fb02918]] with the id of `Comp2`, and read the exit status and the directory for `arch_comp2.md`. — [[ead506728583]], [[b18e8336febd]]
+- Read the first line of `arch_comp2.md` for `# Comp2`, compare its `##` headings in order with the `leaf_sections` that the default profile declares for `component`, and look in its placeholder lines for the link to `Comp1`, the target of the one `uses` edge that `Comp2` declares. — [[75a462dfd4f7]], [[ac6fdda66803]], [[9410bf7e241d]], [[3b65e2d11d05]]
+- Run [[528f91e5fb7d]], which is green, then run `scripts/link-check.sh tmp/spec diff.json` over the diff that the write produced, which passes. — [[3b65e2d11d05]]
 
 ### L2: A non-empty leaf
 
-- [[8cc5b88a89e5]]
-- **When** `spex leaf scaffold` is run with Comp2's id. — [[8cc5b88a89e5]], [[4027cb8d7c04]], [[3fa92d26022a]], [[58debe14d4f2]], [[69d29e7c03ce]], [[56ee888cef95]], [[5c7093fbc289]]
-- **Then** non-zero exit, the file is byte-identical, and the `fix` names the file and says to empty or move it. The same run over a leaf that is present but zero bytes long exits 0 and writes the skeleton. — [[4027cb8d7c04]], [[8cc5b88a89e5]], [[3fa92d26022a]], [[58debe14d4f2]], [[69d29e7c03ce]], [[56ee888cef95]], [[5c7093fbc289]]
+- Over `tmp/spec/` intact, where `arch_comp2.md` holds prose, run [[eecc2fb02918]] with the id of `Comp2`, read the exit status and the `fix`, and compare the bytes of the file before and after. — [[3eeb817a39d9]], [[f2de4c0704da]], [[bbc931ebce68]], [[054aad550ebf]]
+- Repeat the same run over a leaf that is present but zero bytes long, and read the exit status and the file. — [[ead506728583]], [[b18e8336febd]]
 
-### L3: A leaf already scaffolded
+### L3: A second run
 
-- [[6fece054120c]]
-- **When** `spex leaf scaffold` is run again with Comp2's id. — [[6fece054120c]]
-- **Then** exit 0, stdout says the leaf already carries the skeleton, and the file is byte-identical. — [[6fece054120c]]
+- Over `tmp/spec/` after L1, run [[eecc2fb02918]] again with the id of `Comp2`, read the exit status and stdout, and compare the bytes of the file before and after. — [[57ede150ba8a]]
 
-### L4: Headings from the profile
+### L4: Headings from a custom profile
 
-- **When** `spex leaf scaffold` is run with the endpoint's id, and `spex profile show` is run over the same fixture. — [[fe10bb53513b]], [[d996db58603e]], [[8a6bb9655856]], [[3083380bdd61]]
-- **Then** the leaf is written at `ep_<slug>.md` with the headings `## Contract` and `## Errors` and nothing else, and those two strings appear, in that order, under the `endpoint` type's `leaf_sections` in what `spex profile show` printed. A `resource` node scaffolded the same way gets its title and its placeholder lines and no `##` heading at all. — [[8a6bb9655856]], [[fe10bb53513b]], [[d996db58603e]]
+- Over `tmp/custom/` with an `endpoint` node declared in `alpha/module.json` and no leaf on disk, run [[eecc2fb02918]] with the id of the endpoint, and run [[574e8085f3c9]] over the same fixture. — [[ac6fdda66803]], [[b734f4fdb3cc]]
+- Read the leaf at `ep_<slug>.md` for the headings `## Contract` and `## Errors` and for anything else, and compare the two strings and their order with the `leaf_sections` of `endpoint` in the printed profile. — [[ead506728583]], [[ac6fdda66803]], [[b734f4fdb3cc]]
+- Scaffold a `resource` node the same way, and read its title, its placeholder lines and its `##` headings. — [[ac6fdda66803]], [[75a462dfd4f7]], [[9410bf7e241d]]
 
-### L5: The resolved profile and its round trip
+### L5: The default profile and its round trip
 
-- [[026efdba53c9]]
-- [[cb7a94b66f52]]
-- **When** `spex profile show` is run. — [[026efdba53c9]], [[cb7a94b66f52]]
-- **Then** exit 0 and stdout is one JSON document equal, as a JSON value, to the built-in default profile, with `profile_version` 3, `content_prefix` and `leaf_sections` present on every content-bearing type, the `claim` type declared, `ordered` on component, data flow and test section, and the api type's `slots`. Writing that document to `tmp/spec/profile.json` and running `spex profile show` again prints an equal document; `spex validate` over the fixture with that file in place is green. — [[fe10bb53513b]], [[cb7a94b66f52]]
+- Over `tmp/spec/` with no `spec/profile.json`, run [[574e8085f3c9]], read the exit status, and compare stdout, as a JSON value, with the built-in default profile. — [[59f5c9ed0e0d]], [[55f4d4f8ea34]], [[738e732d8c9f]], [[b18e8336febd]]
+- Read in the document the `profile_version`, and look for `content_prefix` and `leaf_sections` on every content-bearing type, for the `claim` type, for `ordered` on component, data flow and test section, and for the `slots` of the api type. — [[55f4d4f8ea34]], [[b734f4fdb3cc]]
+- Write that document to `tmp/spec/profile.json`, run [[574e8085f3c9]] again, and compare the two documents. — [[05904cb6389d]]
+- Run [[528f91e5fb7d]] over the fixture with that file in place, which is green. — [[05904cb6389d]], [[02491b9a0766]]
 
-### L6: A version 1 profile and an out-of-range one
+### L6: A version 1 and a version 4 profile
 
-- [[b0a040cde1da]]
-- [[8c0e52ae58b8]]
-- **When** `spex profile show` is run over each. — [[b0a040cde1da]], [[8c0e52ae58b8]]
-- **Then** the first exits 0 and prints a document in which every content-bearing type carries the default conventions — `arch_`, `flow_`, `test_` and the default headings — filled in; the second exits non-zero with the one message naming the file, version 4 and the supported range 1 to 3, and `spex validate` over the same fixture fails with the same message. — [[fe10bb53513b]], [[b0a040cde1da]], [[8c0e52ae58b8]]
+- Take `tmp/spec/` with a `spec/profile.json` at `profile_version` 1 that declares the default types without `content_prefix` or `leaf_sections`, and a copy that declares `profile_version` 4, and run [[574e8085f3c9]] over each. — [[59f5c9ed0e0d]], [[e41876a9ec68]]
+- For `profile_version` 1, read the exit status, which is 0, and look in the printed document for the default conventions on every content-bearing type, the prefixes `arch_`, `flow_` and `test_` and the default headings. — [[59f5c9ed0e0d]], [[b18e8336febd]]
+- For `profile_version` 4, read the exit status, look in the message for the file, version 4 and the supported range 1 to 3, and compare the message with the one that [[528f91e5fb7d]] fails with over the same fixture. — [[e41876a9ec68]], [[749f8e9de193]]
 
 ## Edge Cases
 
 ### L7: A node that is not content-bearing
 
-- [[c59c5c11f284]]
-- **When** `spex leaf scaffold` is run with the api `demo run`'s id. — [[c59c5c11f284]]
-- **Then** non-zero exit, no file written, and the error names the type as carrying no content leaf, the `fix` listing the content-bearing types the profile declares. — [[4027cb8d7c04]], [[c59c5c11f284]]
+- Over `tmp/spec/`, run [[eecc2fb02918]] with the id of the api `demo run`, read the exit status, the error and its `fix`, and compare the files on disk before and after. — [[4432f42b3c6b]], [[bbc931ebce68]], [[054aad550ebf]]
 
-### L8: Adding a node scaffolds its leaf
+### L8: A leaf scaffolded by adding its node
 
-- **When** `spex node add` is run with type `data_flow`, module `alpha`, name `Demo flow`, and then `spex leaf scaffold` with the new node's id. — [[5626ae2c794a]], [[6fece054120c]]
-- **Then** `flow_demo.md` exists after the add with the `data_flow` headings the profile declares, and the scaffold run reports the skeleton already present and changes nothing. — [[8a6bb9655856]], [[6fece054120c]]
+- Over `tmp/spec/`, run [[e4ce2bde9c43]] with type `data_flow`, module `alpha` and name `Demo flow`, and then [[eecc2fb02918]] with the id of the new node. — [[1ae688b57831]], [[57ede150ba8a]]
+- After the add, look for `flow_demo.md` on disk, and compare its headings with those that the profile declares for `data_flow`. — [[1ae688b57831]], [[69645996a3f0]], [[6647aca5618d]], [[ac6fdda66803]]
+- Read what the scaffold run reports, and compare the leaf before and after that run. — [[57ede150ba8a]]
 
-### L9: An ordered leaf in a module with a units file and one without
+### L9: Ordered leaves with and without a units file
 
-- [[27e4ee8dfc3d]]
-- [[0f6e1b6dd896]]
-- **When** `spex leaf scaffold` is run with Comp2's id, then `spex node add` with type `data_flow`, module `alpha`, name `Unit flow`, then `spex validate`. — [[27e4ee8dfc3d]], [[0f6e1b6dd896]]
-- **Then** `arch_comp2.md` holds `# Comp2` and the component headings and no placeholder line; `flow_unit.md` holds `## Data Shapes` and `## Steps` and nothing under them; `spex validate` reports no `format` entry for either leaf. Run over `tmp/spec/` intact, which has no units file, the same scaffold of Comp2 writes the placeholder line L1 asserts. — [[27e4ee8dfc3d]], [[0f6e1b6dd896]], [[3a4b2e7e77c4]]
+- Take `tmp/spec/` at `spec_version` 2 with an `alpha/claims.json` that holds one statement owned by `Comp1`, with `arch_comp1.md` and `test_t1.md` rewritten as ordered leaves, the one of `Comp1` listing its statement, and with `arch_comp2.md` deleted. — [[2f3ffc47cc5d]]
+- Run [[eecc2fb02918]] with the id of `Comp2`, then [[e4ce2bde9c43]] with type `data_flow`, module `alpha` and name `Unit flow`, then [[528f91e5fb7d]]. — [[2f3ffc47cc5d]], [[1ae688b57831]]
+- Read `arch_comp2.md` for `# Comp2`, the component headings and any placeholder line. — [[2f3ffc47cc5d]]
+- Read `flow_unit.md` for `## Data Shapes` and `## Steps`, and for anything under them. — [[2f3ffc47cc5d]], [[ac6fdda66803]]
+- [[528f91e5fb7d]] reports no `format` entry for either leaf, `arch_comp2.md` or `flow_unit.md`. — [[2f3ffc47cc5d]], [[926daaf6b57e]]
+- Run the same scaffold of `Comp2` over `tmp/spec/` intact, which has no units file, and look in the leaf for the placeholder line that L1 asserts. — [[876affddd29c]], [[9410bf7e241d]]

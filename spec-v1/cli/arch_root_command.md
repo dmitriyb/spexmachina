@@ -2,69 +2,71 @@
 
 ## Responsibilities
 
-- [[db9cd6dc5988]]
-- [[2df1bd9b0a5a]]
-- [[1f2d97ef8df9]]
-- [[3979b6c5fdf7]]
-- [[895a62d69dc6]]
-- [[71eda70108a2]]
-- [[2ae3c6e5df23]]
-- [[760091e0d1d7]]
-- [[9b51d8762873]]
-- [[f8a508558747]]
-- [[9998c8e86a86]]
-- [[25c215dc357e]]
-- [[07b0d2931874]]
-- [[c2ef09440ec1]]
-- [[72be3ad404c8]]
+- [[a9b8570ab423]]
+- [[9eafb412b636]]
+- [[fea40d42fc70]]
 
-### Subcommand Registration Pattern
+### Subcommand registration
 
-- [[6564cbd5f019]]
-- [[4c2512e912b6]]
-- [[b53394d9581c]]
-- [[e2e1c362e9ba]]
-- [[e8fd07f6d7b5]]
-- [[bc51149b20c4]]
-- [[85ac1206365d]]
-- [[1aea20d3b06c]]
-- [[4e521b695429]]
+- [[8da4fc5eb04f]]
+- [[ec25e7008733]]
+- [[4f35bae11796]]
+- [[190c037c283d]]
 
-### Where the surface is declared
+### Dependency boundary
 
-- [[96b41cee7412]]
-- [[0af9908d8a33]]
-- [[9966b32d28e4]]
-- [[f1e051b0ecd5]]
-- [[0eac52714a19]]
+- [[dacc4805f463]]
+- [[56aa36b533ef]]
+- [[e34c88cea226]]
+- [[6369f7df2e05]]
+- [[ca65979fa694]]
+- [[ac560ce00fb5]]
+- [[d5f9678fdd98]]
+- [[332d2e5ed7aa]]
+- [[756242112525]]
+- [[8759e7d0b664]]
+- [[e66f5eb90013]]
+- [[c4cda43fe1ef]]
+- [[13e28df3e6e2]]
+- [[877160fec5d2]]
 
-#### The bare `spex` root is not declared
+### Declaration of the surface
 
-- [[22256c16d2b4]]
-- [[c6837ec0b1ae]]
-- [[ce2e4bb963fd]]
-- [[6279599b397a]]
-- [[1135bd438df7]]
-- [[bb5cd40b0188]]
-- [[90b9813b2718]]
-- [[87b97f564d33]]
-- [[2c48f273a106]]
+- [[41052d785b03]]
+- [[c6260af3040c]]
+- [[a237a000b19b]]
+- [[2e7c7fff5327]]
+- [[8c24ac43162c]]
+- [[7a52640efab3]]
+- [[3413970ece44]]
 
-### Global Flags
+### The bare root
 
-- [[3c2e86291f38]]
-- [[8a987a379924]]
-- [[86beb5d24086]]
-- [[c0e9ae9594d5]]
+- [[b25ffaf8235d]]
+- [[8ebe332cbfcc]]
+- [[04f832b58e82]]
+- [[fe2a48f156d9]]
+- [[c719252d2cfa]]
+- [[5e11203b83e0]]
 
-### Dependency Boundary
+## Interface
 
-- [[80604602108b]]
-- [[671dfb957758]]
-- [[2376fd84ca66]]
-- [[1f4bface0949]]
-- [[8ed65f904021]]
-- [[4cbe2d910c5b]]
-- [[f0835676a849]]
-- [[bea102f48693]]
-- [[05f80497d78c]]
+### Global flags
+
+- [[2454e4cb9552]]
+- [[ecd65fd6327b]]
+- [[902e63bb2ca7]]
+
+### Help
+
+- [[13e1f3cac0fe]]
+- [[626c964da524]]
+- [[fa8bf169c1b4]]
+- [[c3cb1d408f75]]
+- [[983836af809f]]
+
+### Errors
+
+- [[03f4cf59f3b2]]
+- [[e5966e7dc176]]
+- [[fc0af638aeef]]

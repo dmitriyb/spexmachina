@@ -2,20 +2,15 @@
 
 ## Setup
 
-- [[ec7590d82318]]
-- [[78ee3587190a]]
-- [[5460b4f6c1ae]]
-- [[80bdb8e66264]]
-- [[99d4e72bc664]]
-- [[292949e5bdb9]]
-- [[77b41099fe17]]
-- [[e874bb72dc97]]
+- [[b22fc460833e]]
+- [[052a61b37fd1]]
+- [[50b8158d5aa5]]
+- [[06dba078db91]]
 
 ## Scenarios
 
-### S5: The round trip of a snapshot built from a real spec tree
+### S5: Load of a snapshot produced from a real spec tree
 
-- **When** `BuildTree` is called to compute the current tree — [[dfe1467b7a4b]]
-- **And** `Save` writes the snapshot with a fixed `createdAt` — [[32bbee7c1af8]]
-- **And** `Load` reads the snapshot back — [[32bbee7c1af8]]
-- **Then** the loaded tree is structurally and hash-identical to the computed tree — [[ec7590d82318]]
+- With a full spec directory fixture, `project.json`, `module.json` and content files, write the snapshot of its current tree with `Save`, passing a fixed `createdAt`. — [[052a61b37fd1]], [[f7d7de5df161]], [[f3c426c6c1b9]]
+- Read the snapshot, produced from this real spec tree, back with `Load`. — [[598ef00c060f]]
+- Compare the structure and the hashes of the loaded tree with those of the computed tree. — [[899e509b9a8e]]

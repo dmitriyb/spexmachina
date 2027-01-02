@@ -2,38 +2,47 @@
 
 ## Responsibilities
 
-- [[2f84e21d0ddd]]
-- [[11fc2e9bbd51]]
-- [[d58087cd9f32]]
-- [[43152aefbd14]]
-- [[3f5cffeb76c4]]
-- [[8a1d821fc6f4]]
-- [[406a1da2f580]]
-- [[beb6d73c7292]]
+- [[da2bd14997f8]]
 
-### Checks
+### Declared coverage chains
 
-#### Project requirement → module requirement coverage
+- [[b02b244f9fb0]]
+- [[465a6bbae6af]]
+- [[662e3e697a6e]]
+- [[a7a11146c230]]
 
-- [[834fd6831d6b]]
+### Project requirement to module requirement
 
-##### Were `a65bbd37c7ec` uncovered, the message would read
+- [[74ecaf12fd6a]]
+- [[df6114ef7d43]]
 
-- [[64dee9148242]]
+### Error message were `a65bbd37c7ec` uncovered
 
-##### Were `a65bbd37c7ec` declared pending, the note's message would read
+- [[b9366a27cc8c]]
 
-- [[64fbfb984054]]
+### Pending derivation
 
-#### Module requirement → component coverage
+- [[93dce49648f5]]
+- [[6224603e1d67]]
 
-##### Were `168ae8fde8e2` uncovered, the message would read
+### Note message were `a65bbd37c7ec` declared pending
 
-- [[a79a7b43267c]]
+- [[780c1ec42db4]]
+
+### Module requirement to component
+
+- [[83bdfc328ad0]]
+- [[509b0f723675]]
+
+### Error message were `168ae8fde8e2` uncovered
+
+- [[0566006a14d9]]
 
 ## Interface
 
-- [[c687f2b0bb7b]]
-- [[51affad90305]]
-- [[6d4289afa55a]]
-- [[dc21f20008e8]]
+- [[a74ef7530b36]]
+- [[006d47014583]]
+- [[8352cb7685ee]]
+- [[433066beb006]]
+- [[0167287c8663]]
+- [[e0aeed7280e5]]

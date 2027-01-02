@@ -1,6 +1,6 @@
 {
   "name": "schema",
-  "description": "The declared formats of a spec: the spec profile, the JSON Schemas of `project.json`, `module.json` and the `claims.json` units file, the TaskJournal line and task-state schemas, and the identity hash of node ids.",
+  "description": "The declared formats of a spec: the profile that declares the node taxonomy, the JSON Schemas composed from it for `project.json`, `module.json` and the `claims.json` units file, the committed schema of the [[c2674677ac57]], and the identity-hash function node ids are derived from.",
   "requirements": [
     {
       "id": "f471f2764ab8",
@@ -138,7 +138,7 @@
     {
       "id": "ee88263d6555",
       "name": "SchemaLoader",
-      "description": "The Go package of the schema module.",
+      "description": "The Go package of the embedded schema documents, the composed schemas and the identity hash function.",
       "content": "arch_schema_loader.md",
       "implements": [
         "b7c3bccd7c64",
@@ -157,7 +157,7 @@
     {
       "id": "cd726f8b088b",
       "name": "ProfileLoader",
-      "description": "The loader of the spec profile in the schema package.",
+      "description": "The loader of the project's spec profile.",
       "content": "arch_profile_loader.md",
       "implements": [
         "5392cca550c4",
@@ -170,7 +170,7 @@
     {
       "id": "65013bcc73e6",
       "name": "JournalLineSchema",
-      "description": "The JSON Schema of an event line.",
+      "description": "The JSON Schema of one [[c2674677ac57]] line.",
       "content": "arch_journal_line_schema.md",
       "implements": [
         "43e38a51a7e0",

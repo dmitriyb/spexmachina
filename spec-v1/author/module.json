@@ -1,6 +1,6 @@
 {
   "name": "author",
-  "description": "The authoring commands of spex: the write path over `spec/`.",
+  "description": "The write path over the spec: the node, edge, leaf, profile and migration commands that change `spec/`.",
   "requirements": [
     {
       "id": "fe62312f507b",
@@ -70,7 +70,7 @@
     {
       "id": "cb8ef2b70999",
       "name": "NodeEditor",
-      "description": "The worker behind spex node add, spex node set and spex node remove.",
+      "description": "The editor of the nodes of a spec.",
       "content": "arch_node_editor.md",
       "implements": [
         "fe62312f507b",
@@ -84,7 +84,7 @@
     {
       "id": "14b673e2a502",
       "name": "NodeRenamer",
-      "description": "The worker behind spex node rename.",
+      "description": "The renamer of a node.",
       "content": "arch_node_renamer.md",
       "implements": [
         "dfd7be4b1dd0"
@@ -96,7 +96,7 @@
     {
       "id": "e26d5ac76610",
       "name": "EdgeEditor",
-      "description": "The worker behind spex edge add and spex edge remove.",
+      "description": "The editor of reference field entries.",
       "content": "arch_edge_editor.md",
       "implements": [
         "2b6317fa1307"
@@ -108,7 +108,7 @@
     {
       "id": "b1a81efbd240",
       "name": "LeafScaffolder",
-      "description": "The worker behind spex leaf scaffold.",
+      "description": "The scaffolder of content leaves.",
       "content": "arch_leaf_scaffolder.md",
       "implements": [
         "1631cb19fac3"
@@ -120,7 +120,7 @@
     {
       "id": "62468f3bab3c",
       "name": "ProfileInspector",
-      "description": "The worker behind [[574e8085f3c9]].",
+      "description": "The printer of the resolved profile.",
       "content": "arch_profile_inspector.md",
       "implements": [
         "7f193910f7ef"
@@ -129,7 +129,7 @@
     {
       "id": "b9b80a158949",
       "name": "Migrator",
-      "description": "The worker behind [[e205f67eb446]].",
+      "description": "The migrator of a spec's format version.",
       "content": "arch_migrator.md",
       "implements": [
         "fae0f8a6db18"
@@ -141,7 +141,7 @@
     {
       "id": "b9e7b96f6aa7",
       "name": "ObligationReporter",
-      "description": "The refusal-and-obligation stage of the writing commands.",
+      "description": "The reporter of refusals and obligations.",
       "content": "arch_obligation_reporter.md",
       "implements": [
         "6ce5fdd9e930",
@@ -151,7 +151,7 @@
     {
       "id": "1f9fec7c42f6",
       "name": "AuthorCommands",
-      "description": "The command layer of the author module: its CLI entry point.",
+      "description": "The command component of the author module.",
       "content": "arch_author_commands.md",
       "uses": [
         "cb8ef2b70999",
@@ -168,7 +168,7 @@
     {
       "id": "f72baab0289d",
       "name": "Authoring flow",
-      "description": "The path of a change proposal through the authoring commands: the authoring loop.",
+      "description": "The authoring loop.",
       "content": "flow_authoring.md",
       "uses": [
         "1f9fec7c42f6",

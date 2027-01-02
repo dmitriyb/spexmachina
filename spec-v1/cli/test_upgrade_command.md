@@ -2,17 +2,19 @@
 
 ## Setup
 
-- [[6d6af68c0ed5]]
-- [[f42b82deaf89]]
-- [[cdba7b1a3eb2]]
+- [[ea73abd01436]]
+- [[d89215a60309]]
+- [[4576021b998e]]
 
 ## Scenarios
 
-- run bare [[766b86a25cc2]]; assert the stub's argv selects upgrade mode and carries the running binary's resolved path (symlinks evaluated) and the stamped current version, and its environment sets no version pin. — [[388b19b58919]], [[c45d3fc0bc4f]]
-- run `spex upgrade --version vX.Y.Z --check`; assert the stub's environment carries `vX.Y.Z` in its version variable, its argv carries no version flag, and its argv carries the check flag as given. — [[ed2d64d5d065]], [[98f439c70447]], [[0c73041a4ec5]]
-- run `spex upgrade --rollback` and assert the stub's argv carries it as given; run `--rollback` with `--version`, with `--check` and with `--dry-run`, and assert each exits with a usage error naming the flag to drop while the stub records no invocation. — [[0c73041a4ec5]], [[46238912a51f]]
-- run `--check` and `--dry-run` and assert both set the same field; with the stub reporting a latest release older than the installed one, assert a warning and exit 0. — [[7925de3b3d55]]
-- have the stub refuse a forward-only move; assert [[766b86a25cc2]] exits non-zero. — [[51187fe6ff3b]], [[46cbd1beeeef]]
-- run `spex upgrade --force`; assert an unknown flag error and that the stub records no invocation. — [[e01ed1407fe9]], [[51de1b29ff91]]
-- run [[766b86a25cc2]] from the `dev` build; assert the stub's argv carries no current-version argument. — [[b54ed4beebda]]
-- run `spex --help`; assert it lists `upgrade`. — [[85ac1206365d]], [[a0584ee7aa56]]
+- Run bare `spex upgrade` from the build with a stamped version; in the argv the stub captured, read the mode and the current-version argument, compare the target with the running binary's path with symlinks evaluated, and look in the captured environment for a version pin. — [[7893a14df118]], [[ac5d8cde773d]], [[e8e51fd4514a]]
+- Run `spex upgrade --version vX.Y.Z --check`, a pinned check; look for the version in the environment and in the argv the stub captured, and for the check flag in the argv. — [[7fcc47120dc4]], [[4e40a228f7b0]], [[34fcf1c8a39d]]
+- Run `spex upgrade --rollback` alone; look for the flag in the argv the stub captured. — [[4e40a228f7b0]]
+- Run `spex upgrade --rollback` with `--version`, with `--check` and with `--dry-run`; read what each run prints, and look whether the stub captured an invocation. — [[7fe4a32c3390]], [[28d46f9bbadd]]
+- Run `spex upgrade` with `--check` and with `--dry-run`; compare the field that each flag sets. — [[34fcf1c8a39d]]
+- With a latest release older than the installed one, run the same two reports; read what the command says of it and the exit status. — [[0e69e9838a2d]]
+- Let the stub refuse with a forward-only refusal; read the exit status of the command. — [[d9b24369710f]]
+- Run `spex upgrade --force`; read what the command prints, and look whether the stub captured an invocation. — [[d3804ad23204]], [[82e08cc6babf]]
+- Run `spex upgrade` from the `dev` build; look in the argv the stub captured for a current-version argument. — [[ac5d8cde773d]]
+- Run `spex --help`; look for `upgrade` among the subcommands registered on the root command that it lists. — [[8da4fc5eb04f]], [[ec25e7008733]], [[626c964da524]]

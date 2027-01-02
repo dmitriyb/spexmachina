@@ -2,79 +2,94 @@
 
 ## Responsibilities
 
-- [[01c2e2ef20cb]]
-- [[fcbde30124b4]]
-- [[76c31e10f03a]]
-- [[cb935b06e44b]]
-- [[fabb6d516f26]]
-- [[381eea512a43]]
-- [[c35eb3969c39]]
-- [[bb39d1ad8b8f]]
-- [[c4f0db132bd9]]
-- [[c87b077281a8]]
+- [[ae226bc5ef18]]
+
+### Composition
+
+- [[82fd8373a621]]
+- [[b256527e3e48]]
+- [[b41e66eea94d]]
+- [[1bf69c192049]]
+- [[dff0d06c879f]]
+- [[656a3bb0cc7c]]
+- [[c4df44029dfb]]
+- [[58b6eb71a04a]]
+- [[94d59d852845]]
+
+### Golden document
+
+- [[fe98d5a1ca77]]
+- [[d6f18ec3999b]]
+
+### Two requirement definitions
+
+- [[e9083a58f620]]
+- [[1207be820f36]]
+- [[cd46d31ccbb4]]
+
+## Interface
 
 ### Structure
 
-- [[9d2466e0aa03]]
-- [[b8fe7e8c7cf0]]
-- [[d6c7fdb2982d]]
-- [[6f3ed5ed3e43]]
-- [[11c505691b38]]
-- [[7a164bbed1da]]
-- [[c1965669dfe5]]
-- [[1460a65acee6]]
-- [[ee6570567286]]
-- [[0fe068f49138]]
-- [[ee933984de5e]]
-- [[cec13c09923a]]
-- [[4c0a530c311a]]
-- [[d8dbe073605c]]
-- [[1cbfb5001c0b]]
+- [[975da05adff8]]
+- [[fa71df957b1a]]
+- [[6c535afb4194]]
+- [[b4c299fab9bb]]
+- [[b3c0715ecdf6]]
 
-### Project Units
+### Requirements
 
-- [[c38cde0dba2c]]
-- [[fbf23f46858a]]
-- [[df792d16da2f]]
-- [[b14d03ca2901]]
-- [[5c7681fd9285]]
-- [[5d856b32f3d7]]
-- [[c8e6ec608caf]]
-- [[305f9ad5d91b]]
+- [[df8b1d7d4213]]
+- [[22b422371a9d]]
+- [[23fccb0476dd]]
+- [[fedaf43b3d04]]
+- [[bac3c2099c55]]
+- [[ed1bad5da545]]
+- [[b4ce7a00b66c]]
+- [[2517ae654491]]
+- [[a8190315eff5]]
+- [[6a92776dcccd]]
+- [[4a94d584c35d]]
 
-### Golden Record
+### Modules
 
-- [[751edcee265d]]
-- [[7a4d474d8685]]
-- [[1130ac1b8000]]
-- [[1807e2dbb5d5]]
-- [[03dfa02a825c]]
+- [[c02e200b153d]]
 
-### Edge Types
+### Format version
 
-- [[a9d078fe13d8]]
-- [[362b78d784a4]]
-- [[b5119ef8ac24]]
+- [[8be22f46b718]]
+- [[a53c713a3223]]
+- [[66bcf16e6469]]
+- [[41f5b24f52ef]]
+- [[ac3e684b5cbe]]
+- [[b217bd074701]]
+- [[e1c81bb9e222]]
 
-### Sections and Coupled Modules
+### Project units
 
-- [[2345548736af]]
-- [[a3af0091895c]]
-- [[70b6c5dc1da5]]
-- [[083c507a9a49]]
-- [[9c5de77c3856]]
-- [[ead9e2b9a08d]]
+- [[94d6cb6d0e79]]
+- [[f7824c123646]]
+- [[21447b74a20c]]
+- [[342516d95a8a]]
+- [[898ea049fa37]]
+- [[f0e05a4d7849]]
 
-#### `section.schema.json` Convention
+### Ids and identity strings
 
-- [[96cbf738c5be]]
-- [[6b9563a64630]]
+- [[509d2158eabe]]
+- [[82222f1b1a50]]
+- [[7d360ddc17d7]]
+- [[6aa05dec9015]]
+- [[404f20841d47]]
+- [[054a0723505c]]
+- [[8686b22aee95]]
+- [[2b5d91737b2f]]
 
-### Design Rationale
+### Sections and coupled modules
 
-- [[d3877a416f4d]]
-- [[7df910f2c859]]
-- [[92c790dd398d]]
-- [[537af64a6f4f]]
-- [[0919d69d847c]]
-- [[256767c9ea46]]
+- [[904a7f6a8eaa]]
+- [[f6c28cf4d26a]]
+- [[86eeab5b558f]]
+- [[9f76be0364c0]]
+- [[fa4f2201e3c0]]
+- [[71532bf6c5fb]]

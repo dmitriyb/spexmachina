@@ -2,45 +2,29 @@
 
 ## Setup
 
-- [[9557fdcccca9]]
-- [[b419ee32c71d]]
-- [[063b5c36aa26]]
+- [[8e29582a70e7]]
+- [[88b388dc7c21]]
+- [[1a9494a2995c]]
 
-### Cases — artifacts
+## Scenarios
 
-- [[74400ae7a795]]
-- [[988ca85c61a8]]
-- [[309684526044]]
-- [[750a2d48b0be]]
-- [[6b61b3de841f]]
-- [[2d6a6395d755]]
-- [[c8003fcac93b]]
-- [[f7676a87bcba]]
-- [[8a98314dfd9e]]
-- [[cef646af676f]]
-- [[5b68c278e1e3]]
-- [[5448b0df832d]]
-- [[b879a680787e]]
-- [[292fd81a7de2]]
-- [[e98324b8a4d2]]
-- [[f66d9072b949]]
-- [[e534afcebce9]]
-- [[5b05ec17ab22]]
+### Artifacts
 
-### Cases — manifest
+- Push the tag, count the releases that it triggers, and list the archives of the release with their names. — [[ccb82121d430]], [[e699eb2f1029]], [[948dd4d85782]]
+- Run [[283080bfd0cd]] with the binary of each archive and compare the output with the version of the tag, the release commit and the build date. — [[90b555fe14f6]]
+- Build the same tag twice and compare the binaries byte for byte. — [[f65933ad46a3]], [[dcc2c9f00696]]
+- Verify each archive against the release-signing public key with the SSHSIG file-namespace check, then flip a byte in the archive and run the same check again, which now fails. — [[14e9a8e500d5]]
+- Recompute the sha256 sums of the archives independently and compare them with the consolidated checksum file, then look for the per-artifact checksum file of each archive. — [[e797c5ca9973]]
+- Verify the SLSA build-provenance attestation of each archive against the repository and the commit of the tag. — [[5b3c54140e96]]
 
-- [[974ebdb31cb7]]
-- [[9c7d9185a87f]]
-- [[317cb9f2cf7a]]
-- [[00d3df95eeab]]
-- [[4f013f1c62cd]]
-- [[0b7ff0ef243f]]
-- [[1b15a1805af3]]
-- [[7e441b76b872]]
-- [[23b905bc76a3]]
-- [[465010daa8a7]]
+### Manifest
+
+- Take the manifest from the release and compare its entries with the list of the four published archives, looking also for the intermediate per-target directories of `goreleaser` and for the metadata file. — [[d5e1f2a70d08]], [[dafc6fee34c7]]
+- Recompute the sha256 and the size of each archive from the downloaded bytes and compare them with the values of its manifest entry, also where the bookkeeping of `goreleaser` agrees with the manifest. — [[995ceb7c8c83]], [[82e897c52801]]
+- Read from the manifest the tool, the tag-derived version, the commit, the build date and the schema version. — [[8fbdb09e828b]], [[25ee1d1ef02b]]
+- Resolve a single target, for example `darwin/arm64`, from the manifest alone and verify that one archive with the checksum obtained, the other three not being downloaded. — [[87226e51e91b]]
 
 ## Edge Cases
 
-- read the release's pre-release mark, the release configuration's setting for it and the status in the manifest built for the tag. — [[e3740d244270]], [[8c235147ebfa]]
-- make the signing step fail on a test tag and find no release published. — [[4b9e08907016]]
+- Publish a pre-release tag, then read the mark of the release on `github`, the setting for the mark in the release configuration, and the status in the manifest built for that tag. — [[63a6dc375ac4]], [[b88fe47888d3]]
+- Make the signing step fail, then look for a published release and for unsigned archives. — [[d942c8fc3115]]

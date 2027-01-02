@@ -2,75 +2,57 @@
 
 ## Setup
 
-- [[581d1ff744c4]]
-- [[466ab0e3c43a]]
-- [[4ef2b13aa01e]]
-- [[e78c53ec2d90]]
-- [[fe89fe23feff]]
-- [[2805c106a552]]
-- [[bc6d3a80908e]]
-- [[0a0b88cbcc5a]]
-- [[3dd551af7fc0]]
-- [[6cb0752e1095]]
-- [[6eadcedcb33a]]
-- [[0d333aecbe7c]]
-- [[6d81b5382dca]]
-- [[46cbd9e8ed70]]
-- [[0c9843d053e6]]
+- [[2d53b2a1ef16]]
+- [[899143bedf69]]
 
 ## Scenarios
 
-### Happy path: complete run
+### Complete run
 
-- `spex ingest --changeset changeset.json --receipts receipts.json` — [[3589714e50f8]]
-- Expected: exit 0; the [[c2674677ac57]] gains the batch's change events and receipts; the snapshot rewritten; stdout is a JSON summary with the counts, `snapshot_saved` true and status `complete`. — [[226682ee8b74]], [[a39075f43cbb]], [[39abe154c0b7]], [[e061ad32d440]]
+- On a complete pair of changeset and receipts, run `spex ingest --changeset changeset.json --receipts receipts.json`; read the exit status, [[c2674677ac57]] and the snapshot. — [[6f3d5670f939]], [[2f71472d41a4]], [[689a4dc05ea0]]
+- Compare stdout of the same run with the form `{"ok": N, "skipped": M, "errors": 0, "events_appended": …, "receipts_appended": …, "snapshot_saved": true, "status": "complete"}`. — [[3e4dd682fc2f]], [[224995e0ade4]], [[96d33ca74f80]]
 
 ### Partial run
 
-- `spex ingest --changeset partial/changeset.json --receipts partial/receipts.json` — [[3589714e50f8]]
-- Expected: exit 0; stdout summary has `snapshot_saved: false`; snapshot file unchanged on disk; the ok ops' lines appended, ahead of the snapshot. — [[39abe154c0b7]], [[5c88d83c1157]], [[f68edb74575f]], [[a02cfd2f8942]]
+- With a snapshot present beside the partial-status pair, run `spex ingest --changeset partial/changeset.json --receipts partial/receipts.json`; read the exit status and [[c2674677ac57]], compare the snapshot file on disk with its earlier bytes, and read `snapshot_saved` in the stdout summary. — [[6f3d5670f939]], [[689a4dc05ea0]], [[5196f7a1bbbd]], [[8780aad351ee]], [[96d33ca74f80]]
 
 ### Missing --changeset flag
 
-- `spex ingest --receipts x.json` — [[3589714e50f8]], [[11ebf7de15a4]]
-- Expected: exit 1; stderr names the missing `--changeset` flag. — [[11ebf7de15a4]]
+- In a `t.TempDir()` project that holds the receipts file `x.json`, with no `--changeset` value on the command line, run `spex ingest --receipts x.json`; read the exit status and stderr. — [[1c3cf4f1c47d]], [[74b89c537dfa]]
 
 ### Missing --receipts flag
 
-- Expected: exit 1; stderr names the missing `--receipts` flag. — [[dc56dc7262bc]]
+- In the same `t.TempDir()` project, now holding a changeset file and with no `--receipts` value on the command line, run the command with the changeset only; read the exit status and stderr. — [[1c3cf4f1c47d]], [[74b89c537dfa]]
 
-### Mismatched op_id references
+### Mismatched op id
 
-- Expected: exit 1; error `"ingest: receipt op_id <id> not in changeset"`. — [[644c1d418de3]], [[6a8676257e8a]]
+- Run the command on a receipts document that references an `op_id` not in the changeset; read the exit status and the error. — [[f3a8ab55d5c1]], [[1c3cf4f1c47d]], [[475eaa553963]]
 
 ### Missing op receipt
 
-- Expected: exit 1; error `"ingest: no receipt for op <id>"`. — [[3753f2d25b28]], [[6a8676257e8a]]
+- Run the command on a changeset with 5 ops and a receipts document that holds only 4 op entries, one missing; read the exit status and the error. — [[f3a8ab55d5c1]], [[1c3cf4f1c47d]], [[475eaa553963]]
 
-### Schema violation in `receipts.json`
+### Schema violation in the receipts
 
-- Expected: exit 1; a decoder error giving its location. — [[049dcc271f89]]
+- Run the command on a `receipts.json` that is malformed JSON or misses a required field; read the exit status and the error. — [[1c3cf4f1c47d]]
 
 ### Invariant failure
 
-- Expected: exit 2; stderr names the invariant and the offending op; the [[c2674677ac57]] on disk unchanged. — [[6e378f291594]], [[6ba82b8b032f]], [[9968becb3916]], [[6a8676257e8a]]
+- Run the command on a deliberately crafted pair of changeset and receipts whose ok create has no referent; read the exit status and stderr, and compare [[c2674677ac57]] on disk with its earlier bytes. — [[57e73107715d]], [[d62023c3ee97]], [[d69a2c805792]], [[62b89f81a6fd]]
 
-### Re-run idempotency
+### Re-run
 
-- Run ingest; run ingest again with the same inputs. — [[3589714e50f8]], [[59ce64658966]]
-- Expected: the second run exits 0 with the same `ok`, `skipped` and `errors` counts and `events_appended` and `receipts_appended` at 0; the [[c2674677ac57]] and the snapshot byte-identical after it. — [[17f6e1d707cc]], [[a39075f43cbb]], [[59ce64658966]]
+- Run ingest, then run it again with the same inputs; read the second exit status, compare `ok`, `skipped` and `errors` of the two summaries, read `events_appended` and `receipts_appended` of the second, and compare [[c2674677ac57]] byte for byte, and the snapshot with its `created_at` left out, before and after the second run. — [[47f12946e259]], [[6f3d5670f939]]
 
 ### Pre-flight refusal in both modes
 
-- With no `.spex/` at the resolved location: the not-a-spex-project exit, stderr naming `spex init`; neither pathway runs. — [[d18d28b2a010]]
-- With a [[c2674677ac57]] line that violates the [[65013bcc73e6]]: the same code in normal and refresh mode alike, stderr names `spex doctor`, the [[c2674677ac57]] untouched: the check runs before `--mode` forks, so neither mode's own reader is reached. — [[b55be7976ecf]], [[9df7fb439ba8]]
+- Run the command at a resolved location with no project state; read the exit status and stderr against the refusal that [[a9aa93774cc2]] gives a directory that was never initialised. — [[d777a58f3830]]
+- On a project whose [[c2674677ac57]] carries a line that violates [[65013bcc73e6]], run the command in normal mode and in refresh mode; read the exit status and stderr of each, and compare [[c2674677ac57]] with its earlier bytes. — [[a762d4d5be09]]
 
-### A v3 pair is refused at the version envelope
+### A v3 pair
 
-- `spex ingest --changeset <v3.json> --receipts <v1.json>` — [[3589714e50f8]], [[60b66f771e54]]
-- Expected: exit 1 from the command's pre-flight naming the version, before either mode runs; nothing appended, snapshot untouched. The pre-flight requires `version: 4` on the changeset and `version: 2` on the receipts. — [[5136ebb07b94]], [[60b66f771e54]], [[6a8676257e8a]]
+- Run `spex ingest --changeset <v3.json> --receipts <v1.json>`, where the changeset carries `"version": 3` with a dep in the v3 task-ref spelling and the receipts carry `"version": 1`; read the exit status and the error, and compare [[c2674677ac57]] and the snapshot with their earlier bytes: nothing is appended, and the snapshot is untouched. — [[db6810f34169]], [[1c3cf4f1c47d]]
 
 ### Unknown --mode value
 
-- `spex ingest --changeset <valid.json> --receipts <valid.json> --mode bogus`. — [[3589714e50f8]], [[083b884be4c1]]
-- Expected: exit 1; stderr is `ingest: --mode must be normal or refresh, got "bogus"`. The mode check runs after both artifacts load, so unreadable paths surface their own error first. — [[083b884be4c1]], [[cdf439788c89]]
+- With a valid changeset and a valid receipts file in the `t.TempDir()` project, run `spex ingest --changeset <valid.json> --receipts <valid.json> --mode bogus`; read the exit status and stderr. — [[1c3cf4f1c47d]], [[66e970a4d41b]]

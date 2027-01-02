@@ -2,216 +2,147 @@
 
 ## Setup
 
-- [[7c70f403846d]]
-- [[3fd883998626]]
-- [[a5837db5da9e]]
-- [[438da49a8fa1]]
-- [[5d72cc839b13]]
-- [[c87ca1fd5b48]]
-- [[2e50174b3e57]]
-- [[ebca27225f70]]
-- [[15ed184b61d0]]
-- [[ecb2ffa7d603]]
-- [[6a190ede1f6d]]
-- [[ada72da05272]]
-- [[d68c9c2cf8e7]]
-- [[7f5e7f8938f6]]
-- [[14cdd5f1670e]]
-- [[c8ae6477c140]]
-- [[43c02170d4a6]]
-- [[3a61720f57a1]]
-- [[c6701b4ddc25]]
-- [[662e606ba09b]]
-- [[4d417e4f1c44]]
-- [[29c0bbd94f1b]]
-- [[7fd0d5e989e5]]
-- [[8d3730172926]]
-- [[cdf22c1fdbb1]]
-- [[8eb6a957815c]]
-- [[7facf340dee6]]
-- [[bc399b2aa116]]
-- [[693946db3a94]]
-- [[d15f8ecf7404]]
-- [[f9842ab03b90]]
-- [[e712fbd0771e]]
-- [[0ee6f9e29f7b]]
-- [[c73e9504ce42]]
-- [[001998b11f48]]
-- [[e02ab3b4fb1a]]
-- [[d2b62b5efd3e]]
-
-### Fixtures
-
-- [[49e0ed16dfed]]
+- [[b31a223bb8bb]]
+- [[1c3fb2d6e439]]
+- [[0e2edb7cc667]]
+- [[90726140cc00]]
+- [[3f035f773c4e]]
+- [[56aa1ffeb288]]
+- [[2a88936cff6b]]
+- [[d4e3a884943d]]
+- [[df831acfbc84]]
 
 ## Scenarios
 
-### Canonical field order and version
+### Canonical schema and field order
 
-- [[bf4fcae2e7a6]]
-- [[d74c862ebaff]]
-- Build a changeset from a single-create action batch. — [[4c1146bb7287]]
-- Assert `"version": 4` at the top, `git_head` set to the fixed SHA, and on every op the field order `op_id`, `type`, `spec_node_kind`, `spec_node_id`, `spec_hash`, `idempotency`, `parent`, `deps`, `priority`, `title`, `body`, `target`, `labels`, `reason`. — [[d74c862ebaff]], [[2d59a6d77833]], [[bf4fcae2e7a6]]
-- Assert the single create's JSON carries no `spec_hash` key. — [[bf4fcae2e7a6]]
-- Run the same assertion over a batch carrying one create, one retarget and one close, and assert the retarget's `deps` are serialized before its `target`. — [[cfff4db4225b]], [[bf4fcae2e7a6]]
-- Assert each ref object's key names on the wire, `{"ref":"op","op_id":…}` and `{"ref":"task","task_id":…}`, and that no ref carries any further key. — [[861100c4e231]], [[25bab7ffda4f]], [[e1ee34a827a1]]
-- Assert the in-batch dep's key is `op_id` by name. — [[8caadc29e78d]]
-- Build the same inputs twice and assert byte-identical output. — [[c4466be79a4a]], [[fb25e2e603ab]]
+- [[9468bad3c316]]
+- [[56ab05026b11]]
+- [[b0d1e12778ee]]
+- [[1c967b5dd260]]
+- Build a changeset from a single-create action batch with the fixed `--git-head` SHA and the default profile's plan-relevant list, and read `version` at the top of the output and `git_head`. — [[283886bf2b34]]
+- Read the order of the fields on every op of that changeset. — [[33e23b0e436b]]
+- Look for a `spec_hash` key in the JSON of the single create. — [[56ab05026b11]]
+- Read the field order again over a batch with one create, one retarget and one close, and compare the places of `deps` and `target` in the retarget, because a retarget is where an order per kind would show itself. — [[33e23b0e436b]]
+- Read the key names of each ref object on the wire, of an op ref and of a task ref, and look for any further key on a ref, such as a `type` key, which would be a v3 shape leaking through. — [[647d8d77b349]]
+- Build twice from the same inputs and compare the bytes of the two outputs. — [[0e4cf248432e]], [[91e44164d4be]]
 
-### Proposal epic parents every non-epic create
+### Proposal epic as parent
 
-- [[b70aed82892e]]
-- Assert the first op is `type: create` with `spec_node_kind: proposal_epic` and `idempotency.label: "spex:<reg-head>:<slug>"`, and the two following creates' `parent` is `{"ref":"op","op_id":"<epic op_id>"}`. — [[b70aed82892e]], [[dd43e49665b6]], [[2202f77f9d64]], [[431df0828490]], [[f430f6f23aa3]], [[abc3289a64de]]
-- With the fold pairing an epic task with the registered event, assert no epic create is emitted and every create's parent is `{"ref":"task","task_id":"<epic task>"}`. — [[80b79be88788]], [[f711cad68d81]], [[b70aed82892e]], [[4ff5b9666326]], [[abc3289a64de]]
-- With the fold pairing an epic task and no registration at all, the legacy shape, assert the same parents and no error. — [[80b79be88788]], [[a1f655c3a65b]], [[e8a450bc9994]], [[f711cad68d81]]
-- With no epic pairing and no registration for the proposal, assert `Builder.Build()` returns an error naming the slug. — [[191964a8e3f8]]
-- Assert the first and last cases as a pair: they share an empty fold and differ only in the registration. — [[e8a450bc9994]]
+- [[b66272a58085]]
+- In every case of this scenario, build an action batch with one proposal, one component create and one `data_flow` create, and vary the fold's epic pairing and the proposal's registration. — [[db3dbdf7e188]]
+- With a registration that carries the proposal's `registered` event, `eid: "<reg-head>:<slug>"`, and a fold that pairs no epic task with that event, read the `type`, the `spec_node_kind` and the `idempotency.label` of the first op, and the `parent` of the two creates that follow. — [[a9fc14dbd10a]], [[0cb4d1c400cc]], [[1b6cc234ac9d]], [[b66272a58085]], [[ec7d4a665425]], [[647d8d77b349]]
+- With a fold that already pairs an epic task with the registered event, look for an epic create and read every create's `parent`. — [[c344c64fb85f]], [[647d8d77b349]]
+- With a fold that pairs an epic task and no registration at all, the shape of a legacy epic, read every create's `parent` and check whether an error is raised. — [[404bced9bff9]], [[c344c64fb85f]], [[e7cf42d6887c]], [[647d8d77b349]]
+- With no epic pairing in the fold and no registration for the proposal, read what `Builder.Build()` returns. — [[9f0b73b67e1e]]
+- Assert the first and the last of these cases as a pair, because they share an empty fold and differ only in the registration. — [[404bced9bff9]], [[ecf55e60c1a5]]
 
 ### In-batch dep chain
 
-- [[d5a14d633be9]]
-- A's create has empty `deps`. — [[d5a14d633be9]]
-- B's create has `deps: [{"ref":"op","op_id":"<A op>"}]`. — [[d5a14d633be9]]
-- C's create has `deps: [{"ref":"op","op_id":"<B op>"}]`. — [[d5a14d633be9]]
-- no layer edge joins them, the batch holding components only. — [[997bcd15ff27]]
+- Build a batch of three new components A, B and C, where B uses A and C uses B, each with its [[bf846c9f1f6b]] collected, and compare the `deps` of the creates with an empty list for A, `[{"ref":"op","op_id":"<A op>"}]` for B and `[{"ref":"op","op_id":"<B op>"}]` for C. The batch holds components only, so no layer edge joins the creates beside the spec graph's own deps. — [[5db3235c0c39]], [[b50ba6560e08]], [[b9bc9617fd5b]]
 
 ### Layer edges in the profile's order
 
-- [[fdf761c0c788]]
-- the file order is the epic, then F1 and F2 (lex order), then A, B, C, then T. — [[f430f6f23aa3]]
-- F1 and F2 carry no deps. — [[3f6c639cd1b1]], [[b0c630a729b3]]
-- A's `deps` is exactly `[{"ref":"op","op_id":"<F1>"}, {"ref":"op","op_id":"<F2>"}]`, F1 once; B's is F1, F2, A; C's is F1, F2. — [[c29f31bc69e9]], [[fdf761c0c788]]
-- T's `deps` is A, B, C as `ref:op` and names neither flow. — [[fdf761c0c788]]
-- Rerun with F1 and F2 removed from the batch and assert A, B and C carry spec-graph deps alone while T still carries A, B, C. — [[fdf761c0c788]], [[3f6c639cd1b1]]
-- Rerun under a profile whose plan-relevant list reads `component, data_flow, test_section` and assert `Build()` returns an error naming A and F1. — [[f67213ba74ee]], [[0b5408279790]]
-- Rerun under a profile that appends an `endpoint` type to the list, with one `endpoint` create E in the batch, and assert E is emitted last among the non-cleanup creates with `spec_node_kind: "endpoint"` and deps naming T as `ref:op`; then strike `endpoint` from the list, keep the create, and assert `Build()` errors naming the kind. — [[48567ebfba41]], [[57deb589e08f]], [[a706d16040c6]], [[01a56ae34889]]
+- [[b9bc9617fd5b]]
+- Under the default profile, build a batch of the proposal epic create, two `data_flow` creates F1 and F2, named in their lexical order, three component creates A, B and C, where B uses A and only A appears in the `uses` of F1, and one multi-component `test_section` create T that describes B, and compare the file order with the sequence epic, F1, F2, A, B, C, T. — [[0cb4d1c400cc]], [[a2e8e2a28706]], [[9fd7d7a854d0]]
+- Read the `deps` of F1 and F2 for any entry at all. — [[b9bc9617fd5b]]
+- Compare the `deps` of A, B and C with the exact lists: `[{"ref":"op","op_id":"<F1>"}, {"ref":"op","op_id":"<F2>"}]` for A, F1, F2, A for B, and F1, F2 for C; in A's list count the entries for F1, which the add-on and the layer edge both name. — [[cefc7239381c]], [[638c770892d2]], [[ce86aa05f6c9]]
+- Look in the `deps` of T, which describes B, for a `ref:op` to each of A, B, C, F1 and F2. — [[cefc7239381c]]
+- Rerun with F1 and F2 removed from the batch, and read the `deps` of A, B, C and T once more. — [[cefc7239381c]], [[b9bc9617fd5b]]
+- Rerun under a profile whose plan-relevant list reads `component, data_flow, test_section`, so that A, which the add-on makes depend on F1, sits in an earlier layer than F1, and read the error of `Build()` for the names A and F1. — [[f044f14d66a7]]
 
 ### Live-task dep
 
-- [[bedcee517e80]]
-- Assert X's create has `deps: [{"ref":"task","task_id":"<Y's task>"}]`; repeat with the task listed as `in_progress` and assert the same ref. — [[bedcee517e80]]
+- Build a new component X that uses an existing component Y, whose fold entry pairs it with a task that the task-state artifact lists as `open`, and read the one ref in the `deps` of X's create, its `task_id` against `<Y's task>`; repeat with the task listed as `in_progress` and compare the two refs. — [[5db3235c0c39]], [[647d8d77b349]]
 
 ### Finished-task dep
 
-- [[96f049f7bd95]]
-- Assert X's `deps` is empty. — [[96f049f7bd95]]
-- Seed no `task_closed` event for the task. — [[c4184919f2c1]]
+- Build a new component X that uses Y, whose fold entry pairs it with a task that the task-state artifact does not list, with no `task_closed` line for the task in the fixture's [[c2674677ac57]], and read the `deps` of X. — [[5db3235c0c39]]
 
 ### Unresolvable dep
 
-- [[42ae5ab1bf28]]
-- Assert `Builder.Build()` returns an error naming Z. — [[42ae5ab1bf28]], [[2361be2aa3b5]], [[a1438915294d]], [[b724352b3ad9]], [[99f702ffc897]]
+- Build a new component X that uses a spec node Z with no in-batch op and no fold entry, and read the error of `Builder.Build()` for the name of Z. — [[5db3235c0c39]], [[647d8d77b349]]
 
-### Retarget op
+### Retarget op shape
 
-- [[35810a3e3580]]
-
-#### Assert the resulting op carries
-
-- `type: "retarget"`. — [[fe4b27907f47]]
-- X's identity hash. — [[6c5ba22ce5b9]], [[9cc904da84e0]]
-- X's new content hash. — [[6c5ba22ce5b9]], [[bdb39ea6814a]]
-- `deps`: the two recomputed refs, one `ref:op` and one `ref:task`. — [[a16213088be5]], [[861100c4e231]]
-- `target: {"ref":"task","task_id":"spexmachina-hun"}`, serialized after `deps`. — [[6c5ba22ce5b9]], [[7efe6181e066]], [[cfff4db4225b]]
-- `labels: ["spex:<git_head>:<its op_id>"]` and no `idempotency` field. — [[309b991dce89]], [[7cb6babb37c0]], [[5c1474d430e2]], [[9948beb9f2be]], [[741bfa63c47b]], [[b8e4485b035a]]
-- no `parent`, no `priority`, no `body`. — [[eeeb10b91184]], [[bf8ee6e365b4]]
-- Build two retargets in one batch and assert their labels differ. — [[9948beb9f2be]]
-- Build a batch of only retargets with the fold already pairing an epic and assert it emits no close op and no epic op. — [[f6c52599965a]], [[f711cad68d81]]
+- Build a retarget action for component X, whose open task is `spexmachina-hun` and whose recomputed [[bf846c9f1f6b]] name one in-batch create and one live task that the fold pairs, and read the op's `type`, its `spec_node_id` and `spec_hash` against the two hashes of X, the shapes of its two `deps`, its `target` and its `labels`. — [[935f6a6b8cbe]], [[4f448db0f150]], [[5db3235c0c39]]
+- Look in the same op for the fields `idempotency` and `body`. — [[983742851c6c]], [[3df35167b575]]
+- Build a batch of only retargets with a fold that already pairs an epic, and look for a close op and for an epic op. — [[d26dfe3a8733]], [[c344c64fb85f]]
 
 ### Absorbed array
 
-- [[c205cc8b163c]]
-- no op in `ops` names N, and no absorb rule was consulted. — [[3c61ec5cdd04]], [[a339f5ab7e86]]
-- the top-level `absorbed` array carries N's entry verbatim: node, before hash, after hash, reason R, in canonical field order. — [[6be251807cbc]], [[c205cc8b163c]], [[7355a7f6edc9]]
-- with no absorbed entries the `absorbed` key is an empty array (or omitted: assert whichever the canonical form fixes), and byte-identical output still holds. — [[c4466be79a4a]]
+- Build with one composed absorbed entry for node N, with the reason R, alongside an unrelated action batch that holds no action for N, and look in `ops` for an op that names N. — [[c02a5ef417fc]], [[542e14de5ce0]]
+- Compare N's entry in the `absorbed` array, the reason R included, verbatim with the entry that was given, and read the order of its fields. — [[383d8eb257ab]], [[542e14de5ce0]], [[9468bad3c316]]
+- Build twice with no absorbed entries, read whether the `absorbed` key is an empty array or omitted, asserting whichever the canonical form fixes, and compare the bytes of the two outputs. — [[283886bf2b34]], [[0e4cf248432e]]
 
-### Priority
+### Priority propagation
 
-- [[73b5c28822ef]]
-- Assert the create op's `priority` is `1`. — [[73b5c28822ef]], [[2bd276dbc1a5]]
-- Assert `priority` is `plan.FallbackPriority`. — [[4ed3f64d9f37]], [[54a1d8256f8d]]
-- Assert `priority` is `2`. — [[73b5c28822ef]], [[4ed3f64d9f37]]
+- In every case of this scenario, build create actions for components whose `implements` edges reach the module requirements that the case names; first, for a component that implements two module requirements whose project requirements have the priorities `2` and `1`, read the create op's `priority` against `1`. — [[806f87442fcb]], [[15b65957eb8c]]
+- For the case in which no entry is reachable, build a component that implements a module requirement with no priority chain, no `preq_id` being found upstream, and read the `priority` against the documented fallback, `plan.FallbackPriority`. — [[da181f286870]]
+- Build a component that implements three requirements, one of them broken, its `preq_id` naming no project requirement, and the other two resolving to `2` and `4`, and read the `priority` against `2`. — [[da181f286870]], [[806f87442fcb]]
 
-### Modified node's plain create and no lineage
+### Modified node's create without lineage
 
-- [[8eb6a957815c]]
-- [[3c22102087e1]]
-- the changeset carries no close op, and `spexmachina-abc` is named nowhere in the document. — [[12ff59a8d207]], [[8c5f403d518f]], [[f6c52599965a]]
-- the create op's `deps` carries only what Q's spec-graph edges resolve to, with no `{"ref":"task","task_id":"spexmachina-abc"}` entry, typed or otherwise. — [[a7a0de572d6f]], [[3c22102087e1]], [[2766cf5a80ae]]
-- the create op's `idempotency.label` is `spex:<git_head>:<its op_id>`, with an empty fold as well as a populated one. — [[7cb6babb37c0]], [[0e38ddc26373]], [[96c20fe04abb]], [[e930a9dea7ac]], [[741bfa63c47b]], [[309b991dce89]], [[709341971020]]
-- Rerun the fixture with the pairing's task listed as open and assert a single retarget op, again with no close and no lineage dep. — [[87e3c894b772]], [[bf8ee6e365b4]], [[35810a3e3580]], [[f6c52599965a]], [[12ff59a8d207]], [[3c22102087e1]]
-- Both runs check no lineage in the tracker and history in the event chain. — [[3c22102087e1]], [[9bdb657af1e1]]
+- [[d0b425d5c9f2]]
+- Build from the plain create that [[8aa1ab5ac102]] emitted for a modified component Q, whose fold pairing names the task `spexmachina-abc`, absent from the task-state artifact, and look for any close op in the changeset and for `spexmachina-abc` anywhere in the document. — [[aa4b018d0474]], [[c89dc67446d2]]
+- Read the `deps` of Q's create against what Q's spec-graph edges resolve to, and look there for a `{"ref":"task","task_id":"spexmachina-abc"}` entry, typed or otherwise. — [[c89dc67446d2]]
+- Build with an empty fold as well as with a populated one, with nothing in the fixture seeded for it, and read the `idempotency.label` of Q's create in both builds. — [[d0b425d5c9f2]], [[ec7d4a665425]], [[6e9e4caa9c42]]
+- Rerun the fixture with the pairing's task listed as `open`, count the retarget ops, and look for a close op and for a lineage dep. — [[d26dfe3a8733]], [[c89dc67446d2]]
 
 ### Cleanup create
 
-- [[ec49fb51da39]]
+- [[478bff2ac06b]]
+- Build from an action with the reason `Code cleanup: m/X` and the spec node id `abc123def456`, from a removed node whose task the task-state artifact does not list, and read the `spec_node_kind` and the `title` of the resulting create op. — [[ab2daa30e37d]], [[58974435ddeb]]
+- Read the `deps` of the cleanup op in a batch that holds this one cleanup action and nothing else, so that the fixture has nothing else for the layer edges to name; the scenario of the cleanup layer covers those edges. — [[807810d95869]], [[c89dc67446d2]], [[7089bb4610bb]]
+- Look for a `labels` key on the cleanup op, and anywhere in the changeset for a close op that names the removed node. — [[4f448db0f150]], [[af4643f53f57]]
+- Read the `idempotency.label` of the cleanup op. — [[a1cac7fb539b]], [[6e9e4caa9c42]]
+- Read the `priority` of the cleanup op against `plan.FallbackPriority`. — [[807810d95869]]
 
-#### Assert the resulting create op carries
+### Cleanup layer
 
-- `spec_node_kind: "cleanup"`. — [[ec49fb51da39]]
-- `title: "Code cleanup: m/X"`, the reason verbatim and not the `"<module>: <node>"` form. — [[b1f7819aa163]], [[fafe85a66c0d]], [[134e444069fa]]
-- `deps` empty, and in any batch nothing naming the finished task; the "Cleanup layer" scenario below covers the layer edges. — [[a7a0de572d6f]], [[96f049f7bd95]]
-- no `labels` key. — [[b95be88e0473]], [[5c1474d430e2]], [[32a5eddf3c82]]
-- `idempotency.label: "spex:<git_head>:<its own op_id>"`, the event its `task_created` references. — [[4b99d2ee5948]], [[c229d9896245]], [[9948beb9f2be]], [[0e38ddc26373]], [[a35a4ba6f3fe]]
-- no close op naming the removed node anywhere in the changeset. — [[8c5f403d518f]], [[12ff59a8d207]]
-- `priority: 3` (`plan.FallbackPriority`). — [[2e1c20cdbdce]]
+- Build a batch of the proposal epic create, two component creates, one multi-component `test_section` create T, one retarget of the open task `spexmachina-hun` and two cleanup actions, `Code cleanup: m/X` and `Code cleanup: m/Y`, and read the place of the two cleanup ops among the creates and their order. — [[0cb4d1c400cc]], [[9fd7d7a854d0]]
+- Read the `deps` of each cleanup against exactly `[{"ref":"op","op_id":"<T>"}, {"ref":"task","task_id":"spexmachina-hun"}]`; in this batch the `test_section` layer alone stands directly before the cleanups, and the components are two layers back. — [[cefc7239381c]], [[0612ae94e66d]], [[807810d95869]]
+- Look in the `deps` of each cleanup for the other one: neither names the other, because cleanups delete independently. — [[807810d95869]]
+- Rerun with T removed, which leaves the `test_section` layer empty, and read which creates the `deps` of each cleanup now name. — [[cefc7239381c]], [[807810d95869]]
 
-### Cleanup layer after the previous layer
+### Cleanup create for a prior-batch removal
 
-- [[511717c6db6c]]
-- the two cleanup ops are the last creates, their order decided by the lex tiebreak on `spec_node_id`. — [[431df0828490]], [[ff800b84f4c9]]
-- each cleanup's `deps` is exactly `[{"ref":"op","op_id":"<T>"}, {"ref":"task","task_id":"spexmachina-hun"}]`. — [[fdf761c0c788]], [[511717c6db6c]]
-- neither cleanup names the other. — [[fdf761c0c788]]
-- Rerun with T removed and assert each cleanup names the two component creates instead. — [[fdf761c0c788]]
-- Rerun with a batch holding one cleanup action and nothing else, and assert its `deps` is empty. — [[996f23ca1a92]], [[e773fb1c1072]], [[a7a0de572d6f]], [[96f049f7bd95]]
+- [[a6afe491e246]]
+- Build with a [[c2674677ac57]] whose latest change event for the node is a `removed` event with the eid `E1`, from an earlier run whose cleanup errored, and with a batch that carries the cleanup create again, and read the eid in the cleanup op's `idempotency.label`. — [[a1cac7fb539b]], [[a6afe491e246]]
+- Look in the `deps` of this cleanup op, which is the whole batch, for the finished task and for any other entry, and read its `priority` against `plan.FallbackPriority`. — [[c89dc67446d2]], [[807810d95869]]
+- Vary the fixture so that the `removed` event `E1` is followed by an `added` event, the node having been re-added and now being removed a second time, and compare the eid in the label with `E1` and with `<git_head>:<op_id>` of this op. — [[a1cac7fb539b]]
 
-### Prior-batch removal
+### Op ids across a batch of every kind
 
-- [[bfaa52f06d89]]
-- Assert the cleanup op's `idempotency.label` is `spex:E1`, read from the fold. — [[bfaa52f06d89]], [[a35a4ba6f3fe]], [[0e38ddc26373]]
-- `deps` names nothing for the finished task. — [[a7a0de572d6f]], [[96f049f7bd95]]
-- `priority: 3` (`plan.FallbackPriority`). — [[2e1c20cdbdce]], [[4ed3f64d9f37]], [[54a1d8256f8d]]
-- Vary the fixture so the node's `removed` event `E1` is followed by an `added` event, the node now removed a second time, and assert the label is this op's own `spex:<git_head>:<op_id>`, not `spex:E1`. — [[a35a4ba6f3fe]], [[4b99d2ee5948]], [[bfaa52f06d89]]
+- Build one batch that carries together a component create and a `data_flow` create, one cleanup create for a removed node whose task is finished, one retarget, and two closes, a removal close for a node whose task is open and a fold-back close on a live `test_section`, and read the `op_id` of every op, that of the proposal epic included when one is emitted. — [[0ea6e6590804]]
+- Look for two op ids of the batch that collide. — [[93720ba05b22]]
+- Read the file order of the creates, the retargets and the closes, and the layers among the creates. — [[6bbf642238c6]], [[0cb4d1c400cc]]
+- Add a second component create to the batch, rebuild, and compare the `op_id` of every op already present byte for byte. — [[f91f8031aa75]], [[e742bb86e378]]
+- Compare the op id embedded in the cleanup create's `idempotency.label` with the cleanup op's own `op_id` as read out of the emitted document, and look for a close op's id in every label of the document. — [[a1cac7fb539b]], [[759177a526f9]]
 
-### Op ids across a batch mixing every kind
+### Byte-identical output across runs
 
-- [[7e8415932471]]
-- Assert every op_id is `op-<kind>-<key>`: `op-component-<hash>` and `op-data_flow-<hash>` for the conventional creates, `op-cleanup-<hash>` for the cleanup, `op-retarget-<hash>` for the retarget, `op-close-<task_id>` for each close, and `op-proposal_epic-<proposal ref>` for the epic when one is emitted, and that no two ids collide. — [[7e8415932471]], [[4bf61ab6d93c]]
-- Assert the file order is creates, then retargets, then closes, the creates layered. — [[39e24800f042]]
-- Add a second component create to the batch and rebuild, and assert every op already present keeps its op_id byte for byte. — [[9125121885b6]], [[741bfa63c47b]]
-- Assert the cleanup create's `idempotency.label` embeds the cleanup op's own `op_id` as read out of the emitted document, and that no label anywhere in the document embeds a close op's id. — [[9948beb9f2be]], [[4b99d2ee5948]], [[96c20fe04abb]], [[e930a9dea7ac]]
+- Run [[b5bbdc05f7ef]], [[659abe167891]], [[6efd7f8ebdb2]] and [[4c1146bb7287]] together, the builder twice in two separate processes, on an identical action batch of several creates with at least one in-batch dep, one live-task dep and one retarget, an identical [[c2674677ac57]], an identical spec graph and an identical `--git-head`, and compare the SHA-256 of the first and the second `changeset.json`; a single byte of difference would indicate leaked nondeterminism, such as map iteration, an unordered set or a time-based field. — [[0e4cf248432e]], [[91e44164d4be]]
+- Read the `idempotency.label` of each create, the node-bearing creates' and the epic's, and the entry in the retarget's `labels`. — [[ec7d4a665425]], [[d0b425d5c9f2]], [[6e9e4caa9c42]], [[b66272a58085]], [[4f448db0f150]]
+- Read the ref shape in each op's `deps`, and check the order of the ops for topological validity and for the lexical tiebreak. — [[5db3235c0c39]], [[f5a28ea488e3]], [[9fd7d7a854d0]]
 
-### Byte-identical output through all four components
+### Dep classification round trip
 
-- **Exercised together**: RefResolver; topological sorter; idempotency labeler; changeset builder. — [[b79bf9d58e34]], [[861100c4e231]], [[b70aed82892e]], [[32659449120a]], [[431df0828490]], [[89c1b340f844]], [[ff800b84f4c9]], [[1aa73828138f]], [[45e6ed00f138]], [[bf4fcae2e7a6]], [[5a775da01f8a]]
-- the first and second `changeset.json` outputs are byte-identical, SHA-256 equal. — [[c4466be79a4a]], [[fb25e2e603ab]]
-- each create's `idempotency.label` is `spex:<eid>` of its referent event, `<git_head>:<its own op_id>` for node-bearing creates and the registered event's eid for the epic, and the retarget's `labels` entry follows the same derivation. — [[0e38ddc26373]], [[96c20fe04abb]], [[e930a9dea7ac]], [[7cb6babb37c0]], [[309b991dce89]], [[5c1474d430e2]], [[741bfa63c47b]], [[9948beb9f2be]], [[a35a4ba6f3fe]], [[4b99d2ee5948]], [[32a5eddf3c82]], [[2202f77f9d64]], [[d2b62b5efd3e]], [[30ee10dbb49a]], [[b8e4485b035a]]
-- each op's `deps` carries the expected ref shape. — [[861100c4e231]]
-- each op appears in topologically valid order with the lex tiebreak respected. — [[32659449120a]], [[ff800b84f4c9]], [[fb25e2e603ab]], [[07e1895deb17]]
+- Send through `Builder.Build()` an action batch of several creates whose deps exercise both live code paths, in-batch (`ref:op`) and live-task (`ref:task`), plus one dep constructed to be unresolvable, read the error for the `spec_node_id` of that dep, and look for a partial changeset. — [[5db3235c0c39]], [[b714b9e1f39e]]
+- Remove the unresolvable dep, build again, read the `deps` array of the dependent create for exactly the two ref shapes and the fields of each, and look for a shape that was flattened or coerced; compare the places of the in-batch predecessor op and its dependent in the changeset. — [[647d8d77b349]], [[f5a28ea488e3]]
 
-### Dep classification through `Builder.Build()`
+### Cycle detection
 
-- **Exercised together**: RefResolver classifies, topological sorter orders, changeset builder composes or refuses. — [[32659449120a]], [[45e6ed00f138]]
-- with the unresolvable dep removed: the dependent create's `deps` array contains exactly the two ref shapes, each with its fields, and the in-batch predecessor op appears earlier in the changeset than its dependent. — [[861100c4e231]], [[32659449120a]]
-- with the unresolvable dep present: `Builder.Build()` errors naming the spec_node_id, and no partial changeset is written. — [[42ae5ab1bf28]], [[2361be2aa3b5]], [[a1438915294d]], [[249cd37778e3]]
-
-### Cycle through `Builder.Build()`
-
-- [[a3887928e12b]]
-- **Exercised together**: RefResolver classifies both deps as `ref:op`, topological sorter runs Kahn's algorithm over them, changeset builder propagates its error. — [[89c1b340f844]], [[4931160bb544]], [[a3887928e12b]]
-- `Builder.Build()` returns a non-nil error naming both spec_node_ids in the cycle. — [[a3887928e12b]], [[10e04b30f570]]
-- no partial `changeset.json` is written. — [[249cd37778e3]], [[c3505d7908b7]], [[6de6fa940292]]
+- Build an action batch with an in-batch dep cycle, fabricated for the test, in which the [[bf846c9f1f6b]] of A include B and those of B include A, both deps being ones that [[b5bbdc05f7ef]] classifies as `ref:op`; read the error of `Builder.Build()`, and look for a partial `changeset.json`. — [[48f83a954832]], [[f051bfdff889]], [[b714b9e1f39e]]
 
 ### Kind and layer from the profile
 
-- [[eb406756cf44]]
-- **Exercised together**: changeset builder, topological sorter, the profile. — [[57deb589e08f]], [[fdf761c0c788]], [[431df0828490]], [[eb406756cf44]], [[c935d2e70521]], [[6042c5261bb0]]
-- under the default profile, every op's `spec_node_kind` is one of the default vocabulary, and the layers run data_flow, component, test_section. — [[431df0828490]], [[12ecc2485c89]], [[36ce51fc5717]], [[50a6d061241d]]
-- under the extended profile, `Build()` succeeds: the `endpoint` create is emitted with `spec_node_kind: "endpoint"`, last among the non-cleanup creates, its deps naming every test_section create as `ref:op`. — [[48567ebfba41]], [[57deb589e08f]], [[40200b2924a7]]
-- under the extended profile with `endpoint` struck from the list but the create still in the batch, `Build()` returns an error naming the kind and writes no changeset. — [[01a56ae34889]], [[a706d16040c6]], [[8eb6a957815c]], [[33200ffc645a]], [[249cd37778e3]]
+- Build an action batch with one create per plan-relevant node type under the default profile, and read every op's `spec_node_kind` against the default vocabulary and the order of the layers. — [[1b6cc234ac9d]], [[0cb4d1c400cc]], [[a2e8e2a28706]]
+- Build the batch once more under a profile that declares an additional plan-relevant `endpoint` type, appended to its list, with one `endpoint` create in the batch, and rerun the batch of the scenario on the layer edges in the profile's order under such a profile, with one `endpoint` create E in it; for both batches read whether `Build()` succeeds, the `spec_node_kind` of the `endpoint` create against `"endpoint"`, its place among the non-cleanup creates, and its deps for every `test_section` create, which in the second batch is T, as `ref:op`. — [[78f75e33d230]], [[a242a9cb88aa]], [[0cb4d1c400cc]], [[cefc7239381c]]
+- Strike `endpoint` from the list of the extended profile and keep the `endpoint` create, in this batch and in the batch of the scenario on the layer edges in the profile's order; read the error of `Build()` for the kind, and for this batch look for a written changeset. — [[79f9a2c71dee]], [[b714b9e1f39e]]
 
 ## Edge Cases
 
-- Build an empty action batch and assert the changeset holds only the proposal epic op when the fold pairs no epic, and an empty op list when it does. — [[b9ea0b55f0d4]], [[abc3289a64de]], [[f711cad68d81]]
-- Build a batch with only closes, no creates. — [[29f0ff006d6f]]
-- Give [[1e36d0b8e057]] a spec_node_id that is both a finished task in the fold and a fresh create in the same batch, and assert `ref:op`. — [[d5a14d633be9]], [[480e65455489]]
+- Build an empty action batch and read the op list of the changeset. — [[1a3f370ca6d7]], [[a9fc14dbd10a]], [[c344c64fb85f]]
+- Build a batch with only closes and no creates: no parent or dep resolution is needed. — [[05c3a4a6bb76]]
+- Build with [[bf846c9f1f6b]] that hold a spec node id which is both a finished task in the fold and a fresh create in the same batch, and read the shape of the ref. — [[5db3235c0c39]]

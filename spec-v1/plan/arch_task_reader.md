@@ -2,66 +2,47 @@
 
 ## Responsibilities
 
-- [[d3fb87424a32]]
-- [[c0db8b8745d9]]
-- [[fbdc5abacd0a]]
-- [[f513bf8e93ce]]
-- [[d00e497b1719]]
-- [[618491f10877]]
-- [[b9ad0aa57652]]
-- [[cf3295a92930]]
-- [[4684c4c7240d]]
-- [[e7e41e664b9d]]
-- [[f5ca965fbfa4]]
-- [[e59572c68b9f]]
-- [[b47d0a6a539f]]
-- [[dc1e98297f44]]
-- [[61e384e333fd]]
-- [[56e57d856a7a]]
-- [[bef384de98ba]]
-- [[4287086d5075]]
-- [[c566c4e0a930]]
-- [[5248f060e157]]
-- [[abac37e703aa]]
-- [[ac745d97ad34]]
-- [[758e8e872eb3]]
-- [[aa6ca52cba2d]]
-- [[eac24f0b77dd]]
-- [[7edd25587ab7]]
-- [[39cfce46766d]]
-- [[fe1fc0b778c9]]
-- [[9701d81cc229]]
-- [[483788f46104]]
-- [[cd32765e5e5f]]
+- [[f7d30d10764c]]
+- [[c8c8dd055758]]
+- [[459945296a82]]
+- [[c78b37d783b4]]
+- [[808e3100e494]]
+- [[c1984a810659]]
+- [[6529357fa6a1]]
+- [[c46693ccc50e]]
 
-### Input Shape
+### The task-state artifact
 
-- [[7da7e17481a3]]
-- [[660317ca0c20]]
-- [[c4184919f2c1]]
-- [[8bb0ec98c112]]
+- [[26b529bd920e]]
+- [[9d11aac25809]]
+- [[04dfe99eb995]]
 
-### Error Handling
+### The file as input
 
-- [[58b870d8f81e]]
+- [[f4eb326d1248]]
+- [[09c21a30cc25]]
 
-### No Subprocess
+### No subprocess
 
-- [[319182d89736]]
-- [[871ca3d870f1]]
-- [[6875340213cc]]
-- [[0cab3178adc1]]
-- [[9851b20a17e7]]
-- [[66eb5c0dcfd3]]
-- [[98be263beb91]]
-- [[6d9debbfe5a8]]
+- [[156e02b22fc8]]
+- [[f1378484e5b1]]
+- [[35b64403bf23]]
+- [[5d5971e8c0e9]]
 
-### The [[c2674677ac57]] carries the linkage; the artifact carries a status
+### Freshness
 
-- [[553974374056]]
+- [[46e541301df4]]
+- [[5e8bf681f470]]
+- [[e06d38f06c7c]]
+
+### Tests
+
+- [[8947a19bdcd0]]
 
 ## Interface
 
-- [[fee688c087f1]]
-- [[65d168881d3f]]
-- [[d40cf69f9734]]
+- [[ea0033154352]]
+
+### Errors
+
+- [[752f29517d11]]

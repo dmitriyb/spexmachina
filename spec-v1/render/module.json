@@ -1,6 +1,6 @@
 {
   "name": "render",
-  "description": "The module that renders the spec.",
+  "description": "The renderer of the spec.",
   "requirements": [
     {
       "id": "8828685278e9",
@@ -55,7 +55,7 @@
     {
       "id": "b4b4eba6b551",
       "name": "MarkdownRenderer",
-      "description": "The markdown renderer.",
+      "description": "The renderer of the collated markdown document.",
       "content": "arch_markdown_renderer.md",
       "implements": [
         "8828685278e9",
@@ -68,7 +68,7 @@
     {
       "id": "45331bdc0bd0",
       "name": "DOTRenderer",
-      "description": "The DOT renderer.",
+      "description": "The renderer of the graphviz DOT graph.",
       "content": "arch_dot_renderer.md",
       "implements": [
         "a596d8caefb1",
@@ -81,7 +81,7 @@
     {
       "id": "172d16ca0eac",
       "name": "JSONRenderer",
-      "description": "The JSON renderer.",
+      "description": "The renderer of the JSON graph.",
       "content": "arch_json_renderer.md",
       "implements": [
         "1078c088e0c6",

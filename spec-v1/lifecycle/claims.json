@@ -1,333 +1,11 @@
 {
   "units": [
     {
-      "id": "59646b5ccb0b",
-      "name": "a7763f98b783",
+      "id": "07121d1c4cca",
+      "name": "dacd4e4bf77b",
       "owner": "d1a5d91264e1",
-      "kind": "statement",
-      "text": "The [[f60a07953185]] holds the merkle[Snapshot] and the [[c2674677ac57]]."
-    },
-    {
-      "id": "e70b5189b49c",
-      "name": "6fd7f453eade",
-      "owner": "d1a5d91264e1",
-      "kind": "statement",
-      "text": "The [[f60a07953185]] holds the derived state the tool writes."
-    },
-    {
-      "id": "7391b3d56480",
-      "name": "eb4acc905237",
-      "owner": "d1a5d91264e1",
-      "kind": "statement",
-      "text": "The [[f60a07953185]] is at the project root."
-    },
-    {
-      "id": "f4d8eb4cbb65",
-      "name": "4420c26a950f",
-      "owner": "d1a5d91264e1",
-      "kind": "statement",
-      "text": "The [[f60a07953185]] is committed to git, not ignored."
-    },
-    {
-      "id": "a229075d7bd2",
-      "name": "c43b2c70086d",
-      "owner": "d1a5d91264e1",
-      "kind": "statement",
-      "text": "The [[c2674677ac57]] is the one artifact that cannot be reconstructed from anything else."
-    },
-    {
-      "id": "d8af4cd31917",
-      "name": "de50052d46fc",
-      "owner": "d1a5d91264e1",
-      "kind": "statement",
-      "text": "Authored content, such as spec leaves, `project.json`, `module.json` and proposals, stays where a human edits it."
-    },
-    {
-      "id": "c67ad754ecbb",
-      "name": "152785826d1e",
-      "owner": "d1a5d91264e1",
-      "kind": "statement",
-      "text": "Authored content under `spec/` is written by a person, not by the tool."
-    },
-    {
-      "id": "0aaf29183efb",
-      "name": "db874177e5c4",
-      "owner": "d1a5d91264e1",
-      "kind": "statement",
-      "text": "[[a9aa93774cc2]] is the single pre-flight every subcommand calls before touching the [[990155028d26]]."
-    },
-    {
-      "id": "825643cfd757",
-      "name": "a66af7d835d3",
-      "owner": "d1a5d91264e1",
-      "kind": "statement",
-      "text": "The [[f60a07953185]] is the only state layout [[a9aa93774cc2]] resolves."
-    },
-    {
-      "id": "d789d541c342",
-      "name": "20ceb81cc884",
-      "owner": "d1a5d91264e1",
-      "kind": "statement",
-      "text": "[[a9aa93774cc2]] returns the resolved merkle[Snapshot] and [[c2674677ac57]] locations to its caller."
-    },
-    {
-      "id": "6606fb9962c5",
-      "name": "da7fb300e1f8",
-      "owner": "d1a5d91264e1",
-      "kind": "statement",
-      "text": "No component other than [[a9aa93774cc2]] computes a path of the [[990155028d26]]."
-    },
-    {
-      "id": "dfa13e1f7ba5",
-      "name": "f67999a732e2",
-      "owner": "d1a5d91264e1",
-      "kind": "statement",
-      "text": "[[a9aa93774cc2]] is read-only and creates or repairs nothing."
-    },
-    {
-      "id": "6b7d95bf62d7",
-      "name": "60b8e553e94a",
-      "owner": "d1a5d91264e1",
-      "kind": "statement",
-      "text": "spex never reads state files at the retired pre-lifecycle in-spec state paths and does not treat them as the [[990155028d26]]."
-    },
-    {
-      "id": "6e0630153db0",
-      "name": "c0e02b64cad2",
-      "owner": "d1a5d91264e1",
-      "kind": "statement",
-      "text": "The retired pre-lifecycle in-spec state paths are not treated as a layout."
-    },
-    {
-      "id": "b83c349c8f42",
-      "name": "57722edafc23",
-      "owner": "ac57844f66a6",
-      "kind": "statement",
-      "text": "[[f64995aaeb56]] is the CLI entry point for [[063aeb01cdfe]]."
-    },
-    {
-      "id": "8954161a2cc1",
-      "name": "d53d003c6849",
-      "owner": "ac57844f66a6",
-      "kind": "statement",
-      "text": "[[063aeb01cdfe]] creates the [[f60a07953185]]."
-    },
-    {
-      "id": "154c8cd4784a",
-      "name": "6b9d6e41b27e",
-      "owner": "ac57844f66a6",
-      "kind": "statement",
-      "text": "[[063aeb01cdfe]] writes exactly two files into a fresh [[f60a07953185]]."
-    },
-    {
-      "id": "141f44277a98",
-      "name": "6ea869f641aa",
-      "owner": "ac57844f66a6",
-      "kind": "statement",
-      "text": "[[063aeb01cdfe]] seeds the merkle[Snapshot] with the merkle[empty tree]."
-    },
-    {
-      "id": "86a4b701cb80",
-      "name": "012e2b9e891f",
-      "owner": "ac57844f66a6",
-      "kind": "statement",
-      "text": "[[063aeb01cdfe]] never seeds the merkle[Snapshot] with a hash tree of the spec that already exists."
-    },
-    {
-      "id": "f9c8d12d18d3",
-      "name": "12692de2fbb5",
-      "owner": "ac57844f66a6",
-      "kind": "statement",
-      "text": "No component other than [[f64995aaeb56]] produces the merkle[empty tree]."
-    },
-    {
-      "id": "277ad20deea3",
-      "name": "e7fa60e19618",
-      "owner": "ac57844f66a6",
-      "kind": "statement",
-      "text": "[[063aeb01cdfe]] writes an empty [[c2674677ac57]] with no init event."
-    },
-    {
-      "id": "ada305341424",
-      "name": "3a55dde704e4",
-      "owner": "ac57844f66a6",
-      "kind": "statement",
-      "text": "An empty [[c2674677ac57]] is the fact that no cycle has completed, the predicate the [[e68653819f38]] reads."
-    },
-    {
-      "id": "95c7f498804b",
-      "name": "43999b36c439",
-      "owner": "ac57844f66a6",
-      "kind": "statement",
-      "text": "[[063aeb01cdfe]] refuses a directory where the [[f60a07953185]] already exists rather than overwriting it."
-    },
-    {
-      "id": "2eb0486c4dcd",
-      "name": "7cfaa584b918",
-      "owner": "ac57844f66a6",
-      "kind": "statement",
-      "text": "No command other than [[063aeb01cdfe]] initialises a project, implicitly or otherwise."
-    },
-    {
-      "id": "c1ecad2a65a6",
-      "name": "4c9933e8a4d3",
-      "owner": "1ddbd6e36681",
-      "kind": "statement",
-      "text": "[[3accd139a00d]] is the CLI entry point behind [[c318df455dcc]]."
-    },
-    {
-      "id": "f978e6997624",
-      "name": "b442f03249fc",
-      "owner": "1ddbd6e36681",
-      "kind": "statement",
-      "text": "[[c318df455dcc]] reports which artifacts of the [[990155028d26]] are present and readable."
-    },
-    {
-      "id": "839487d89faa",
-      "name": "530af4562331",
-      "owner": "1ddbd6e36681",
-      "kind": "statement",
-      "text": "[[c318df455dcc]] reports which artifacts of the [[990155028d26]] are missing."
-    },
-    {
-      "id": "c13814516016",
-      "name": "ab93b3a34811",
-      "owner": "1ddbd6e36681",
-      "kind": "statement",
-      "text": "[[c318df455dcc]] reports which artifacts of the [[990155028d26]] are unreadable: existing but unparseable."
-    },
-    {
-      "id": "aaf3a446c611",
-      "name": "352d5c14e35b",
-      "owner": "1ddbd6e36681",
-      "kind": "statement",
-      "text": "[[c318df455dcc]] names, for every finding, the command that would fix it."
-    },
-    {
-      "id": "664d9f3503de",
-      "name": "2ec6baf4d894",
-      "owner": "1ddbd6e36681",
-      "kind": "statement",
-      "text": "[[c318df455dcc]] outputs every finding about the [[990155028d26]] in one pass."
-    },
-    {
-      "id": "f7b75d7efcd3",
-      "name": "94c04b8e4590",
-      "owner": "1ddbd6e36681",
-      "kind": "statement",
-      "text": "[[c318df455dcc]] exits 0 on a healthy project."
-    },
-    {
-      "id": "4c28133eb9c2",
-      "name": "f7ceeb81aca4",
-      "owner": "1ddbd6e36681",
-      "kind": "statement",
-      "text": "After [[c318df455dcc]] runs, the project directory is byte-identical to before."
-    },
-    {
-      "id": "81cb92e4bb0c",
-      "name": "a3892785206e",
-      "owner": "1ddbd6e36681",
-      "kind": "statement",
-      "text": "[[c318df455dcc]] never repairs the [[990155028d26]], neither by default nor behind any flag or mode."
-    },
-    {
-      "id": "1bb81ccded7f",
-      "name": "0624bb12ef5b",
-      "owner": "1ddbd6e36681",
-      "kind": "statement",
-      "text": "[[c318df455dcc]] never mints or moves a baseline, neither by default nor behind any flag or mode."
-    },
-    {
-      "id": "741d61b1f27b",
-      "name": "391d4bfbc432",
-      "owner": "1ddbd6e36681",
-      "kind": "statement",
-      "text": "Repairing a broken [[990155028d26]] is a human's decision."
-    },
-    {
-      "id": "ea25cba7f4c7",
-      "name": "5272fb7c21c0",
-      "owner": "1ddbd6e36681",
-      "kind": "statement",
-      "text": "[[c318df455dcc]] builds on [[a9aa93774cc2]] and its absence errors."
-    },
-    {
-      "id": "a61efc5fd108",
-      "name": "8d014a699613",
-      "owner": "055444aee4c7",
-      "kind": "statement",
-      "text": "Absence of the [[990155028d26]] is an error: an uninitialised project is refused, never treated as empty state or handled by a fallback."
-    },
-    {
-      "id": "1d2c9682e368",
-      "name": "755e0380b841",
-      "owner": "055444aee4c7",
-      "kind": "statement",
-      "text": "[[a9aa93774cc2]], not [[b2fcd9457a28]], interprets the absence of the [[990155028d26]]."
-    },
-    {
-      "id": "1b66ca5b854a",
-      "name": "6712b4e6f776",
-      "owner": "055444aee4c7",
-      "kind": "statement",
-      "text": "A project with no [[f60a07953185]] is treated and reported as never initialised."
-    },
-    {
-      "id": "58696e01581a",
-      "name": "104f8a598b41",
-      "owner": "055444aee4c7",
-      "kind": "statement",
-      "text": "The message for a project with no [[f60a07953185]] names [[063aeb01cdfe]]."
-    },
-    {
-      "id": "79124f3b1aa4",
-      "name": "a1f1cc22e58c",
-      "owner": "055444aee4c7",
-      "kind": "statement",
-      "text": "A [[f60a07953185]] whose merkle[Snapshot] or [[c2674677ac57]] is missing or unparseable is a broken project, and its error names [[c318df455dcc]]."
-    },
-    {
-      "id": "d23d02d16ad6",
-      "name": "c9e2350c10a3",
-      "owner": "055444aee4c7",
-      "kind": "statement",
-      "text": "Damage inside an existing [[f60a07953185]] is never pointed at [[063aeb01cdfe]]."
-    },
-    {
-      "id": "a9d85b8e8347",
-      "name": "ba92b96b4e2f",
-      "owner": "055444aee4c7",
-      "kind": "statement",
-      "text": "[[a9aa93774cc2]] gives a never-initialised project a different error than a broken project."
-    },
-    {
-      "id": "86429a4e2a40",
-      "name": "bb302cfe414d",
-      "owner": "055444aee4c7",
-      "kind": "statement",
-      "text": "When [[a9aa93774cc2]] refuses an uninitialised project, the subcommand exits with the stable, documented [[836438792f06]], distinct from the input-error and invariant exit codes."
-    },
-    {
-      "id": "da5f5e1c756a",
-      "name": "c3b8662c0212",
-      "owner": "055444aee4c7",
-      "kind": "statement",
-      "text": "A subcommand that calls [[a9aa93774cc2]] gets both absence errors without handling a missing file itself."
-    },
-    {
-      "id": "53a8d8ea98da",
-      "name": "faa869ac0880",
-      "owner": "d1a5d91264e1",
-      "kind": "statement",
-      "text": "Run scratch lives under `.spex/runs/` (the absorb list is `.spex/runs/absorb.json`): written for one cycle, consumed by it and safe to remove afterwards, it is neither authored spec nor durable derived state."
-    },
-    {
-      "id": "f60a07953185",
-      "name": "7f60026e1cde",
-      "owner": "4d1f62b99b8d",
       "kind": "term",
-      "text": "The directory `.spex/`, at the project root, that holds the [[990155028d26]].",
+      "text": "The directory `.spex/` at the project root, where the project's derived state lives.",
       "label": "StateDirectory",
       "retired": [
         "state directory",
@@ -335,63 +13,361 @@
       ]
     },
     {
-      "id": "990155028d26",
-      "name": "1144f2eec413",
-      "owner": "4d1f62b99b8d",
-      "kind": "term",
-      "text": "A project's derived state, which the [[f60a07953185]] holds.",
-      "label": "ProjectState"
+      "id": "19881ce59159",
+      "name": "0423ea6bd86d",
+      "owner": "d1a5d91264e1",
+      "kind": "statement",
+      "text": "The project's derived state is the snapshot and the [[c2674677ac57]], and nothing else."
     },
     {
-      "id": "819947f38c76",
-      "name": "c93f317fc430",
+      "id": "6c8772efd741",
+      "name": "e2534107f55e",
+      "owner": "d1a5d91264e1",
+      "kind": "statement",
+      "text": "The split between derived state and authored content is the rule, not the convenience: the [[07121d1c4cca]] is the home of everything the tool writes, while authored content, which is spec leaves, `project.json`, `module.json` and proposals, stays where a human edits it."
+    },
+    {
+      "id": "bd7e4057a6ab",
+      "name": "ed8b71473786",
+      "owner": "d1a5d91264e1",
+      "kind": "statement",
+      "text": "`spec/` is what a person, not the tool, writes and owns, so [[a9aa93774cc2]] never resolves authored content under it."
+    },
+    {
+      "id": "91f7ff1f17ee",
+      "name": "2c6281e96a30",
+      "owner": "d1a5d91264e1",
+      "kind": "statement",
+      "text": "The [[07121d1c4cca]] is committed to git, not ignored."
+    },
+    {
+      "id": "c63020f8e003",
+      "name": "677111b027c7",
       "owner": "d1a5d91264e1",
       "kind": "rationale",
-      "text": "A `.gitignore` habit that swallows dotfiles would break the [[c2674677ac57]]'s durability, so it must be checked for when adopting spex. — [[59646b5ccb0b]], [[e70b5189b49c]], [[7391b3d56480]], [[f4d8eb4cbb65]], [[a229075d7bd2]], [[d8af4cd31917]], [[c67ad754ecbb]], [[0aaf29183efb]], [[825643cfd757]], [[d789d541c342]], [[6606fb9962c5]], [[dfa13e1f7ba5]], [[6b7d95bf62d7]], [[6e0630153db0]], [[53a8d8ea98da]]"
+      "text": "The [[c2674677ac57]] cannot be reconstructed from anything else. — [[91f7ff1f17ee]], [[bf590c3f4fa1]]"
     },
     {
-      "id": "fa0c395c99da",
-      "name": "961941c22852",
+      "id": "968bbae8535f",
+      "name": "c2f726377b6a",
+      "owner": "d1a5d91264e1",
+      "kind": "rationale",
+      "text": "A `.gitignore` habit that swallows dotfiles is the failure mode when spex is adopted in a new repository. — [[91f7ff1f17ee]]"
+    },
+    {
+      "id": "d037e427fc86",
+      "name": "2d6078383868",
+      "owner": "d1a5d91264e1",
+      "kind": "statement",
+      "text": "Run scratch lives under `.spex/runs/`, where the absorb list is `.spex/runs/absorb.json`."
+    },
+    {
+      "id": "931ef7835398",
+      "name": "00f0d526a30e",
+      "owner": "d1a5d91264e1",
+      "kind": "statement",
+      "text": "Run scratch is written for one cycle, consumed by that cycle and safe to remove afterwards."
+    },
+    {
+      "id": "e10f483ccd69",
+      "name": "17af3e9913ad",
+      "owner": "d1a5d91264e1",
+      "kind": "statement",
+      "text": "[[a9aa93774cc2]] is the single pre-flight for project state: every subcommand that touches project state calls it before touching that state."
+    },
+    {
+      "id": "168c24e3b34d",
+      "name": "b880738efd94",
+      "owner": "d1a5d91264e1",
+      "kind": "statement",
+      "text": "A command that reads only authored spec, which is [[2c08890a5e56]], [[528f91e5fb7d]], `spex hash-id` or `spex version`, never invokes [[a9aa93774cc2]]."
+    },
+    {
+      "id": "e1613dbc98a4",
+      "name": "f13d4a26efbe",
+      "owner": "d1a5d91264e1",
+      "kind": "statement",
+      "text": "[[a9aa93774cc2]] answers one question, where the project's derived state lives and whether it is usable, and that question is answered in exactly this one place: no other component computes a state path, so that no reader of the snapshot or the [[c2674677ac57]] re-implements the rule."
+    },
+    {
+      "id": "6bd2dafc8e91",
+      "name": "d41a9782b819",
+      "owner": "d1a5d91264e1",
+      "kind": "rationale",
+      "text": "Readers that each have a rule of their own can read \"there is no snapshot\" differently, one as an empty baseline and another as \"no cycle has completed\", and nothing keeps the two aligned. — [[e1613dbc98a4]]"
+    },
+    {
+      "id": "e3144d0a2898",
+      "name": "b8ed26ff8c43",
+      "owner": "d1a5d91264e1",
+      "kind": "statement",
+      "text": "On success [[a9aa93774cc2]] resolves the location of the snapshot and the location of the [[c2674677ac57]] inside the [[07121d1c4cca]], its exactly one place to look, and its caller receives both as a project context and threads them through; on refusal the caller receives a typed error."
+    },
+    {
+      "id": "987bdd1b9693",
+      "name": "816553674402",
+      "owner": "d1a5d91264e1",
+      "kind": "statement",
+      "text": "Resolution is read-only: no invocation of [[a9aa93774cc2]] creates or repairs anything."
+    },
+    {
+      "id": "b898889f4539",
+      "name": "d6ad44623f3b",
+      "owner": "ac57844f66a6",
+      "kind": "statement",
+      "text": "[[063aeb01cdfe]], through [[f64995aaeb56]], creates a fresh [[07121d1c4cca]], writes nothing outside it, and puts exactly two files into it: a snapshot seeded with the canonical empty tree, which only this component produces and only as this seed, and an empty [[c2674677ac57]] that deliberately holds no init event."
+    },
+    {
+      "id": "c387dc610f19",
+      "name": "0e82ee5ccf13",
+      "owner": "ac57844f66a6",
+      "kind": "statement",
+      "text": "No command initialises a project implicitly, and no command other than [[063aeb01cdfe]] initialises one or creates the [[07121d1c4cca]]."
+    },
+    {
+      "id": "39f803102ecb",
+      "name": "98d39e772ab2",
       "owner": "ac57844f66a6",
       "kind": "rationale",
-      "text": "Seeding the merkle[Snapshot] from the current spec would make the first diff clean, so no work would ever be born from the initial spec. An event written into the [[c2674677ac57]] at init would make \"no cycle has completed\" permanently false, and recording provenance at project birth is not worth falsifying the fact the rest of the system reads. — [[141f44277a98]], [[86a4b701cb80]], [[f9c8d12d18d3]], [[277ad20deea3]], [[ada305341424]]"
+      "text": "A read command must not write. — [[c387dc610f19]]"
     },
     {
-      "id": "8648a3530ccc",
-      "name": "7772ee92905e",
+      "id": "58259ae5568b",
+      "name": "1a0d83ba5a20",
+      "owner": "ac57844f66a6",
+      "kind": "statement",
+      "text": "[[063aeb01cdfe]] never seeds the snapshot with a snapshot of the spec that already exists."
+    },
+    {
+      "id": "f6d49da460f9",
+      "name": "79729b49d80d",
+      "owner": "ac57844f66a6",
+      "kind": "rationale",
+      "text": "Seeding from the current spec would make the first diff clean, and no work would ever be born from the initial spec. — [[58259ae5568b]]"
+    },
+    {
+      "id": "455a1c75b433",
+      "name": "19ce7ddebdf6",
+      "owner": "ac57844f66a6",
+      "kind": "rationale",
+      "text": "Provenance recorded at birth is a real thing to want, but any event written at birth would make the predicate \"no cycle has completed\" permanently false. — [[b898889f4539]]"
+    },
+    {
+      "id": "bf590c3f4fa1",
+      "name": "8aaa649b4859",
+      "owner": "ac57844f66a6",
+      "kind": "statement",
+      "text": "[[063aeb01cdfe]] refuses a directory that already has a [[07121d1c4cca]], whatever the condition of that [[07121d1c4cca]], with a non-zero exit, and leaves it untouched, every byte under it unchanged, rather than overwriting it, so that the [[c2674677ac57]], which the command can destroy, survives."
+    },
+    {
+      "id": "299e8a22192d",
+      "name": "88fb1dcc5198",
+      "owner": "ac57844f66a6",
+      "kind": "statement",
+      "text": "After [[063aeb01cdfe]], the shortest useful sequence needs no tracker and no adapter: [[528f91e5fb7d]], [[d487fc9c4fa5]] and [[2c08890a5e56]] all answer real questions, read-only."
+    },
+    {
+      "id": "b327751fd2c4",
+      "name": "af9a2f01e126",
+      "owner": "ac57844f66a6",
+      "kind": "statement",
+      "text": "The job of [[063aeb01cdfe]] includes making the commit of the [[07121d1c4cca]] to git survivable: the directory it creates is exactly what the durability of the [[c2674677ac57]] assumes."
+    },
+    {
+      "id": "d9fa52e8cbb8",
+      "name": "905b0a6a15a3",
+      "owner": "1ddbd6e36681",
+      "kind": "statement",
+      "text": "[[c318df455dcc]], through [[3accd139a00d]], diagnoses the health of the project state: it examines the project state and reports, per artifact, what is present and readable, what is missing and what is unreadable."
+    },
+    {
+      "id": "7d8fc08f7574",
+      "name": "b225e4a71db9",
+      "owner": "1ddbd6e36681",
+      "kind": "statement",
+      "text": "An artifact of the project state is unreadable when it exists but cannot be parsed."
+    },
+    {
+      "id": "ce72b178c75f",
+      "name": "2bd60c9839d4",
+      "owner": "1ddbd6e36681",
+      "kind": "statement",
+      "text": "[[c318df455dcc]] names, together with every finding it reports, the command that would fix that finding."
+    },
+    {
+      "id": "17575cece883",
+      "name": "24d5fad8b0e6",
+      "owner": "1ddbd6e36681",
+      "kind": "statement",
+      "text": "In an uninitialised directory [[c318df455dcc]] does not crash on absent files, but reports the project as never initialised and names [[063aeb01cdfe]] as the command that would fix it."
+    },
+    {
+      "id": "4355d2c4863d",
+      "name": "4fddd7db9d09",
+      "owner": "1ddbd6e36681",
+      "kind": "statement",
+      "text": "For damage inside an existing [[07121d1c4cca]], such as a damaged file, [[c318df455dcc]] does not name [[063aeb01cdfe]] as the fix."
+    },
+    {
+      "id": "90a8d5608d58",
+      "name": "e9a39f1ec389",
+      "owner": "1ddbd6e36681",
+      "kind": "statement",
+      "text": "[[c318df455dcc]] enumerates every finding in one pass."
+    },
+    {
+      "id": "9ec22459bad0",
+      "name": "a92716ffeaaf",
+      "owner": "1ddbd6e36681",
+      "kind": "statement",
+      "text": "[[c318df455dcc]] never repairs: it never mints, moves or repairs a baseline, neither by default nor behind a repair flag, and no flag, no mode and no exception of it does so."
+    },
+    {
+      "id": "ce7a64b36134",
+      "name": "d4daa313dd0b",
+      "owner": "1ddbd6e36681",
+      "kind": "rationale",
+      "text": "A repair flag is itself the failure mode: the moment [[c318df455dcc]] can rewrite or repair a snapshot, the rule that the baseline moves only deliberately acquires an automated exception. — [[9ec22459bad0]]"
+    },
+    {
+      "id": "48f2ad39f9cc",
+      "name": "11e750bd6b8a",
+      "owner": "1ddbd6e36681",
+      "kind": "rationale",
+      "text": "An automated exception for a snapshot rewritten by [[c318df455dcc]] would be exercised in exactly the situation where nobody is thinking clearly: a broken state and a confused operator. — [[9ec22459bad0]]"
+    },
+    {
+      "id": "33fe24594d9f",
+      "name": "174a82e57c95",
+      "owner": "1ddbd6e36681",
+      "kind": "statement",
+      "text": "[[c318df455dcc]] is read-only: it never writes, and after any run of it the project directory is byte-identical to before."
+    },
+    {
+      "id": "0158a3665a37",
+      "name": "8cbcf932343e",
+      "owner": "1ddbd6e36681",
+      "kind": "statement",
+      "text": "[[c318df455dcc]] exits with [[f5ad8c13d9d8]], 0, on a healthy project, whose every artifact it reports present and readable, and exits non-zero with the findings on output on an unhealthy one."
+    },
+    {
+      "id": "1427691553b8",
+      "name": "380e8dc70fd6",
+      "owner": "1ddbd6e36681",
+      "kind": "rationale",
+      "text": "CI can gate on project health without parsing prose. — [[0158a3665a37]]"
+    },
+    {
+      "id": "25ad384dfc77",
+      "name": "0d25eebc9a1a",
+      "owner": "055444aee4c7",
+      "kind": "statement",
+      "text": "Absence of project state is an error, never a fallback: on either of the two absences [[a9aa93774cc2]] refuses rather than guesses, and it stops at the first refusal."
+    },
+    {
+      "id": "27970693be03",
+      "name": "bd82a0477b9a",
       "owner": "055444aee4c7",
       "kind": "rationale",
-      "text": "Re-initialising a project with [[063aeb01cdfe]] can destroy its [[c2674677ac57]], and a user with a damaged [[990155028d26]] who is pointed at [[063aeb01cdfe]] would re-initialise the project. The failure mode of confusing a never-initialised project with a broken one is therefore asymmetric, which is why their error messages differ. — [[1b66ca5b854a]], [[58696e01581a]], [[d23d02d16ad6]], [[81cb92e4bb0c]], [[741d61b1f27b]], [[f978e6997624]], [[839487d89faa]], [[c13814516016]], [[95c7f498804b]], [[a229075d7bd2]], [[a9d85b8e8347]]"
+      "text": "Refusing an uninitialised directory, instead of reporting its entire spec as added, makes an accident distinguishable from the intended bootstrap, in which the first [[d487fc9c4fa5]] after [[063aeb01cdfe]] reports the entire spec as added. — [[25ad384dfc77]]"
     },
     {
-      "id": "73adfb338d00",
-      "name": "d78fc336b53f",
-      "owner": "063aeb01cdfe",
+      "id": "d670de8656fe",
+      "name": "0c86c11b57a6",
+      "owner": "055444aee4c7",
       "kind": "statement",
-      "text": "The CLI command of [[f64995aaeb56]].",
-      "slot": "usage"
+      "text": "[[a9aa93774cc2]] distinguishes the two absences of project state, the project that was never initialised and the project that is broken, and the messages for them are asymmetric and may never collapse into one."
     },
     {
-      "id": "850a4e808a3d",
-      "name": "45eaf393bf58",
-      "owner": "c318df455dcc",
+      "id": "e81b5786bfc9",
+      "name": "1dca27d815f1",
+      "owner": "055444aee4c7",
       "kind": "statement",
-      "text": "The CLI command of [[3accd139a00d]].",
-      "slot": "usage"
+      "text": "A project with no [[07121d1c4cca]] at all was never initialised."
     },
     {
-      "id": "72efa734dab3",
-      "name": "5c33da28680f",
+      "id": "083b23589786",
+      "name": "03334e9870f0",
+      "owner": "055444aee4c7",
+      "kind": "statement",
+      "text": "A project whose [[07121d1c4cca]] is present but whose snapshot or [[c2674677ac57]] is missing, unreadable or unparseable is broken, and the error for it names [[c318df455dcc]]."
+    },
+    {
+      "id": "cd052114b915",
+      "name": "9a48ff37da53",
+      "owner": "055444aee4c7",
+      "kind": "rationale",
+      "text": "Conflating the two absences is dangerous, because the failure mode is asymmetric: a user with a bad merge who is told to run [[063aeb01cdfe]] re-initialises the project and destroys the [[c2674677ac57]]. — [[d670de8656fe]], [[4355d2c4863d]]"
+    },
+    {
+      "id": "14353d49d873",
+      "name": "824e5c85a032",
+      "owner": "055444aee4c7",
+      "kind": "statement",
+      "text": "When [[a9aa93774cc2]] refuses, also in a run of [[c318df455dcc]] in an uninitialised directory, the process exits with [[836438792f06]], a stable, documented exit code of its own, distinct from the input-error and invariant exit codes."
+    },
+    {
+      "id": "9a83dd0be5ba",
+      "name": "dea7262c90fd",
+      "owner": "055444aee4c7",
+      "kind": "rationale",
+      "text": "CI and scripts branch on the code rather than grepping the message. — [[14353d49d873]]"
+    },
+    {
+      "id": "7f1047a326de",
+      "name": "9fda0f0d172e",
+      "owner": "055444aee4c7",
+      "kind": "rationale",
+      "text": "A future subcommand gets the whole contract, both absences and the exit code, by calling the pre-flight, instead of having to remember to handle a missing file correctly. — [[e1613dbc98a4]], [[25ad384dfc77]]"
+    },
+    {
+      "id": "b87721061120",
+      "name": "eb902c7b7ef5",
+      "owner": "f64995aaeb56",
+      "kind": "statement",
+      "text": "[[f64995aaeb56]] is the CLI entry point behind [[063aeb01cdfe]], the moment a spex project is born."
+    },
+    {
+      "id": "f62a75ac09a1",
+      "name": "5fc9514c3d53",
+      "owner": "f64995aaeb56",
+      "kind": "statement",
+      "text": "[[f64995aaeb56]] consults [[a9aa93774cc2]] to classify the directory's current state rather than re-deriving the rules, and the answer \"never initialised\" is its precondition."
+    },
+    {
+      "id": "8884c2f23489",
+      "name": "985f78f25c6c",
+      "owner": "3accd139a00d",
+      "kind": "statement",
+      "text": "[[3accd139a00d]] is the CLI entry point behind [[c318df455dcc]], the answer to the first question anyone arriving at spex asks: is my project set up correctly?"
+    },
+    {
+      "id": "e60c3ce0d52f",
+      "name": "7cd69a1bfe7f",
+      "owner": "3accd139a00d",
+      "kind": "statement",
+      "text": "[[3accd139a00d]] runs the pre-flight [[a9aa93774cc2]] and builds on it for location resolution and for the distinction between the two absences of project state."
+    },
+    {
+      "id": "4a2ef4d19036",
+      "name": "fab2ce3c0310",
       "owner": "7fb345b743f3",
       "kind": "statement",
-      "text": "Acceptance coverage of [[f64995aaeb56]], [[3accd139a00d]] and, through the pre-flight both run, [[a9aa93774cc2]]. All cases run in temporary directories."
+      "text": "The lifecycle command tests are acceptance coverage spanning [[f64995aaeb56]], [[3accd139a00d]] and, through the pre-flight of these two, [[a9aa93774cc2]]."
     },
     {
-      "id": "447ec9f799a3",
-      "name": "dd81f02a92f4",
+      "id": "c9b9115c934d",
+      "name": "06fc920a6779",
       "owner": "7fb345b743f3",
       "kind": "statement",
-      "text": "Fixtures: a fresh empty directory; a directory already initialised by [[063aeb01cdfe]]; an initialised directory subsequently damaged (the merkle[Snapshot]'s file deleted, or the [[c2674677ac57]]'s file replaced with malformed bytes)."
+      "text": "All cases of the lifecycle command tests run in temporary directories."
+    },
+    {
+      "id": "cfd67530228b",
+      "name": "fb9d959f9b02",
+      "owner": "7fb345b743f3",
+      "kind": "statement",
+      "text": "The fixtures are a fresh empty directory; a directory already initialised by [[063aeb01cdfe]]; an initialised directory subsequently damaged by deleting its snapshot; and an initialised directory subsequently damaged by replacing its [[c2674677ac57]] with malformed bytes."
     }
   ]
 }

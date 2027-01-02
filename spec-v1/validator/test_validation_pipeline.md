@@ -2,190 +2,129 @@
 
 ## Setup
 
-- [[7987439e482e]]
-- [[ff0ae6275940]]
-- [[fadf3e13387f]]
-- [[fe841b2aecf9]]
-- [[6a7114b771b0]]
-- [[695ebf18a2a9]]
-- [[3c9adba101f4]]
-- [[77cc02160b1a]]
-- [[8d410a0695ad]]
-- [[06668504f339]]
-- [[45c8626e550b]]
-- [[16f7514b4a14]]
-- [[7019a10853de]]
-- [[991cc7218357]]
-- [[f3b59a7b9a93]]
-- [[2bc338f5c2db]]
-- [[0771131a5d28]]
-- [[9e4fb01c164a]]
-- [[c67ee731210b]]
-- [[0a6ce1a01656]]
-- [[d77ac483ed76]]
-- [[d7ef7105c89f]]
-- [[1048e4e2c86d]]
-- [[15ca97372a6b]]
-- [[177f97e1a58a]]
-- [[b07e861efa48]]
-- [[cc564b259314]]
-- [[9c7821e7f484]]
-- [[f61e751fb16b]]
-- [[13ba1af1a65f]]
-- [[b966e7d77c7e]]
+- [[7d6c4e249f4b]]
+- [[ec1777c2f56b]]
+- [[292ad84c00ef]]
 
-### Fixture Structure
+### Fixture structure
 
-- [[c3de47f14634]]
+- [[a91a97eef99f]]
 
-### CLI Invocation Pattern
+### Dependency baseline
 
-- [[e4968a12d195]]
+- [[51172d639d48]]
+- [[18f22b2cb50a]]
+
+### Command invocation
+
+- [[e24c717fcc52]]
+- [[e697704a90df]]
 
 ## Scenarios
 
-### Command Scenarios
+### V1: Valid spec
 
-#### V1: A valid spec exits 0
+- On a fully valid spec directory, with no schema errors, no missing content, no cycles, no id issues, no name mismatches and full test coverage, run `spex validate --spec-dir tmp/spec/` and read the exit code and, in the JSON on stdout, `valid` and `error_count`. — [[61f44569d179]], [[3402cce23817]], [[9bc43e153589]]
 
-- [[a26393fc7da6]]
-- **When** `spex validate --spec-dir tmp/spec/` is executed. — [[a26393fc7da6]], [[936e3c36e968]], [[fec89f41f56b]]
-- **Then** exit code is 0 (exit 0 when valid). Stdout contains JSON with `valid: true` (valid when no entries) and `error_count: 0` (no entries, no errors). — [[a26393fc7da6]], [[936e3c36e968]], [[fec89f41f56b]]
+### V2: Schema error
 
-#### V2: A schema error exits 1
+- With the `name` field missing from `project.json`, run `spex validate --spec-dir tmp/spec/`, read the exit code and, in the JSON on stdout, `valid` and `error_count`, and look for at least one error with `check: "schema"`. — [[1f288fa2091d]], [[61f44569d179]], [[3402cce23817]], [[9bc43e153589]]
 
-- [[d9aae697d006]]
-- [[83b4363104e1]]
-- **When** `spex validate --spec-dir tmp/spec/` is executed. — [[d9aae697d006]], [[83b4363104e1]]
-- **Then** exit code is 1 (exit 1 when invalid). Stdout JSON has `valid: false`, `error_count >= 1`, and at least one error with `check: "schema"` (the project file checked against its schema). — [[83b4363104e1]], [[d9aae697d006]]
+### V3: Content error
 
-#### V3: A content error exits 1
+- With a component that references a content file that does not exist, run `spex validate --spec-dir tmp/spec/`, read the exit code and look in the output for an error whose `check` is `content`. — [[163ebd7edf35]], [[61f44569d179]]
 
-- [[56c8f948feca]]
-- **When** `spex validate --spec-dir tmp/spec/` is executed. — [[56c8f948feca]]
-- **Then** exit code is 1 with a `"content"` check error in the output (exit 1 when invalid). — [[83b4363104e1]]
+### V4: DAG cycle
 
-#### V4: A module cycle exits 1
+- On the two-module baseline, run `spex validate --spec-dir tmp/spec/`, read the exit code and look for an error whose `check` is `dag`. — [[51172d639d48]], [[7c5fe898c06a]], [[7cee665ff2f8]], [[61f44569d179]]
 
-- [[cc9c70b6fcd6]]
-- **When** `spex validate --spec-dir tmp/spec/` is executed. — [[cc9c70b6fcd6]]
-- **Then** exit code is 1 with a `"dag"` check error (exit 1 when invalid). — [[83b4363104e1]]
+### V6: Duplicate id
 
-#### V6: A duplicated id exits 1
+- With two requirements of `alpha` that have the same id, run `spex validate --spec-dir tmp/spec/`, read the exit code and look for an error whose `check` is `id`. — [[8994378f0739]], [[61f44569d179]]
 
-- [[c38ceb532347]]
-- **When** `spex validate --spec-dir tmp/spec/` is executed. — [[c38ceb532347]]
-- **Then** exit code is 1 with an `"id"` check error (exit 1 when invalid). — [[83b4363104e1]]
+### V7: Name mismatch
 
-#### V7: A name mismatch exits 1
+- With the name `"alpha"` for the module in `project.json` and `name: "Alpha"` in `alpha/module.json`, run `spex validate --spec-dir tmp/spec/`, read the exit code and look for an error whose `check` is `name_consistency`. — [[241486131e64]], [[61f44569d179]]
 
-- [[832b21326813]]
-- **When** `spex validate --spec-dir tmp/spec/` is executed. — [[832b21326813]]
-- **Then** exit code is 1 with a `"name_consistency"` check error (exit 1 when invalid). — [[83b4363104e1]]
+### V8: Errors of several checkers
 
-#### V8: Errors of several checkers, none short-circuiting
+- On a spec with a schema error in `project.json`, a missing content file in `alpha` and a cycle in the module dependency graph, run `spex validate --spec-dir tmp/spec/`, read the exit code and look in the output JSON for errors from at least three different checkers: `schema`, `content` and `dag`. — [[6bed02d0bfe0]], [[61f44569d179]]
 
-- [[696150e9053f]]
-- [[792db82c89d8]]
-- **When** `spex validate --spec-dir tmp/spec/` is executed. — [[696150e9053f]], [[792db82c89d8]], [[66646c2a0ec5]]
-- **Then** exit code is 1 (exit 1 when invalid). The output JSON contains errors from at least three different checkers, `schema`, `content` and `dag` (every checker contributes), whatever the earlier checks found (no check short-circuits). — [[83b4363104e1]], [[66646c2a0ec5]], [[696150e9053f]], [[792db82c89d8]]
+### V9: Order of the checkers
 
-#### V9: The fixed order and the path sort
+- On a spec with errors in every checker, one of whose modules carries a units file with a unit whose owner does not exist so that `format` has something to refuse, run `spex validate --spec-dir tmp/spec/`, collect the `check` values of the output, and read the sequence of the `path` values. — [[8f8fe0f83829]], [[6bed02d0bfe0]], [[ba12950b0180]]
+- Where one path collects several entries, assert the set and not the sequence: for a `module.json` that will not parse, in a module that carries no units file, compare the `check` values of the entries at that one path as a set, and do not assert their order. — [[f9d543e6a3c4]], [[ba12950b0180]]
 
-- [[97c3062ccee8]]
-- [[68da13bc7aef]]
-- **When** `spex validate --spec-dir tmp/spec/` is executed. — [[97c3062ccee8]], [[68da13bc7aef]], [[5417dc12743b]], [[9b2c1b16cce9]], [[935847d107cf]]
-- **Then** every checker has contributed to the output (every checker contributes). The checks run in the order `flow_validation_pipeline.md` numbers (the fixed order, the schema check first), and the report is sorted by path (sorted by path alone), so entries from different checkers interleave by location (order does not place entries). Where one path collects several, assert the set and not the sequence: a `module.json` that will not parse, in a module carrying no units file, reports once per checker but `format` (ten entries, no format entry), all ten at that one path, carrying the `check` values `schema`, `content`, `link`, `id`, `id_derivation`, `dag`, `name_consistency`, `test_coverage`, `requirement_coverage` and `coupled_section`. Do not assert the order of those ten: the sort compares `path` alone (sorted by path alone), and tied entries come back in whatever order it produced. — [[696150e9053f]], [[97c3062ccee8]], [[5417dc12743b]], [[68da13bc7aef]], [[9b2c1b16cce9]], [[935847d107cf]], [[a8da83cee407]]
+### V10: Default spec directory
 
-#### V10: Default spec directory, exit 0
+- In a current working directory that contains a `spec/` subdirectory with a valid spec, run [[528f91e5fb7d]] with no arguments, and read which directory it validated and the exit code. — [[ae3ce07b37e4]], [[61f44569d179]]
 
-- **When** `spex validate` is executed with no arguments. — [[2077cbc4b231]]
-- **Then** it defaults to `spec/` and exit code is 0 (exit 0 when valid). — [[2077cbc4b231]], [[a26393fc7da6]]
+### V11: Explicit spec directory
 
-#### V11: Explicit directory via the spec-dir flag, exit 0
+- With a valid spec at `/tmp/myspec/`, run `spex validate --spec-dir /tmp/myspec/`, and read which directory it validated and the exit code. — [[ae3ce07b37e4]], [[61f44569d179]]
 
-- **When** `spex validate --spec-dir /tmp/myspec/` is executed. — [[2077cbc4b231]]
-- **Then** it validates that directory and exits 0 (exit 0 when valid). — [[a26393fc7da6]]
+### V12: Non-existent directory
 
-#### V12: Non-existent directory, exit 1
+- [[755755b41fe7]]
+- With no directory at the path `/tmp/nonexistent/`, run `spex validate --spec-dir /tmp/nonexistent/`, read the exit code, parse the output as JSON and read the error in it. — [[755755b41fe7]], [[61f44569d179]], [[f41e42d5493e]]
 
-- **When** `spex validate --spec-dir /tmp/nonexistent/` is executed. — [[2077cbc4b231]], [[83b4363104e1]]
-- **Then** exit code is 1 with an error indicating the directory or `project.json` was not found (exit 1 when invalid). The output parses as JSON (one valid JSON report). — [[83b4363104e1]], [[695ebf18a2a9]]
+### V13: Self-validation
 
-#### V13: Self-validation
+- From the root of the spex-machina repository, run `spex validate --spec-dir spec/` on the repository's own `spec/` directory and assert that the exit code is 0; while that spec carries no units file, compare the report with the one that the ten checks before `format` produce. — [[4176b02562ce]], [[61f44569d179]], [[f309eebb5793]], [[4f24ef51963b]]
 
-- [[24674074b718]]
-- **When** `spex validate --spec-dir spec/` is executed from the repo root. — [[24674074b718]], [[765674d74140]]
-- **Then** exit code is 0 (exit 0 when valid), which checks that the tool validates its own spec. While the spec carries no units file, the report is the one the ten earlier checks produce (the format check binds no unmigrated module, an unmigrated spec validates unchanged). — [[a26393fc7da6]], [[24674074b718]], [[a8da83cee407]], [[765674d74140]]
+### V14: Piped output
 
-#### V14: Piped output, compact
+- On a valid spec, run `spex validate --spec-dir tmp/spec/ | cat`, where stdout is piped to `cat` and is not a TTY, and look at the lines and the indentation of the JSON output. — [[f41e42d5493e]]
 
-- [[ccb6926a6f75]]
-- **When** `spex validate --spec-dir tmp/spec/ | cat` is executed (stdout piped to cat, not a TTY). — [[ccb6926a6f75]]
-- **Then** the output is a single line with no indentation (compact when stdout is no terminal, one JSON report). — [[ccb6926a6f75]], [[695ebf18a2a9]]
+### V15: Test coverage error
 
-#### V15: An uncovered component exits 1
+- With a component of `alpha` that has no `test_section` coverage, and no other errors, run `spex validate --spec-dir tmp/spec/`, and read the exit code and the `message` of the error whose `check` is `test_coverage`. — [[a9d72308506c]], [[8e26b2fa6a18]], [[61f44569d179]]
 
-- [[55303dd58879]]
-- **When** `spex validate --spec-dir tmp/spec/` is executed. — [[55303dd58879]], [[608302ddf449]]
-- **Then** exit code is 1 with a `"test_coverage"` check error identifying the uncovered component (exit 1 when invalid, uncovered component reported, entry identifies the component). — [[83b4363104e1]], [[55303dd58879]], [[608302ddf449]]
+### V16: Declared derivation gap
 
-#### V16: A declared derivation gap, exit 0
+- On an otherwise valid spec whose `project.json` carries one requirement that declares `derivation: "pending"` and that no module requirement derives, run `spex validate --spec-dir tmp/spec/`, and read the exit code and, in the JSON on stdout, `valid`, `error_count`, `warning_count`, and the number, the `type` and the `message` of the entries in the `notes` array. — [[93dce49648f5]], [[8352cb7685ee]], [[6224603e1d67]], [[3402cce23817]], [[9bc43e153589]], [[75018259dff1]], [[61f44569d179]]
+- Remove the `derivation` field from the same fixture, run the command again, and read the exit code and the `requirement_coverage` error: the pair of runs is what proves the downgrade by the field, and only the field. — [[93dce49648f5]], [[74ecaf12fd6a]], [[61f44569d179]]
 
-- [[beb6d73c7292]]
-- [[406a1da2f580]]
-- **When** `spex validate --spec-dir tmp/spec/` is executed. — [[beb6d73c7292]], [[406a1da2f580]], [[a59d4dd72bbe]], [[c45a00d33c24]], [[d58087cd9f32]]
-- **Then** exit code is 0 (exit 0 when valid). Stdout JSON has `valid: true` (valid when no entries, notes leave a run valid), `error_count: 0` (no entries, no errors), `warning_count: 0` (always 0), and a `notes` array with one `pending_derivation` entry naming the requirement (reported as a note, a pending derivation validates). Removing the `derivation` field from the same fixture flips the run to exit 1 with the `requirement_coverage` error (an undeclared gap is an error); the pair of runs is what proves the field, and only the field, downgrades the finding. — [[a26393fc7da6]], [[936e3c36e968]], [[a59d4dd72bbe]], [[fec89f41f56b]], [[c45a00d33c24]], [[beb6d73c7292]], [[406a1da2f580]], [[d58087cd9f32]]
+### V17: Coupled section errors
 
-#### V17: Coupled section errors exit 1
+- With a `sections` array in `project.json` that holds one entry of `type: "coupled"` whose `name` matches no module in `modules`, and a second entry whose `name` duplicates that of the first, run `spex validate --spec-dir tmp/spec/`, read the exit code and `valid` in the JSON on stdout, count the errors with `check: "coupled_section"`, which are at least two, and read the `path` of each and the name that it carries. — [[d60bd583948b]], [[4e3e6911a8bb]], [[24df96ee0faf]], [[110da6d58681]], [[45e545904053]], [[61f44569d179]]
+- Run the command over the same spec with the module present, its `section.schema.json` in place, the body of the section, with the envelope fields stripped, valid against that schema, and the duplicate removed; read the exit code and look for errors with `check: "coupled_section"`. — [[c28a6ffe4b25]], [[bce3dbbe526a]], [[61f44569d179]]
 
-- [[841d6251fffc]]
-- **When** `spex validate --spec-dir tmp/spec/` is executed. — [[841d6251fffc]], [[caed206045e7]], [[4b48860b67bf]], [[673c1c04fce3]], [[5aaf82888422]], [[cf2c1970efef]]
-- **Then** exit code is 1 (exit 1 when invalid). Stdout JSON has `valid: false` and at least two errors with `check: "coupled_section"`, each located at `project.json:/sections/<index>` (located at the section): one naming the absent module the first section expects (the coupled module must exist), one naming the duplicated section name (no two sections share a name). A run over the same spec with the module present, its `section.schema.json` in place, the section's body (envelope fields stripped) valid against that schema, and the duplicate removed exits 0 with no `coupled_section` error (exit 0 when valid, content judged by the module's schema). — [[83b4363104e1]], [[caed206045e7]], [[841d6251fffc]], [[4b48860b67bf]], [[673c1c04fce3]], [[5aaf82888422]], [[a26393fc7da6]], [[cf2c1970efef]]
+### V18: Unimplemented module requirement
 
-#### V18: An unimplemented module requirement exits 1
+- On an otherwise valid spec whose module `alpha` declares one requirement that the `implements` of no component names, run `spex validate --spec-dir tmp/spec/`, read the exit code and, in the JSON on stdout, `valid`, and count the errors with `check: "requirement_coverage"` and read their `message`. — [[83bdfc328ad0]], [[509b0f723675]], [[3402cce23817]], [[61f44569d179]]
+- Add `implements: [<that id>]` to one of the components of `alpha`, run the command again, and read the exit code and look for `requirement_coverage` errors. — [[83bdfc328ad0]], [[61f44569d179]]
 
-- [[43152aefbd14]]
-- **When** `spex validate --spec-dir tmp/spec/` is executed. — [[43152aefbd14]], [[11fc2e9bbd51]]
-- **Then** exit code is 1 (exit 1 when invalid). Stdout JSON has `valid: false` and one error with `check: "requirement_coverage"` naming the requirement's id and name and stating that no component implements it (unimplemented requirement reported). Adding `implements: [<that id>]` to one of alpha's components flips the same run to exit 0 with no `requirement_coverage` error (exit 0 when valid, every module requirement implemented). — [[83b4363104e1]], [[11fc2e9bbd51]], [[43152aefbd14]], [[a26393fc7da6]]
+### V19: Migrated module under the format check
 
-#### V19: A migrated module held by the format check, its near-duplicate report moving no exit code
-
-- [[68172daae820]]
-- **When** `spex validate --spec-dir tmp/spec/` is executed, then again after Comp1's leaf drops one of its unit items. — [[68172daae820]], [[6296981043f0]], [[78fe965df9f4]], [[7dbd2c973528]], [[8b4a8aaed206]]
-- **Then** the first run exits 0 with `valid: true`, no entry, and a `notes` array naming the near-duplicate pair and `alpha`'s pair count (near-duplicate pairs as notes, with the pair count, notes leave a run valid, valid when no entries). The second exits 1 with one error, `check: "format"`, located at the unlisted unit's node in the units file — `alpha/claims.json:/units/<unit id>` — whose message opens with `order`, names the unit and the leaf `alpha/arch_comp1.md` that does not list it, and states the fix (located at the units file at fault); the same notes appear beside it. — [[6296981043f0]], [[78fe965df9f4]], [[a59d4dd72bbe]], [[936e3c36e968]], [[7dbd2c973528]], [[8b4a8aaed206]]
+- On an otherwise valid spec at `spec_version` 2 whose module `alpha` carries a conforming units file, with the leaf of `Comp1` listing each unit that `Comp1` owns once under its declared headings, and with two statements that share all but one word while the similarity threshold of the profile is below their Jaccard, run `spex validate --spec-dir tmp/spec/`, and read the exit code, `valid`, `errors` and the near-duplicate notes in the `notes` array. — [[038855608f30]], [[3402cce23817]], [[61f44569d179]]
+- Drop one of the unit items from the leaf of `Comp1`, run the command again, and read the exit code and the one error, with `check: "format"`: compare its `path` with `alpha/claims.json:/units/<unit id>`, the node of the unlisted unit in the units file, and read its `message`, which names besides the unit also the leaf `alpha/arch_comp1.md` that does not list it; compare the notes beside the error with those of the first run. — [[f8935b926c7d]], [[0bf49741be81]], [[038855608f30]], [[61f44569d179]]
 
 ## Edge Cases
 
-### E1: Empty spec directory, exit 1
+### E1: Empty spec directory
 
-- **When** `spex validate --spec-dir tmp/empty/` is executed. — [[528f91e5fb7d]]
-- **Then** exit code is 1 with a structured error about missing `project.json` (exit 1 when invalid), and the process ends without a panic or an unhandled exception (one valid JSON report). — [[83b4363104e1]], [[695ebf18a2a9]]
+- On an empty directory with no files, run `spex validate --spec-dir tmp/empty/`, read the exit code and the error in the report, and assert that the run ends in no panic and no unhandled exception. — [[755755b41fe7]], [[61f44569d179]]
 
 ### E2: Zero modules
 
-- [[22b1d4e6246c]]
-- **When** `spex validate --spec-dir tmp/spec/` is executed. — [[22b1d4e6246c]]
-- **Then** exit code is 1 with a `schema` check error (exit 1 when invalid): the project schema requires at least one module (`minItems: 1`), so [[651d5315eebf]] rejects the file before any structural check runs (the schema check first, rejected by the schema). — [[83b4363104e1]], [[d9aae697d006]], [[5417dc12743b]], [[22b1d4e6246c]]
+- [[d53fed5dfb67]]
+- [[2c7513d1af79]]
+- With `modules: []` in `project.json`, run `spex validate --spec-dir tmp/spec/`, and read the exit code and the `check` of the reported error. — [[d53fed5dfb67]], [[61f44569d179]]
 
 ### E4: Very large error count
 
-- **When** `spex validate --spec-dir tmp/spec/` is executed. — [[66646c2a0ec5]]
-- **Then** count the errors in the JSON output: all 500 appear, with no "and N more..." line (every violation listed, no truncation). — [[66646c2a0ec5]]
+- On a spec with 500 validation errors across all checkers, run `spex validate --spec-dir tmp/spec/` and count the errors in the JSON output against the 500. — [[6bed02d0bfe0]]
 
 ### E5: Relative spec directory
 
-- [[8a6dfe7dde34]]
-- **When** the command runs. — [[8a6dfe7dde34]]
-- **Then** it resolves `./spec/` to an absolute path before passing it to the checkers (resolved to an absolute path). Every error path in the output is read as relative to the spec directory (e.g., `alpha/module.json`), not an absolute filesystem path. — [[8a6dfe7dde34]]
+- From the root of the repository, run `spex validate --spec-dir ./spec/`, read the path that the command passes to the checkers in place of `./spec/`, and read the error paths in the output. — [[a74ef7530b36]], [[5455e6ca632d]]
 
-### E6: Special characters in an entry
+### E6: Special characters in an error
 
-- **When** [[88dd4060cb44]] detects a mismatch and [[0f98ca780873]] serializes it. — [[832b21326813]], [[695ebf18a2a9]]
-- **Then** the quote in the message field is escaped and the output parses as JSON (one valid JSON report). — [[695ebf18a2a9]]
+- With a module name that contains a quote character, as `name: "it's"`, let [[88dd4060cb44]] detect a mismatch and [[0f98ca780873]] serialize it, then parse the output as JSON and read the `message` field. — [[b23992f72d0a]]
 
-### E7: Performance budget for the full pipeline
+### E7: Performance budget of the full pipeline
 
-- [[88a9a267c684]]
-- **When** `spex validate --spec-dir tmp/spec/` is executed. — [[88a9a267c684]]
-- **Then** the full pipeline completes in under 1 second (under a second, [[b42c5cdf874b]]); each checker's time is measured against the node count to grow linearly or near-linearly. — [[88a9a267c684]]
+- [[e5a1a2f9949c]]
+- On a spec with 100 modules, and 10 requirements, 5 components and 5 `test_sections` per module, which makes 2000 module-scoped nodes plus the 100 module declarations themselves, run `spex validate --spec-dir tmp/spec/`, and hold the time of the full pipeline against the limit of fast validation and the time of each checker against the node count. — [[9cace3496a8f]], [[e5a1a2f9949c]]

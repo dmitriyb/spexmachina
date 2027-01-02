@@ -2,70 +2,78 @@
 
 ## Responsibilities
 
-- [[200ed41a811a]]
-- [[1aa73828138f]]
-- [[d0a5a633331b]]
-- [[64ec7b2c4df7]]
-- [[0e38ddc26373]]
-- [[96c20fe04abb]]
-- [[7cb6babb37c0]]
-- [[709341971020]]
-- [[39a3212e7dcc]]
-- [[191964a8e3f8]]
-- [[a46b23f14a62]]
-- [[a35a4ba6f3fe]]
-- [[4b99d2ee5948]]
-- [[32a5eddf3c82]]
-- [[089cc2b7b23f]]
+- [[ec7d4a665425]]
+- [[759177a526f9]]
+- [[899e373484ef]]
+- [[95f41c1a411a]]
+- [[b4e52ef86788]]
+- [[d70cfdbee0b0]]
+- [[983742851c6c]]
 
-### One rule, three referents
+### The three referents
 
-- [[309b991dce89]]
-- [[741bfa63c47b]]
-- [[c229d9896245]]
-- [[3473fe5e1c72]]
-- [[bfaa52f06d89]]
-- [[134e444069fa]]
-- [[c109c4f0efb1]]
-- [[2202f77f9d64]]
-- [[d2b62b5efd3e]]
-- [[30ee10dbb49a]]
-- [[13ab547dfc5c]]
-- [[e930a9dea7ac]]
-- [[8c5f403d518f]]
-- [[81ffac40e597]]
-- [[9948beb9f2be]]
-- [[8baea39ee5eb]]
-- [[5c1474d430e2]]
-- [[55103a8f9a6d]]
-- [[6b201db2d095]]
+- [[9a925c7f9221]]
+- [[d0b425d5c9f2]]
+- [[a1cac7fb539b]]
+- [[237354ae94c5]]
+- [[28ca6feffebc]]
+- [[af4643f53f57]]
+- [[0b98330e4c1f]]
+- [[a6afe491e246]]
+- [[b66272a58085]]
 
-### Why label-at-build-time, not adapter-time
+### Label and pairing
 
-- [[5f24c639f7c3]]
-- [[4a589c6ccb85]]
-- [[8e7a0388ac39]]
-- [[e988b836a5b9]]
-- [[48a5106d5cc3]]
-- [[ab08981298da]]
-- [[996f23ca1a92]]
-- [[788b0062cab6]]
+- [[b13513e4e6d4]]
+- [[57e69aaa4bb8]]
+- [[c004eafc65f8]]
 
-### Conflict Avoidance
+### The label of a retarget
 
-- [[32d4d03aa9a4]]
-- [[7efe6181e066]]
-- [[84784c8b4998]]
-- [[b95be88e0473]]
-- [[7ca951ccdb59]]
-- [[05284b14f442]]
+- [[4f448db0f150]]
+- [[5ed668bb8ada]]
+
+### The label at the adapter
+
+- [[f6ed7a27f342]]
+- [[04b6206fb2e8]]
+- [[0d190326277d]]
+- [[2a07ac7c36da]]
+- [[756ffedc3cae]]
+- [[b7beabfb83a6]]
+
+### Re-runs and recovery
+
+- [[5217980f75b5]]
+- [[5ceafbb7e83a]]
+- [[6e2c3bb9d997]]
+- [[d9c8c3f044ae]]
+- [[146273013f59]]
+- [[c10d6224fa8c]]
+
+### The git HEAD in the eid
+
+- [[5bedb3b736b9]]
+- [[6e9e4caa9c42]]
+- [[392f10800d8b]]
+
+### The document that carries the label
+
+- [[283886bf2b34]]
+- [[e720aa454acf]]
+- [[717ac9ec7d66]]
+- [[39f6ecdda9ed]]
+- [[076a0d523eb2]]
+- [[7390a98cbd06]]
+- [[e4fea9389658]]
+- [[ec8185cba63b]]
 
 ### Test surface
 
-- [[3fd883998626]]
+- [[e271dac7f643]]
 
 ## Interface
 
-- [[98f0a70783c3]]
-- [[249cd37778e3]]
-- [[b008a8100ffd]]
+- [[84e9a33a125e]]
+- [[9f0b73b67e1e]]
+- [[c6091c21bd33]]

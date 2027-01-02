@@ -2,30 +2,35 @@
 
 ## Responsibilities
 
-- [[c79c1e35dc81]]
-- [[56c8f948feca]]
-- [[05adfb2a24f3]]
-- [[3431f7dd90c2]]
-- [[c2b7a7d71ee9]]
-- [[05c1b150e1f9]]
-- [[f0254b60fcdb]]
+- [[163ebd7edf35]]
+- [[c48cd773d9af]]
+- [[a095b24e4a0d]]
+- [[aed38fdba94b]]
 
-### Behavior
+### Test paths
 
-- [[59b341eb2a31]]
-- [[1a8b23865c47]]
+- [[05d84afe5c9b]]
 
-### Edge Cases
+### Path shape and empty values
 
-- [[9c6df6df9a29]]
-- [[f7138c25871e]]
-- [[ddbb74820141]]
-- [[42e2b547e626]]
+- [[4407e39b99dc]]
+- [[23e57dfda3df]]
+- [[3bece425888f]]
 
 ## Interface
 
-- [[60d68e8a620a]]
-- [[9390a20e8173]]
-- [[51affad90305]]
-- [[81bffcbf6606]]
-- [[fd15a1978a30]]
+- [[a74ef7530b36]]
+- [[36b212b98e67]]
+- [[a58a4e42dfe2]]
+
+### Entries for declared paths
+
+- [[8158341175ad]]
+- [[bb54f4189ead]]
+- [[6d11539b9751]]
+
+### Load failures
+
+- [[0167287c8663]]
+- [[b823c538d091]]
+- [[d3c839ea080c]]
